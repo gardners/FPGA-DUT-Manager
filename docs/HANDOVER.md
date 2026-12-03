@@ -120,6 +120,8 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
   rejected (keeper retried 29x). Fix: `FTDI_SERIAL=NL4IT7JQ
   scripts/hwcheck.sh bits/known-good.bit`. If heartbeats show a build other
   than known-good, this is why. Owner question: write known-good to flash.
+  Happened again between 2026-11-28 and 12-04 (boot 7d12dcd7); reloaded
+  known-good 2026-12-04 09:06 (boot 7d88cfc9), keeper re-applied.
 
 * `ls -t build/bits` mtimes are unreliable: use the build id / path the
   agent reports (a wrong old bitstream got loaded once).
