@@ -311,3 +311,19 @@ JEDEC feature row comes from bit2jed.py (assumed Diamond default, JTAG
 enabled), with no Diamond .jed to compare: plan is an SRAM load of
 `impl1/megakey_impl1.bit` over `dutctl xvc --kbd` first, then flash the .jed
 after saving a readback of the current flash.
+
+## 2026-12-05 hardware: open-flow firmware 1b8b746d on the owner's MK-I keyboard
+
+Over the KVM (B0 .86, `dutctl xvc --kbd`, openFPGALoader xvc-client 1 MHz):
+SRAM load of `impl1/megakey_impl1.bit` (0.2 s) -> supervisor reports `kbd
+type3` (was MK-I). Feature row read before flashing over JTAG (transparent
+ISC_ENABLE_X, LSC_READ_FEATURE / LSC_READ_FEABITS): row 0, FEABITS 0x0620
+(JTAG on); the .jed's string `0000010001100000` parses (first char = bit 0)
+to 0x0620 and row 0, so openFPGALoader left the feature area alone. Owner
+ran the flash (`-f impl1/megakey_impl1.jed`): erase, write, program done.
+After: feature row/FEABITS unchanged, IDCODE 0x012ba043, `kbd type3` from
+flash. No readback of the old firmware was possible (no MachXO2 flash dump
+in openFPGALoader); master can be rebuilt with the open flow if needed.
+Open: right after the flash the heartbeat shows key DOWN held continuously
+(owner pressing it, or a stuck bit?); LED colours not yet confirmed; MK-I
+mode to be tested by the owner on a real MEGA65.
