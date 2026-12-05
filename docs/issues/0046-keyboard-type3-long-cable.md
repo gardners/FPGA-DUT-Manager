@@ -327,3 +327,12 @@ in openFPGALoader); master can be rebuilt with the open flow if needed.
 Open: right after the flash the heartbeat shows key DOWN held continuously
 (owner pressing it, or a stuck bit?); LED colours not yet confirmed; MK-I
 mode to be tested by the owner on a real MEGA65.
+
+2026-12-05 later: the DOWN key was the Mimas board resting on it (owner).
+Owner typed A S D F, SHIFT+A, RETURN twice; heartbeat showed exactly those
+presses and releases in order (RETURN as RETURN+RETURN2, the matrix
+duplicate), SHIFT held across A. LED test vector (kbd-leds 2,
+FF0000,00FF00,0000FF,FFFFFF): owner saw white on the left LED, orange and
+green on the right one. That fits LED0/1 = drive LED (red+green), LED2/3 = power LED
+(blue+white). kbd-leds back to 0. Type 3 works both ways from flash. Next:
+owner tests MK-I mode on a real MEGA65.
