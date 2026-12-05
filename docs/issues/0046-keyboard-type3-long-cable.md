@@ -297,3 +297,17 @@ on this build; c73c7b23 known-good.
 since that's much truer." Local branch `type3` renamed and pushed to
 github.com/MEGA65/mega65-keyboard-cpld as **`long-keyboard-cable-protocol`**
 (head 88d6066; not yet built: Diamond licence pending).
+
+## 2026-12-05 open-source build pushed (owner: "push that")
+
+The hardweb session added an open-source flow (GHDL, yosys, nextpnr-machxo2,
+Project Trellis; `build_open.sh`, `scripts/bit2jed.py`, `tests/run_sim.sh`)
+on branch **`open-toolchain`** (1b8b746, on top of
+long-keyboard-cable-protocol), now pushed to MEGA65/mega65-keyboard-cpld.
+Build 2534-1b8b746d: timing met (fmax 86.6 MHz vs 24.18), 1023/1280 LUTs,
+all 36 pins checked against megakey.lpf; RTL and gate-level sims pass at
+nominal and +/-5.5 % OSCH (re-run by the lead). Not on hardware yet. The
+JEDEC feature row comes from bit2jed.py (assumed Diamond default, JTAG
+enabled), with no Diamond .jed to compare: plan is an SRAM load of
+`impl1/megakey_impl1.bit` over `dutctl xvc --kbd` first, then flash the .jed
+after saving a readback of the current flash.
