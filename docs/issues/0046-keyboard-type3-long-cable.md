@@ -336,3 +336,11 @@ FF0000,00FF00,0000FF,FFFFFF): owner saw white on the left LED, orange and
 green on the right one. That fits LED0/1 = drive LED (red+green), LED2/3 = power LED
 (blue+white). kbd-leds back to 0. Type 3 works both ways from flash. Next:
 owner tests MK-I mode on a real MEGA65.
+
+## 2026-12-05 owner: works on a real MEGA65; pushed to master
+
+Owner: "Keyboard works fine with a MEGA65 so far as I can see." MK-I mode
+OK. MEGA65/mega65-keyboard-cpld `master` fast-forwarded 2ed09bd -> 1b8b746
+(the exact commit of the flashed build 2534-1b8b746d; branches
+long-keyboard-cable-protocol and open-toolchain are contained in it).
+Still open: the 3 m cable test.
