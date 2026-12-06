@@ -170,6 +170,11 @@ add_text('A: DUT0 (P12 side) / DUT2 (P13 side)', 108.0, KBD_J5['A'], 1.0, 90, B)
 add_text('B: DUT3 (P12 side) / DUT1 (P13 side)', 108.0, KBD_J5['B'], 1.0, 90, B)
 add_text('MEGA-KVM keyboard sub-board rev A', 96.0, (KBD_Y0 + KBD_Y1) / 2, 1.0, 90, B)
 
+from route import apply_tracks  # noqa: E402
+n_tr = apply_tracks(board, net, os.path.join(PROJ, 'tracks-kbd.json'))
+if n_tr:
+    print('  routing: %d tracks from tracks-kbd.json' % n_tr)
+
 ds = board.GetDesignSettings()
 ds.SetBoardThickness(MM(1.6))
 out = os.path.join(PROJ, NAME + '.kicad_pcb')

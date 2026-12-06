@@ -453,6 +453,179 @@ track(padpos(p12, 'A1'), padpos(p12, 'B1'), '+12V', 1.0)
 track(padpos(p12, 'B1'), padpos(p12, 'B2'), '+12V', 1.0)
 track(padpos(p12, 'A2'), padpos(p12, 'B2'), '+12V', 1.0)
 
+# ---------------------------------------------------------------- plane fan-out
+# SMD pads on GND / +3V3 get a short stub and a via into the In1 / In2 plane
+# (Freerouting does not connect SMD pads to planes by itself). Parts that are
+# not routed yet (route.EXCLUDED_CLUSTERS) are left alone.
+from route import EXCLUDED_CLUSTERS  # noqa: E402
+VIA_D, VIA_DRILL, STUB_W, FAN_CLR = 0.6, 0.3, 0.3, 0.25
+
+
+def _rect_dist(px, py, r):
+    dx = max(r[0] - px, 0.0, px - r[2])
+    dy = max(r[1] - py, 0.0, py - r[3])
+    return (dx * dx + dy * dy) ** 0.5
+
+
+def _seg_dist(px, py, a, b):
+    ax, ay = a
+    bx, by = b
+    vx, vy = bx - ax, by - ay
+    L = vx * vx + vy * vy
+    t = 0.0 if L == 0 else max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / L))
+    qx, qy = ax + t * vx - px, ay + t * vy - py
+    return (qx * qx + qy * qy) ** 0.5
+
+
+fan_obst_pads = []        # (net, bbox mm)
+for f in fps.values():
+    for p in f.Pads():
+        bb = p.GetBoundingBox()
+        fan_obst_pads.append((p.GetNetname(), (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()),
+                                               pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())), p))
+fan_obst_trk = [(t.GetNetname(), (pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)),
+                 (pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)), pcbnew.ToMM(t.GetWidth()))
+                for t in board.GetTracks()]
+fan_vias = []
+res_boxes = []            # filled below from RESERVED (kept clear of fan-out vias too)
+
+
+def _fan_ok(netname, pad, vx, vy, sx, sy):
+    rv = VIA_D / 2
+    for n, r, p in fan_obst_pads:
+        if p is pad:
+            continue
+        lim = rv + FAN_CLR
+        if _rect_dist(vx, vy, r) < lim:
+            return False
+        if n != netname:
+            # stub from the pad to the via
+            for k in range(11):
+                x = sx + (vx - sx) * k / 10
+                y = sy + (vy - sy) * k / 10
+                if _rect_dist(x, y, r) < STUB_W / 2 + FAN_CLR:
+                    return False
+    for n, a, b, w in fan_obst_trk:
+        if n != netname and _seg_dist(vx, vy, a, b) < rv + w / 2 + FAN_CLR:
+            return False
+    for (x, y) in fan_vias:
+        if ((x - vx) ** 2 + (y - vy) ** 2) ** 0.5 < VIA_D + FAN_CLR:
+            return False
+    mx, my = vx - X0, Y0 - vy
+    if not (1.0 < mx < REAR - 1.0 and Y_BOT + 1.0 < my < Y_TOP - 1.0):
+        return False
+    for (_, ny0, nx1, ny1) in NOTCHES:
+        if mx < nx1 + 1.0 and ny0 - 1.0 < my < ny1 + 1.0:
+            return False
+    for hx, hy in MIMAS_HOLES + support:
+        if (mx - hx) ** 2 + (my - hy) ** 2 < 4.2 ** 2:
+            return False
+    return True
+
+
+def fanout(reserved):
+    n_ok, failed = 0, []
+    for ref, f in sorted(fps.items()):
+        if nl[ref]['cluster'] in EXCLUDED_CLUSTERS:
+            continue
+        fc = f.GetPosition()
+        for p in f.Pads():
+            netname = p.GetNetname()
+            if netname not in ('GND', '+3V3') or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            sx, sy = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
+            # prefer pointing away from the part centre
+            ox, oy = sx - pcbnew.ToMM(fc.x), sy - pcbnew.ToMM(fc.y)
+            L = (ox * ox + oy * oy) ** 0.5 or 1.0
+            dirs = [(ox / L, oy / L), (0, -1), (0, 1), (-1, 0), (1, 0),
+                    (0.707, 0.707), (-0.707, 0.707), (0.707, -0.707), (-0.707, -0.707)]
+            done = False
+            for d in (0.9, 1.1, 1.3, 1.6, 2.0):
+                for (ux, uy) in dirs:
+                    vx, vy = sx + ux * d, sy + uy * d
+                    if any(r[0] - 0.5 < vx - X0 < r[2] + 0.5 and r[1] - 0.5 < Y0 - vy < r[3] + 0.5 for r in reserved):
+                        continue
+                    if _fan_ok(netname, p, vx, vy, sx, sy):
+                        vx, vy = round(vx, 3), round(vy, 3)
+                        t = pcbnew.PCB_TRACK(board)
+                        t.SetStart(p.GetPosition())
+                        t.SetEnd(pcbnew.VECTOR2I(MM(vx), MM(vy)))
+                        t.SetWidth(MM(STUB_W))
+                        t.SetLayer(pcbnew.F_Cu if p.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu)
+                        t.SetNet(net(netname))
+                        board.Add(t)
+                        v = pcbnew.PCB_VIA(board)
+                        v.SetPosition(pcbnew.VECTOR2I(MM(vx), MM(vy)))
+                        v.SetWidth(MM(VIA_D))
+                        v.SetDrill(MM(VIA_DRILL))
+                        v.SetNet(net(netname))
+                        board.Add(v)
+                        fan_vias.append((vx, vy))
+                        n_ok += 1
+                        done = True
+                        break
+                if done:
+                    break
+            if not done:
+                failed.append('%s.%s' % (ref, p.GetNumber()))
+    print('  plane fan-out: %d vias%s' % (n_ok, ('; no room: ' + ' '.join(failed)) if failed else ''))
+
+
+# ---------------------------------------------------------------- reserved areas
+# Not routed yet (issue 0045, 2026-12-06): the header HDMI inputs, their TMDS
+# pairs, and the expanders/buck, whose parts may still change. User.1 =
+# areas the autorouter (scripts/route.py) must keep out of on every layer;
+# User.2 = the planned TMDS corridors inside them (information only):
+# 100 ohm differential pairs on F.Cu over the In1 GND plane, from the header
+# pins to the receptacles.
+def poly_m(layer, pts, width=0.15):
+    s = pcbnew.PCB_SHAPE(board)
+    s.SetShape(pcbnew.SHAPE_T_POLY)
+    s.SetPolyPoints([K(*p) for p in pts])
+    s.SetLayer(layer)
+    s.SetWidth(MM(width))
+    s.SetFilled(False)
+    board.Add(s)
+
+
+ls = board.GetEnabledLayers()
+ls.AddLayer(pcbnew.User_1)
+ls.AddLayer(pcbnew.User_2)
+board.SetEnabledLayers(ls)
+RESERVED = {
+    # Mimas interior behind the front service lane (x < 30): HDMI receptacles,
+    # terminations/ESD/DDC/HPD, TMDS fan-out from P13 rows 8-28 and P12
+    # rows 12-19, expanders A/B and their straps
+    'HDMI / TMDS / expanders (route later)': [(30.0, 5.3), (REAR, 5.3), (REAR, 84.7), (30.0, 84.7)],
+    # AP63205 5 V buck and its passives
+    'buck (route later)': [(69.0, 113.5), (84.0, 113.5), (84.0, Y_TOP), (69.0, Y_TOP)],
+}
+CORRIDORS = {
+    'TMDS DUT1/DUT2: P13 rows 10-25 -> HDMI1/HDMI2': [(31.0, 5.3), (74.0, 5.3), (100.0, 12.0), (100.0, 61.0),
+                                                     (86.0, 61.0), (31.0, 14.0)],
+    'TMDS DUT3: P12 rows 12-19 -> HDMI3': [(36.0, 84.7), (58.0, 84.7), (100.0, 83.0), (100.0, 62.0),
+                                          (86.0, 62.0), (36.0, 77.0)],
+}
+for t, pts in RESERVED.items():
+    poly_m(pcbnew.User_1, pts)
+    add_text(t, (pts[0][0] + pts[2][0]) / 2, pts[2][1] - 2.0, 1.0, 0, pcbnew.User_1, False)
+for t, pts in CORRIDORS.items():
+    poly_m(pcbnew.User_2, pts, 0.1)
+    add_text(t, sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), 1.0, 0, pcbnew.User_2, False)
+
+def _bbox(pts):
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+fanout([_bbox(p) for p in RESERVED.values()])
+
+# ---------------------------------------------------------------- stored routing
+from route import apply_tracks  # noqa: E402
+n_tr = apply_tracks(board, net, os.path.join(PROJ, 'tracks-shield.json'))
+if n_tr:
+    print('  routing: %d tracks from tracks-shield.json' % n_tr)
+
 ds.SetBoardThickness(MM(1.6))
 ds.m_MinClearance = MM(0.1)
 nc = ds.m_NetSettings.GetDefaultNetclass()

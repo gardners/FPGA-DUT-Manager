@@ -6,7 +6,14 @@ KICAD_PY  ?= flatpak run --command=python3 org.kicad.KiCad
 PRJ = mega-kvm-shield
 KBD = kbd-sub/mega-kvm-kbdsub
 
-.PHONY: all sch pcb erc drc export clean
+.PHONY: all sch pcb erc drc export clean route
+# Freerouting (pinned in the top-level Makefile: `make -C ../.. tools/dl/...`)
+FREEROUTING_JAR ?= $(abspath ../../tools/dl/freerouting/freerouting-2.5.0.jar)
+ifeq ($(wildcard $(FREEROUTING_JAR)),)
+FREEROUTING_JAR := $(abspath $(shell git rev-parse --git-common-dir 2>/dev/null)/../tools/dl/freerouting/freerouting-2.5.0.jar)
+endif
+FR_OPTS = --gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true \
+          --api_server.enabled=false -mp 60 -mt 0
 all: sch pcb erc drc export
 
 sch:
@@ -33,6 +40,25 @@ export:
 	$(KICAD_CLI) pcb render --side top --rotate '-50,0,-30' --quality basic -w 2400 -h 1600 -o out/$(PRJ)-3d.png $(PRJ).kicad_pcb
 	$(KICAD_CLI) pcb render --side top --quality basic -w 1200 -h 1600 -o kbd-sub/out/mega-kvm-kbdsub-top.png $(KBD).kicad_pcb
 	$(KICAD_CLI) pcb render --side top --rotate '-50,0,-30' --quality basic -w 1600 -h 1200 -o kbd-sub/out/mega-kvm-kbdsub-3d.png $(KBD).kicad_pcb
+
+# Autoroute both boards (scripts/route.py): boards without stored tracks ->
+# DSN (unrouted parts' pins and the User.1 reserved areas taken out) ->
+# Freerouting (-mt 0: no optimizer, its multi-threaded pass crashes on the
+# shield) -> tracks-shield.json / kbd-sub/tracks-kbd.json -> boards again.
+route: sch
+	@test -f $(FREEROUTING_JAR) || { echo "no Freerouting jar at $(FREEROUTING_JAR)"; exit 2; }
+	mkdir -p route
+	cd scripts && NO_TRACKS=1 $(KICAD_PY) gen_pcb.py && NO_TRACKS=1 $(KICAD_PY) gen_kbd_pcb.py
+	for b in shield kbd; do \
+	  $(KICAD_PY) scripts/route.py export $$b 2>&1 | grep -v -i -E 'gtk|debug:' ; \
+	  rm -f route/$$b.ses; \
+	  java -jar $(FREEROUTING_JAR) $(FR_OPTS) -de route/$$b.dsn -do route/$$b.ses > route/$$b.log 2>&1; \
+	  rm -f hs_err_pid*.log replay_pid*.log core; \
+	  grep -A12 'could not be routed' route/$$b.log; \
+	  test -s route/$$b.ses || { echo "Freerouting wrote no route/$$b.ses"; exit 1; }; \
+	  $(KICAD_PY) scripts/route.py import $$b 2>&1 | grep -v -i -E 'gtk|debug:' ; \
+	done
+	$(MAKE) pcb erc drc
 
 clean:
 	rm -f out/*.rpt out/*.pdf out/*.svg out/*.png kbd-sub/out/*.rpt kbd-sub/out/*.pdf kbd-sub/out/*.png
