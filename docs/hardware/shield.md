@@ -5,10 +5,12 @@ Issue 0045 (owner rounds 1-7), ADR 0007 (links between boards), pin plan
 `hardware/mega-kvm-shield/` (shield) and `hardware/mega-kvm-shield/kbd-sub/`
 (keyboard sub-board, two per Mimas).
 
-Status: **schematics complete (ERC 0 on both), connectors and parts placed,
-not routed** (only 12 V and the GND/3V3 planes). DRC: 0 errors on both
-boards; what remains is silkscreen warnings and the unrouted nets. Not ready
-for fab: see "Before fab" and "Open choices".
+Status: **schematics complete (ERC 0 on both), parts placed, keyboard
+sub-board routed, shield partly routed** (2026-12-06: everything whose
+footprints are settled; the header HDMI inputs, the expanders and the 5 V
+buck are not routed yet, see "Routing"). DRC: 0 errors on both boards;
+what remains is silkscreen warnings and, on the shield, the deliberately
+unrouted nets. Not ready for fab: see "Before fab" and "Open choices".
 
 ## How the projects are built
 
@@ -21,7 +23,10 @@ The KiCad files are **generated**. Edit the scripts, not the schematic.
 | `scripts/gen_sch.py` | both schematics, `lib/shield.kicad_sym`, netlists and JLCPCB BOMs (`out/`, `kbd-sub/out/`) |
 | `scripts/gen_fp.py` | `lib/shield.pretty/Mimas_Header_Socket_2x40` (pads `A1..A40`, `B1..B40`) |
 | `scripts/gen_pcb.py`, `gen_kbd_pcb.py` | the two boards (run inside the KiCad flatpak, they use pcbnew) |
-| `Makefile` | `make` = schematics + boards + ERC + DRC + exports |
+| `scripts/route.py` | autorouting round trip (Specctra DSN -> Freerouting -> tracks file), see "Routing" |
+| `scripts/unrouted.py` | DRC report -> unconnected items by net group; lists any that do not involve a deliberately unrouted part |
+| `tracks-shield.json`, `kbd-sub/tracks-kbd.json` | the stored routing (tracks and vias, board mm), applied by the generators |
+| `Makefile` | `make` = schematics + boards + ERC + DRC + exports; `make route` = reroute both boards |
 
 Outputs:
 * `out/`: `mega-kvm-shield-schematic.pdf`, `-top.png`, `-bottom.png`, `-3d.png`,
@@ -29,8 +34,82 @@ Outputs:
   `bom-jlcpcb.csv`, `erc.rpt`, `drc.rpt`.
 * `kbd-sub/out/`: `mega-kvm-kbdsub-schematic.pdf`, `-top.png`, `-3d.png`, BOM and reports.
 
-Once someone routes a board by hand in KiCad, stop regenerating that board
-(`make sch erc` is still safe, but `gen_pcb.py` would overwrite the routing).
+The routing is stored in the tracks files and re-applied by the generators,
+so `make` keeps the boards routed. If a board is ever routed or edited by
+hand in KiCad, stop regenerating that board (`make sch erc` is still safe,
+but `gen_pcb.py` would overwrite the hand work).
+
+## Routing (2026-12-06, issue 0045)
+
+**How to re-run.** `make route` in `hardware/mega-kvm-shield`: regenerates
+both boards without stored tracks (`NO_TRACKS=1`), exports
+`route/<board>.dsn` (`scripts/route.py export`), runs Freerouting 2.5.0
+headless (the jar pinned by the top-level Makefile in
+`tools/dl/freerouting/`; `FREEROUTING_JAR=` overrides), imports the
+session into `tracks-shield.json` / `kbd-sub/tracks-kbd.json`
+(`route.py import`) and runs `make pcb erc drc`. Then `make export`, and
+check `python3 scripts/unrouted.py out/drc.rpt out/netlist.json` (it must
+report 0 items "not involving an excluded part"). The optimizer is off
+(`-mt 0`): its multi-threaded pass crashed the JVM on the shield. Delete a
+tracks file to get that board unrouted. After a placement change, rerun
+`make route` (stale tracks show up as DRC errors). A run takes about a
+minute.
+
+What the export does to the DSN: the inner layers become power planes (no
+signals on In1/In2); pins of parts that are not routed yet
+(`route.EXCLUDED_CLUSTERS`: the HDMI1-3 receptacles and clusters, EXP,
+BUCK) are taken out of their nets, so a net left with fewer than two pins
+is not routed and the others are routed only between the settled parts;
+the User.1 areas become keepouts for tracks and vias; the generator's 12 V
+tracks are protected; router clearance 0.2 mm (board rule 0.127), +12V 1.0
+mm wide. `gen_pcb.py` itself adds a stub + via to the plane for every
+GND/+3V3 SMD pad of a routed part (Freerouting does not connect SMD pads to
+planes), and connects the JB1 GND pins solidly to In1 (the escape vias
+around them left a single thermal spoke).
+
+**Keyboard sub-board**: fully routed (2 layers, GND as tracks plus the
+B.Cu pour), 0 unconnected.
+
+**Shield, routed**: DUT0-3 JTAG/UART (Mimas socket -> 47 ohm -> JB1, VIO
+pull-down), the DUT keyboard lines to the sub-board link sockets J9/J10 and
+their KB-sense pull-downs, the physical keyboard J13 (33 ohm, polyfuse,
+JTAGEN pull-down), the neighbour UART J14 (from P12 row 23 down the front
+lane x < 30 to the P13 overhang), I2C header J12 <-> P12 row 25, the 12 V
+input (J1, D1, C1, C2, rows 1-2 of both sockets) and the plane fan-out.
+JTAG runs straight along the overhangs from the socket pins to the JB1s
+(the DUT0/DUT1 TAP pins are rows 4-7 at the front end of the sockets, so
+those runs are about 90 mm whatever the routing).
+
+**Shield, not routed (by design)**: 391 unconnected items (2026-12-06), all
+involving a deliberately unrouted part: HDMI1/2/3 nets 153 (TMDS, DDC, HPD,
+5 V, terminations, ESD), GND 91 and +3V3 66 (pins of the HDMI, expander and
+buck parts), expander straps / PWR_CTL / PRESENT / INT / RESET 55, DUT VIO
+and KB sense to expander B 8, I2C to the expanders and pull-ups 6, +12V and
++5V at the buck 8, BUCK_SW/BST 3, PK_JTAGEN to expander B 1. J11 (power
+control) carries only expander nets, so only its GND pin is connected; J12
+pin 2 (+5 V) waits for the buck.
+
+**Reserved areas** (drawn by `gen_pcb.py`; User.1 = keepout for the router,
+User.2 = planned corridors, information only):
+
+| Layer | Area (Mimas mm) | For |
+|---|---|---|
+| User.1 | x 30-120, y 5.3-84.7 (the Mimas interior behind the front lane) | header HDMI receptacles + clusters, TMDS fan-out from P13 rows 8-28 and P12 rows 12-19, DDC/HPD, expanders A/B and their straps |
+| User.1 | x 69-84, y 113.5-139.8 | AP63205 buck and passives |
+| User.2 | P13 rows 10-25 (x 31-74 at y 5.3) -> x 100, y 12-61 | TMDS DUT1/DUT2 to HDMI1/HDMI2 |
+| User.2 | P12 rows 12-19 (x 36-58 at y 84.7) -> x 100, y 62-83 | TMDS DUT3 to HDMI3 |
+
+So no routed track or via sits between the header TMDS pins and the
+receptacles on any layer, and the TMDS pairs can run on F.Cu over unbroken
+In1 GND. Notes for whoever routes them:
+* the expander column (x 71-80, y 41-82) sits across the HDMI3 corridor and
+  beside the HDMI2 one; moving it towards the front (x 30-60) would free
+  both;
+* P13's A row is the outer edge: A-row TMDS pins leave between the B-row
+  pads (0.84 mm gap) towards the receptacles, not downwards (the routed
+  DUT1/DUT2 keyboard lines leave rows 16, 17 and 22 downwards);
+* P12 rows 12-19 escape towards the Mimas interior (-y): the routed P12
+  nets leave towards +y, or (neighbour UART, 12 V) into the front lane x < 30.
 
 ## Arrangement (owner rounds 5-7)
 
@@ -381,7 +460,8 @@ XDFH-0259, BOOMELE A2540):
 2. ~~Check the TCA6424A pin numbers~~ **Done 2026-12-06**: the symbol was
    wrong (every pin) and is fixed against SCPS193D; see "Datasheet checks"
    under the BOM.
-3. Route the boards:
+3. Route the boards (**partly done 2026-12-06**, see "Routing"; what is
+   left):
    * TMDS as 100 ohm differential pairs on F.Cu over the In1 GND plane,
      with the terminations and ESD at the receptacle;
    * JB1 signals short and direct;

@@ -1,5 +1,5 @@
 ** Drc report for mega-kvm-shield.kicad_pcb **
-** Created on 2026-12-06T13:09:13 **
+** Created on 2026-12-06T13:11:27 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 106 DRC violations **
@@ -61,12 +61,32 @@
     @(35.0000 mm, 190.8500 mm): Reference field of H3
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
+    @(130.6350 mm, 201.2540 mm): Footprint text of P2 (34-39 NC)
+    @(132.9714 mm, 201.1350 mm): Segment of R67 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(142.3900 mm, 224.3500 mm): Reference field of J7
+    @(149.5650 mm, 224.1600 mm): Segment of J6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(139.3950 mm, 172.5000 mm): Reference field of J2
+    @(138.4714 mm, 172.2950 mm): Segment of R4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
     @(149.5650 mm, 84.7600 mm): Segment of J8 on F.Silkscreen
     @(142.3900 mm, 84.9500 mm): Reference field of J5
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
+    @(135.4714 mm, 131.8350 mm): Segment of R42 on F.Silkscreen
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.4714 mm, 134.0950 mm): Segment of R43 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
+    @(135.4714 mm, 129.5950 mm): Segment of R40 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(135.4714 mm, 128.0950 mm): Segment of R39 on F.Silkscreen
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
@@ -74,7 +94,7 @@
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.4714 mm, 131.8350 mm): Segment of R42 on F.Silkscreen
+    @(135.4714 mm, 134.0950 mm): Segment of R43 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
@@ -85,8 +105,8 @@
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
     @(135.9714 mm, 155.1950 mm): Segment of R26 on F.Silkscreen
+    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(135.9714 mm, 154.4350 mm): Segment of R26 on F.Silkscreen
@@ -101,56 +121,112 @@
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
     @(135.4714 mm, 149.6950 mm): Segment of R32 on F.Silkscreen
+    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(135.4714 mm, 148.9350 mm): Segment of R32 on F.Silkscreen
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
     @(135.4714 mm, 148.1950 mm): Segment of R31 on F.Silkscreen
+    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(138.5350 mm, 145.2800 mm): Segment of U6 on F.Silkscreen
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
+    @(135.8750 mm, 124.3050 mm): Polygon of U9 on F.Silkscreen
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.4714 mm, 129.5950 mm): Segment of R40 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.4714 mm, 128.0950 mm): Segment of R39 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
     @(135.4714 mm, 127.3350 mm): Segment of R39 on F.Silkscreen
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
     @(138.5350 mm, 126.6800 mm): Segment of U9 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.8750 mm, 124.3050 mm): Polygon of U9 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(132.9714 mm, 201.1350 mm): Segment of R67 on F.Silkscreen
-    @(130.6350 mm, 201.2540 mm): Footprint text of P2 (34-39 NC)
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(139.3950 mm, 172.5000 mm): Reference field of J2
-    @(138.4714 mm, 172.2950 mm): Segment of R4 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(149.5650 mm, 224.1600 mm): Segment of J6 on F.Silkscreen
-    @(142.3900 mm, 224.3500 mm): Reference field of J7
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(48.0000 mm, 97.0000 mm): PCB text 'PHYSICAL KEYBOARD (J5 + JTAG)' on F.Silkscreen
     @(48.0850 mm, 111.3540 mm): PTH pad B4 [DUT0_UART_FROM] of P1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 213.5150 mm): Pad 1 [DUT1_KB_SENSE] of R75 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 212.0150 mm): Pad 1 [DUT1_VIO_SENSE] of R74 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 210.5150 mm): Pad 1 [DUT1_JB_VIO] of R73 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 209.0150 mm): Pad 1 [DUT1_TMS] of R72 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 207.5150 mm): Pad 1 [DUT1_TDI] of R71 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 206.0150 mm): Pad 1 [DUT1_TDO] of R70 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(133.8250 mm, 205.7500 mm): Segment of J6 on F.Silkscreen
+    @(133.6350 mm, 206.0150 mm): Pad 2 [DUT1_JB_TDO] of R70 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(134.8250 mm, 206.2500 mm): Segment of J6 on F.Silkscreen
+    @(133.6350 mm, 206.0150 mm): Pad 2 [DUT1_JB_TDO] of R70 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(130.6350 mm, 201.2540 mm): Footprint text of P2 (34-39 NC)
+    @(132.6150 mm, 201.5150 mm): Pad 1 [DUT1_UART_FROM] of R67 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(130.6350 mm, 201.2540 mm): Footprint text of P2 (34-39 NC)
+    @(133.6350 mm, 201.5150 mm): Pad 2 [DUT1_JB_UART_FROM] of R67 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 237.7150 mm): Pad 1 [DUT2_KB_SENSE] of R84 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 236.2150 mm): Pad 1 [DUT2_VIO_SENSE] of R83 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 234.7150 mm): Pad 1 [DUT2_JB_VIO] of R82 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 233.2150 mm): Pad 1 [DUT2_TMS] of R81 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 231.7150 mm): Pad 1 [DUT2_TDI] of R80 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
+    @(132.6150 mm, 230.2150 mm): Pad 1 [DUT2_TDO] of R79 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(133.8250 mm, 229.9500 mm): Segment of J7 on F.Silkscreen
+    @(133.6350 mm, 230.2150 mm): Pad 2 [DUT2_JB_TDO] of R79 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(134.8250 mm, 230.4500 mm): Segment of J7 on F.Silkscreen
+    @(133.6350 mm, 230.2150 mm): Pad 2 [DUT2_JB_TDO] of R79 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.3950 mm, 172.5000 mm): Reference field of J2
+    @(139.1350 mm, 171.9150 mm): Pad 2 [HDMI1_D1_N] of R4 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(132.0000 mm, 73.2000 mm): PCB text 'DUT3 JTAG/UART' on F.Silkscreen
@@ -217,6 +293,34 @@
     @(132.6150 mm, 96.8150 mm): Pad 1 [DUT0_VIO_SENSE] of R65 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
+    @(130.6350 mm, 116.4940 mm): Footprint text of P1 (34-39 NC)
+    @(131.1650 mm, 116.7050 mm): Pad 1 [+3V3] of C11 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(130.6350 mm, 116.4940 mm): Footprint text of P1 (34-39 NC)
+    @(132.1250 mm, 116.7050 mm): Pad 2 [GND] of C11 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
+    @(136.1350 mm, 132.2150 mm): Pad 2 [HDMI3_D1_N] of R42 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
+    @(136.1350 mm, 129.2150 mm): Pad 2 [HDMI3_D0_N] of R40 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
+    @(136.1350 mm, 127.7150 mm): Pad 2 [HDMI3_D0_P] of R39 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
+    @(135.1150 mm, 129.2150 mm): Pad 1 [+3V3] of R40 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
+    @(136.6875 mm, 135.5950 mm): Pad 1 [HDMI2_HPD_G] of Q3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
     @(135.1150 mm, 133.7150 mm): Pad 1 [+3V3] of R43 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
@@ -227,10 +331,6 @@
     Local override; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
     @(135.1150 mm, 132.2150 mm): Pad 1 [+3V3] of R42 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
-    @(135.1150 mm, 156.3150 mm): Pad 1 [HDMI2_HPD_EN] of R34 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
@@ -261,8 +361,8 @@
     @(135.1150 mm, 150.8150 mm): Pad 1 [HDMI2_5V] of R33 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(139.3950 mm, 150.9000 mm): Reference field of J3
-    @(138.5300 mm, 151.3450 mm): Pad 7 [<no net>] of U5 on F.Cu
+    @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
+    @(136.1350 mm, 149.3150 mm): Pad 2 [HDMI2_DDC_SDA] of R32 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(139.3950 mm, 150.9000 mm): Reference field of J3
@@ -273,8 +373,12 @@
     @(138.5300 mm, 150.3450 mm): Pad 9 [<no net>] of U5 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
+    @(139.3950 mm, 150.9000 mm): Reference field of J3
+    @(138.5300 mm, 151.3450 mm): Pad 7 [<no net>] of U5 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
-    @(136.1350 mm, 149.3150 mm): Pad 2 [HDMI2_DDC_SDA] of R32 on F.Cu
+    @(135.1150 mm, 156.3150 mm): Pad 1 [HDMI2_HPD_EN] of R34 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(136.0000 mm, 150.9000 mm): PCB text 'DUT2 HDMI IN' on F.Silkscreen
@@ -301,24 +405,12 @@
     @(135.8750 mm, 144.8450 mm): Pad 4 [HDMI2_SDA] of U6 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(136.1350 mm, 132.2150 mm): Pad 2 [HDMI3_D1_N] of R42 on F.Cu
+    @(139.3950 mm, 129.3000 mm): Reference field of J4
+    @(138.5300 mm, 129.7450 mm): Pad 6 [<no net>] of U7 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(136.1350 mm, 129.2150 mm): Pad 2 [HDMI3_D0_N] of R40 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(136.1350 mm, 127.7150 mm): Pad 2 [HDMI3_D0_P] of R39 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.1150 mm, 129.2150 mm): Pad 1 [+3V3] of R40 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(136.6875 mm, 135.5950 mm): Pad 1 [HDMI2_HPD_G] of Q3 on F.Cu
+    @(135.8750 mm, 124.7450 mm): Pad 1 [GND] of U9 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
@@ -330,441 +422,21 @@
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
-    @(135.8750 mm, 124.7450 mm): Pad 1 [GND] of U9 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(136.0000 mm, 129.3000 mm): PCB text 'DUT3 HDMI IN' on F.Silkscreen
     @(136.6875 mm, 122.8950 mm): Pad 2 [GND] of Q6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(139.3950 mm, 129.3000 mm): Reference field of J4
-    @(138.5300 mm, 129.7450 mm): Pad 6 [<no net>] of U7 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(130.6350 mm, 116.4940 mm): Footprint text of P1 (34-39 NC)
     @(133.6150 mm, 116.7150 mm): Pad 1 [+3V3] of R44 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(130.6350 mm, 116.4940 mm): Footprint text of P1 (34-39 NC)
-    @(132.1250 mm, 116.7050 mm): Pad 2 [GND] of C11 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(130.6350 mm, 116.4940 mm): Footprint text of P1 (34-39 NC)
-    @(131.1650 mm, 116.7050 mm): Pad 1 [+3V3] of C11 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 213.5150 mm): Pad 1 [DUT1_KB_SENSE] of R75 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 212.0150 mm): Pad 1 [DUT1_VIO_SENSE] of R74 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 210.5150 mm): Pad 1 [DUT1_JB_VIO] of R73 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 209.0150 mm): Pad 1 [DUT1_TMS] of R72 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 207.5150 mm): Pad 1 [DUT1_TDI] of R71 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 212.6000 mm): PCB text 'DUT1 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 206.0150 mm): Pad 1 [DUT1_TDO] of R70 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(133.8250 mm, 205.7500 mm): Segment of J6 on F.Silkscreen
-    @(133.6350 mm, 206.0150 mm): Pad 2 [DUT1_JB_TDO] of R70 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(134.8250 mm, 206.2500 mm): Segment of J6 on F.Silkscreen
-    @(133.6350 mm, 206.0150 mm): Pad 2 [DUT1_JB_TDO] of R70 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(130.6350 mm, 201.2540 mm): Footprint text of P2 (34-39 NC)
-    @(132.6150 mm, 201.5150 mm): Pad 1 [DUT1_UART_FROM] of R67 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(130.6350 mm, 201.2540 mm): Footprint text of P2 (34-39 NC)
-    @(133.6350 mm, 201.5150 mm): Pad 2 [DUT1_JB_UART_FROM] of R67 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(139.3950 mm, 172.5000 mm): Reference field of J2
-    @(139.1350 mm, 171.9150 mm): Pad 2 [HDMI1_D1_N] of R4 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 237.7150 mm): Pad 1 [DUT2_KB_SENSE] of R84 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 236.2150 mm): Pad 1 [DUT2_VIO_SENSE] of R83 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 234.7150 mm): Pad 1 [DUT2_JB_VIO] of R82 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 233.2150 mm): Pad 1 [DUT2_TMS] of R81 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 231.7150 mm): Pad 1 [DUT2_TDI] of R80 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(132.0000 mm, 236.8000 mm): PCB text 'DUT2 JTAG/UART' on F.Silkscreen
-    @(132.6150 mm, 230.2150 mm): Pad 1 [DUT2_TDO] of R79 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(133.8250 mm, 229.9500 mm): Segment of J7 on F.Silkscreen
-    @(133.6350 mm, 230.2150 mm): Pad 2 [DUT2_JB_TDO] of R79 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(134.8250 mm, 230.4500 mm): Segment of J7 on F.Silkscreen
-    @(133.6350 mm, 230.2150 mm): Pad 2 [DUT2_JB_TDO] of R79 on F.Cu
 
 ** Found 391 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(101.1650 mm, 127.9050 mm): Pad 1 [+3V3] of C15 on F.Cu
-    @(101.1650 mm, 129.4050 mm): Pad 1 [+3V3] of C16 on F.Cu
+    @(135.1150 mm, 156.3150 mm): Pad 1 [HDMI2_HPD_EN] of R34 on F.Cu
+    @(136.6875 mm, 139.5950 mm): Pad 1 [HDMI2_HPD_EN] of Q4 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(101.6650 mm, 134.9050 mm): Pad 1 [+3V3] of C14 on F.Cu
-    @(101.1650 mm, 129.4050 mm): Pad 1 [+3V3] of C16 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.8425 mm, 119.6700 mm): Pad 2 [+3V3] of U11 on F.Cu
-    @(108.5675 mm, 119.0200 mm): Pad 24 [+3V3] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.8425 mm, 119.6700 mm): Pad 2 [+3V3] of U11 on F.Cu
-    @(101.1650 mm, 127.9050 mm): Pad 1 [+3V3] of C15 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.8425 mm, 119.6700 mm): Pad 2 [+3V3] of U11 on F.Cu
-    @(91.2650 mm, 113.8940 mm): PTH pad A21 [+3V3] of P1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 145.4150 mm): Pad 1 [+3V3] of R137 on F.Cu
-    @(103.1150 mm, 146.9150 mm): Pad 1 [+3V3] of R138 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 145.4150 mm): Pad 1 [+3V3] of R137 on F.Cu
-    @(105.6150 mm, 144.9150 mm): Pad 1 [+3V3] of R120 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 146.9150 mm): Pad 1 [+3V3] of R138 on F.Cu
-    @(103.1150 mm, 148.4150 mm): Pad 1 [+3V3] of R139 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 149.9150 mm): Pad 1 [+3V3] of R94 on F.Cu
-    @(103.1150 mm, 148.4150 mm): Pad 1 [+3V3] of R139 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 151.4150 mm): Pad 1 [+3V3] of R95 on F.Cu
-    @(103.1150 mm, 149.9150 mm): Pad 1 [+3V3] of R94 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 151.4150 mm): Pad 1 [+3V3] of R95 on F.Cu
-    @(105.6150 mm, 150.9150 mm): Pad 1 [+3V3] of R124 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 152.9150 mm): Pad 1 [+3V3] of R96 on F.Cu
-    @(103.1150 mm, 151.4150 mm): Pad 1 [+3V3] of R95 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 155.9150 mm): Pad 1 [+3V3] of R98 on F.Cu
-    @(103.1150 mm, 152.9150 mm): Pad 1 [+3V3] of R96 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1650 mm, 158.9050 mm): Pad 1 [+3V3] of C13 on F.Cu
-    @(103.1150 mm, 155.9150 mm): Pad 1 [+3V3] of R98 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.1750 mm, 128.1375 mm): Pad 31 [+3V3] of U10 on F.Cu
-    @(107.1750 mm, 128.1375 mm): Pad 27 [+3V3] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.1750 mm, 128.1375 mm): Pad 31 [+3V3] of U10 on F.Cu
-    @(101.1650 mm, 127.9050 mm): Pad 1 [+3V3] of C15 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 138.9150 mm): Pad 1 [+3V3] of R116 on F.Cu
-    @(108.1150 mm, 140.4150 mm): Pad 1 [+3V3] of R102 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 138.9150 mm): Pad 1 [+3V3] of R116 on F.Cu
-    @(108.1150 mm, 137.4150 mm): Pad 1 [+3V3] of R100 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 144.9150 mm): Pad 1 [+3V3] of R120 on F.Cu
-    @(108.1150 mm, 146.4150 mm): Pad 1 [+3V3] of R106 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 144.9150 mm): Pad 1 [+3V3] of R120 on F.Cu
-    @(108.1150 mm, 143.4150 mm): Pad 1 [+3V3] of R104 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 147.9150 mm): Pad 1 [+3V3] of R122 on F.Cu
-    @(103.1150 mm, 148.4150 mm): Pad 1 [+3V3] of R139 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 153.9150 mm): Pad 1 [+3V3] of R126 on F.Cu
-    @(103.1150 mm, 152.9150 mm): Pad 1 [+3V3] of R96 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 153.9150 mm): Pad 1 [+3V3] of R126 on F.Cu
-    @(108.1150 mm, 152.4150 mm): Pad 1 [+3V3] of R110 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 153.9150 mm): Pad 1 [+3V3] of R126 on F.Cu
-    @(108.1150 mm, 155.4150 mm): Pad 1 [+3V3] of R112 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.9050 mm, 135.4250 mm): Pad 1 [+3V3] of C3 on F.Cu
-    @(101.6650 mm, 134.9050 mm): Pad 1 [+3V3] of C14 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 137.4150 mm): Pad 1 [+3V3] of R100 on F.Cu
-    @(106.9050 mm, 135.4250 mm): Pad 1 [+3V3] of C3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 140.4150 mm): Pad 1 [+3V3] of R102 on F.Cu
-    @(105.6150 mm, 141.9150 mm): Pad 1 [+3V3] of R118 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 143.4150 mm): Pad 1 [+3V3] of R104 on F.Cu
-    @(105.6150 mm, 141.9150 mm): Pad 1 [+3V3] of R118 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 149.4150 mm): Pad 1 [+3V3] of R108 on F.Cu
-    @(105.6150 mm, 150.9150 mm): Pad 1 [+3V3] of R124 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 158.4150 mm): Pad 1 [+3V3] of R114 on F.Cu
-    @(108.1150 mm, 155.4150 mm): Pad 1 [+3V3] of R112 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.5675 mm, 119.0200 mm): Pad 24 [+3V3] of U11 on F.Cu
-    @(131.1650 mm, 116.7050 mm): Pad 1 [+3V3] of C11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 116.7150 mm): Pad 1 [+3V3] of R44 on F.Cu
-    @(133.6150 mm, 118.2150 mm): Pad 1 [+3V3] of R45 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 116.7150 mm): Pad 1 [+3V3] of R44 on F.Cu
-    @(131.1650 mm, 116.7050 mm): Pad 1 [+3V3] of C11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 118.2150 mm): Pad 1 [+3V3] of R45 on F.Cu
-    @(133.6150 mm, 119.7150 mm): Pad 1 [+3V3] of R46 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 122.7150 mm): Pad 1 [+3V3] of R48 on F.Cu
-    @(133.6150 mm, 119.7150 mm): Pad 1 [+3V3] of R46 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 141.7150 mm): Pad 1 [+3V3] of R49 on F.Cu
-    @(135.8750 mm, 143.8450 mm): Pad 2 [+3V3] of U6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 141.7150 mm): Pad 1 [+3V3] of R49 on F.Cu
-    @(133.6650 mm, 138.3050 mm): Pad 1 [+3V3] of C8 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6650 mm, 138.3050 mm): Pad 1 [+3V3] of C8 on F.Cu
-    @(135.1150 mm, 133.7150 mm): Pad 1 [+3V3] of R43 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 127.7150 mm): Pad 1 [+3V3] of R39 on F.Cu
-    @(135.8750 mm, 125.2450 mm): Pad 2 [+3V3] of U9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 129.2150 mm): Pad 1 [+3V3] of R40 on F.Cu
-    @(135.1150 mm, 127.7150 mm): Pad 1 [+3V3] of R39 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 130.7150 mm): Pad 1 [+3V3] of R41 on F.Cu
-    @(135.1150 mm, 129.2150 mm): Pad 1 [+3V3] of R40 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 132.2150 mm): Pad 1 [+3V3] of R42 on F.Cu
-    @(135.1150 mm, 130.7150 mm): Pad 1 [+3V3] of R41 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 133.7150 mm): Pad 1 [+3V3] of R43 on F.Cu
-    @(135.1150 mm, 132.2150 mm): Pad 1 [+3V3] of R42 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 146.3150 mm): Pad 1 [+3V3] of R30 on F.Cu
-    @(135.6150 mm, 153.3150 mm): Pad 1 [+3V3] of R25 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.6150 mm, 153.3150 mm): Pad 1 [+3V3] of R25 on F.Cu
-    @(135.6150 mm, 154.8150 mm): Pad 1 [+3V3] of R26 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.6150 mm, 162.3150 mm): Pad 1 [+3V3] of R27 on F.Cu
-    @(135.6150 mm, 165.3150 mm): Pad 1 [+3V3] of R29 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.6150 mm, 162.3150 mm): Pad 1 [+3V3] of R27 on F.Cu
-    @(135.6150 mm, 154.8150 mm): Pad 1 [+3V3] of R26 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.6150 mm, 162.3150 mm): Pad 1 [+3V3] of R27 on F.Cu
-    @(145.1150 mm, 161.4150 mm): Pad 1 [+3V3] of R11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.6150 mm, 165.3150 mm): Pad 1 [+3V3] of R29 on F.Cu
-    @(138.1150 mm, 168.9150 mm): Pad 1 [+3V3] of R2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.8750 mm, 125.2450 mm): Pad 2 [+3V3] of U9 on F.Cu
-    @(133.6150 mm, 122.7150 mm): Pad 1 [+3V3] of R48 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.8750 mm, 143.8450 mm): Pad 2 [+3V3] of U6 on F.Cu
-    @(135.1150 mm, 146.3150 mm): Pad 1 [+3V3] of R30 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.8750 mm, 143.8450 mm): Pad 2 [+3V3] of U6 on F.Cu
-    @(142.6150 mm, 139.8150 mm): Pad 1 [+3V3] of R22 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.6650 mm, 180.9050 mm): Pad 1 [+3V3] of C5 on F.Cu
-    @(136.3750 mm, 183.4450 mm): Pad 2 [+3V3] of U3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.6650 mm, 180.9050 mm): Pad 1 [+3V3] of C5 on F.Cu
-    @(138.1150 mm, 177.9150 mm): Pad 1 [+3V3] of R8 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 153.3150 mm): Pad 1 [+3V3] of R23 on F.Cu
-    @(138.1150 mm, 154.8150 mm): Pad 1 [+3V3] of R24 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 154.8150 mm): Pad 1 [+3V3] of R24 on F.Cu
-    @(135.6150 mm, 154.8150 mm): Pad 1 [+3V3] of R26 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 168.9150 mm): Pad 1 [+3V3] of R2 on F.Cu
-    @(138.1150 mm, 170.4150 mm): Pad 1 [+3V3] of R3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 170.4150 mm): Pad 1 [+3V3] of R3 on F.Cu
-    @(138.1150 mm, 171.9150 mm): Pad 1 [+3V3] of R4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 173.4150 mm): Pad 1 [+3V3] of R5 on F.Cu
-    @(138.1150 mm, 171.9150 mm): Pad 1 [+3V3] of R4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 174.9150 mm): Pad 1 [+3V3] of R6 on F.Cu
-    @(138.1150 mm, 173.4150 mm): Pad 1 [+3V3] of R5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 176.4150 mm): Pad 1 [+3V3] of R7 on F.Cu
-    @(138.1150 mm, 174.9150 mm): Pad 1 [+3V3] of R6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 177.9150 mm): Pad 1 [+3V3] of R8 on F.Cu
-    @(138.1150 mm, 176.4150 mm): Pad 1 [+3V3] of R7 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.6150 mm, 139.8150 mm): Pad 1 [+3V3] of R22 on F.Cu
-    @(145.1150 mm, 139.8150 mm): Pad 1 [+3V3] of R21 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(145.1150 mm, 161.4150 mm): Pad 1 [+3V3] of R11 on F.Cu
-    @(147.6150 mm, 161.4150 mm): Pad 1 [+3V3] of R1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(147.6150 mm, 139.8150 mm): Pad 1 [+3V3] of R20 on F.Cu
-    @(145.1150 mm, 139.8150 mm): Pad 1 [+3V3] of R21 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(147.6150 mm, 186.9150 mm): Pad 1 [+3V3] of R10 on F.Cu
-    @(137.6650 mm, 180.9050 mm): Pad 1 [+3V3] of C5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(83.6450 mm, 198.6540 mm): PTH pad A18 [HDMI1_D2_P] of P2
-    @(138.7600 mm, 185.9450 mm): Pad 1 [HDMI1_D2_P] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 173.4150 mm): Pad 2 [HDMI1_D2_P] of R5 on F.Cu
-    @(138.7600 mm, 185.9450 mm): Pad 1 [HDMI1_D2_P] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 167.7500 mm): Pad 1 [HDMI1_D2_P] of J2 on F.Cu
-    @(139.1350 mm, 173.4150 mm): Pad 2 [HDMI1_D2_P] of R5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.1650 mm, 185.9050 mm): Pad 1 [HDMI1_5V] of C6 on F.Cu
-    @(142.6150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R14 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 165.9150 mm): Pad 1 [HDMI1_5V] of R18 on F.Cu
-    @(141.4950 mm, 176.2500 mm): Pad 18 [HDMI1_5V] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 179.4150 mm): Pad 1 [HDMI1_5V] of R9 on F.Cu
-    @(136.1650 mm, 185.9050 mm): Pad 1 [HDMI1_5V] of C6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 176.2500 mm): Pad 18 [HDMI1_5V] of J2 on F.Cu
-    @(138.1150 mm, 179.4150 mm): Pad 1 [HDMI1_5V] of R9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.6150 mm, 161.4150 mm): Pad 1 [HDMI1_5V] of R13 on F.Cu
-    @(138.1150 mm, 165.9150 mm): Pad 1 [HDMI1_5V] of R18 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.6150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R14 on F.Cu
-    @(145.1150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R12 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(145.1150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R12 on F.Cu
-    @(146.1875 mm, 185.0950 mm): Pad 2 [HDMI1_5V] of Q1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 179.4150 mm): Pad 2 [HDMI1_VREF2] of R9 on F.Cu
-    @(137.6650 mm, 160.4050 mm): Pad 1 [HDMI1_VREF2] of C4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1750 mm, 182.9450 mm): Pad 8 [HDMI1_VREF2] of U3 on F.Cu
-    @(139.1350 mm, 179.4150 mm): Pad 2 [HDMI1_VREF2] of R9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1750 mm, 183.4450 mm): Pad 7 [HDMI1_VREF2] of U3 on F.Cu
-    @(139.1750 mm, 182.9450 mm): Pad 8 [HDMI1_VREF2] of U3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(101.4250 mm, 196.1140 mm): PTH pad B25 [HDMI2_D2_N] of P2
-    @(136.6350 mm, 153.3150 mm): Pad 2 [HDMI2_D2_N] of R25 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.7600 mm, 146.8450 mm): Pad 2 [HDMI2_D2_N] of U4 on F.Cu
-    @(136.6350 mm, 153.3150 mm): Pad 2 [HDMI2_D2_N] of R25 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 147.1500 mm): Pad 3 [HDMI2_D2_N] of J3 on F.Cu
-    @(137.7600 mm, 146.8450 mm): Pad 2 [HDMI2_D2_N] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 139.4150 mm): Pad 1 [PWR_CTL5] of R133 on F.Cu
-    @(51.5950 mm, 233.0000 mm): PTH pad 8 [PWR_CTL5] of J11
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.8625 mm, 129.8250 mm): Pad 22 [PWR_CTL5] of U10 on F.Cu
-    @(103.1150 mm, 139.4150 mm): Pad 1 [PWR_CTL5] of R133 on F.Cu
+    @(136.6875 mm, 139.5950 mm): Pad 1 [HDMI2_HPD_EN] of Q4 on F.Cu
+    @(102.8425 mm, 121.6200 mm): Pad 5 [HDMI2_HPD_EN] of U11 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(102.1250 mm, 127.9050 mm): Pad 2 [GND] of C15 on F.Cu
@@ -1131,28 +803,468 @@
     @(141.4950 mm, 168.2500 mm): Pad 2 [GND] of J2 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(86.1850 mm, 113.8940 mm): PTH pad A19 [HDMI3_D2_P] of P1
-    @(137.7600 mm, 127.7450 mm): Pad 1 [HDMI3_D2_P] of U7 on F.Cu
+    @(136.1350 mm, 150.8150 mm): Pad 2 [HDMI2_HPD_G] of R33 on F.Cu
+    @(138.5625 mm, 140.5450 mm): Pad 3 [HDMI2_HPD_G] of Q4 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 127.7450 mm): Pad 1 [HDMI3_D2_P] of U7 on F.Cu
-    @(136.1350 mm, 133.7150 mm): Pad 2 [HDMI3_D2_P] of R43 on F.Cu
+    @(138.5625 mm, 140.5450 mm): Pad 3 [HDMI2_HPD_G] of Q4 on F.Cu
+    @(136.6875 mm, 135.5950 mm): Pad 1 [HDMI2_HPD_G] of Q3 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 124.5500 mm): Pad 1 [HDMI3_D2_P] of J4 on F.Cu
-    @(137.7600 mm, 127.7450 mm): Pad 1 [HDMI3_D2_P] of U7 on F.Cu
+    @(103.1150 mm, 157.4150 mm): Pad 1 [SHD_REV1] of R99 on F.Cu
+    @(104.1350 mm, 155.9150 mm): Pad 2 [SHD_REV1] of R98 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(134.6350 mm, 116.7150 mm): Pad 2 [HDMI3_D2_N] of R44 on F.Cu
-    @(86.1850 mm, 111.3540 mm): PTH pad B19 [HDMI3_D2_N] of P1
+    @(104.1350 mm, 155.9150 mm): Pad 2 [SHD_REV1] of R98 on F.Cu
+    @(103.9875 mm, 129.3250 mm): Pad 2 [SHD_REV1] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 128.2450 mm): Pad 2 [HDMI3_D2_N] of U7 on F.Cu
-    @(141.4950 mm, 125.5500 mm): Pad 3 [HDMI3_D2_N] of J4 on F.Cu
+    @(101.1650 mm, 127.9050 mm): Pad 1 [+3V3] of C15 on F.Cu
+    @(101.1650 mm, 129.4050 mm): Pad 1 [+3V3] of C16 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 125.5500 mm): Pad 3 [HDMI3_D2_N] of J4 on F.Cu
-    @(134.6350 mm, 116.7150 mm): Pad 2 [HDMI3_D2_N] of R44 on F.Cu
+    @(101.6650 mm, 134.9050 mm): Pad 1 [+3V3] of C14 on F.Cu
+    @(101.1650 mm, 129.4050 mm): Pad 1 [+3V3] of C16 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.8425 mm, 119.6700 mm): Pad 2 [+3V3] of U11 on F.Cu
+    @(108.5675 mm, 119.0200 mm): Pad 24 [+3V3] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.8425 mm, 119.6700 mm): Pad 2 [+3V3] of U11 on F.Cu
+    @(101.1650 mm, 127.9050 mm): Pad 1 [+3V3] of C15 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.8425 mm, 119.6700 mm): Pad 2 [+3V3] of U11 on F.Cu
+    @(91.2650 mm, 113.8940 mm): PTH pad A21 [+3V3] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 145.4150 mm): Pad 1 [+3V3] of R137 on F.Cu
+    @(103.1150 mm, 146.9150 mm): Pad 1 [+3V3] of R138 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 145.4150 mm): Pad 1 [+3V3] of R137 on F.Cu
+    @(105.6150 mm, 144.9150 mm): Pad 1 [+3V3] of R120 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 146.9150 mm): Pad 1 [+3V3] of R138 on F.Cu
+    @(103.1150 mm, 148.4150 mm): Pad 1 [+3V3] of R139 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 149.9150 mm): Pad 1 [+3V3] of R94 on F.Cu
+    @(103.1150 mm, 148.4150 mm): Pad 1 [+3V3] of R139 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 151.4150 mm): Pad 1 [+3V3] of R95 on F.Cu
+    @(103.1150 mm, 149.9150 mm): Pad 1 [+3V3] of R94 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 151.4150 mm): Pad 1 [+3V3] of R95 on F.Cu
+    @(105.6150 mm, 150.9150 mm): Pad 1 [+3V3] of R124 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 152.9150 mm): Pad 1 [+3V3] of R96 on F.Cu
+    @(103.1150 mm, 151.4150 mm): Pad 1 [+3V3] of R95 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 155.9150 mm): Pad 1 [+3V3] of R98 on F.Cu
+    @(103.1150 mm, 152.9150 mm): Pad 1 [+3V3] of R96 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1650 mm, 158.9050 mm): Pad 1 [+3V3] of C13 on F.Cu
+    @(103.1150 mm, 155.9150 mm): Pad 1 [+3V3] of R98 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.1750 mm, 128.1375 mm): Pad 31 [+3V3] of U10 on F.Cu
+    @(107.1750 mm, 128.1375 mm): Pad 27 [+3V3] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.1750 mm, 128.1375 mm): Pad 31 [+3V3] of U10 on F.Cu
+    @(101.1650 mm, 127.9050 mm): Pad 1 [+3V3] of C15 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 138.9150 mm): Pad 1 [+3V3] of R116 on F.Cu
+    @(108.1150 mm, 140.4150 mm): Pad 1 [+3V3] of R102 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 138.9150 mm): Pad 1 [+3V3] of R116 on F.Cu
+    @(108.1150 mm, 137.4150 mm): Pad 1 [+3V3] of R100 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 144.9150 mm): Pad 1 [+3V3] of R120 on F.Cu
+    @(108.1150 mm, 146.4150 mm): Pad 1 [+3V3] of R106 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 144.9150 mm): Pad 1 [+3V3] of R120 on F.Cu
+    @(108.1150 mm, 143.4150 mm): Pad 1 [+3V3] of R104 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 147.9150 mm): Pad 1 [+3V3] of R122 on F.Cu
+    @(103.1150 mm, 148.4150 mm): Pad 1 [+3V3] of R139 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 153.9150 mm): Pad 1 [+3V3] of R126 on F.Cu
+    @(103.1150 mm, 152.9150 mm): Pad 1 [+3V3] of R96 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 153.9150 mm): Pad 1 [+3V3] of R126 on F.Cu
+    @(108.1150 mm, 152.4150 mm): Pad 1 [+3V3] of R110 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 153.9150 mm): Pad 1 [+3V3] of R126 on F.Cu
+    @(108.1150 mm, 155.4150 mm): Pad 1 [+3V3] of R112 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.9050 mm, 135.4250 mm): Pad 1 [+3V3] of C3 on F.Cu
+    @(101.6650 mm, 134.9050 mm): Pad 1 [+3V3] of C14 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 137.4150 mm): Pad 1 [+3V3] of R100 on F.Cu
+    @(106.9050 mm, 135.4250 mm): Pad 1 [+3V3] of C3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 140.4150 mm): Pad 1 [+3V3] of R102 on F.Cu
+    @(105.6150 mm, 141.9150 mm): Pad 1 [+3V3] of R118 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 143.4150 mm): Pad 1 [+3V3] of R104 on F.Cu
+    @(105.6150 mm, 141.9150 mm): Pad 1 [+3V3] of R118 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 149.4150 mm): Pad 1 [+3V3] of R108 on F.Cu
+    @(105.6150 mm, 150.9150 mm): Pad 1 [+3V3] of R124 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 158.4150 mm): Pad 1 [+3V3] of R114 on F.Cu
+    @(108.1150 mm, 155.4150 mm): Pad 1 [+3V3] of R112 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.5675 mm, 119.0200 mm): Pad 24 [+3V3] of U11 on F.Cu
+    @(131.1650 mm, 116.7050 mm): Pad 1 [+3V3] of C11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 116.7150 mm): Pad 1 [+3V3] of R44 on F.Cu
+    @(133.6150 mm, 118.2150 mm): Pad 1 [+3V3] of R45 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 116.7150 mm): Pad 1 [+3V3] of R44 on F.Cu
+    @(131.1650 mm, 116.7050 mm): Pad 1 [+3V3] of C11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 118.2150 mm): Pad 1 [+3V3] of R45 on F.Cu
+    @(133.6150 mm, 119.7150 mm): Pad 1 [+3V3] of R46 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 122.7150 mm): Pad 1 [+3V3] of R48 on F.Cu
+    @(133.6150 mm, 119.7150 mm): Pad 1 [+3V3] of R46 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 141.7150 mm): Pad 1 [+3V3] of R49 on F.Cu
+    @(135.8750 mm, 143.8450 mm): Pad 2 [+3V3] of U6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 141.7150 mm): Pad 1 [+3V3] of R49 on F.Cu
+    @(133.6650 mm, 138.3050 mm): Pad 1 [+3V3] of C8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6650 mm, 138.3050 mm): Pad 1 [+3V3] of C8 on F.Cu
+    @(135.1150 mm, 133.7150 mm): Pad 1 [+3V3] of R43 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.1150 mm, 127.7150 mm): Pad 1 [+3V3] of R39 on F.Cu
+    @(135.8750 mm, 125.2450 mm): Pad 2 [+3V3] of U9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.1150 mm, 129.2150 mm): Pad 1 [+3V3] of R40 on F.Cu
+    @(135.1150 mm, 127.7150 mm): Pad 1 [+3V3] of R39 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.1150 mm, 130.7150 mm): Pad 1 [+3V3] of R41 on F.Cu
+    @(135.1150 mm, 129.2150 mm): Pad 1 [+3V3] of R40 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.1150 mm, 132.2150 mm): Pad 1 [+3V3] of R42 on F.Cu
+    @(135.1150 mm, 130.7150 mm): Pad 1 [+3V3] of R41 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.1150 mm, 133.7150 mm): Pad 1 [+3V3] of R43 on F.Cu
+    @(135.1150 mm, 132.2150 mm): Pad 1 [+3V3] of R42 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.1150 mm, 146.3150 mm): Pad 1 [+3V3] of R30 on F.Cu
+    @(135.6150 mm, 153.3150 mm): Pad 1 [+3V3] of R25 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.6150 mm, 153.3150 mm): Pad 1 [+3V3] of R25 on F.Cu
+    @(135.6150 mm, 154.8150 mm): Pad 1 [+3V3] of R26 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.6150 mm, 162.3150 mm): Pad 1 [+3V3] of R27 on F.Cu
+    @(135.6150 mm, 165.3150 mm): Pad 1 [+3V3] of R29 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.6150 mm, 162.3150 mm): Pad 1 [+3V3] of R27 on F.Cu
+    @(135.6150 mm, 154.8150 mm): Pad 1 [+3V3] of R26 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.6150 mm, 162.3150 mm): Pad 1 [+3V3] of R27 on F.Cu
+    @(145.1150 mm, 161.4150 mm): Pad 1 [+3V3] of R11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.6150 mm, 165.3150 mm): Pad 1 [+3V3] of R29 on F.Cu
+    @(138.1150 mm, 168.9150 mm): Pad 1 [+3V3] of R2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.8750 mm, 125.2450 mm): Pad 2 [+3V3] of U9 on F.Cu
+    @(133.6150 mm, 122.7150 mm): Pad 1 [+3V3] of R48 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.8750 mm, 143.8450 mm): Pad 2 [+3V3] of U6 on F.Cu
+    @(135.1150 mm, 146.3150 mm): Pad 1 [+3V3] of R30 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.8750 mm, 143.8450 mm): Pad 2 [+3V3] of U6 on F.Cu
+    @(142.6150 mm, 139.8150 mm): Pad 1 [+3V3] of R22 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.6650 mm, 180.9050 mm): Pad 1 [+3V3] of C5 on F.Cu
+    @(136.3750 mm, 183.4450 mm): Pad 2 [+3V3] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.6650 mm, 180.9050 mm): Pad 1 [+3V3] of C5 on F.Cu
+    @(138.1150 mm, 177.9150 mm): Pad 1 [+3V3] of R8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 153.3150 mm): Pad 1 [+3V3] of R23 on F.Cu
+    @(138.1150 mm, 154.8150 mm): Pad 1 [+3V3] of R24 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 154.8150 mm): Pad 1 [+3V3] of R24 on F.Cu
+    @(135.6150 mm, 154.8150 mm): Pad 1 [+3V3] of R26 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 168.9150 mm): Pad 1 [+3V3] of R2 on F.Cu
+    @(138.1150 mm, 170.4150 mm): Pad 1 [+3V3] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 170.4150 mm): Pad 1 [+3V3] of R3 on F.Cu
+    @(138.1150 mm, 171.9150 mm): Pad 1 [+3V3] of R4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 173.4150 mm): Pad 1 [+3V3] of R5 on F.Cu
+    @(138.1150 mm, 171.9150 mm): Pad 1 [+3V3] of R4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 174.9150 mm): Pad 1 [+3V3] of R6 on F.Cu
+    @(138.1150 mm, 173.4150 mm): Pad 1 [+3V3] of R5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 176.4150 mm): Pad 1 [+3V3] of R7 on F.Cu
+    @(138.1150 mm, 174.9150 mm): Pad 1 [+3V3] of R6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 177.9150 mm): Pad 1 [+3V3] of R8 on F.Cu
+    @(138.1150 mm, 176.4150 mm): Pad 1 [+3V3] of R7 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(142.6150 mm, 139.8150 mm): Pad 1 [+3V3] of R22 on F.Cu
+    @(145.1150 mm, 139.8150 mm): Pad 1 [+3V3] of R21 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(145.1150 mm, 161.4150 mm): Pad 1 [+3V3] of R11 on F.Cu
+    @(147.6150 mm, 161.4150 mm): Pad 1 [+3V3] of R1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(147.6150 mm, 139.8150 mm): Pad 1 [+3V3] of R20 on F.Cu
+    @(145.1150 mm, 139.8150 mm): Pad 1 [+3V3] of R21 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(147.6150 mm, 186.9150 mm): Pad 1 [+3V3] of R10 on F.Cu
+    @(137.6650 mm, 180.9050 mm): Pad 1 [+3V3] of C5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 124.2150 mm): Pad 1 [HDMI3_5V] of R50 on F.Cu
+    @(132.6150 mm, 125.7150 mm): Pad 1 [HDMI3_5V] of R51 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 124.2150 mm): Pad 1 [HDMI3_5V] of R50 on F.Cu
+    @(133.6150 mm, 121.2150 mm): Pad 1 [HDMI3_5V] of R47 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 125.7150 mm): Pad 1 [HDMI3_5V] of R51 on F.Cu
+    @(132.6150 mm, 127.2150 mm): Pad 1 [HDMI3_5V] of R52 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 133.2150 mm): Pad 1 [HDMI3_5V] of R56 on F.Cu
+    @(132.6150 mm, 127.2150 mm): Pad 1 [HDMI3_5V] of R52 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 133.2150 mm): Pad 1 [HDMI3_5V] of R56 on F.Cu
+    @(141.4950 mm, 133.0500 mm): Pad 18 [HDMI3_5V] of J4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 121.2150 mm): Pad 1 [HDMI3_5V] of R47 on F.Cu
+    @(136.6875 mm, 118.8950 mm): Pad 2 [HDMI3_5V] of Q5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 121.2150 mm): Pad 1 [HDMI3_5V] of R47 on F.Cu
+    @(131.1650 mm, 118.2050 mm): Pad 1 [HDMI3_5V] of C12 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(83.6450 mm, 198.6540 mm): PTH pad A18 [HDMI1_D2_P] of P2
+    @(138.7600 mm, 185.9450 mm): Pad 1 [HDMI1_D2_P] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 173.4150 mm): Pad 2 [HDMI1_D2_P] of R5 on F.Cu
+    @(138.7600 mm, 185.9450 mm): Pad 1 [HDMI1_D2_P] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 167.7500 mm): Pad 1 [HDMI1_D2_P] of J2 on F.Cu
+    @(139.1350 mm, 173.4150 mm): Pad 2 [HDMI1_D2_P] of R5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(83.6450 mm, 196.1140 mm): PTH pad B18 [HDMI1_D2_N] of P2
+    @(138.7600 mm, 186.4450 mm): Pad 2 [HDMI1_D2_N] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 174.9150 mm): Pad 2 [HDMI1_D2_N] of R6 on F.Cu
+    @(138.7600 mm, 186.4450 mm): Pad 2 [HDMI1_D2_N] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 168.7500 mm): Pad 3 [HDMI1_D2_N] of J2 on F.Cu
+    @(139.1350 mm, 174.9150 mm): Pad 2 [HDMI1_D2_N] of R6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.9450 mm, 198.6540 mm): PTH pad A13 [HDMI1_D1_P] of P2
+    @(138.7600 mm, 187.4450 mm): Pad 4 [HDMI1_D1_P] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 170.4150 mm): Pad 2 [HDMI1_D1_P] of R3 on F.Cu
+    @(138.7600 mm, 187.4450 mm): Pad 4 [HDMI1_D1_P] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 169.2500 mm): Pad 4 [HDMI1_D1_P] of J2 on F.Cu
+    @(139.1350 mm, 170.4150 mm): Pad 2 [HDMI1_D1_P] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.9450 mm, 196.1140 mm): PTH pad B13 [HDMI1_D1_N] of P2
+    @(138.7600 mm, 187.9450 mm): Pad 5 [HDMI1_D1_N] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 171.9150 mm): Pad 2 [HDMI1_D1_N] of R4 on F.Cu
+    @(138.7600 mm, 187.9450 mm): Pad 5 [HDMI1_D1_N] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 170.2500 mm): Pad 6 [HDMI1_D1_N] of J2 on F.Cu
+    @(139.1350 mm, 171.9150 mm): Pad 2 [HDMI1_D1_N] of R4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(63.3250 mm, 198.6540 mm): PTH pad A10 [HDMI1_D0_P] of P2
+    @(141.4950 mm, 170.7500 mm): Pad 7 [HDMI1_D0_P] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 170.7500 mm): Pad 7 [HDMI1_D0_P] of J2 on F.Cu
+    @(148.6350 mm, 161.4150 mm): Pad 2 [HDMI1_D0_P] of R1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(148.6350 mm, 161.4150 mm): Pad 2 [HDMI1_D0_P] of R1 on F.Cu
+    @(137.7600 mm, 156.9450 mm): Pad 1 [HDMI1_D0_P] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 157.4450 mm): Pad 2 [HDMI1_D0_N] of U2 on F.Cu
+    @(139.1350 mm, 168.9150 mm): Pad 2 [HDMI1_D0_N] of R2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 168.9150 mm): Pad 2 [HDMI1_D0_N] of R2 on F.Cu
+    @(141.4950 mm, 171.7500 mm): Pad 9 [HDMI1_D0_N] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 168.9150 mm): Pad 2 [HDMI1_D0_N] of R2 on F.Cu
+    @(63.3250 mm, 196.1140 mm): PTH pad B10 [HDMI1_D0_N] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(65.8650 mm, 198.6540 mm): PTH pad A11 [HDMI1_CLK_P] of P2
+    @(139.1350 mm, 176.4150 mm): Pad 2 [HDMI1_CLK_P] of R7 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 176.4150 mm): Pad 2 [HDMI1_CLK_P] of R7 on F.Cu
+    @(141.4950 mm, 172.2500 mm): Pad 10 [HDMI1_CLK_P] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 172.2500 mm): Pad 10 [HDMI1_CLK_P] of J2 on F.Cu
+    @(137.7600 mm, 158.4450 mm): Pad 4 [HDMI1_CLK_P] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(65.8650 mm, 196.1140 mm): PTH pad B11 [HDMI1_CLK_N] of P2
+    @(139.1350 mm, 177.9150 mm): Pad 2 [HDMI1_CLK_N] of R8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 177.9150 mm): Pad 2 [HDMI1_CLK_N] of R8 on F.Cu
+    @(141.4950 mm, 173.2500 mm): Pad 12 [HDMI1_CLK_N] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 173.2500 mm): Pad 12 [HDMI1_CLK_N] of J2 on F.Cu
+    @(137.7600 mm, 158.9450 mm): Pad 5 [HDMI1_CLK_N] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1750 mm, 183.9450 mm): Pad 6 [HDMI1_DDC_SCL] of U3 on F.Cu
+    @(146.1350 mm, 186.9150 mm): Pad 2 [HDMI1_DDC_SCL] of R12 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 174.7500 mm): Pad 15 [HDMI1_DDC_SCL] of J2 on F.Cu
+    @(139.1750 mm, 183.9450 mm): Pad 6 [HDMI1_DDC_SCL] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1750 mm, 184.4450 mm): Pad 5 [HDMI1_DDC_SDA] of U3 on F.Cu
+    @(141.4950 mm, 175.2500 mm): Pad 16 [HDMI1_DDC_SDA] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 175.2500 mm): Pad 16 [HDMI1_DDC_SDA] of J2 on F.Cu
+    @(143.6350 mm, 161.4150 mm): Pad 2 [HDMI1_DDC_SDA] of R13 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1650 mm, 185.9050 mm): Pad 1 [HDMI1_5V] of C6 on F.Cu
+    @(142.6150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R14 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 165.9150 mm): Pad 1 [HDMI1_5V] of R18 on F.Cu
+    @(141.4950 mm, 176.2500 mm): Pad 18 [HDMI1_5V] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 179.4150 mm): Pad 1 [HDMI1_5V] of R9 on F.Cu
+    @(136.1650 mm, 185.9050 mm): Pad 1 [HDMI1_5V] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 176.2500 mm): Pad 18 [HDMI1_5V] of J2 on F.Cu
+    @(138.1150 mm, 179.4150 mm): Pad 1 [HDMI1_5V] of R9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(142.6150 mm, 161.4150 mm): Pad 1 [HDMI1_5V] of R13 on F.Cu
+    @(138.1150 mm, 165.9150 mm): Pad 1 [HDMI1_5V] of R18 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(142.6150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R14 on F.Cu
+    @(145.1150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R12 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(145.1150 mm, 186.9150 mm): Pad 1 [HDMI1_5V] of R12 on F.Cu
+    @(146.1875 mm, 185.0950 mm): Pad 2 [HDMI1_5V] of Q1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 164.4150 mm): Pad 1 [HDMI1_HPD] of R17 on F.Cu
+    @(141.4950 mm, 176.7500 mm): Pad 19 [HDMI1_HPD] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 162.9150 mm): Pad 2 [HDMI1_HPD] of R16 on F.Cu
+    @(138.1150 mm, 164.4150 mm): Pad 1 [HDMI1_HPD] of R17 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.1150 mm, 134.9150 mm): Pad 1 [PWR_CTL2] of R130 on F.Cu
+    @(43.9750 mm, 233.0000 mm): PTH pad 5 [PWR_CTL2] of J11
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.8625 mm, 131.3250 mm): Pad 19 [PWR_CTL2] of U10 on F.Cu
+    @(104.1150 mm, 134.9150 mm): Pad 1 [PWR_CTL2] of R130 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(83.6450 mm, 113.8940 mm): PTH pad A18 [HDMI3_D1_P] of P1
@@ -1167,56 +1279,56 @@
     @(141.4950 mm, 126.0500 mm): Pad 4 [HDMI3_D1_P] of J4 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(83.6450 mm, 111.3540 mm): PTH pad B18 [HDMI3_D1_N] of P1
-    @(136.1350 mm, 132.2150 mm): Pad 2 [HDMI3_D1_N] of R42 on F.Cu
+    @(133.6350 mm, 234.7150 mm): Track [DUT2_VIO_SENSE] on F.Cu, length 0.4800 mm
+    @(108.5675 mm, 124.8700 mm): Pad 15 [DUT2_VIO_SENSE] of U11 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 129.7450 mm): Pad 5 [HDMI3_D1_N] of U7 on F.Cu
-    @(136.1350 mm, 132.2150 mm): Pad 2 [HDMI3_D1_N] of R42 on F.Cu
+    @(102.8425 mm, 122.9200 mm): Pad 7 [PK_JTAGEN] of U11 on F.Cu
+    @(75.1587 mm, 77.8600 mm): Track [PK_JTAGEN] on B.Cu, length 1.2748 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 127.0500 mm): Pad 6 [HDMI3_D1_N] of J4 on F.Cu
-    @(137.7600 mm, 129.7450 mm): Pad 5 [HDMI3_D1_N] of U7 on F.Cu
+    @(138.6750 mm, 126.2450 mm): Pad 5 [HDMI3_DDC_SDA] of U9 on F.Cu
+    @(133.6350 mm, 125.7150 mm): Pad 2 [HDMI3_DDC_SDA] of R51 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(135.1150 mm, 147.8150 mm): Pad 1 [HDMI2_5V] of R31 on F.Cu
-    @(135.1150 mm, 149.3150 mm): Pad 1 [HDMI2_5V] of R32 on F.Cu
+    @(141.4950 mm, 132.0500 mm): Pad 16 [HDMI3_DDC_SDA] of J4 on F.Cu
+    @(138.6750 mm, 126.2450 mm): Pad 5 [HDMI3_DDC_SDA] of U9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(135.1150 mm, 147.8150 mm): Pad 1 [HDMI2_5V] of R31 on F.Cu
-    @(133.6650 mm, 139.8050 mm): Pad 1 [HDMI2_5V] of C9 on F.Cu
+    @(137.7600 mm, 149.8450 mm): Pad 1 [HDMI2_D0_P] of U5 on F.Cu
+    @(141.4950 mm, 149.1500 mm): Pad 7 [HDMI2_D0_P] of J3 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(135.1150 mm, 149.3150 mm): Pad 1 [HDMI2_5V] of R32 on F.Cu
-    @(135.1150 mm, 150.8150 mm): Pad 1 [HDMI2_5V] of R33 on F.Cu
+    @(137.7600 mm, 149.8450 mm): Pad 1 [HDMI2_D0_P] of U5 on F.Cu
+    @(86.1850 mm, 198.6540 mm): PTH pad A19 [HDMI2_D0_P] of P2
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(135.1150 mm, 150.8150 mm): Pad 1 [HDMI2_5V] of R33 on F.Cu
-    @(141.4950 mm, 154.6500 mm): Pad 18 [HDMI2_5V] of J3 on F.Cu
+    @(141.4950 mm, 149.1500 mm): Pad 7 [HDMI2_D0_P] of J3 on F.Cu
+    @(148.6350 mm, 139.8150 mm): Pad 2 [HDMI2_D0_P] of R20 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(135.1150 mm, 160.8150 mm): Pad 1 [HDMI2_5V] of R37 on F.Cu
-    @(135.6150 mm, 163.8150 mm): Pad 1 [HDMI2_5V] of R28 on F.Cu
+    @(54.1350 mm, 233.0000 mm): PTH pad 9 [PWR_CTL6] of J11
+    @(103.1150 mm, 140.9150 mm): Pad 1 [PWR_CTL6] of R134 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(136.6875 mm, 137.4950 mm): Pad 2 [HDMI2_5V] of Q3 on F.Cu
-    @(133.6650 mm, 139.8050 mm): Pad 1 [HDMI2_5V] of C9 on F.Cu
+    @(103.1150 mm, 140.9150 mm): Pad 1 [PWR_CTL6] of R134 on F.Cu
+    @(108.8625 mm, 129.3250 mm): Pad 23 [PWR_CTL6] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 154.6500 mm): Pad 18 [HDMI2_5V] of J3 on F.Cu
-    @(135.1150 mm, 160.8150 mm): Pad 1 [HDMI2_5V] of R37 on F.Cu
+    @(108.1150 mm, 153.9150 mm): Pad 1 [SHD_REV7] of R111 on F.Cu
+    @(109.1350 mm, 152.4150 mm): Pad 2 [SHD_REV7] of R110 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(136.6350 mm, 163.8150 mm): Pad 2 [HDMI2_VREF2] of R28 on F.Cu
-    @(138.6750 mm, 143.8450 mm): Pad 7 [HDMI2_VREF2] of U6 on F.Cu
+    @(109.1350 mm, 152.4150 mm): Pad 2 [SHD_REV7] of R110 on F.Cu
+    @(103.9875 mm, 132.3250 mm): Pad 8 [SHD_REV7] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(138.6750 mm, 143.3450 mm): Pad 8 [HDMI2_VREF2] of U6 on F.Cu
-    @(133.6650 mm, 136.8050 mm): Pad 1 [HDMI2_VREF2] of C7 on F.Cu
+    @(108.1150 mm, 144.9150 mm): Pad 1 [SHD_REV4] of R105 on F.Cu
+    @(109.1350 mm, 143.4150 mm): Pad 2 [SHD_REV4] of R104 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(138.6750 mm, 143.8450 mm): Pad 7 [HDMI2_VREF2] of U6 on F.Cu
-    @(138.6750 mm, 143.3450 mm): Pad 8 [HDMI2_VREF2] of U6 on F.Cu
+    @(109.1350 mm, 143.4150 mm): Pad 2 [SHD_REV4] of R104 on F.Cu
+    @(103.9875 mm, 130.8250 mm): Pad 5 [SHD_REV4] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(105.6150 mm, 152.4150 mm): Pad 1 [SHD_FEAT6] of R125 on F.Cu
@@ -1227,12 +1339,32 @@
     @(107.6750 mm, 133.0125 mm): Pad 15 [SHD_FEAT6] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(105.1750 mm, 133.0125 mm): Pad 10 [SHD_FEAT1] of U10 on F.Cu
-    @(105.6150 mm, 137.4150 mm): Pad 1 [SHD_FEAT1] of R115 on F.Cu
+    @(121.2650 mm, 89.1100 mm): Track [DUT3_KB_SENSE] on B.Cu, length 16.0513 mm
+    @(108.5675 mm, 121.6200 mm): Pad 20 [DUT3_KB_SENSE] of U11 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(105.6150 mm, 137.4150 mm): Pad 1 [SHD_FEAT1] of R115 on F.Cu
-    @(109.1350 mm, 158.4150 mm): Pad 2 [SHD_FEAT1] of R114 on F.Cu
+    @(133.6350 mm, 130.2150 mm): Pad 2 [HDMI3_HPD] of R54 on F.Cu
+    @(132.6150 mm, 131.7150 mm): Pad 1 [HDMI3_HPD] of R55 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 133.5500 mm): Pad 19 [HDMI3_HPD] of J4 on F.Cu
+    @(133.6350 mm, 130.2150 mm): Pad 2 [HDMI3_HPD] of R54 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(56.6750 mm, 233.0000 mm): PTH pad 10 [PWR_CTL7] of J11
+    @(103.1150 mm, 142.4150 mm): Pad 1 [PWR_CTL7] of R135 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 142.4150 mm): Pad 1 [PWR_CTL7] of R135 on F.Cu
+    @(108.8625 mm, 128.8250 mm): Pad 24 [PWR_CTL7] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 149.4150 mm): Pad 1 [SHD_FEAT5] of R123 on F.Cu
+    @(106.6350 mm, 147.9150 mm): Pad 2 [SHD_FEAT5] of R122 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.6350 mm, 147.9150 mm): Pad 2 [SHD_FEAT5] of R122 on F.Cu
+    @(107.1750 mm, 133.0125 mm): Pad 14 [SHD_FEAT5] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(108.1150 mm, 150.9150 mm): Pad 1 [SHD_REV6] of R109 on F.Cu
@@ -1243,24 +1375,92 @@
     @(103.9875 mm, 131.8250 mm): Pad 7 [SHD_REV6] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(70.9450 mm, 113.8940 mm): PTH pad A13 [HDMI3_D0_P] of P1
-    @(136.1350 mm, 127.7150 mm): Pad 2 [HDMI3_D0_P] of R39 on F.Cu
+    @(138.6750 mm, 125.7450 mm): Pad 6 [HDMI3_DDC_SCL] of U9 on F.Cu
+    @(133.6350 mm, 124.2150 mm): Pad 2 [HDMI3_DDC_SCL] of R50 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(136.1350 mm, 127.7150 mm): Pad 2 [HDMI3_D0_P] of R39 on F.Cu
-    @(137.7600 mm, 131.2450 mm): Pad 1 [HDMI3_D0_P] of U8 on F.Cu
+    @(141.4950 mm, 131.5500 mm): Pad 15 [HDMI3_DDC_SCL] of J4 on F.Cu
+    @(138.6750 mm, 125.7450 mm): Pad 6 [HDMI3_DDC_SCL] of U9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 131.2450 mm): Pad 1 [HDMI3_D0_P] of U8 on F.Cu
-    @(141.4950 mm, 127.5500 mm): Pad 7 [HDMI3_D0_P] of J4 on F.Cu
+    @(138.1150 mm, 167.4150 mm): Pad 1 [HDMI1_5V_SENSE] of R19 on F.Cu
+    @(139.1350 mm, 165.9150 mm): Pad 2 [HDMI1_5V_SENSE] of R18 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(105.6150 mm, 149.4150 mm): Pad 1 [SHD_FEAT5] of R123 on F.Cu
-    @(106.6350 mm, 147.9150 mm): Pad 2 [SHD_FEAT5] of R122 on F.Cu
+    @(139.1350 mm, 165.9150 mm): Pad 2 [HDMI1_5V_SENSE] of R18 on F.Cu
+    @(102.8425 mm, 123.5700 mm): Pad 8 [HDMI1_5V_SENSE] of U11 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(106.6350 mm, 147.9150 mm): Pad 2 [SHD_FEAT5] of R122 on F.Cu
-    @(107.1750 mm, 133.0125 mm): Pad 14 [SHD_FEAT5] of U10 on F.Cu
+    @(109.0450 mm, 198.6540 mm): PTH pad A28 [HDMI2_SCL] of P2
+    @(136.6350 mm, 165.3150 mm): Pad 2 [HDMI2_SCL] of R29 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.6350 mm, 165.3150 mm): Pad 2 [HDMI2_SCL] of R29 on F.Cu
+    @(135.8750 mm, 144.3450 mm): Pad 3 [HDMI2_SCL] of U6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 140.4150 mm): Pad 1 [SHD_FEAT2] of R117 on F.Cu
+    @(106.6350 mm, 138.9150 mm): Pad 2 [SHD_FEAT2] of R116 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.6350 mm, 138.9150 mm): Pad 2 [SHD_FEAT2] of R116 on F.Cu
+    @(105.6750 mm, 133.0125 mm): Pad 11 [SHD_FEAT2] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.7800 mm, 66.7950 mm): Pad 1 [+12V] of C18 on F.Cu
+    @(108.1650 mm, 81.1050 mm): Pad 1 [+12V] of C19 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.3675 mm, 64.2950 mm): Pad 3 [+12V] of U12 on F.Cu
+    @(106.3675 mm, 63.3450 mm): Pad 2 [+12V] of U12 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.3675 mm, 64.2950 mm): Pad 3 [+12V] of U12 on F.Cu
+    @(105.7800 mm, 66.7950 mm): Pad 1 [+12V] of C18 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1650 mm, 81.1050 mm): Pad 1 [+12V] of C19 on F.Cu
+    @(56.0000 mm, 144.0000 mm): Track [+12V] on B.Cu, length 25.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.3750 mm, 183.9450 mm): Pad 3 [HDMI1_SCL] of U3 on F.Cu
+    @(103.9650 mm, 198.6540 mm): PTH pad A26 [HDMI1_SCL] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(148.6350 mm, 186.9150 mm): Pad 2 [HDMI1_SCL] of R10 on F.Cu
+    @(136.3750 mm, 183.9450 mm): Pad 3 [HDMI1_SCL] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.9650 mm, 196.1140 mm): PTH pad B26 [HDMI1_SDA] of P2
+    @(136.3750 mm, 184.4450 mm): Pad 4 [HDMI1_SDA] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.3750 mm, 184.4450 mm): Pad 4 [HDMI1_SDA] of U3 on F.Cu
+    @(146.1350 mm, 161.4150 mm): Pad 2 [HDMI1_SDA] of R11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1350 mm, 179.4150 mm): Pad 2 [HDMI1_VREF2] of R9 on F.Cu
+    @(137.6650 mm, 160.4050 mm): Pad 1 [HDMI1_VREF2] of C4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1750 mm, 182.9450 mm): Pad 8 [HDMI1_VREF2] of U3 on F.Cu
+    @(139.1350 mm, 179.4150 mm): Pad 2 [HDMI1_VREF2] of R9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.1750 mm, 183.4450 mm): Pad 7 [HDMI1_VREF2] of U3 on F.Cu
+    @(139.1750 mm, 182.9450 mm): Pad 8 [HDMI1_VREF2] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.6350 mm, 118.2150 mm): Pad 2 [HDMI3_CLK_P] of R45 on F.Cu
+    @(68.4050 mm, 113.8940 mm): PTH pad A12 [HDMI3_CLK_P] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 132.7450 mm): Pad 4 [HDMI3_CLK_P] of U8 on F.Cu
+    @(141.4950 mm, 129.0500 mm): Pad 10 [HDMI3_CLK_P] of J4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 129.0500 mm): Pad 10 [HDMI3_CLK_P] of J4 on F.Cu
+    @(134.6350 mm, 118.2150 mm): Pad 2 [HDMI3_CLK_P] of R45 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(101.4250 mm, 198.6540 mm): PTH pad A25 [HDMI2_D2_P] of P2
@@ -1275,40 +1475,400 @@
     @(137.7600 mm, 146.3450 mm): Pad 1 [HDMI2_D2_P] of U4 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 147.8450 mm): Pad 4 [HDMI2_D1_P] of U4 on F.Cu
-    @(141.4950 mm, 147.6500 mm): Pad 4 [HDMI2_D1_P] of J3 on F.Cu
+    @(132.6650 mm, 144.7050 mm): Pad 1 [HDMI3_VREF2] of C10 on F.Cu
+    @(138.6750 mm, 125.2450 mm): Pad 7 [HDMI3_VREF2] of U9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 147.8450 mm): Pad 4 [HDMI2_D1_P] of U4 on F.Cu
-    @(96.3450 mm, 198.6540 mm): PTH pad A23 [HDMI2_D1_P] of P2
+    @(138.6750 mm, 124.7450 mm): Pad 8 [HDMI3_VREF2] of U9 on F.Cu
+    @(134.6350 mm, 121.2150 mm): Pad 2 [HDMI3_VREF2] of R47 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 147.6500 mm): Pad 4 [HDMI2_D1_P] of J3 on F.Cu
-    @(143.6350 mm, 139.8150 mm): Pad 2 [HDMI2_D1_P] of R22 on F.Cu
+    @(138.6750 mm, 125.2450 mm): Pad 7 [HDMI3_VREF2] of U9 on F.Cu
+    @(138.6750 mm, 124.7450 mm): Pad 8 [HDMI3_VREF2] of U9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(96.3450 mm, 196.1140 mm): PTH pad B23 [HDMI2_D1_N] of P2
-    @(139.1350 mm, 153.3150 mm): Pad 2 [HDMI2_D1_N] of R23 on F.Cu
+    @(108.5675 mm, 126.1700 mm): Pad 13 [DUT0_VIO_SENSE] of U11 on F.Cu
+    @(132.6150 mm, 96.8150 mm): Track [DUT0_VIO_SENSE] on F.Cu, length 0.4800 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 148.3450 mm): Pad 5 [HDMI2_D1_N] of U4 on F.Cu
-    @(139.1350 mm, 153.3150 mm): Pad 2 [HDMI2_D1_N] of R23 on F.Cu
+    @(102.8425 mm, 119.0200 mm): Pad 1 [EXPB_INT_N] of U11 on F.Cu
+    @(34.5850 mm, 71.1500 mm): PTH pad 6 [EXPB_INT_N] of J12
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 148.6500 mm): Pad 6 [HDMI2_D1_N] of J3 on F.Cu
-    @(137.7600 mm, 148.3450 mm): Pad 5 [HDMI2_D1_N] of U4 on F.Cu
+    @(104.1350 mm, 145.4150 mm): Pad 2 [EXPB_INT_N] of R137 on F.Cu
+    @(102.8425 mm, 119.0200 mm): Pad 1 [EXPB_INT_N] of U11 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 149.8450 mm): Pad 1 [HDMI2_D0_P] of U5 on F.Cu
-    @(141.4950 mm, 149.1500 mm): Pad 7 [HDMI2_D0_P] of J3 on F.Cu
+    @(104.1350 mm, 149.9150 mm): Pad 2 [EXP_RESET_N] of R94 on F.Cu
+    @(106.6750 mm, 128.1375 mm): Pad 28 [EXP_RESET_N] of U10 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(137.7600 mm, 149.8450 mm): Pad 1 [HDMI2_D0_P] of U5 on F.Cu
-    @(86.1850 mm, 198.6540 mm): PTH pad A19 [HDMI2_D0_P] of P2
+    @(106.6750 mm, 128.1375 mm): Pad 28 [EXP_RESET_N] of U10 on F.Cu
+    @(102.8425 mm, 120.3200 mm): Pad 3 [EXP_RESET_N] of U11 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 149.1500 mm): Pad 7 [HDMI2_D0_P] of J3 on F.Cu
-    @(148.6350 mm, 139.8150 mm): Pad 2 [HDMI2_D0_P] of R20 on F.Cu
+    @(140.1150 mm, 161.4150 mm): Pad 1 [HDMI1_HPD_EN] of R15 on F.Cu
+    @(102.8425 mm, 120.9700 mm): Pad 4 [HDMI1_HPD_EN] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.6875 mm, 183.1950 mm): Pad 1 [HDMI1_HPD_EN] of Q2 on F.Cu
+    @(140.1150 mm, 161.4150 mm): Pad 1 [HDMI1_HPD_EN] of R15 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.8425 mm, 122.2700 mm): Pad 6 [HDMI3_HPD_EN] of U11 on F.Cu
+    @(132.6150 mm, 128.7150 mm): Pad 1 [HDMI3_HPD_EN] of R53 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 128.7150 mm): Pad 1 [HDMI3_HPD_EN] of R53 on F.Cu
+    @(136.6875 mm, 120.9950 mm): Pad 1 [HDMI3_HPD_EN] of Q6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6150 mm, 135.3150 mm): Pad 1 [HDMI2_5V_SENSE] of R38 on F.Cu
+    @(102.8425 mm, 124.2200 mm): Pad 9 [HDMI2_5V_SENSE] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1350 mm, 160.8150 mm): Pad 2 [HDMI2_5V_SENSE] of R37 on F.Cu
+    @(133.6150 mm, 135.3150 mm): Pad 1 [HDMI2_5V_SENSE] of R38 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 143.2150 mm): Pad 1 [HDMI3_5V_SENSE] of R57 on F.Cu
+    @(133.6350 mm, 133.2150 mm): Pad 2 [HDMI3_5V_SENSE] of R56 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6350 mm, 133.2150 mm): Pad 2 [HDMI3_5V_SENSE] of R56 on F.Cu
+    @(102.8425 mm, 124.8700 mm): Pad 10 [HDMI3_5V_SENSE] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(59.2150 mm, 233.0000 mm): PTH pad 11 [PWRB_PRESENT] of J11
+    @(103.1150 mm, 143.9150 mm): Pad 1 [PWRB_PRESENT] of R136 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 143.9150 mm): Pad 1 [PWRB_PRESENT] of R136 on F.Cu
+    @(102.8425 mm, 125.5200 mm): Pad 11 [PWRB_PRESENT] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.5675 mm, 125.5200 mm): Pad 14 [DUT1_VIO_SENSE] of U11 on F.Cu
+    @(132.6150 mm, 211.5350 mm): Track [DUT1_VIO_SENSE] on F.Cu, length 1.4425 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.5675 mm, 124.2200 mm): Pad 16 [DUT3_VIO_SENSE] of U11 on F.Cu
+    @(132.6150 mm, 72.6150 mm): Track [DUT3_VIO_SENSE] on F.Cu, length 0.4800 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 98.3150 mm): Track [DUT0_KB_SENSE] on F.Cu, length 0.7786 mm
+    @(108.5675 mm, 123.5700 mm): Pad 17 [DUT0_KB_SENSE] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(131.4916 mm, 214.6384 mm): Track [DUT1_KB_SENSE] on F.Cu, length 1.5887 mm
+    @(108.5675 mm, 122.9200 mm): Pad 18 [DUT1_KB_SENSE] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(121.2650 mm, 223.4300 mm): PTH pad 6 [DUT2_KB_SENSE] of J10
+    @(108.5675 mm, 122.2700 mm): Pad 19 [DUT2_KB_SENSE] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.1350 mm, 146.9150 mm): Pad 2 [I2C_SCL] of R138 on F.Cu
+    @(106.1750 mm, 128.1375 mm): Pad 29 [I2C_SCL] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.1750 mm, 128.1375 mm): Pad 29 [I2C_SCL] of U10 on F.Cu
+    @(108.5675 mm, 120.3200 mm): Pad 22 [I2C_SCL] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.5675 mm, 120.3200 mm): Pad 22 [I2C_SCL] of U11 on F.Cu
+    @(100.1550 mm, 112.6240 mm): Track [I2C_SCL] on F.Cu, length 1.7961 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6750 mm, 128.1375 mm): Pad 30 [I2C_SDA] of U10 on F.Cu
+    @(108.5675 mm, 119.6700 mm): Pad 23 [I2C_SDA] of U11 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6750 mm, 128.1375 mm): Pad 30 [I2C_SDA] of U10 on F.Cu
+    @(104.1350 mm, 148.4150 mm): Pad 2 [I2C_SDA] of R139 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.5675 mm, 119.6700 mm): Pad 23 [I2C_SDA] of U11 on F.Cu
+    @(101.4250 mm, 111.3540 mm): Track [I2C_SDA] on F.Cu, length 14.4487 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 156.9150 mm): Pad 1 [SHD_FEAT0] of R113 on F.Cu
+    @(109.1350 mm, 155.4150 mm): Pad 2 [SHD_FEAT0] of R112 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.1350 mm, 155.4150 mm): Pad 2 [SHD_FEAT0] of R112 on F.Cu
+    @(104.6750 mm, 133.0125 mm): Pad 9 [SHD_FEAT0] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.5625 mm, 184.1450 mm): Pad 3 [HDMI1_HPD_G] of Q2 on F.Cu
+    @(143.6350 mm, 186.9150 mm): Pad 2 [HDMI1_HPD_G] of R14 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(146.1875 mm, 183.1950 mm): Pad 1 [HDMI1_HPD_G] of Q1 on F.Cu
+    @(143.5625 mm, 184.1450 mm): Pad 3 [HDMI1_HPD_G] of Q2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 154.4150 mm): Pad 1 [SHD_REV0] of R97 on F.Cu
+    @(104.1350 mm, 152.9150 mm): Pad 2 [SHD_REV0] of R96 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.1350 mm, 152.9150 mm): Pad 2 [SHD_REV0] of R96 on F.Cu
+    @(103.9875 mm, 128.8250 mm): Pad 1 [SHD_REV0] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.0450 mm, 196.1140 mm): PTH pad B28 [HDMI2_SDA] of P2
+    @(136.1350 mm, 146.3150 mm): Pad 2 [HDMI2_SDA] of R30 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1350 mm, 146.3150 mm): Pad 2 [HDMI2_SDA] of R30 on F.Cu
+    @(135.8750 mm, 144.8450 mm): Pad 4 [HDMI2_SDA] of U6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1350 mm, 149.3150 mm): Pad 2 [HDMI2_DDC_SDA] of R32 on F.Cu
+    @(141.4950 mm, 153.6500 mm): Pad 16 [HDMI2_DDC_SDA] of J3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.6750 mm, 144.8450 mm): Pad 5 [HDMI2_DDC_SDA] of U6 on F.Cu
+    @(136.1350 mm, 149.3150 mm): Pad 2 [HDMI2_DDC_SDA] of R32 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1350 mm, 147.8150 mm): Pad 2 [HDMI2_DDC_SCL] of R31 on F.Cu
+    @(141.4950 mm, 153.1500 mm): Pad 15 [HDMI2_DDC_SCL] of J3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.6750 mm, 144.3450 mm): Pad 6 [HDMI2_DDC_SCL] of U6 on F.Cu
+    @(136.1350 mm, 147.8150 mm): Pad 2 [HDMI2_DDC_SCL] of R31 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.6350 mm, 163.8150 mm): Pad 2 [HDMI2_VREF2] of R28 on F.Cu
+    @(138.6750 mm, 143.8450 mm): Pad 7 [HDMI2_VREF2] of U6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.6750 mm, 143.3450 mm): Pad 8 [HDMI2_VREF2] of U6 on F.Cu
+    @(133.6650 mm, 136.8050 mm): Pad 1 [HDMI2_VREF2] of C7 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.6750 mm, 143.8450 mm): Pad 7 [HDMI2_VREF2] of U6 on F.Cu
+    @(138.6750 mm, 143.3450 mm): Pad 8 [HDMI2_VREF2] of U6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 138.9150 mm): Pad 1 [SHD_REV2] of R101 on F.Cu
+    @(109.1350 mm, 137.4150 mm): Pad 2 [SHD_REV2] of R100 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.1350 mm, 137.4150 mm): Pad 2 [SHD_REV2] of R100 on F.Cu
+    @(103.9875 mm, 129.8250 mm): Pad 3 [SHD_REV2] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 141.9150 mm): Pad 1 [SHD_REV3] of R103 on F.Cu
+    @(109.1350 mm, 140.4150 mm): Pad 2 [SHD_REV3] of R102 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.1350 mm, 140.4150 mm): Pad 2 [SHD_REV3] of R102 on F.Cu
+    @(103.9875 mm, 130.3250 mm): Pad 4 [SHD_REV3] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.1150 mm, 147.9150 mm): Pad 1 [SHD_REV5] of R107 on F.Cu
+    @(109.1350 mm, 146.4150 mm): Pad 2 [SHD_REV5] of R106 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.1350 mm, 146.4150 mm): Pad 2 [SHD_REV5] of R106 on F.Cu
+    @(103.9875 mm, 131.3250 mm): Pad 6 [SHD_REV5] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.1750 mm, 133.0125 mm): Pad 10 [SHD_FEAT1] of U10 on F.Cu
+    @(105.6150 mm, 137.4150 mm): Pad 1 [SHD_FEAT1] of R115 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 137.4150 mm): Pad 1 [SHD_FEAT1] of R115 on F.Cu
+    @(109.1350 mm, 158.4150 mm): Pad 2 [SHD_FEAT1] of R114 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 143.4150 mm): Pad 1 [SHD_FEAT3] of R119 on F.Cu
+    @(106.6350 mm, 141.9150 mm): Pad 2 [SHD_FEAT3] of R118 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.6350 mm, 141.9150 mm): Pad 2 [SHD_FEAT3] of R118 on F.Cu
+    @(106.1750 mm, 133.0125 mm): Pad 12 [SHD_FEAT3] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 146.4150 mm): Pad 1 [SHD_FEAT4] of R121 on F.Cu
+    @(106.6350 mm, 144.9150 mm): Pad 2 [SHD_FEAT4] of R120 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.6350 mm, 144.9150 mm): Pad 2 [SHD_FEAT4] of R120 on F.Cu
+    @(106.6750 mm, 133.0125 mm): Pad 13 [SHD_FEAT4] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 155.4150 mm): Pad 1 [SHD_FEAT7] of R127 on F.Cu
+    @(106.6350 mm, 153.9150 mm): Pad 2 [SHD_FEAT7] of R126 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.6350 mm, 153.9150 mm): Pad 2 [SHD_FEAT7] of R126 on F.Cu
+    @(108.1750 mm, 133.0125 mm): Pad 16 [SHD_FEAT7] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(38.8950 mm, 233.0000 mm): PTH pad 3 [PWR_CTL0] of J11
+    @(105.6150 mm, 156.9150 mm): Pad 1 [PWR_CTL0] of R128 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 156.9150 mm): Pad 1 [PWR_CTL0] of R128 on F.Cu
+    @(108.8625 mm, 132.3250 mm): Pad 17 [PWR_CTL0] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(41.4350 mm, 233.0000 mm): PTH pad 4 [PWR_CTL1] of J11
+    @(105.6150 mm, 158.4150 mm): Pad 1 [PWR_CTL1] of R129 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6150 mm, 158.4150 mm): Pad 1 [PWR_CTL1] of R129 on F.Cu
+    @(108.8625 mm, 131.8250 mm): Pad 18 [PWR_CTL1] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 136.4150 mm): Pad 1 [PWR_CTL3] of R131 on F.Cu
+    @(46.5150 mm, 233.0000 mm): PTH pad 6 [PWR_CTL3] of J11
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.8625 mm, 130.8250 mm): Pad 20 [PWR_CTL3] of U10 on F.Cu
+    @(103.1150 mm, 136.4150 mm): Pad 1 [PWR_CTL3] of R131 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 137.9150 mm): Pad 1 [PWR_CTL4] of R132 on F.Cu
+    @(49.0550 mm, 233.0000 mm): PTH pad 7 [PWR_CTL4] of J11
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.8625 mm, 130.3250 mm): Pad 21 [PWR_CTL4] of U10 on F.Cu
+    @(103.1150 mm, 137.9150 mm): Pad 1 [PWR_CTL4] of R132 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.1150 mm, 139.4150 mm): Pad 1 [PWR_CTL5] of R133 on F.Cu
+    @(51.5950 mm, 233.0000 mm): PTH pad 8 [PWR_CTL5] of J11
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.8625 mm, 129.8250 mm): Pad 22 [PWR_CTL5] of U10 on F.Cu
+    @(103.1150 mm, 139.4150 mm): Pad 1 [PWR_CTL5] of R133 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.1350 mm, 151.4150 mm): Pad 2 [EXPA_INT_N] of R95 on F.Cu
+    @(104.6750 mm, 128.1375 mm): Pad 32 [EXPA_INT_N] of U10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.1150 mm, 162.9150 mm): Pad 1 [HDMI1_HPD_SW] of R16 on F.Cu
+    @(148.0625 mm, 184.1450 mm): Pad 3 [HDMI1_HPD_SW] of Q1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.6350 mm, 127.2150 mm): Pad 2 [HDMI3_HPD_G] of R52 on F.Cu
+    @(138.5625 mm, 121.9450 mm): Pad 3 [HDMI3_HPD_G] of Q6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.5625 mm, 121.9450 mm): Pad 3 [HDMI3_HPD_G] of Q6 on F.Cu
+    @(136.6875 mm, 116.9950 mm): Pad 1 [HDMI3_HPD_G] of Q5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6150 mm, 130.2150 mm): Pad 1 [HDMI3_HPD_SW] of R54 on F.Cu
+    @(138.5625 mm, 117.9450 mm): Pad 3 [HDMI3_HPD_SW] of Q5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(34.5850 mm, 81.3100 mm): PTH pad 2 [+5V] of J12
+    @(106.9050 mm, 79.1250 mm): Pad 1 [+5V] of C22 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.9050 mm, 76.6250 mm): Pad 1 [+5V] of C21 on F.Cu
+    @(106.9050 mm, 79.1250 mm): Pad 1 [+5V] of C22 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3550 mm, 71.9950 mm): Pad 2 [+5V] of L1 on F.Cu
+    @(106.9050 mm, 76.6250 mm): Pad 1 [+5V] of C21 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3550 mm, 71.9950 mm): Pad 2 [+5V] of L1 on F.Cu
+    @(106.3675 mm, 62.3950 mm): Pad 1 [+5V] of U12 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.9450 mm, 113.8940 mm): PTH pad A13 [HDMI3_D0_P] of P1
+    @(136.1350 mm, 127.7150 mm): Pad 2 [HDMI3_D0_P] of R39 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1350 mm, 127.7150 mm): Pad 2 [HDMI3_D0_P] of R39 on F.Cu
+    @(137.7600 mm, 131.2450 mm): Pad 1 [HDMI3_D0_P] of U8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 131.2450 mm): Pad 1 [HDMI3_D0_P] of U8 on F.Cu
+    @(141.4950 mm, 127.5500 mm): Pad 7 [HDMI3_D0_P] of J4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.1850 mm, 113.8940 mm): PTH pad A19 [HDMI3_D2_P] of P1
+    @(137.7600 mm, 127.7450 mm): Pad 1 [HDMI3_D2_P] of U7 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 127.7450 mm): Pad 1 [HDMI3_D2_P] of U7 on F.Cu
+    @(136.1350 mm, 133.7150 mm): Pad 2 [HDMI3_D2_P] of R43 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 124.5500 mm): Pad 1 [HDMI3_D2_P] of J4 on F.Cu
+    @(137.7600 mm, 127.7450 mm): Pad 1 [HDMI3_D2_P] of U7 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.6350 mm, 122.7150 mm): Pad 2 [HDMI3_SCL] of R48 on F.Cu
+    @(119.2050 mm, 113.8940 mm): PTH pad A32 [HDMI3_SCL] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.8750 mm, 125.7450 mm): Pad 3 [HDMI3_SCL] of U9 on F.Cu
+    @(134.6350 mm, 122.7150 mm): Pad 2 [HDMI3_SCL] of R48 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.6350 mm, 119.7150 mm): Pad 2 [HDMI3_CLK_N] of R46 on F.Cu
+    @(68.4050 mm, 111.3540 mm): PTH pad B12 [HDMI3_CLK_N] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 133.2450 mm): Pad 5 [HDMI3_CLK_N] of U8 on F.Cu
+    @(141.4950 mm, 130.0500 mm): Pad 12 [HDMI3_CLK_N] of J4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 130.0500 mm): Pad 12 [HDMI3_CLK_N] of J4 on F.Cu
+    @(134.6350 mm, 119.7150 mm): Pad 2 [HDMI3_CLK_N] of R46 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.9450 mm, 111.3540 mm): PTH pad B13 [HDMI3_D0_N] of P1
+    @(136.1350 mm, 129.2150 mm): Pad 2 [HDMI3_D0_N] of R40 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1350 mm, 129.2150 mm): Pad 2 [HDMI3_D0_N] of R40 on F.Cu
+    @(137.7600 mm, 131.7450 mm): Pad 2 [HDMI3_D0_N] of U8 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 131.7450 mm): Pad 2 [HDMI3_D0_N] of U8 on F.Cu
+    @(141.4950 mm, 128.5500 mm): Pad 9 [HDMI3_D0_N] of J4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(83.6450 mm, 111.3540 mm): PTH pad B18 [HDMI3_D1_N] of P1
+    @(136.1350 mm, 132.2150 mm): Pad 2 [HDMI3_D1_N] of R42 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 129.7450 mm): Pad 5 [HDMI3_D1_N] of U7 on F.Cu
+    @(136.1350 mm, 132.2150 mm): Pad 2 [HDMI3_D1_N] of R42 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 127.0500 mm): Pad 6 [HDMI3_D1_N] of J4 on F.Cu
+    @(137.7600 mm, 129.7450 mm): Pad 5 [HDMI3_D1_N] of U7 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.6350 mm, 116.7150 mm): Pad 2 [HDMI3_D2_N] of R44 on F.Cu
+    @(86.1850 mm, 111.3540 mm): PTH pad B19 [HDMI3_D2_N] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 128.2450 mm): Pad 2 [HDMI3_D2_N] of U7 on F.Cu
+    @(141.4950 mm, 125.5500 mm): Pad 3 [HDMI3_D2_N] of J4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 125.5500 mm): Pad 3 [HDMI3_D2_N] of J4 on F.Cu
+    @(134.6350 mm, 116.7150 mm): Pad 2 [HDMI3_D2_N] of R44 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.6350 mm, 141.7150 mm): Pad 2 [HDMI3_SDA] of R49 on F.Cu
+    @(135.8750 mm, 126.2450 mm): Pad 4 [HDMI3_SDA] of U9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.8750 mm, 126.2450 mm): Pad 4 [HDMI3_SDA] of U9 on F.Cu
+    @(119.2050 mm, 111.3540 mm): PTH pad B32 [HDMI3_SDA] of P1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(137.7600 mm, 150.3450 mm): Pad 2 [HDMI2_D0_N] of U5 on F.Cu
@@ -1347,296 +1907,36 @@
     @(137.7600 mm, 151.8450 mm): Pad 5 [HDMI2_CLK_N] of U5 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(136.1350 mm, 147.8150 mm): Pad 2 [HDMI2_DDC_SCL] of R31 on F.Cu
-    @(141.4950 mm, 153.1500 mm): Pad 15 [HDMI2_DDC_SCL] of J3 on F.Cu
+    @(135.1150 mm, 147.8150 mm): Pad 1 [HDMI2_5V] of R31 on F.Cu
+    @(135.1150 mm, 149.3150 mm): Pad 1 [HDMI2_5V] of R32 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(138.6750 mm, 144.3450 mm): Pad 6 [HDMI2_DDC_SCL] of U6 on F.Cu
-    @(136.1350 mm, 147.8150 mm): Pad 2 [HDMI2_DDC_SCL] of R31 on F.Cu
+    @(135.1150 mm, 147.8150 mm): Pad 1 [HDMI2_5V] of R31 on F.Cu
+    @(133.6650 mm, 139.8050 mm): Pad 1 [HDMI2_5V] of C9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(136.1350 mm, 149.3150 mm): Pad 2 [HDMI2_DDC_SDA] of R32 on F.Cu
-    @(141.4950 mm, 153.6500 mm): Pad 16 [HDMI2_DDC_SDA] of J3 on F.Cu
+    @(135.1150 mm, 149.3150 mm): Pad 1 [HDMI2_5V] of R32 on F.Cu
+    @(135.1150 mm, 150.8150 mm): Pad 1 [HDMI2_5V] of R33 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(138.6750 mm, 144.8450 mm): Pad 5 [HDMI2_DDC_SDA] of U6 on F.Cu
-    @(136.1350 mm, 149.3150 mm): Pad 2 [HDMI2_DDC_SDA] of R32 on F.Cu
+    @(135.1150 mm, 150.8150 mm): Pad 1 [HDMI2_5V] of R33 on F.Cu
+    @(141.4950 mm, 154.6500 mm): Pad 18 [HDMI2_5V] of J3 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(136.1350 mm, 157.8150 mm): Pad 2 [HDMI2_HPD] of R35 on F.Cu
-    @(135.1150 mm, 159.3150 mm): Pad 1 [HDMI2_HPD] of R36 on F.Cu
+    @(135.1150 mm, 160.8150 mm): Pad 1 [HDMI2_5V] of R37 on F.Cu
+    @(135.6150 mm, 163.8150 mm): Pad 1 [HDMI2_5V] of R28 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(141.4950 mm, 155.1500 mm): Pad 19 [HDMI2_HPD] of J3 on F.Cu
-    @(136.1350 mm, 157.8150 mm): Pad 2 [HDMI2_HPD] of R35 on F.Cu
+    @(136.6875 mm, 137.4950 mm): Pad 2 [HDMI2_5V] of Q3 on F.Cu
+    @(133.6650 mm, 139.8050 mm): Pad 1 [HDMI2_5V] of C9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(108.1150 mm, 156.9150 mm): Pad 1 [SHD_FEAT0] of R113 on F.Cu
-    @(109.1350 mm, 155.4150 mm): Pad 2 [SHD_FEAT0] of R112 on F.Cu
+    @(141.4950 mm, 154.6500 mm): Pad 18 [HDMI2_5V] of J3 on F.Cu
+    @(135.1150 mm, 160.8150 mm): Pad 1 [HDMI2_5V] of R37 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(109.1350 mm, 155.4150 mm): Pad 2 [SHD_FEAT0] of R112 on F.Cu
-    @(104.6750 mm, 133.0125 mm): Pad 9 [SHD_FEAT0] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 124.2150 mm): Pad 1 [HDMI3_5V] of R50 on F.Cu
-    @(132.6150 mm, 125.7150 mm): Pad 1 [HDMI3_5V] of R51 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 124.2150 mm): Pad 1 [HDMI3_5V] of R50 on F.Cu
-    @(133.6150 mm, 121.2150 mm): Pad 1 [HDMI3_5V] of R47 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 125.7150 mm): Pad 1 [HDMI3_5V] of R51 on F.Cu
-    @(132.6150 mm, 127.2150 mm): Pad 1 [HDMI3_5V] of R52 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 133.2150 mm): Pad 1 [HDMI3_5V] of R56 on F.Cu
-    @(132.6150 mm, 127.2150 mm): Pad 1 [HDMI3_5V] of R52 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 133.2150 mm): Pad 1 [HDMI3_5V] of R56 on F.Cu
-    @(141.4950 mm, 133.0500 mm): Pad 18 [HDMI3_5V] of J4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 121.2150 mm): Pad 1 [HDMI3_5V] of R47 on F.Cu
-    @(136.6875 mm, 118.8950 mm): Pad 2 [HDMI3_5V] of Q5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 121.2150 mm): Pad 1 [HDMI3_5V] of R47 on F.Cu
-    @(131.1650 mm, 118.2050 mm): Pad 1 [HDMI3_5V] of C12 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6650 mm, 144.7050 mm): Pad 1 [HDMI3_VREF2] of C10 on F.Cu
-    @(138.6750 mm, 125.2450 mm): Pad 7 [HDMI3_VREF2] of U9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.6750 mm, 124.7450 mm): Pad 8 [HDMI3_VREF2] of U9 on F.Cu
-    @(134.6350 mm, 121.2150 mm): Pad 2 [HDMI3_VREF2] of R47 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.6750 mm, 125.2450 mm): Pad 7 [HDMI3_VREF2] of U9 on F.Cu
-    @(138.6750 mm, 124.7450 mm): Pad 8 [HDMI3_VREF2] of U9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(34.5850 mm, 81.3100 mm): PTH pad 2 [+5V] of J12
-    @(106.9050 mm, 79.1250 mm): Pad 1 [+5V] of C22 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.9050 mm, 76.6250 mm): Pad 1 [+5V] of C21 on F.Cu
-    @(106.9050 mm, 79.1250 mm): Pad 1 [+5V] of C22 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.3550 mm, 71.9950 mm): Pad 2 [+5V] of L1 on F.Cu
-    @(106.9050 mm, 76.6250 mm): Pad 1 [+5V] of C21 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.3550 mm, 71.9950 mm): Pad 2 [+5V] of L1 on F.Cu
-    @(106.3675 mm, 62.3950 mm): Pad 1 [+5V] of U12 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 138.9150 mm): Pad 1 [SHD_REV2] of R101 on F.Cu
-    @(109.1350 mm, 137.4150 mm): Pad 2 [SHD_REV2] of R100 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.1350 mm, 137.4150 mm): Pad 2 [SHD_REV2] of R100 on F.Cu
-    @(103.9875 mm, 129.8250 mm): Pad 3 [SHD_REV2] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1350 mm, 146.9150 mm): Pad 2 [I2C_SCL] of R138 on F.Cu
-    @(106.1750 mm, 128.1375 mm): Pad 29 [I2C_SCL] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.1750 mm, 128.1375 mm): Pad 29 [I2C_SCL] of U10 on F.Cu
-    @(108.5675 mm, 120.3200 mm): Pad 22 [I2C_SCL] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.5675 mm, 120.3200 mm): Pad 22 [I2C_SCL] of U11 on F.Cu
-    @(101.4250 mm, 113.8940 mm): PTH pad A25 [I2C_SCL] of P1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(65.8650 mm, 196.1140 mm): PTH pad B11 [HDMI1_CLK_N] of P2
-    @(139.1350 mm, 177.9150 mm): Pad 2 [HDMI1_CLK_N] of R8 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 177.9150 mm): Pad 2 [HDMI1_CLK_N] of R8 on F.Cu
-    @(141.4950 mm, 173.2500 mm): Pad 12 [HDMI1_CLK_N] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 173.2500 mm): Pad 12 [HDMI1_CLK_N] of J2 on F.Cu
-    @(137.7600 mm, 158.9450 mm): Pad 5 [HDMI1_CLK_N] of U2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1750 mm, 183.9450 mm): Pad 6 [HDMI1_DDC_SCL] of U3 on F.Cu
-    @(146.1350 mm, 186.9150 mm): Pad 2 [HDMI1_DDC_SCL] of R12 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 174.7500 mm): Pad 15 [HDMI1_DDC_SCL] of J2 on F.Cu
-    @(139.1750 mm, 183.9450 mm): Pad 6 [HDMI1_DDC_SCL] of U3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.8425 mm, 122.9200 mm): Pad 7 [PK_JTAGEN] of U11 on F.Cu
-    @(75.7586 mm, 77.2601 mm): Track [PK_JTAGEN] on B.Cu, length 0.8484 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 144.9150 mm): Pad 1 [SHD_REV4] of R105 on F.Cu
-    @(109.1350 mm, 143.4150 mm): Pad 2 [SHD_REV4] of R104 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.1350 mm, 143.4150 mm): Pad 2 [SHD_REV4] of R104 on F.Cu
-    @(103.9875 mm, 130.8250 mm): Pad 5 [SHD_REV4] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 140.4150 mm): Pad 1 [SHD_FEAT2] of R117 on F.Cu
-    @(106.6350 mm, 138.9150 mm): Pad 2 [SHD_FEAT2] of R116 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.6350 mm, 138.9150 mm): Pad 2 [SHD_FEAT2] of R116 on F.Cu
-    @(105.6750 mm, 133.0125 mm): Pad 11 [SHD_FEAT2] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.9650 mm, 196.1140 mm): PTH pad B26 [HDMI1_SDA] of P2
-    @(136.3750 mm, 184.4450 mm): Pad 4 [HDMI1_SDA] of U3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.3750 mm, 184.4450 mm): Pad 4 [HDMI1_SDA] of U3 on F.Cu
-    @(146.1350 mm, 161.4150 mm): Pad 2 [HDMI1_SDA] of R11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(143.5625 mm, 184.1450 mm): Pad 3 [HDMI1_HPD_G] of Q2 on F.Cu
-    @(143.6350 mm, 186.9150 mm): Pad 2 [HDMI1_HPD_G] of R14 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(146.1875 mm, 183.1950 mm): Pad 1 [HDMI1_HPD_G] of Q1 on F.Cu
-    @(143.5625 mm, 184.1450 mm): Pad 3 [HDMI1_HPD_G] of Q2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 162.9150 mm): Pad 1 [HDMI1_HPD_SW] of R16 on F.Cu
-    @(148.0625 mm, 184.1450 mm): Pad 3 [HDMI1_HPD_SW] of Q1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 155.4150 mm): Pad 1 [SHD_FEAT7] of R127 on F.Cu
-    @(106.6350 mm, 153.9150 mm): Pad 2 [SHD_FEAT7] of R126 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.6350 mm, 153.9150 mm): Pad 2 [SHD_FEAT7] of R126 on F.Cu
-    @(108.1750 mm, 133.0125 mm): Pad 16 [SHD_FEAT7] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1350 mm, 151.4150 mm): Pad 2 [EXPA_INT_N] of R95 on F.Cu
-    @(104.6750 mm, 128.1375 mm): Pad 32 [EXPA_INT_N] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(83.6450 mm, 196.1140 mm): PTH pad B18 [HDMI1_D2_N] of P2
-    @(138.7600 mm, 186.4450 mm): Pad 2 [HDMI1_D2_N] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 174.9150 mm): Pad 2 [HDMI1_D2_N] of R6 on F.Cu
-    @(138.7600 mm, 186.4450 mm): Pad 2 [HDMI1_D2_N] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 168.7500 mm): Pad 3 [HDMI1_D2_N] of J2 on F.Cu
-    @(139.1350 mm, 174.9150 mm): Pad 2 [HDMI1_D2_N] of R6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(70.9450 mm, 198.6540 mm): PTH pad A13 [HDMI1_D1_P] of P2
-    @(138.7600 mm, 187.4450 mm): Pad 4 [HDMI1_D1_P] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 170.4150 mm): Pad 2 [HDMI1_D1_P] of R3 on F.Cu
-    @(138.7600 mm, 187.4450 mm): Pad 4 [HDMI1_D1_P] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 169.2500 mm): Pad 4 [HDMI1_D1_P] of J2 on F.Cu
-    @(139.1350 mm, 170.4150 mm): Pad 2 [HDMI1_D1_P] of R3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.7800 mm, 66.7950 mm): Pad 1 [+12V] of C18 on F.Cu
-    @(108.1650 mm, 81.1050 mm): Pad 1 [+12V] of C19 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.3675 mm, 64.2950 mm): Pad 3 [+12V] of U12 on F.Cu
-    @(106.3675 mm, 63.3450 mm): Pad 2 [+12V] of U12 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.3675 mm, 64.2950 mm): Pad 3 [+12V] of U12 on F.Cu
-    @(105.7800 mm, 66.7950 mm): Pad 1 [+12V] of C18 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1650 mm, 81.1050 mm): Pad 1 [+12V] of C19 on F.Cu
-    @(56.0000 mm, 144.0000 mm): Track [+12V] on B.Cu, length 25.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(63.3250 mm, 198.6540 mm): PTH pad A10 [HDMI1_D0_P] of P2
-    @(141.4950 mm, 170.7500 mm): Pad 7 [HDMI1_D0_P] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 170.7500 mm): Pad 7 [HDMI1_D0_P] of J2 on F.Cu
-    @(148.6350 mm, 161.4150 mm): Pad 2 [HDMI1_D0_P] of R1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(148.6350 mm, 161.4150 mm): Pad 2 [HDMI1_D0_P] of R1 on F.Cu
-    @(137.7600 mm, 156.9450 mm): Pad 1 [HDMI1_D0_P] of U2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(65.8650 mm, 198.6540 mm): PTH pad A11 [HDMI1_CLK_P] of P2
-    @(139.1350 mm, 176.4150 mm): Pad 2 [HDMI1_CLK_P] of R7 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 176.4150 mm): Pad 2 [HDMI1_CLK_P] of R7 on F.Cu
-    @(141.4950 mm, 172.2500 mm): Pad 10 [HDMI1_CLK_P] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 172.2500 mm): Pad 10 [HDMI1_CLK_P] of J2 on F.Cu
-    @(137.7600 mm, 158.4450 mm): Pad 4 [HDMI1_CLK_P] of U2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.3750 mm, 183.9450 mm): Pad 3 [HDMI1_SCL] of U3 on F.Cu
-    @(103.9650 mm, 198.6540 mm): PTH pad A26 [HDMI1_SCL] of P2
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(148.6350 mm, 186.9150 mm): Pad 2 [HDMI1_SCL] of R10 on F.Cu
-    @(136.3750 mm, 183.9450 mm): Pad 3 [HDMI1_SCL] of U3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.0450 mm, 198.6540 mm): PTH pad A28 [HDMI2_SCL] of P2
-    @(136.6350 mm, 165.3150 mm): Pad 2 [HDMI2_SCL] of R29 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6350 mm, 165.3150 mm): Pad 2 [HDMI2_SCL] of R29 on F.Cu
-    @(135.8750 mm, 144.3450 mm): Pad 3 [HDMI2_SCL] of U6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.7600 mm, 157.4450 mm): Pad 2 [HDMI1_D0_N] of U2 on F.Cu
-    @(139.1350 mm, 168.9150 mm): Pad 2 [HDMI1_D0_N] of R2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 168.9150 mm): Pad 2 [HDMI1_D0_N] of R2 on F.Cu
-    @(141.4950 mm, 171.7500 mm): Pad 9 [HDMI1_D0_N] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 168.9150 mm): Pad 2 [HDMI1_D0_N] of R2 on F.Cu
-    @(63.3250 mm, 196.1140 mm): PTH pad B10 [HDMI1_D0_N] of P2
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(70.9450 mm, 196.1140 mm): PTH pad B13 [HDMI1_D1_N] of P2
-    @(138.7600 mm, 187.9450 mm): Pad 5 [HDMI1_D1_N] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 171.9150 mm): Pad 2 [HDMI1_D1_N] of R4 on F.Cu
-    @(138.7600 mm, 187.9450 mm): Pad 5 [HDMI1_D1_N] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 170.2500 mm): Pad 6 [HDMI1_D1_N] of J2 on F.Cu
-    @(139.1350 mm, 171.9150 mm): Pad 2 [HDMI1_D1_N] of R4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.0450 mm, 196.1140 mm): PTH pad B28 [HDMI2_SDA] of P2
-    @(136.1350 mm, 146.3150 mm): Pad 2 [HDMI2_SDA] of R30 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.1350 mm, 146.3150 mm): Pad 2 [HDMI2_SDA] of R30 on F.Cu
-    @(135.8750 mm, 144.8450 mm): Pad 4 [HDMI2_SDA] of U6 on F.Cu
+    @(135.1150 mm, 157.8150 mm): Pad 1 [HDMI2_HPD_SW] of R35 on F.Cu
+    @(138.5625 mm, 136.5450 mm): Pad 3 [HDMI2_HPD_SW] of Q3 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(104.2550 mm, 71.9950 mm): Pad 1 [BUCK_SW] of L1 on F.Cu
@@ -1647,352 +1947,52 @@
     @(104.2550 mm, 71.9950 mm): Pad 1 [BUCK_SW] of L1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(136.1350 mm, 157.8150 mm): Pad 2 [HDMI2_HPD] of R35 on F.Cu
+    @(135.1150 mm, 159.3150 mm): Pad 1 [HDMI2_HPD] of R36 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 155.1500 mm): Pad 19 [HDMI2_HPD] of J3 on F.Cu
+    @(136.1350 mm, 157.8150 mm): Pad 2 [HDMI2_HPD] of R35 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(101.4250 mm, 196.1140 mm): PTH pad B25 [HDMI2_D2_N] of P2
+    @(136.6350 mm, 153.3150 mm): Pad 2 [HDMI2_D2_N] of R25 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 146.8450 mm): Pad 2 [HDMI2_D2_N] of U4 on F.Cu
+    @(136.6350 mm, 153.3150 mm): Pad 2 [HDMI2_D2_N] of R25 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 147.1500 mm): Pad 3 [HDMI2_D2_N] of J3 on F.Cu
+    @(137.7600 mm, 146.8450 mm): Pad 2 [HDMI2_D2_N] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 147.8450 mm): Pad 4 [HDMI2_D1_P] of U4 on F.Cu
+    @(141.4950 mm, 147.6500 mm): Pad 4 [HDMI2_D1_P] of J3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 147.8450 mm): Pad 4 [HDMI2_D1_P] of U4 on F.Cu
+    @(96.3450 mm, 198.6540 mm): PTH pad A23 [HDMI2_D1_P] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 147.6500 mm): Pad 4 [HDMI2_D1_P] of J3 on F.Cu
+    @(143.6350 mm, 139.8150 mm): Pad 2 [HDMI2_D1_P] of R22 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.3450 mm, 196.1140 mm): PTH pad B23 [HDMI2_D1_N] of P2
+    @(139.1350 mm, 153.3150 mm): Pad 2 [HDMI2_D1_N] of R23 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7600 mm, 148.3450 mm): Pad 5 [HDMI2_D1_N] of U4 on F.Cu
+    @(139.1350 mm, 153.3150 mm): Pad 2 [HDMI2_D1_N] of R23 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.4950 mm, 148.6500 mm): Pad 6 [HDMI2_D1_N] of J3 on F.Cu
+    @(137.7600 mm, 148.3450 mm): Pad 5 [HDMI2_D1_N] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(108.1650 mm, 82.6050 mm): Pad 1 [BUCK_BST] of C20 on F.Cu
     @(108.6425 mm, 62.3950 mm): Pad 6 [BUCK_BST] of U12 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 153.9150 mm): Pad 1 [SHD_REV7] of R111 on F.Cu
-    @(109.1350 mm, 152.4150 mm): Pad 2 [SHD_REV7] of R110 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.1350 mm, 152.4150 mm): Pad 2 [SHD_REV7] of R110 on F.Cu
-    @(103.9875 mm, 132.3250 mm): Pad 8 [SHD_REV7] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(131.8364 mm, 98.3150 mm): Track [DUT0_KB_SENSE] on B.Cu, length 1.0899 mm
-    @(108.5675 mm, 123.5700 mm): Pad 17 [DUT0_KB_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1350 mm, 149.9150 mm): Pad 2 [EXP_RESET_N] of R94 on F.Cu
-    @(106.6750 mm, 128.1375 mm): Pad 28 [EXP_RESET_N] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.6750 mm, 128.1375 mm): Pad 28 [EXP_RESET_N] of U10 on F.Cu
-    @(102.8425 mm, 120.3200 mm): Pad 3 [EXP_RESET_N] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 143.2150 mm): Pad 1 [HDMI3_5V_SENSE] of R57 on F.Cu
-    @(133.6350 mm, 133.2150 mm): Pad 2 [HDMI3_5V_SENSE] of R56 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6350 mm, 133.2150 mm): Pad 2 [HDMI3_5V_SENSE] of R56 on F.Cu
-    @(102.8425 mm, 124.8700 mm): Pad 10 [HDMI3_5V_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1750 mm, 184.4450 mm): Pad 5 [HDMI1_DDC_SDA] of U3 on F.Cu
-    @(141.4950 mm, 175.2500 mm): Pad 16 [HDMI1_DDC_SDA] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 175.2500 mm): Pad 16 [HDMI1_DDC_SDA] of J2 on F.Cu
-    @(143.6350 mm, 161.4150 mm): Pad 2 [HDMI1_DDC_SDA] of R13 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(38.8950 mm, 233.0000 mm): PTH pad 3 [PWR_CTL0] of J11
-    @(105.6150 mm, 156.9150 mm): Pad 1 [PWR_CTL0] of R128 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 156.9150 mm): Pad 1 [PWR_CTL0] of R128 on F.Cu
-    @(108.8625 mm, 132.3250 mm): Pad 17 [PWR_CTL0] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6350 mm, 234.7150 mm): Track [DUT2_VIO_SENSE] on F.Cu, length 0.4800 mm
-    @(108.5675 mm, 124.8700 mm): Pad 15 [DUT2_VIO_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(56.6750 mm, 233.0000 mm): PTH pad 10 [PWR_CTL7] of J11
-    @(103.1150 mm, 142.4150 mm): Pad 1 [PWR_CTL7] of R135 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 142.4150 mm): Pad 1 [PWR_CTL7] of R135 on F.Cu
-    @(108.8625 mm, 128.8250 mm): Pad 24 [PWR_CTL7] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 157.4150 mm): Pad 1 [SHD_REV1] of R99 on F.Cu
-    @(104.1350 mm, 155.9150 mm): Pad 2 [SHD_REV1] of R98 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1350 mm, 155.9150 mm): Pad 2 [SHD_REV1] of R98 on F.Cu
-    @(103.9875 mm, 129.3250 mm): Pad 2 [SHD_REV1] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 164.4150 mm): Pad 1 [HDMI1_HPD] of R17 on F.Cu
-    @(141.4950 mm, 176.7500 mm): Pad 19 [HDMI1_HPD] of J2 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 162.9150 mm): Pad 2 [HDMI1_HPD] of R16 on F.Cu
-    @(138.1150 mm, 164.4150 mm): Pad 1 [HDMI1_HPD] of R17 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 141.9150 mm): Pad 1 [SHD_REV3] of R103 on F.Cu
-    @(109.1350 mm, 140.4150 mm): Pad 2 [SHD_REV3] of R102 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.1350 mm, 140.4150 mm): Pad 2 [SHD_REV3] of R102 on F.Cu
-    @(103.9875 mm, 130.3250 mm): Pad 4 [SHD_REV3] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(134.6350 mm, 122.7150 mm): Pad 2 [HDMI3_SCL] of R48 on F.Cu
-    @(119.2050 mm, 113.8940 mm): PTH pad A32 [HDMI3_SCL] of P1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.8750 mm, 125.7450 mm): Pad 3 [HDMI3_SCL] of U9 on F.Cu
-    @(134.6350 mm, 122.7150 mm): Pad 2 [HDMI3_SCL] of R48 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(134.6350 mm, 141.7150 mm): Pad 2 [HDMI3_SDA] of R49 on F.Cu
-    @(135.8750 mm, 126.2450 mm): Pad 4 [HDMI3_SDA] of U9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.8750 mm, 126.2450 mm): Pad 4 [HDMI3_SDA] of U9 on F.Cu
-    @(119.2050 mm, 111.3540 mm): PTH pad B32 [HDMI3_SDA] of P1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.6750 mm, 126.2450 mm): Pad 5 [HDMI3_DDC_SDA] of U9 on F.Cu
-    @(133.6350 mm, 125.7150 mm): Pad 2 [HDMI3_DDC_SDA] of R51 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 132.0500 mm): Pad 16 [HDMI3_DDC_SDA] of J4 on F.Cu
-    @(138.6750 mm, 126.2450 mm): Pad 5 [HDMI3_DDC_SDA] of U9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.6750 mm, 125.7450 mm): Pad 6 [HDMI3_DDC_SCL] of U9 on F.Cu
-    @(133.6350 mm, 124.2150 mm): Pad 2 [HDMI3_DDC_SCL] of R50 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 131.5500 mm): Pad 15 [HDMI3_DDC_SCL] of J4 on F.Cu
-    @(138.6750 mm, 125.7450 mm): Pad 6 [HDMI3_DDC_SCL] of U9 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.1150 mm, 167.4150 mm): Pad 1 [HDMI1_5V_SENSE] of R19 on F.Cu
-    @(139.1350 mm, 165.9150 mm): Pad 2 [HDMI1_5V_SENSE] of R18 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.1350 mm, 165.9150 mm): Pad 2 [HDMI1_5V_SENSE] of R18 on F.Cu
-    @(102.8425 mm, 123.5700 mm): Pad 8 [HDMI1_5V_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1150 mm, 134.9150 mm): Pad 1 [PWR_CTL2] of R130 on F.Cu
-    @(43.9750 mm, 233.0000 mm): PTH pad 5 [PWR_CTL2] of J11
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.8625 mm, 131.3250 mm): Pad 19 [PWR_CTL2] of U10 on F.Cu
-    @(104.1150 mm, 134.9150 mm): Pad 1 [PWR_CTL2] of R130 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(131.4916 mm, 214.6384 mm): Track [DUT1_KB_SENSE] on F.Cu, length 1.5887 mm
-    @(108.5675 mm, 122.9200 mm): Pad 18 [DUT1_KB_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.8425 mm, 119.0200 mm): Pad 1 [EXPB_INT_N] of U11 on F.Cu
-    @(34.5850 mm, 71.1500 mm): PTH pad 6 [EXPB_INT_N] of J12
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1350 mm, 145.4150 mm): Pad 2 [EXPB_INT_N] of R137 on F.Cu
-    @(102.8425 mm, 119.0200 mm): Pad 1 [EXPB_INT_N] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(134.6350 mm, 118.2150 mm): Pad 2 [HDMI3_CLK_P] of R45 on F.Cu
-    @(68.4050 mm, 113.8940 mm): PTH pad A12 [HDMI3_CLK_P] of P1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.7600 mm, 132.7450 mm): Pad 4 [HDMI3_CLK_P] of U8 on F.Cu
-    @(141.4950 mm, 129.0500 mm): Pad 10 [HDMI3_CLK_P] of J4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 129.0500 mm): Pad 10 [HDMI3_CLK_P] of J4 on F.Cu
-    @(134.6350 mm, 118.2150 mm): Pad 2 [HDMI3_CLK_P] of R45 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(140.1150 mm, 161.4150 mm): Pad 1 [HDMI1_HPD_EN] of R15 on F.Cu
-    @(102.8425 mm, 120.9700 mm): Pad 4 [HDMI1_HPD_EN] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.6875 mm, 183.1950 mm): Pad 1 [HDMI1_HPD_EN] of Q2 on F.Cu
-    @(140.1150 mm, 161.4150 mm): Pad 1 [HDMI1_HPD_EN] of R15 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 156.3150 mm): Pad 1 [HDMI2_HPD_EN] of R34 on F.Cu
-    @(136.6875 mm, 139.5950 mm): Pad 1 [HDMI2_HPD_EN] of Q4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.6875 mm, 139.5950 mm): Pad 1 [HDMI2_HPD_EN] of Q4 on F.Cu
-    @(102.8425 mm, 121.6200 mm): Pad 5 [HDMI2_HPD_EN] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.8425 mm, 122.2700 mm): Pad 6 [HDMI3_HPD_EN] of U11 on F.Cu
-    @(132.6150 mm, 128.7150 mm): Pad 1 [HDMI3_HPD_EN] of R53 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 128.7150 mm): Pad 1 [HDMI3_HPD_EN] of R53 on F.Cu
-    @(136.6875 mm, 120.9950 mm): Pad 1 [HDMI3_HPD_EN] of Q6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6150 mm, 135.3150 mm): Pad 1 [HDMI2_5V_SENSE] of R38 on F.Cu
-    @(102.8425 mm, 124.2200 mm): Pad 9 [HDMI2_5V_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.1350 mm, 160.8150 mm): Pad 2 [HDMI2_5V_SENSE] of R37 on F.Cu
-    @(133.6150 mm, 135.3150 mm): Pad 1 [HDMI2_5V_SENSE] of R38 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(59.2150 mm, 233.0000 mm): PTH pad 11 [PWRB_PRESENT] of J11
-    @(103.1150 mm, 143.9150 mm): Pad 1 [PWRB_PRESENT] of R136 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 143.9150 mm): Pad 1 [PWRB_PRESENT] of R136 on F.Cu
-    @(102.8425 mm, 125.5200 mm): Pad 11 [PWRB_PRESENT] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.5675 mm, 126.1700 mm): Pad 13 [DUT0_VIO_SENSE] of U11 on F.Cu
-    @(132.6150 mm, 96.8150 mm): Track [DUT0_VIO_SENSE] on F.Cu, length 0.4800 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.5675 mm, 125.5200 mm): Pad 14 [DUT1_VIO_SENSE] of U11 on F.Cu
-    @(132.6150 mm, 211.5350 mm): Track [DUT1_VIO_SENSE] on F.Cu, length 1.4425 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.5675 mm, 124.2200 mm): Pad 16 [DUT3_VIO_SENSE] of U11 on F.Cu
-    @(132.6150 mm, 72.6150 mm): Pad 1 [DUT3_VIO_SENSE] of R92 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(121.2650 mm, 223.4300 mm): PTH pad 6 [DUT2_KB_SENSE] of J10
-    @(108.5675 mm, 122.2700 mm): Pad 19 [DUT2_KB_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(121.2650 mm, 89.1100 mm): PTH pad 10 [DUT3_KB_SENSE] of J9
-    @(108.5675 mm, 121.6200 mm): Pad 20 [DUT3_KB_SENSE] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6750 mm, 128.1375 mm): Pad 30 [I2C_SDA] of U10 on F.Cu
-    @(108.5675 mm, 119.6700 mm): Pad 23 [I2C_SDA] of U11 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6750 mm, 128.1375 mm): Pad 30 [I2C_SDA] of U10 on F.Cu
-    @(104.1350 mm, 148.4150 mm): Pad 2 [I2C_SDA] of R139 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.5675 mm, 119.6700 mm): Pad 23 [I2C_SDA] of U11 on F.Cu
-    @(101.4250 mm, 111.3540 mm): Track [I2C_SDA] on F.Cu, length 14.4487 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(41.4350 mm, 233.0000 mm): PTH pad 4 [PWR_CTL1] of J11
-    @(105.6150 mm, 158.4150 mm): Pad 1 [PWR_CTL1] of R129 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 158.4150 mm): Pad 1 [PWR_CTL1] of R129 on F.Cu
-    @(108.8625 mm, 131.8250 mm): Pad 18 [PWR_CTL1] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6350 mm, 127.2150 mm): Pad 2 [HDMI3_HPD_G] of R52 on F.Cu
-    @(138.5625 mm, 121.9450 mm): Pad 3 [HDMI3_HPD_G] of Q6 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.5625 mm, 121.9450 mm): Pad 3 [HDMI3_HPD_G] of Q6 on F.Cu
-    @(136.6875 mm, 116.9950 mm): Pad 1 [HDMI3_HPD_G] of Q5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(70.9450 mm, 111.3540 mm): PTH pad B13 [HDMI3_D0_N] of P1
-    @(136.1350 mm, 129.2150 mm): Pad 2 [HDMI3_D0_N] of R40 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.1350 mm, 129.2150 mm): Pad 2 [HDMI3_D0_N] of R40 on F.Cu
-    @(137.7600 mm, 131.7450 mm): Pad 2 [HDMI3_D0_N] of U8 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.7600 mm, 131.7450 mm): Pad 2 [HDMI3_D0_N] of U8 on F.Cu
-    @(141.4950 mm, 128.5500 mm): Pad 9 [HDMI3_D0_N] of J4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 143.4150 mm): Pad 1 [SHD_FEAT3] of R119 on F.Cu
-    @(106.6350 mm, 141.9150 mm): Pad 2 [SHD_FEAT3] of R118 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.6350 mm, 141.9150 mm): Pad 2 [SHD_FEAT3] of R118 on F.Cu
-    @(106.1750 mm, 133.0125 mm): Pad 12 [SHD_FEAT3] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(54.1350 mm, 233.0000 mm): PTH pad 9 [PWR_CTL6] of J11
-    @(103.1150 mm, 140.9150 mm): Pad 1 [PWR_CTL6] of R134 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 140.9150 mm): Pad 1 [PWR_CTL6] of R134 on F.Cu
-    @(108.8625 mm, 129.3250 mm): Pad 23 [PWR_CTL6] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6150 mm, 146.4150 mm): Pad 1 [SHD_FEAT4] of R121 on F.Cu
-    @(106.6350 mm, 144.9150 mm): Pad 2 [SHD_FEAT4] of R120 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.6350 mm, 144.9150 mm): Pad 2 [SHD_FEAT4] of R120 on F.Cu
-    @(106.6750 mm, 133.0125 mm): Pad 13 [SHD_FEAT4] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(132.6150 mm, 130.2150 mm): Pad 1 [HDMI3_HPD_SW] of R54 on F.Cu
-    @(138.5625 mm, 117.9450 mm): Pad 3 [HDMI3_HPD_SW] of Q5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(133.6350 mm, 130.2150 mm): Pad 2 [HDMI3_HPD] of R54 on F.Cu
-    @(132.6150 mm, 131.7150 mm): Pad 1 [HDMI3_HPD] of R55 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 133.5500 mm): Pad 19 [HDMI3_HPD] of J4 on F.Cu
-    @(133.6350 mm, 130.2150 mm): Pad 2 [HDMI3_HPD] of R54 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.1350 mm, 150.8150 mm): Pad 2 [HDMI2_HPD_G] of R33 on F.Cu
-    @(138.5625 mm, 140.5450 mm): Pad 3 [HDMI2_HPD_G] of Q4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.5625 mm, 140.5450 mm): Pad 3 [HDMI2_HPD_G] of Q4 on F.Cu
-    @(136.6875 mm, 135.5950 mm): Pad 1 [HDMI2_HPD_G] of Q3 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(134.6350 mm, 119.7150 mm): Pad 2 [HDMI3_CLK_N] of R46 on F.Cu
-    @(68.4050 mm, 111.3540 mm): PTH pad B12 [HDMI3_CLK_N] of P1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.7600 mm, 133.2450 mm): Pad 5 [HDMI3_CLK_N] of U8 on F.Cu
-    @(141.4950 mm, 130.0500 mm): Pad 12 [HDMI3_CLK_N] of J4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(141.4950 mm, 130.0500 mm): Pad 12 [HDMI3_CLK_N] of J4 on F.Cu
-    @(134.6350 mm, 119.7150 mm): Pad 2 [HDMI3_CLK_N] of R46 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 154.4150 mm): Pad 1 [SHD_REV0] of R97 on F.Cu
-    @(104.1350 mm, 152.9150 mm): Pad 2 [SHD_REV0] of R96 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.1350 mm, 152.9150 mm): Pad 2 [SHD_REV0] of R96 on F.Cu
-    @(103.9875 mm, 128.8250 mm): Pad 1 [SHD_REV0] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.1150 mm, 147.9150 mm): Pad 1 [SHD_REV5] of R107 on F.Cu
-    @(109.1350 mm, 146.4150 mm): Pad 2 [SHD_REV5] of R106 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.1350 mm, 146.4150 mm): Pad 2 [SHD_REV5] of R106 on F.Cu
-    @(103.9875 mm, 131.3250 mm): Pad 6 [SHD_REV5] of U10 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 136.4150 mm): Pad 1 [PWR_CTL3] of R131 on F.Cu
-    @(46.5150 mm, 233.0000 mm): PTH pad 6 [PWR_CTL3] of J11
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.8625 mm, 130.8250 mm): Pad 20 [PWR_CTL3] of U10 on F.Cu
-    @(103.1150 mm, 136.4150 mm): Pad 1 [PWR_CTL3] of R131 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(103.1150 mm, 137.9150 mm): Pad 1 [PWR_CTL4] of R132 on F.Cu
-    @(49.0550 mm, 233.0000 mm): PTH pad 7 [PWR_CTL4] of J11
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(108.8625 mm, 130.3250 mm): Pad 21 [PWR_CTL4] of U10 on F.Cu
-    @(103.1150 mm, 137.9150 mm): Pad 1 [PWR_CTL4] of R132 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(135.1150 mm, 157.8150 mm): Pad 1 [HDMI2_HPD_SW] of R35 on F.Cu
-    @(138.5625 mm, 136.5450 mm): Pad 3 [HDMI2_HPD_SW] of Q3 on F.Cu
 
 ** Found 0 Footprint errors **
 

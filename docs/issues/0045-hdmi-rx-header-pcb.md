@@ -425,3 +425,29 @@ No footprint pads moved on the 2x40 sockets, JB1/J5 headers, link sockets,
 neighbour UART or power-control header. `make`: ERC 0/0 on both boards;
 DRC 0 errors on both (silk warnings only: 106 shield / 14 kbd-sub, plus the
 expected unrouted nets).
+
+## 2026-12-06 progress: first routing, safe nets only (branch feature/shield-route)
+
+Owner request "start routing the bits that are safe to route". Autorouted
+with Freerouting 2.5.0 through a Specctra round trip (`scripts/route.py`,
+`make route`, same approach as the front panel); the result lives in
+`tracks-shield.json` / `kbd-sub/tracks-kbd.json` and the generators apply
+it, so `make` keeps the boards routed. Merged feature/foundation
+(feature/shield-parts: U10 pinout/footprint, J5 9.0 mm, LCSC numbers) and
+rerouted on top of it; no placement changes.
+
+* Keyboard sub-board: fully routed, 0 unconnected.
+* Shield routed: DUT0-3 JTAG/UART to the JB1s, DUT keyboard lines to the
+  link sockets J9/J10, physical keyboard J13, neighbour UART J14 (front
+  lane), I2C header <-> P12, the 12 V input path, GND/+3V3 plane fan-out
+  vias (generator).
+* Not routed by design (parts may still change): the HDMI receptacles and
+  clusters, the expanders and straps, the buck. 391 unconnected items, all
+  involving those parts (`scripts/unrouted.py` checks it).
+* Reserved for them: the Mimas interior x 30-120, y 5.3-84.7 (all layers)
+  and the buck area, as router keepouts on User.1; the planned TMDS
+  corridors on User.2. Details in `docs/hardware/shield.md` "Routing".
+  Observation: the expander column (x 71-80, y 41-82) sits across the
+  HDMI3 corridor; moving it towards the front would help the TMDS routing.
+* `make`: ERC 0/0 on both boards; DRC 0 errors on both (silk warnings: 106
+  shield, 14 kbd-sub; plus the 391 expected unrouted items on the shield).
