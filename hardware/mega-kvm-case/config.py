@@ -72,7 +72,7 @@ SHIELD190 = {           # read from the shield project when present; fallbacks b
                         # stacking pins); J5 and the sub-board move down by this much
     'mimas_to_panel': 0.2,   # Mimas HDMI edge -> panel inner face. The vendor STEP shows the Mimas
                              # HDMIs flush with the edge (owner CONFIRMED 2026-12-06): the plug then reaches through
-                             # the panel thickness (check its overmould clears the hole); the header HDMIs stay 1.5 proud
+                             # the panel thickness (check its overmould clears the hole); the header HDMIs stand ~1.0 proud of the shield edge (Amphenol 10029449 drawing, 0045 2026-12-06)
 }
 
 VBOARD = {
