@@ -65,14 +65,14 @@ PCB = 1.6                                  # shield and sub-board (ours)
 MIMAS_PCB = 1.6
 STANDOFF_MIMAS = 5.5 if MIMAS_PCB > 1.4 else 6.0
 STANDOFF_KBD = 3.0
-HDR_STACK = 2.54 + 8.5                     # Mimas male header + 8.5 mm socket
-KBD_STACK = 2.54 + 11.0                    # sub-board male header + 11 mm socket
+HDR_STACK = 2.54 + 8.5                     # Mimas male header + 8.5 mm socket (BOOMELE 2.54-2*20P, C5124634)
+KBD_STACK = 2.54 + 11.0                    # CJT A2541WV-2x6P (2.54 plastic) + Liansheng FH-00285 (11 mm)
 Z_MIMAS_TOP = STANDOFF_MIMAS + MIMAS_PCB   # 7.1 (7.16 with a 1.16 mm Mimas)
 Z_SHIELD_BOT = Z_MIMAS_TOP + HDR_STACK     # 18.14
 Z_SHIELD_TOP = Z_SHIELD_BOT + PCB          # 19.74
 Z_KBD_TOP = STANDOFF_KBD + PCB             # 4.6
 assert abs(Z_KBD_TOP + KBD_STACK - Z_SHIELD_BOT) < 0.1
-J5_HEIGHT = 8.9                            # right-angle box header body
+J5_HEIGHT = 9.0                            # right-angle box header body (Lian Xin XDFH-0259: 8.9 x 9.0)
 JB1_TAIL = 3.0                             # pin tail below the shield, worst case
 assert Z_KBD_TOP + J5_HEIGHT + 1.0 < Z_SHIELD_BOT - JB1_TAIL
 

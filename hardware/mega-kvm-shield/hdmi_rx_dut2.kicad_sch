@@ -2878,6 +2878,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C427307"
+			(at 55.88 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "MPN" "Amphenol 10029449-111RLF"
 			(at 55.88 78.74 0)
 			(effects
@@ -3785,6 +3794,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
+			(at 78.74 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7f75116c-4378-519d-8927-119276177ca8")
 		)
@@ -3970,6 +3988,15 @@
 			)
 		)
 		(property "LCSC" "C25120"
+			(at 96.52 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
 			(at 96.52 45.72 0)
 			(effects
 				(font
@@ -4171,6 +4198,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
+			(at 114.3 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "812370a5-cb6c-511d-b73c-9b0e1b0a9005")
 		)
@@ -4356,6 +4392,15 @@
 			)
 		)
 		(property "LCSC" "C25120"
+			(at 132.08 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
 			(at 132.08 45.72 0)
 			(effects
 				(font
@@ -4557,6 +4602,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
+			(at 149.86 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b7428a59-a332-5420-81e7-755a48407324")
 		)
@@ -4742,6 +4796,15 @@
 			)
 		)
 		(property "LCSC" "C25120"
+			(at 167.64 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
 			(at 167.64 45.72 0)
 			(effects
 				(font
@@ -4943,6 +5006,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
+			(at 185.42 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0a7051f0-e5ae-5b8e-b17b-d7dcadd60c5b")
 		)
@@ -5136,6 +5208,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF499JTCE"
+			(at 203.2 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "68f2a180-8978-596e-9940-add80f5e46af")
 		)
@@ -5321,6 +5402,15 @@
 			)
 		)
 		(property "LCSC" "C138714"
+			(at 248.92 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TI TPD4E05U06DQAR"
 			(at 248.92 40.64 0)
 			(effects
 				(font
@@ -5658,6 +5748,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "TI TPD4E05U06DQAR"
+			(at 322.58 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "10"
 			(uuid "3110c612-b202-5406-ade1-969875575f27")
 		)
@@ -5970,6 +6069,24 @@
 			)
 		)
 		(property "ki_fp_filters" "VSSOP*2.3x2mm*P0.5mm*"
+			(at 50.8 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C33196"
+			(at 50.8 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TI PCA9306DCUR"
 			(at 50.8 157.48 0)
 			(effects
 				(font
@@ -6363,7 +6480,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25811"
+		(property "LCSC" "C25764"
+			(at 96.52 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF2003TCE"
 			(at 96.52 144.78 0)
 			(effects
 				(font
@@ -6500,6 +6626,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 116.84 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 116.84 147.32 0)
 			(effects
 				(font
@@ -6682,6 +6817,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 134.62 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 134.62 137.16 0)
 			(effects
 				(font
@@ -6918,6 +7062,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF4701TCE"
+			(at 152.4 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "62dbef70-ef45-5f64-810d-c253d670ad7d")
 		)
@@ -7103,6 +7256,15 @@
 			)
 		)
 		(property "LCSC" "C25900"
+			(at 170.18 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF4701TCE"
 			(at 170.18 137.16 0)
 			(effects
 				(font
@@ -7304,6 +7466,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF4702TCE"
+			(at 187.96 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ea6b91c3-3dcb-588c-9185-a3c745ff1b81")
 		)
@@ -7440,6 +7611,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF4702TCE"
+			(at 205.74 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c9ff9d3b-7435-501a-a0e0-be2f847a1705")
 		)
@@ -7568,6 +7748,15 @@
 			)
 		)
 		(property "LCSC" "C15127"
+			(at 243.84 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "AOS AO3401A"
 			(at 243.84 149.86 0)
 			(effects
 				(font
@@ -7728,6 +7917,15 @@
 			)
 		)
 		(property "LCSC" "C8545"
+			(at 284.48 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CJ 2N7002"
 			(at 284.48 149.86 0)
 			(effects
 				(font
@@ -7953,6 +8151,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 302.26 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7179d095-e46f-523d-9d79-b6ea8e782927")
 		)
@@ -8081,6 +8288,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 320.04 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 320.04 149.86 0)
 			(effects
 				(font
@@ -8282,6 +8498,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1001TCE"
+			(at 337.82 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f917195f-d99f-562d-945e-857e56edba76")
 		)
@@ -8410,6 +8635,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 355.6 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 355.6 147.32 0)
 			(effects
 				(font
@@ -8600,6 +8834,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 373.38 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1e5c61b3-3d09-55bf-acbd-7b8781aaf224")
 		)
@@ -8739,6 +8982,15 @@
 			)
 		)
 		(property "LCSC" "C25756"
+			(at 27.94 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1502TCE"
 			(at 27.94 215.9 0)
 			(effects
 				(font
@@ -8932,6 +9184,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 45.72 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 45.72 208.28 0)
 			(effects
 				(font

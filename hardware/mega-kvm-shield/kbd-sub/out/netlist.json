@@ -1,5 +1,6 @@
 {
  "H1": {
+  "assembly": "SMT",
   "cluster": "HOLE0",
   "descr": "",
   "dnp": false,
@@ -11,6 +12,7 @@
   "value": "M3"
  },
  "H2": {
+  "assembly": "SMT",
   "cluster": "HOLE1",
   "descr": "",
   "dnp": false,
@@ -22,6 +24,7 @@
   "value": "M3"
  },
  "H3": {
+  "assembly": "SMT",
   "cluster": "HOLE2",
   "descr": "",
   "dnp": false,
@@ -33,12 +36,13 @@
   "value": "M3"
  },
  "J1": {
+  "assembly": "THT",
   "cluster": "B2B",
   "descr": "2x6 male header 2.54 mm, standard 2.54 mm plastic (into an 11 mm socket)",
   "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C225521",
+  "mpn": "CJT A2541WV-2x6P (2.54 mm plastic, 6 mm pins)",
   "pads": {
    "1": "GND",
    "10": "B_KB_SENSE",
@@ -57,12 +61,13 @@
   "value": "B2B to shield"
  },
  "J2": {
+  "assembly": "THT",
   "cluster": "KBDAJ",
   "descr": "2x5 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193820",
+  "mpn": "Lian Xin XDFH-0259-2*5P",
   "pads": {
    "1": "GND",
    "10": "A_J_KIO10",
@@ -74,12 +79,13 @@
   "value": "KEYBOARD A (J5)"
  },
  "J3": {
+  "assembly": "THT",
   "cluster": "KBDBJ",
   "descr": "2x5 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193820",
+  "mpn": "Lian Xin XDFH-0259-2*5P",
   "pads": {
    "1": "GND",
    "10": "B_J_KIO10",
@@ -91,12 +97,13 @@
   "value": "KEYBOARD B (J5)"
  },
  "R1": {
+  "assembly": "SMT",
   "cluster": "KBDA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "A_KIO8",
    "2": "A_J_KIO8"
@@ -105,12 +112,13 @@
   "value": "47"
  },
  "R2": {
+  "assembly": "SMT",
   "cluster": "KBDA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "A_KIO9",
    "2": "A_J_KIO9"
@@ -119,12 +127,13 @@
   "value": "47"
  },
  "R3": {
+  "assembly": "SMT",
   "cluster": "KBDA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "A_KIO10",
    "2": "A_J_KIO10"
@@ -133,12 +142,13 @@
   "value": "47"
  },
  "R4": {
+  "assembly": "SMT",
   "cluster": "KBDA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "A_J_3V3",
    "2": "A_KB_SENSE"
@@ -147,12 +157,13 @@
   "value": "10k"
  },
  "R5": {
+  "assembly": "SMT",
   "cluster": "KBDB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "B_KIO8",
    "2": "B_J_KIO8"
@@ -161,12 +172,13 @@
   "value": "47"
  },
  "R6": {
+  "assembly": "SMT",
   "cluster": "KBDB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "B_KIO9",
    "2": "B_J_KIO9"
@@ -175,12 +187,13 @@
   "value": "47"
  },
  "R7": {
+  "assembly": "SMT",
   "cluster": "KBDB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "B_KIO10",
    "2": "B_J_KIO10"
@@ -189,12 +202,13 @@
   "value": "47"
  },
  "R8": {
+  "assembly": "SMT",
   "cluster": "KBDB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "B_J_3V3",
    "2": "B_KB_SENSE"

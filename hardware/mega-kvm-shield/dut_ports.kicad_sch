@@ -745,6 +745,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C19193821"
+			(at 55.88 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Lian Xin XDFH-0259-2*6P"
+			(at 55.88 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "86162e70-3811-5dad-96dd-b6dda7584b87")
 		)
@@ -1162,6 +1180,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 96.52 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "75890276-6701-521c-98bd-3437eb5bc1ea")
 		)
@@ -1301,6 +1328,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 114.3 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 114.3 53.34 0)
 			(effects
 				(font
@@ -1456,6 +1492,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 132.08 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7a29a8c8-9900-5208-a31e-a6d875c88ef6")
 		)
@@ -1595,6 +1640,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 149.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 149.86 53.34 0)
 			(effects
 				(font
@@ -1750,6 +1804,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 167.64 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "823ca329-e2c8-5a7b-8655-316fc3957ace")
 		)
@@ -1889,6 +1952,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 187.96 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 187.96 53.34 0)
 			(effects
 				(font
@@ -2044,6 +2116,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 205.74 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "27b2f33a-74eb-524b-8c91-b399892bdd03")
 		)
@@ -2183,6 +2264,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 223.52 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 223.52 60.96 0)
 			(effects
 				(font
@@ -2384,6 +2474,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 241.3 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "42ead7d1-ef67-5924-a500-5ba42f58d370")
 		)
@@ -2560,6 +2659,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 287.02 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C19193821"
+			(at 287.02 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Lian Xin XDFH-0259-2*6P"
 			(at 287.02 38.1 0)
 			(effects
 				(font
@@ -2985,6 +3102,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 327.66 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1f6e3e88-5705-52ca-bfdf-bc85db0e6e0a")
 		)
@@ -3124,6 +3250,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 345.44 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 345.44 53.34 0)
 			(effects
 				(font
@@ -3279,6 +3414,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 363.22 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4f056fed-8cc6-5d85-995c-4d3425d2a5ab")
 		)
@@ -3418,6 +3562,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 381 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 381 53.34 0)
 			(effects
 				(font
@@ -3573,6 +3726,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 27.94 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9a4a06fe-76e7-5876-a5f1-bd5127446588")
 		)
@@ -3712,6 +3874,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 45.72 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 45.72 121.92 0)
 			(effects
 				(font
@@ -3867,6 +4038,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 63.5 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "29469a2c-a70a-52f5-ad3d-975cf5bd2e7f")
 		)
@@ -4006,6 +4186,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 81.28 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 81.28 127 0)
 			(effects
 				(font
@@ -4207,6 +4396,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 99.06 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f2dd08cf-4f06-515a-b359-9a7e827f7b25")
 		)
@@ -4383,6 +4581,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 144.78 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C19193821"
+			(at 144.78 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Lian Xin XDFH-0259-2*6P"
 			(at 144.78 106.68 0)
 			(effects
 				(font
@@ -4808,6 +5024,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 187.96 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "289f336b-cfb7-5382-80ca-b81d59c7bdf7")
 		)
@@ -4947,6 +5172,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 205.74 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 205.74 121.92 0)
 			(effects
 				(font
@@ -5102,6 +5336,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 223.52 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "24b35942-391b-52bd-b460-d505179b0862")
 		)
@@ -5241,6 +5484,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 241.3 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 241.3 121.92 0)
 			(effects
 				(font
@@ -5396,6 +5648,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 259.08 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9b9bf28d-a2aa-5831-aaf4-3510e97084e3")
 		)
@@ -5535,6 +5796,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 276.86 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 276.86 121.92 0)
 			(effects
 				(font
@@ -5690,6 +5960,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 294.64 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f39e4d52-2a7a-5d06-b80d-0cf929bef698")
 		)
@@ -5829,6 +6108,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 312.42 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 312.42 127 0)
 			(effects
 				(font
@@ -6030,6 +6318,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 330.2 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6ff323bf-74c1-5039-8921-b97a46108b43")
 		)
@@ -6206,6 +6503,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 55.88 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C19193821"
+			(at 55.88 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Lian Xin XDFH-0259-2*6P"
 			(at 55.88 172.72 0)
 			(effects
 				(font
@@ -6631,6 +6946,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 96.52 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "21b9d736-b29b-5fa5-8f6f-0bd1d707ae47")
 		)
@@ -6770,6 +7094,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 114.3 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 114.3 187.96 0)
 			(effects
 				(font
@@ -6925,6 +7258,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 132.08 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5f0d4336-0c6a-501f-9092-e29840f4ae7b")
 		)
@@ -7064,6 +7406,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 149.86 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 149.86 187.96 0)
 			(effects
 				(font
@@ -7219,6 +7570,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
+			(at 167.64 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6e926506-85db-5009-8051-d67e3b6c8d80")
 		)
@@ -7358,6 +7718,15 @@
 			)
 		)
 		(property "LCSC" "C25118"
+			(at 187.96 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF470JTCE"
 			(at 187.96 187.96 0)
 			(effects
 				(font
@@ -7513,6 +7882,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 205.74 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "fdbb432d-78ac-548f-a3d0-ae43a7efedd5")
 		)
@@ -7652,6 +8030,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 223.52 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 223.52 195.58 0)
 			(effects
 				(font
@@ -7853,6 +8240,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 241.3 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3b7883db-4a88-5b88-a6b9-928d28946e33")
 		)
@@ -8029,6 +8425,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 279.4 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2685105"
+			(at 279.4 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Liansheng FH-00285 (2x6 female, 11 mm body)"
 			(at 279.4 172.72 0)
 			(effects
 				(font
@@ -8668,6 +9082,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 342.9 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2685105"
+			(at 342.9 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Liansheng FH-00285 (2x6 female, 11 mm body)"
 			(at 342.9 172.72 0)
 			(effects
 				(font
