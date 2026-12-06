@@ -80,27 +80,30 @@ def custom_symbols():
                       'shield:Mimas_Header_Socket_2x40',
                       'Numato Mimas A7 V3 2x40 GPIO header (P12/P13), row n column A/B',
                       (-10.16, 21 * G, 10.16, -20 * G - G), ps))
-    # TCA6424A, RGJ (VQFN-32) -- pin numbers to be checked against SCPS193
+    # TCA6424A, RGJ (UQFN-32 5x5, EP 3.15): pin numbers checked against TI
+    # SCPS193D (Jan 2023) table 5-1 on 2026-12-06: P00-P07 = 1-8, P10-P17 =
+    # 9-16, P20-P27 = 17-24, GND 25, ADDR 26, VCCP 27, RESET 28, SCL 29,
+    # SDA 30, VCCI 31, INT 32; exposed pad (33 here) = secondary ground or open.
     ps = []
     left = [('30', 'SDA', 'bidirectional'), ('29', 'SCL', 'input'),
-            ('1', '~{INT}', 'open_collector'), ('3', '~{RESET}', 'input'),
-            ('28', 'ADDR', 'input')]
+            ('32', '~{INT}', 'open_collector'), ('28', '~{RESET}', 'input'),
+            ('26', 'ADDR', 'input')]
     for i, (num, nm, t) in enumerate(left):
         ps.append(pin(t, -15.24, (13 - i) * G, 0, num, nm))
-    ps.append(pin('power_in', -2.54, 17 * G, 270, '2', 'VCCI'))
-    ps.append(pin('power_in', 2.54, 17 * G, 270, '31', 'VCCP'))
-    ps.append(pin('power_in', -2.54, -17 * G, 90, '32', 'GND'))
-    ps.append(pin('power_in', 2.54, -17 * G, 90, '33', 'EP'))
+    ps.append(pin('power_in', -2.54, 17 * G, 270, '31', 'VCCI'))
+    ps.append(pin('power_in', 2.54, 17 * G, 270, '27', 'VCCP'))
+    ps.append(pin('power_in', -2.54, -17 * G, 90, '25', 'GND'))
+    ps.append(pin('passive', 2.54, -17 * G, 90, '33', 'EP'))
     y = 14
     for port in range(3):
         for b in range(8):
-            ps.append(pin('bidirectional', 15.24, y * G, 180, str(4 + port * 8 + b),
+            ps.append(pin('bidirectional', 15.24, y * G, 180, str(1 + port * 8 + b),
                           'P%d%d' % (port, b)))
             y -= 1
         y -= 1
     syms.append(mksym('TCA6424A', 'U', 'TCA6424A',
-                      'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm',
-                      '24-bit I2C I/O expander (TI TCA6424A, RGJ)',
+                      'Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm',
+                      '24-bit I2C I/O expander (TI TCA6424A, RGJ UQFN-32 5x5, EP 3.15)',
                       (-12.7, 16 * G, 12.7, -16 * G), ps))
     return syms
 
@@ -233,7 +236,7 @@ def main(board, PROJ, NAME, SHEETS, notes):
             items.append(inst)
             if p['prefix'] != '#FLG':
                 netlist[p['ref']] = dict(fp=p['fp'], value=p['value'], cluster=p['cluster'],
-                                         dnp=p['dnp'], lcsc=p['lcsc'], mpn=p['mpn'],
+                                         dnp=p['dnp'], lcsc=p['lcsc'], mpn=p['mpn'], assembly=p['assembly'],
                                          descr=p['descr'], sheet=sname,
                                          pads={k: v for k, v in p['pins'].items() if v})
             # pin stubs + labels
@@ -358,15 +361,15 @@ def main(board, PROJ, NAME, SHEETS, notes):
     for ref, p in netlist.items():
         if p['dnp'] or p['fp'].startswith('MountingHole'):
             continue
-        key = (p['value'], p['fp'], p['lcsc'], p['mpn'])
+        key = (p['value'], p['fp'], p['lcsc'], p['mpn'], p['assembly'])
         groups.setdefault(key, []).append(ref)
     os.makedirs(os.path.join(PROJ, 'out'), exist_ok=True)
     with open(os.path.join(PROJ, 'out', 'bom-jlcpcb.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #', 'MPN', 'Qty'])
-        for (val, fp, lcsc, mpn), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
+        w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #', 'MPN', 'Qty', 'Assembly'])
+        for (val, fp, lcsc, mpn, asm), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
             refs.sort(key=lambda r: (r.rstrip('0123456789'), int(r[len(r.rstrip('0123456789')):] or 0)))
-            w.writerow([val, ','.join(refs), fp.split(':')[-1], lcsc or 'TBD', mpn, len(refs)])
+            w.writerow([val, ','.join(refs), fp.split(':')[-1], lcsc or 'TBD', mpn, len(refs), asm])
     print('parts', len(netlist), 'nets', len(net_pins), 'power symbols', pwr_count[0])
 
 

@@ -1,11 +1,12 @@
 {
  "C1": {
+  "assembly": "SMT",
   "cluster": "PWR",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C13585",
+  "mpn": "Samsung CL31A106KBHNNNE (10 uF 50 V X5R)",
   "pads": {
    "1": "+12V",
    "2": "GND"
@@ -14,12 +15,13 @@
   "value": "10u"
  },
  "C10": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "HDMI3_VREF2",
    "2": "GND"
@@ -28,12 +30,13 @@
   "value": "100n"
  },
  "C11": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -42,12 +45,13 @@
   "value": "100n"
  },
  "C12": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "HDMI3_5V",
    "2": "GND"
@@ -56,12 +60,13 @@
   "value": "100n"
  },
  "C13": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -70,12 +75,13 @@
   "value": "100n"
  },
  "C14": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -84,12 +90,13 @@
   "value": "100n"
  },
  "C15": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -98,12 +105,13 @@
   "value": "100n"
  },
  "C16": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -112,12 +120,13 @@
   "value": "100n"
  },
  "C17": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "PK_3V3",
    "2": "GND"
@@ -126,12 +135,13 @@
   "value": "100n"
  },
  "C18": {
+  "assembly": "SMT",
   "cluster": "BUCK",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C13585",
+  "mpn": "Samsung CL31A106KBHNNNE (10 uF 50 V X5R)",
   "pads": {
    "1": "+12V",
    "2": "GND"
@@ -140,12 +150,13 @@
   "value": "10u"
  },
  "C19": {
+  "assembly": "SMT",
   "cluster": "BUCK",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+12V",
    "2": "GND"
@@ -154,12 +165,13 @@
   "value": "100n"
  },
  "C2": {
+  "assembly": "SMT",
   "cluster": "PWR",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C13585",
+  "mpn": "Samsung CL31A106KBHNNNE (10 uF 50 V X5R)",
   "pads": {
    "1": "+12V",
    "2": "GND"
@@ -168,12 +180,13 @@
   "value": "10u"
  },
  "C20": {
+  "assembly": "SMT",
   "cluster": "BUCK",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "BUCK_BST",
    "2": "BUCK_SW"
@@ -182,12 +195,13 @@
   "value": "100n"
  },
  "C21": {
+  "assembly": "SMT",
   "cluster": "BUCK",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C45783",
+  "mpn": "Samsung CL21A226MAQNNNE (22 uF 25 V X5R)",
   "pads": {
    "1": "+5V",
    "2": "GND"
@@ -196,12 +210,13 @@
   "value": "22u"
  },
  "C22": {
+  "assembly": "SMT",
   "cluster": "BUCK",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C45783",
+  "mpn": "Samsung CL21A226MAQNNNE (22 uF 25 V X5R)",
   "pads": {
    "1": "+5V",
    "2": "GND"
@@ -210,12 +225,13 @@
   "value": "22u"
  },
  "C3": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "lcsc": "C15850",
-  "mpn": "",
+  "mpn": "Samsung CL21A106KAYNNNE (25 V X5R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -224,12 +240,13 @@
   "value": "10u"
  },
  "C4": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "HDMI1_VREF2",
    "2": "GND"
@@ -238,12 +255,13 @@
   "value": "100n"
  },
  "C5": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -252,12 +270,13 @@
   "value": "100n"
  },
  "C6": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "HDMI1_5V",
    "2": "GND"
@@ -266,12 +285,13 @@
   "value": "100n"
  },
  "C7": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "HDMI2_VREF2",
    "2": "GND"
@@ -280,12 +300,13 @@
   "value": "100n"
  },
  "C8": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "+3V3",
    "2": "GND"
@@ -294,12 +315,13 @@
   "value": "100n"
  },
  "C9": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "lcsc": "C1525",
-  "mpn": "",
+  "mpn": "Samsung CL05B104KO5NNNC (16 V X7R)",
   "pads": {
    "1": "HDMI2_5V",
    "2": "GND"
@@ -308,12 +330,13 @@
   "value": "100n"
  },
  "D1": {
+  "assembly": "SMT",
   "cluster": "PWR",
-  "descr": "TVS 15 V standoff",
+  "descr": "TVS 15 V standoff, unidirectional",
   "dnp": false,
   "fp": "Diode_SMD:D_SMB",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C113988",
+  "mpn": "MDD SMBJ15A",
   "pads": {
    "1": "+12V",
    "2": "GND"
@@ -322,12 +345,13 @@
   "value": "SMBJ15A"
  },
  "F1": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "PTC 0.5 A hold, keyboard supply",
   "dnp": false,
   "fp": "Fuse:Fuse_1206_3216Metric",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C70077",
+  "mpn": "TECHFUSE nSMD050-33V (0.5 A hold, 1 A trip)",
   "pads": {
    "1": "+3V3",
    "2": "PK_3V3"
@@ -336,6 +360,7 @@
   "value": "0.5A"
  },
  "H1": {
+  "assembly": "SMT",
   "cluster": "HOLE0",
   "descr": "",
   "dnp": false,
@@ -347,6 +372,7 @@
   "value": "M3"
  },
  "H2": {
+  "assembly": "SMT",
   "cluster": "HOLE1",
   "descr": "",
   "dnp": false,
@@ -358,6 +384,7 @@
   "value": "M3"
  },
  "H3": {
+  "assembly": "SMT",
   "cluster": "HOLE2",
   "descr": "",
   "dnp": false,
@@ -369,6 +396,7 @@
   "value": "M3"
  },
  "H4": {
+  "assembly": "SMT",
   "cluster": "HOLE3",
   "descr": "",
   "dnp": false,
@@ -380,6 +408,7 @@
   "value": "M3"
  },
  "H5": {
+  "assembly": "SMT",
   "cluster": "HOLE4",
   "descr": "",
   "dnp": false,
@@ -391,6 +420,7 @@
   "value": "M3"
  },
  "H6": {
+  "assembly": "SMT",
   "cluster": "HOLE5",
   "descr": "",
   "dnp": false,
@@ -402,6 +432,7 @@
   "value": "M3"
  },
  "H7": {
+  "assembly": "SMT",
   "cluster": "HOLE6",
   "descr": "",
   "dnp": false,
@@ -413,6 +444,7 @@
   "value": "M3"
  },
  "H8": {
+  "assembly": "SMT",
   "cluster": "HOLE7",
   "descr": "",
   "dnp": false,
@@ -424,12 +456,13 @@
   "value": "M3"
  },
  "J1": {
+  "assembly": "THT",
   "cluster": "PWR",
   "descr": "Molex Mini-Fit Jr 2-pin vertical, 12 V in",
   "dnp": false,
   "fp": "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",
-  "lcsc": "",
-  "mpn": "Molex 5566-02A (39-30-1020 class)",
+  "lcsc": "C234186",
+  "mpn": "Molex 39-28-1023 (5566-02A, no pegs)",
   "pads": {
    "1": "+12V",
    "2": "GND"
@@ -438,12 +471,13 @@
   "value": "12V IN"
  },
  "J10": {
+  "assembly": "HAND",
   "cluster": "B2BP13",
   "descr": "2x6 female socket 2.54 mm, 11 mm tall, shield bottom side",
   "dnp": false,
   "fp": "Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C2685105",
+  "mpn": "Liansheng FH-00285 (2x6 female, 11 mm body)",
   "pads": {
    "1": "GND",
    "10": "DUT1_KB_SENSE",
@@ -462,12 +496,13 @@
   "value": "KBD SUB P13 (B2B)"
  },
  "J11": {
+  "assembly": "THT",
   "cluster": "RELAYJ",
   "descr": "1x11 pin header, pin 2 pulled for keying",
   "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x11_P2.54mm_Vertical",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C42372503",
+  "mpn": "hanxia HX PZ2.54-1x11P ZZ (pull pin 2 after assembly)",
   "pads": {
    "1": "GND",
    "10": "PWR_CTL7",
@@ -484,12 +519,13 @@
   "value": "POWER CTRL (pin 2 = key)"
  },
  "J12": {
+  "assembly": "THT",
   "cluster": "I2CJ",
   "descr": "1x6 right-angle header: GND 5V 3V3 SDA SCL INT",
   "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C32713265",
+  "mpn": "hanxia HX PZ2.54-1x6P WZ",
   "pads": {
    "1": "GND",
    "2": "+5V",
@@ -502,12 +538,13 @@
   "value": "I2C (front panel)"
  },
  "J13": {
+  "assembly": "THT",
   "cluster": "PKJ",
   "descr": "2x5 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193820",
+  "mpn": "Lian Xin XDFH-0259-2*5P",
   "pads": {
    "1": "GND",
    "10": "PK_J_KIO10",
@@ -524,12 +561,13 @@
   "value": "PHYSICAL KEYBOARD (J5, with JTAG)"
  },
  "J14": {
+  "assembly": "THT",
   "cluster": "LINKU",
   "descr": "1x3 header: GND, TX, RX (Dupont)",
   "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C49257",
+  "mpn": "BOOMELE 2.54-1*3P",
   "pads": {
    "1": "GND",
    "2": "NB_J_TX",
@@ -539,11 +577,12 @@
   "value": "NEIGHBOUR UART"
  },
  "J2": {
+  "assembly": "SMT",
   "cluster": "HDMI1J",
   "descr": "HDMI type A receptacle, right angle",
   "dnp": false,
   "fp": "Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal",
-  "lcsc": "",
+  "lcsc": "C427307",
   "mpn": "Amphenol 10029449-111RLF",
   "pads": {
    "1": "HDMI1_D2_P",
@@ -569,11 +608,12 @@
   "value": "DUT1 HDMI IN"
  },
  "J3": {
+  "assembly": "SMT",
   "cluster": "HDMI2J",
   "descr": "HDMI type A receptacle, right angle",
   "dnp": false,
   "fp": "Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal",
-  "lcsc": "",
+  "lcsc": "C427307",
   "mpn": "Amphenol 10029449-111RLF",
   "pads": {
    "1": "HDMI2_D2_P",
@@ -599,11 +639,12 @@
   "value": "DUT2 HDMI IN"
  },
  "J4": {
+  "assembly": "SMT",
   "cluster": "HDMI3J",
   "descr": "HDMI type A receptacle, right angle",
   "dnp": false,
   "fp": "Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal",
-  "lcsc": "",
+  "lcsc": "C427307",
   "mpn": "Amphenol 10029449-111RLF",
   "pads": {
    "1": "HDMI3_D2_P",
@@ -629,12 +670,13 @@
   "value": "DUT3 HDMI IN"
  },
  "J5": {
+  "assembly": "THT",
   "cluster": "JTAG0J",
   "descr": "2x6 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x06_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193821",
+  "mpn": "Lian Xin XDFH-0259-2*6P",
   "pads": {
    "1": "GND",
    "10": "DUT0_JB_TDI",
@@ -650,12 +692,13 @@
   "value": "DUT0 JTAG+UART (JB1)"
  },
  "J6": {
+  "assembly": "THT",
   "cluster": "JTAG1J",
   "descr": "2x6 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x06_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193821",
+  "mpn": "Lian Xin XDFH-0259-2*6P",
   "pads": {
    "1": "GND",
    "10": "DUT1_JB_TDI",
@@ -671,12 +714,13 @@
   "value": "DUT1 JTAG+UART (JB1)"
  },
  "J7": {
+  "assembly": "THT",
   "cluster": "JTAG2J",
   "descr": "2x6 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x06_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193821",
+  "mpn": "Lian Xin XDFH-0259-2*6P",
   "pads": {
    "1": "GND",
    "10": "DUT2_JB_TDI",
@@ -692,12 +736,13 @@
   "value": "DUT2 JTAG+UART (JB1)"
  },
  "J8": {
+  "assembly": "THT",
   "cluster": "JTAG3J",
   "descr": "2x6 box header, right angle",
   "dnp": false,
   "fp": "Connector_IDC:IDC-Header_2x06_P2.54mm_Horizontal",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C19193821",
+  "mpn": "Lian Xin XDFH-0259-2*6P",
   "pads": {
    "1": "GND",
    "10": "DUT3_JB_TDI",
@@ -713,12 +758,13 @@
   "value": "DUT3 JTAG+UART (JB1)"
  },
  "J9": {
+  "assembly": "HAND",
   "cluster": "B2BP12",
   "descr": "2x6 female socket 2.54 mm, 11 mm tall, shield bottom side",
   "dnp": false,
   "fp": "Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C2685105",
+  "mpn": "Liansheng FH-00285 (2x6 female, 11 mm body)",
   "pads": {
    "1": "GND",
    "10": "DUT3_KB_SENSE",
@@ -737,12 +783,13 @@
   "value": "KBD SUB P12 (B2B)"
  },
  "L1": {
+  "assembly": "SMT",
   "cluster": "BUCK",
-  "descr": "4.7 uH >= 1.5 A, 5x5 mm",
+  "descr": "4.7 uH, 4.5 A sat, 5.4x5.2 mm",
   "dnp": false,
   "fp": "Inductor_SMD:L_Changjiang_FXL0530",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C177246",
+  "mpn": "cjiang FXL0530-4R7-M",
   "pads": {
    "1": "BUCK_SW",
    "2": "+5V"
@@ -751,12 +798,13 @@
   "value": "4.7u"
  },
  "P1": {
+  "assembly": "HAND",
   "cluster": "P12",
   "descr": "2x40 female socket 2.54 mm, 8.5 mm, bottom side, mates Mimas P12",
   "dnp": false,
   "fp": "shield:Mimas_Header_Socket_2x40",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C5124634",
+  "mpn": "2 x BOOMELE 2.54-2*20P (2x20 female 8.5 mm) butted",
   "pads": {
    "A1": "+12V",
    "A10": "PK_KIO10",
@@ -830,12 +878,13 @@
   "value": "P12 socket (DUT0/DUT3 side)"
  },
  "P2": {
+  "assembly": "HAND",
   "cluster": "P13",
   "descr": "2x40 female socket 2.54 mm, 8.5 mm, bottom side, mates Mimas P13",
   "dnp": false,
   "fp": "shield:Mimas_Header_Socket_2x40",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C5124634",
+  "mpn": "2 x BOOMELE 2.54-2*20P (2x20 female 8.5 mm) butted",
   "pads": {
    "A1": "+12V",
    "A10": "HDMI1_D0_P",
@@ -908,12 +957,13 @@
   "value": "P13 socket (DUT1/DUT2 side)"
  },
  "Q1": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "P-MOSFET (AO3401A pin-compatible with BSS84 symbol: G1 S2 D3)",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
   "lcsc": "C15127",
-  "mpn": "",
+  "mpn": "AOS AO3401A",
   "pads": {
    "1": "HDMI1_HPD_G",
    "2": "HDMI1_5V",
@@ -923,12 +973,13 @@
   "value": "AO3401A"
  },
  "Q2": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
   "lcsc": "C8545",
-  "mpn": "",
+  "mpn": "CJ 2N7002",
   "pads": {
    "1": "HDMI1_HPD_EN",
    "2": "GND",
@@ -938,12 +989,13 @@
   "value": "2N7002"
  },
  "Q3": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "P-MOSFET (AO3401A pin-compatible with BSS84 symbol: G1 S2 D3)",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
   "lcsc": "C15127",
-  "mpn": "",
+  "mpn": "AOS AO3401A",
   "pads": {
    "1": "HDMI2_HPD_G",
    "2": "HDMI2_5V",
@@ -953,12 +1005,13 @@
   "value": "AO3401A"
  },
  "Q4": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
   "lcsc": "C8545",
-  "mpn": "",
+  "mpn": "CJ 2N7002",
   "pads": {
    "1": "HDMI2_HPD_EN",
    "2": "GND",
@@ -968,12 +1021,13 @@
   "value": "2N7002"
  },
  "Q5": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "P-MOSFET (AO3401A pin-compatible with BSS84 symbol: G1 S2 D3)",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
   "lcsc": "C15127",
-  "mpn": "",
+  "mpn": "AOS AO3401A",
   "pads": {
    "1": "HDMI3_HPD_G",
    "2": "HDMI3_5V",
@@ -983,12 +1037,13 @@
   "value": "AO3401A"
  },
  "Q6": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
   "lcsc": "C8545",
-  "mpn": "",
+  "mpn": "CJ 2N7002",
   "pads": {
    "1": "HDMI3_HPD_EN",
    "2": "GND",
@@ -998,12 +1053,13 @@
   "value": "2N7002"
  },
  "R1": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_D0_P"
@@ -1012,12 +1068,13 @@
   "value": "49.9"
  },
  "R10": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25900",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4701TCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_SCL"
@@ -1026,12 +1083,13 @@
   "value": "4.7k"
  },
  "R100": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV2"
@@ -1040,12 +1098,13 @@
   "value": "10k"
  },
  "R101": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV2",
    "2": "GND"
@@ -1054,12 +1113,13 @@
   "value": "10k"
  },
  "R102": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV3"
@@ -1068,12 +1128,13 @@
   "value": "10k"
  },
  "R103": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV3",
    "2": "GND"
@@ -1082,12 +1143,13 @@
   "value": "10k"
  },
  "R104": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV4"
@@ -1096,12 +1158,13 @@
   "value": "10k"
  },
  "R105": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV4",
    "2": "GND"
@@ -1110,12 +1173,13 @@
   "value": "10k"
  },
  "R106": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV5"
@@ -1124,12 +1188,13 @@
   "value": "10k"
  },
  "R107": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV5",
    "2": "GND"
@@ -1138,12 +1203,13 @@
   "value": "10k"
  },
  "R108": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV6"
@@ -1152,12 +1218,13 @@
   "value": "10k"
  },
  "R109": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV6",
    "2": "GND"
@@ -1166,12 +1233,13 @@
   "value": "10k"
  },
  "R11": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25900",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4701TCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_SDA"
@@ -1180,12 +1248,13 @@
   "value": "4.7k"
  },
  "R110": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV7"
@@ -1194,12 +1263,13 @@
   "value": "10k"
  },
  "R111": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV7",
    "2": "GND"
@@ -1208,12 +1278,13 @@
   "value": "10k"
  },
  "R112": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT0"
@@ -1222,12 +1293,13 @@
   "value": "10k"
  },
  "R113": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT0",
    "2": "GND"
@@ -1236,12 +1308,13 @@
   "value": "10k"
  },
  "R114": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT1"
@@ -1250,12 +1323,13 @@
   "value": "10k"
  },
  "R115": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT1",
    "2": "GND"
@@ -1264,12 +1338,13 @@
   "value": "10k"
  },
  "R116": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT2"
@@ -1278,12 +1353,13 @@
   "value": "10k"
  },
  "R117": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT2",
    "2": "GND"
@@ -1292,12 +1368,13 @@
   "value": "10k"
  },
  "R118": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT3"
@@ -1306,12 +1383,13 @@
   "value": "10k"
  },
  "R119": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT3",
    "2": "GND"
@@ -1320,12 +1398,13 @@
   "value": "10k"
  },
  "R12": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25792",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4702TCE",
   "pads": {
    "1": "HDMI1_5V",
    "2": "HDMI1_DDC_SCL"
@@ -1334,12 +1413,13 @@
   "value": "47k"
  },
  "R120": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT4"
@@ -1348,12 +1428,13 @@
   "value": "10k"
  },
  "R121": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT4",
    "2": "GND"
@@ -1362,12 +1443,13 @@
   "value": "10k"
  },
  "R122": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT5"
@@ -1376,12 +1458,13 @@
   "value": "10k"
  },
  "R123": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT5",
    "2": "GND"
@@ -1390,12 +1473,13 @@
   "value": "10k"
  },
  "R124": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT6"
@@ -1404,12 +1488,13 @@
   "value": "10k"
  },
  "R125": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT6",
    "2": "GND"
@@ -1418,12 +1503,13 @@
   "value": "10k"
  },
  "R126": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_FEAT7"
@@ -1432,12 +1518,13 @@
   "value": "10k"
  },
  "R127": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_FEAT7",
    "2": "GND"
@@ -1446,12 +1533,13 @@
   "value": "10k"
  },
  "R128": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL0",
    "2": "GND"
@@ -1460,12 +1548,13 @@
   "value": "20k"
  },
  "R129": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL1",
    "2": "GND"
@@ -1474,12 +1563,13 @@
   "value": "20k"
  },
  "R13": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25792",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4702TCE",
   "pads": {
    "1": "HDMI1_5V",
    "2": "HDMI1_DDC_SDA"
@@ -1488,12 +1578,13 @@
   "value": "47k"
  },
  "R130": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL2",
    "2": "GND"
@@ -1502,12 +1593,13 @@
   "value": "20k"
  },
  "R131": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL3",
    "2": "GND"
@@ -1516,12 +1608,13 @@
   "value": "20k"
  },
  "R132": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL4",
    "2": "GND"
@@ -1530,12 +1623,13 @@
   "value": "20k"
  },
  "R133": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL5",
    "2": "GND"
@@ -1544,12 +1638,13 @@
   "value": "20k"
  },
  "R134": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL6",
    "2": "GND"
@@ -1558,12 +1653,13 @@
   "value": "20k"
  },
  "R135": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25765",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2002TCE",
   "pads": {
    "1": "PWR_CTL7",
    "2": "GND"
@@ -1572,12 +1668,13 @@
   "value": "20k"
  },
  "R136": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "PWRB_PRESENT",
    "2": "GND"
@@ -1586,12 +1683,13 @@
   "value": "100k"
  },
  "R137": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "EXPB_INT_N"
@@ -1600,12 +1698,13 @@
   "value": "10k"
  },
  "R138": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25879",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2201TCE",
   "pads": {
    "1": "+3V3",
    "2": "I2C_SCL"
@@ -1614,12 +1713,13 @@
   "value": "2.2k"
  },
  "R139": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25879",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF2201TCE",
   "pads": {
    "1": "+3V3",
    "2": "I2C_SDA"
@@ -1628,12 +1728,13 @@
   "value": "2.2k"
  },
  "R14": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI1_5V",
    "2": "HDMI1_HPD_G"
@@ -1642,12 +1743,13 @@
   "value": "100k"
  },
  "R140": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_JTAGEN",
    "2": "PK_J_JTAGEN"
@@ -1656,12 +1758,13 @@
   "value": "33"
  },
  "R141": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_TMS",
    "2": "PK_J_TMS"
@@ -1670,12 +1773,13 @@
   "value": "33"
  },
  "R142": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_TCK",
    "2": "PK_J_TCK"
@@ -1684,12 +1788,13 @@
   "value": "33"
  },
  "R143": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_TDI",
    "2": "PK_J_TDI"
@@ -1698,12 +1803,13 @@
   "value": "33"
  },
  "R144": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_TDO",
    "2": "PK_J_TDO"
@@ -1712,12 +1818,13 @@
   "value": "33"
  },
  "R145": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_KIO8",
    "2": "PK_J_KIO8"
@@ -1726,12 +1833,13 @@
   "value": "33"
  },
  "R146": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_KIO9",
    "2": "PK_J_KIO9"
@@ -1740,12 +1848,13 @@
   "value": "33"
  },
  "R147": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25105",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF330JTCE",
   "pads": {
    "1": "PK_KIO10",
    "2": "PK_J_KIO10"
@@ -1754,12 +1863,13 @@
   "value": "33"
  },
  "R148": {
+  "assembly": "SMT",
   "cluster": "PK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "PK_JTAGEN",
    "2": "GND"
@@ -1768,12 +1878,13 @@
   "value": "100k"
  },
  "R149": {
+  "assembly": "SMT",
   "cluster": "LINK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25076",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1000TCE",
   "pads": {
    "1": "NB_UART_TX",
    "2": "NB_J_TX"
@@ -1782,12 +1893,13 @@
   "value": "100"
  },
  "R15": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI1_HPD_EN",
    "2": "GND"
@@ -1796,12 +1908,13 @@
   "value": "100k"
  },
  "R150": {
+  "assembly": "SMT",
   "cluster": "LINK",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25076",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1000TCE",
   "pads": {
    "1": "NB_UART_RX",
    "2": "NB_J_RX"
@@ -1810,12 +1923,13 @@
   "value": "100"
  },
  "R16": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C11702",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1001TCE",
   "pads": {
    "1": "HDMI1_HPD_SW",
    "2": "HDMI1_HPD"
@@ -1824,12 +1938,13 @@
   "value": "1k"
  },
  "R17": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI1_HPD",
    "2": "GND"
@@ -1838,12 +1953,13 @@
   "value": "100k"
  },
  "R18": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "HDMI1_5V",
    "2": "HDMI1_5V_SENSE"
@@ -1852,12 +1968,13 @@
   "value": "10k"
  },
  "R19": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25756",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1502TCE",
   "pads": {
    "1": "HDMI1_5V_SENSE",
    "2": "GND"
@@ -1866,12 +1983,13 @@
   "value": "15k"
  },
  "R2": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_D0_N"
@@ -1880,12 +1998,13 @@
   "value": "49.9"
  },
  "R20": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_D0_P"
@@ -1894,12 +2013,13 @@
   "value": "49.9"
  },
  "R21": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_D0_N"
@@ -1908,12 +2028,13 @@
   "value": "49.9"
  },
  "R22": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_D1_P"
@@ -1922,12 +2043,13 @@
   "value": "49.9"
  },
  "R23": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_D1_N"
@@ -1936,12 +2058,13 @@
   "value": "49.9"
  },
  "R24": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_D2_P"
@@ -1950,12 +2073,13 @@
   "value": "49.9"
  },
  "R25": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_D2_N"
@@ -1964,12 +2088,13 @@
   "value": "49.9"
  },
  "R26": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_CLK_P"
@@ -1978,12 +2103,13 @@
   "value": "49.9"
  },
  "R27": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_CLK_N"
@@ -1992,12 +2118,13 @@
   "value": "49.9"
  },
  "R28": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "lcsc": "C25811",
-  "mpn": "",
+  "lcsc": "C25764",
+  "mpn": "UNI-ROYAL 0402WGF2003TCE",
   "pads": {
    "1": "HDMI2_5V",
    "2": "HDMI2_VREF2"
@@ -2006,12 +2133,13 @@
   "value": "200k"
  },
  "R29": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25900",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4701TCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_SCL"
@@ -2020,12 +2148,13 @@
   "value": "4.7k"
  },
  "R3": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_D1_P"
@@ -2034,12 +2163,13 @@
   "value": "49.9"
  },
  "R30": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25900",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4701TCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI2_SDA"
@@ -2048,12 +2178,13 @@
   "value": "4.7k"
  },
  "R31": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25792",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4702TCE",
   "pads": {
    "1": "HDMI2_5V",
    "2": "HDMI2_DDC_SCL"
@@ -2062,12 +2193,13 @@
   "value": "47k"
  },
  "R32": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25792",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4702TCE",
   "pads": {
    "1": "HDMI2_5V",
    "2": "HDMI2_DDC_SDA"
@@ -2076,12 +2208,13 @@
   "value": "47k"
  },
  "R33": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI2_5V",
    "2": "HDMI2_HPD_G"
@@ -2090,12 +2223,13 @@
   "value": "100k"
  },
  "R34": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI2_HPD_EN",
    "2": "GND"
@@ -2104,12 +2238,13 @@
   "value": "100k"
  },
  "R35": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C11702",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1001TCE",
   "pads": {
    "1": "HDMI2_HPD_SW",
    "2": "HDMI2_HPD"
@@ -2118,12 +2253,13 @@
   "value": "1k"
  },
  "R36": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI2_HPD",
    "2": "GND"
@@ -2132,12 +2268,13 @@
   "value": "100k"
  },
  "R37": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "HDMI2_5V",
    "2": "HDMI2_5V_SENSE"
@@ -2146,12 +2283,13 @@
   "value": "10k"
  },
  "R38": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25756",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1502TCE",
   "pads": {
    "1": "HDMI2_5V_SENSE",
    "2": "GND"
@@ -2160,12 +2298,13 @@
   "value": "15k"
  },
  "R39": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_D0_P"
@@ -2174,12 +2313,13 @@
   "value": "49.9"
  },
  "R4": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_D1_N"
@@ -2188,12 +2328,13 @@
   "value": "49.9"
  },
  "R40": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_D0_N"
@@ -2202,12 +2343,13 @@
   "value": "49.9"
  },
  "R41": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_D1_P"
@@ -2216,12 +2358,13 @@
   "value": "49.9"
  },
  "R42": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_D1_N"
@@ -2230,12 +2373,13 @@
   "value": "49.9"
  },
  "R43": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_D2_P"
@@ -2244,12 +2388,13 @@
   "value": "49.9"
  },
  "R44": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_D2_N"
@@ -2258,12 +2403,13 @@
   "value": "49.9"
  },
  "R45": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_CLK_P"
@@ -2272,12 +2418,13 @@
   "value": "49.9"
  },
  "R46": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_CLK_N"
@@ -2286,12 +2433,13 @@
   "value": "49.9"
  },
  "R47": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "lcsc": "C25811",
-  "mpn": "",
+  "lcsc": "C25764",
+  "mpn": "UNI-ROYAL 0402WGF2003TCE",
   "pads": {
    "1": "HDMI3_5V",
    "2": "HDMI3_VREF2"
@@ -2300,12 +2448,13 @@
   "value": "200k"
  },
  "R48": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25900",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4701TCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_SCL"
@@ -2314,12 +2463,13 @@
   "value": "4.7k"
  },
  "R49": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25900",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4701TCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI3_SDA"
@@ -2328,12 +2478,13 @@
   "value": "4.7k"
  },
  "R5": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_D2_P"
@@ -2342,12 +2493,13 @@
   "value": "49.9"
  },
  "R50": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25792",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4702TCE",
   "pads": {
    "1": "HDMI3_5V",
    "2": "HDMI3_DDC_SCL"
@@ -2356,12 +2508,13 @@
   "value": "47k"
  },
  "R51": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25792",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF4702TCE",
   "pads": {
    "1": "HDMI3_5V",
    "2": "HDMI3_DDC_SDA"
@@ -2370,12 +2523,13 @@
   "value": "47k"
  },
  "R52": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI3_5V",
    "2": "HDMI3_HPD_G"
@@ -2384,12 +2538,13 @@
   "value": "100k"
  },
  "R53": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI3_HPD_EN",
    "2": "GND"
@@ -2398,12 +2553,13 @@
   "value": "100k"
  },
  "R54": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C11702",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1001TCE",
   "pads": {
    "1": "HDMI3_HPD_SW",
    "2": "HDMI3_HPD"
@@ -2412,12 +2568,13 @@
   "value": "1k"
  },
  "R55": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "HDMI3_HPD",
    "2": "GND"
@@ -2426,12 +2583,13 @@
   "value": "100k"
  },
  "R56": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "HDMI3_5V",
    "2": "HDMI3_5V_SENSE"
@@ -2440,12 +2598,13 @@
   "value": "10k"
  },
  "R57": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25756",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1502TCE",
   "pads": {
    "1": "HDMI3_5V_SENSE",
    "2": "GND"
@@ -2454,12 +2613,13 @@
   "value": "15k"
  },
  "R58": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT0_UART_FROM",
    "2": "DUT0_JB_UART_FROM"
@@ -2468,12 +2628,13 @@
   "value": "47"
  },
  "R59": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT0_TCK",
    "2": "DUT0_JB_TCK"
@@ -2482,12 +2643,13 @@
   "value": "47"
  },
  "R6": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_D2_N"
@@ -2496,12 +2658,13 @@
   "value": "49.9"
  },
  "R60": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT0_UART_TO",
    "2": "DUT0_JB_UART_TO"
@@ -2510,12 +2673,13 @@
   "value": "47"
  },
  "R61": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT0_TDO",
    "2": "DUT0_JB_TDO"
@@ -2524,12 +2688,13 @@
   "value": "47"
  },
  "R62": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT0_TDI",
    "2": "DUT0_JB_TDI"
@@ -2538,12 +2703,13 @@
   "value": "47"
  },
  "R63": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT0_TMS",
    "2": "DUT0_JB_TMS"
@@ -2552,12 +2718,13 @@
   "value": "47"
  },
  "R64": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "DUT0_JB_VIO",
    "2": "DUT0_VIO_SENSE"
@@ -2566,12 +2733,13 @@
   "value": "10k"
  },
  "R65": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT0_VIO_SENSE",
    "2": "GND"
@@ -2580,12 +2748,13 @@
   "value": "100k"
  },
  "R66": {
+  "assembly": "SMT",
   "cluster": "JTAG0",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT0_KB_SENSE",
    "2": "GND"
@@ -2594,12 +2763,13 @@
   "value": "100k"
  },
  "R67": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT1_UART_FROM",
    "2": "DUT1_JB_UART_FROM"
@@ -2608,12 +2778,13 @@
   "value": "47"
  },
  "R68": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT1_TCK",
    "2": "DUT1_JB_TCK"
@@ -2622,12 +2793,13 @@
   "value": "47"
  },
  "R69": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT1_UART_TO",
    "2": "DUT1_JB_UART_TO"
@@ -2636,12 +2808,13 @@
   "value": "47"
  },
  "R7": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_CLK_P"
@@ -2650,12 +2823,13 @@
   "value": "49.9"
  },
  "R70": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT1_TDO",
    "2": "DUT1_JB_TDO"
@@ -2664,12 +2838,13 @@
   "value": "47"
  },
  "R71": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT1_TDI",
    "2": "DUT1_JB_TDI"
@@ -2678,12 +2853,13 @@
   "value": "47"
  },
  "R72": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT1_TMS",
    "2": "DUT1_JB_TMS"
@@ -2692,12 +2868,13 @@
   "value": "47"
  },
  "R73": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "DUT1_JB_VIO",
    "2": "DUT1_VIO_SENSE"
@@ -2706,12 +2883,13 @@
   "value": "10k"
  },
  "R74": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT1_VIO_SENSE",
    "2": "GND"
@@ -2720,12 +2898,13 @@
   "value": "100k"
  },
  "R75": {
+  "assembly": "SMT",
   "cluster": "JTAG1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT1_KB_SENSE",
    "2": "GND"
@@ -2734,12 +2913,13 @@
   "value": "100k"
  },
  "R76": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT2_UART_FROM",
    "2": "DUT2_JB_UART_FROM"
@@ -2748,12 +2928,13 @@
   "value": "47"
  },
  "R77": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT2_TCK",
    "2": "DUT2_JB_TCK"
@@ -2762,12 +2943,13 @@
   "value": "47"
  },
  "R78": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT2_UART_TO",
    "2": "DUT2_JB_UART_TO"
@@ -2776,12 +2958,13 @@
   "value": "47"
  },
  "R79": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT2_TDO",
    "2": "DUT2_JB_TDO"
@@ -2790,12 +2973,13 @@
   "value": "47"
  },
  "R8": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25120",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF499JTCE",
   "pads": {
    "1": "+3V3",
    "2": "HDMI1_CLK_N"
@@ -2804,12 +2988,13 @@
   "value": "49.9"
  },
  "R80": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT2_TDI",
    "2": "DUT2_JB_TDI"
@@ -2818,12 +3003,13 @@
   "value": "47"
  },
  "R81": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT2_TMS",
    "2": "DUT2_JB_TMS"
@@ -2832,12 +3018,13 @@
   "value": "47"
  },
  "R82": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "DUT2_JB_VIO",
    "2": "DUT2_VIO_SENSE"
@@ -2846,12 +3033,13 @@
   "value": "10k"
  },
  "R83": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT2_VIO_SENSE",
    "2": "GND"
@@ -2860,12 +3048,13 @@
   "value": "100k"
  },
  "R84": {
+  "assembly": "SMT",
   "cluster": "JTAG2",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT2_KB_SENSE",
    "2": "GND"
@@ -2874,12 +3063,13 @@
   "value": "100k"
  },
  "R85": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT3_UART_FROM",
    "2": "DUT3_JB_UART_FROM"
@@ -2888,12 +3078,13 @@
   "value": "47"
  },
  "R86": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT3_TCK",
    "2": "DUT3_JB_TCK"
@@ -2902,12 +3093,13 @@
   "value": "47"
  },
  "R87": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT3_UART_TO",
    "2": "DUT3_JB_UART_TO"
@@ -2916,12 +3108,13 @@
   "value": "47"
  },
  "R88": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT3_TDO",
    "2": "DUT3_JB_TDO"
@@ -2930,12 +3123,13 @@
   "value": "47"
  },
  "R89": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT3_TDI",
    "2": "DUT3_JB_TDI"
@@ -2944,12 +3138,13 @@
   "value": "47"
  },
  "R9": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "lcsc": "C25811",
-  "mpn": "",
+  "lcsc": "C25764",
+  "mpn": "UNI-ROYAL 0402WGF2003TCE",
   "pads": {
    "1": "HDMI1_5V",
    "2": "HDMI1_VREF2"
@@ -2958,12 +3153,13 @@
   "value": "200k"
  },
  "R90": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25118",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF470JTCE",
   "pads": {
    "1": "DUT3_TMS",
    "2": "DUT3_JB_TMS"
@@ -2972,12 +3168,13 @@
   "value": "47"
  },
  "R91": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "DUT3_JB_VIO",
    "2": "DUT3_VIO_SENSE"
@@ -2986,12 +3183,13 @@
   "value": "10k"
  },
  "R92": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT3_VIO_SENSE",
    "2": "GND"
@@ -3000,12 +3198,13 @@
   "value": "100k"
  },
  "R93": {
+  "assembly": "SMT",
   "cluster": "JTAG3",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25741",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1003TCE",
   "pads": {
    "1": "DUT3_KB_SENSE",
    "2": "GND"
@@ -3014,12 +3213,13 @@
   "value": "100k"
  },
  "R94": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "EXP_RESET_N"
@@ -3028,12 +3228,13 @@
   "value": "10k"
  },
  "R95": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "EXPA_INT_N"
@@ -3042,12 +3243,13 @@
   "value": "10k"
  },
  "R96": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV0"
@@ -3056,12 +3258,13 @@
   "value": "10k"
  },
  "R97": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV0",
    "2": "GND"
@@ -3070,12 +3273,13 @@
   "value": "10k"
  },
  "R98": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "+3V3",
    "2": "SHD_REV1"
@@ -3084,12 +3288,13 @@
   "value": "10k"
  },
  "R99": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "lcsc": "C25744",
-  "mpn": "",
+  "mpn": "UNI-ROYAL 0402WGF1002TCE",
   "pads": {
    "1": "SHD_REV1",
    "2": "GND"
@@ -3098,12 +3303,13 @@
   "value": "10k"
  },
  "U1": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
   "lcsc": "C138714",
-  "mpn": "",
+  "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI1_D2_P",
    "2": "HDMI1_D2_N",
@@ -3116,57 +3322,59 @@
   "value": "TPD4E05U06"
  },
  "U10": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "24-bit I2C GPIO expander A, addr 0x22",
   "dnp": false,
-  "fp": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
-  "lcsc": "",
-  "mpn": "",
+  "fp": "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm",
+  "lcsc": "C80692",
+  "mpn": "TI TCA6424ARGJR",
   "pads": {
-   "1": "EXPA_INT_N",
-   "10": "SHD_REV6",
-   "11": "SHD_REV7",
-   "12": "SHD_FEAT0",
-   "13": "SHD_FEAT1",
-   "14": "SHD_FEAT2",
-   "15": "SHD_FEAT3",
-   "16": "SHD_FEAT4",
-   "17": "SHD_FEAT5",
-   "18": "SHD_FEAT6",
-   "19": "SHD_FEAT7",
-   "2": "+3V3",
-   "20": "PWR_CTL0",
-   "21": "PWR_CTL1",
-   "22": "PWR_CTL2",
-   "23": "PWR_CTL3",
-   "24": "PWR_CTL4",
-   "25": "PWR_CTL5",
-   "26": "PWR_CTL6",
-   "27": "PWR_CTL7",
-   "28": "GND",
+   "1": "SHD_REV0",
+   "10": "SHD_FEAT1",
+   "11": "SHD_FEAT2",
+   "12": "SHD_FEAT3",
+   "13": "SHD_FEAT4",
+   "14": "SHD_FEAT5",
+   "15": "SHD_FEAT6",
+   "16": "SHD_FEAT7",
+   "17": "PWR_CTL0",
+   "18": "PWR_CTL1",
+   "19": "PWR_CTL2",
+   "2": "SHD_REV1",
+   "20": "PWR_CTL3",
+   "21": "PWR_CTL4",
+   "22": "PWR_CTL5",
+   "23": "PWR_CTL6",
+   "24": "PWR_CTL7",
+   "25": "GND",
+   "26": "GND",
+   "27": "+3V3",
+   "28": "EXP_RESET_N",
    "29": "I2C_SCL",
-   "3": "EXP_RESET_N",
+   "3": "SHD_REV2",
    "30": "I2C_SDA",
    "31": "+3V3",
-   "32": "GND",
+   "32": "EXPA_INT_N",
    "33": "GND",
-   "4": "SHD_REV0",
-   "5": "SHD_REV1",
-   "6": "SHD_REV2",
-   "7": "SHD_REV3",
-   "8": "SHD_REV4",
-   "9": "SHD_REV5"
+   "4": "SHD_REV3",
+   "5": "SHD_REV4",
+   "6": "SHD_REV5",
+   "7": "SHD_REV6",
+   "8": "SHD_REV7",
+   "9": "SHD_FEAT0"
   },
   "sheet": "io_expanders",
   "value": "TCA6424ARGJR"
  },
  "U11": {
+  "assembly": "SMT",
   "cluster": "EXP",
   "descr": "16-bit I2C GPIO expander B, addr 0x20 (TI TCA6416A)",
   "dnp": false,
   "fp": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C130203",
+  "mpn": "TI TCA6416APWR",
   "pads": {
    "1": "EXPB_INT_N",
    "10": "HDMI3_5V_SENSE",
@@ -3197,12 +3405,13 @@
   "value": "TCA6416APWR"
  },
  "U12": {
+  "assembly": "SMT",
   "cluster": "BUCK",
   "descr": "2 A sync buck, fixed 5 V, 3.8-32 V in",
   "dnp": false,
   "fp": "Package_TO_SOT_SMD:TSOT-23-6",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C2071056",
+  "mpn": "Diodes AP63205WU-7",
   "pads": {
    "1": "+5V",
    "2": "+12V",
@@ -3215,12 +3424,13 @@
   "value": "AP63205WU"
  },
  "U2": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
   "lcsc": "C138714",
-  "mpn": "",
+  "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI1_D0_P",
    "2": "HDMI1_D0_N",
@@ -3233,12 +3443,13 @@
   "value": "TPD4E05U06"
  },
  "U3": {
+  "assembly": "SMT",
   "cluster": "HDMI1",
   "descr": "",
   "dnp": false,
   "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C33196",
+  "mpn": "TI PCA9306DCUR",
   "pads": {
    "1": "GND",
    "2": "+3V3",
@@ -3253,12 +3464,13 @@
   "value": "PCA9306DCUR"
  },
  "U4": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
   "lcsc": "C138714",
-  "mpn": "",
+  "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI2_D2_P",
    "2": "HDMI2_D2_N",
@@ -3271,12 +3483,13 @@
   "value": "TPD4E05U06"
  },
  "U5": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
   "lcsc": "C138714",
-  "mpn": "",
+  "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI2_D0_P",
    "2": "HDMI2_D0_N",
@@ -3289,12 +3502,13 @@
   "value": "TPD4E05U06"
  },
  "U6": {
+  "assembly": "SMT",
   "cluster": "HDMI2",
   "descr": "",
   "dnp": false,
   "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C33196",
+  "mpn": "TI PCA9306DCUR",
   "pads": {
    "1": "GND",
    "2": "+3V3",
@@ -3309,12 +3523,13 @@
   "value": "PCA9306DCUR"
  },
  "U7": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
   "lcsc": "C138714",
-  "mpn": "",
+  "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI3_D2_P",
    "2": "HDMI3_D2_N",
@@ -3327,12 +3542,13 @@
   "value": "TPD4E05U06"
  },
  "U8": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
   "lcsc": "C138714",
-  "mpn": "",
+  "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI3_D0_P",
    "2": "HDMI3_D0_N",
@@ -3345,12 +3561,13 @@
   "value": "TPD4E05U06"
  },
  "U9": {
+  "assembly": "SMT",
   "cluster": "HDMI3",
   "descr": "",
   "dnp": false,
   "fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
-  "lcsc": "",
-  "mpn": "",
+  "lcsc": "C33196",
+  "mpn": "TI PCA9306DCUR",
   "pads": {
    "1": "GND",
    "2": "+3V3",
