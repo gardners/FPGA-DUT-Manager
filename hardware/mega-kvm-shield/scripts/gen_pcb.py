@@ -613,6 +613,14 @@ for t, pts in CORRIDORS.items():
     poly_m(pcbnew.User_2, pts, 0.1)
     add_text(t, sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), 1.0, 0, pcbnew.User_2, False)
 
+# JB1 GND pins: the escape vias of the neighbouring JTAG pins leave one
+# thermal spoke on In1; connect them to the plane solidly instead.
+for cl in ('JTAG0J', 'JTAG1J', 'JTAG2J', 'JTAG3J'):
+    for p in only(cl).Pads():
+        if p.GetNetname() == 'GND':
+            p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+
+
 def _bbox(pts):
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return (min(xs), min(ys), max(xs), max(ys))
@@ -633,8 +641,15 @@ nc.SetClearance(MM(0.127))
 nc.SetTrackWidth(MM(0.2))
 out = os.path.join(PROJ, NAME + '.kicad_pcb')
 board.SetFileName(out)
-filler = pcbnew.ZONE_FILLER(board)
-filler.Fill(board.Zones())
+# The filler occasionally leaves a plane empty (seen with the stored routing):
+# fill one zone at a time and retry until every plane has copper.
+for z in board.Zones():
+    for attempt in range(5):
+        pcbnew.ZONE_FILLER(board).Fill([z])
+        if z.GetFilledArea() > 0 or z.CalculateFilledArea() > 0:
+            break
+    else:
+        sys.exit('zone fill failed: %s on %s' % (z.GetNetname(), board.GetLayerName(z.GetLayer())))
 pcbnew.SaveBoard(out, board)
 print('shield %.1f x %.1f mm (Mimas y %.1f .. %.1f)' % (REAR, Y_TOP - Y_BOT, Y_BOT, Y_TOP))
 for cl, (y0, y1) in sorted(placed_slots.items(), key=lambda kv: -kv[1][1]):
