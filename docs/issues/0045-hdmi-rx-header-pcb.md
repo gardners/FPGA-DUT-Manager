@@ -364,3 +364,17 @@ them to the shield generator and the case's Mimas model:
 * **For the owner to measure**: Mimas PCB thickness (1.6 vs 1.16), the RJ45
   depth and height (x 21.8 / 14.1 mm), whether the Mimas HDMIs are flush or
   1.5 mm proud, and the hole positions.
+
+## 2026-12-06 owner: measurements, parts, pin check, routing
+
+Measured on a real Mimas: **PCB 1.6 mm** (not the STEP's 1.16); **HDMI
+receptacles flush** with the board edge; **RJ45 17 mm** from the PCB
+underside to the body top, excluding the small fingers on top (15.4 mm above
+the board; STEP 14.1). Mounting holes as modelled in hardweb's shelf panel
+(`~/Projects/hardweb/hardware/shelf_panel/config.py`: 3.2 mm, 5 mm in from
+each edge, 110 x 80 pattern) = ours. Owner: pick the open parts (HDMI
+receptacle, 11 mm 2x6 socket) from JLC's parts list; check the TCA6424A pin
+numbers; start routing what is safe to route.
+
+Lead: `geometry.py` RJ45 height 15.4 (still inside the cut-out; asserts
+pass), MIMAS_PCB 1.6 marked measured; case `config.py` likewise.

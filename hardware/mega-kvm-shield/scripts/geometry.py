@@ -14,7 +14,10 @@ MIMAS_HOLES = [(5.0, 85.0), (115.0, 85.0), (5.0, 5.0), (115.0, 5.0)]   # 3.2 mm
 # Parts that stand taller than the shield underside (HDR_STACK = 11.04 mm
 # above the Mimas top) and need the front cut-out (x0, y0, x1, y1, height):
 MIMAS_TALL = {
-    'RJ45': (0.0, 60.7, 21.8, 76.7, 14.1),   # HFJ11-1G01E magjack body (tabs y 58.9-78.5 below 10 mm, x <= 10.2)
+    # RJ45 height MEASURED by the owner 2026-12-06: 17 mm from the Mimas PCB
+    # underside to the body top (not counting the small top fingers) = 15.4
+    # above the 1.6 mm board (STEP said 14.1). x/y from the STEP.
+    'RJ45': (0.0, 60.7, 21.8, 76.7, 15.4),   # HFJ11-1G01E magjack body (tabs y 58.9-78.5 below 10 mm, x <= 10.2)
     'S12': (0.1, 30.4, 12.8, 37.3, 13.5),    # power switch
     'USB-B': (0.1, 39.6, 16.6, 53.9, 11.0),
     'DC jack': (0.0, 13.4, 14.5, 22.4, 11.0),
@@ -56,7 +59,7 @@ KBD_HOLES = [(89.0, KBD_Y0 + 3.5), (89.0, KBD_Y1 - 3.5), (100.0, (KBD_Y0 + KBD_Y
 # the shield underside) clear the J5 bodies without clipping; their link is a
 # standard 2x6 male header (2.54 mm plastic) into an 11 mm female socket.
 PCB = 1.6                                  # shield and sub-board (ours)
-# Mimas PCB: 1.6 nominal, but the vendor STEP models 1.16 mm. MEASURE. The
+# Mimas PCB: MEASURED 1.6 mm by the owner 2026-12-06 (the vendor STEP models 1.16). The
 # Mimas standoff absorbs the difference so the shield stays level with the
 # sub-board stack (5.5 mm at 1.6, 6.0 mm at 1.16: both standard lengths).
 MIMAS_PCB = 1.6
