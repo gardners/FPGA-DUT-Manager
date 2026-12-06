@@ -334,6 +334,9 @@ architecture rtl of supervisor_core is
   -- sense / enables
   signal vio_s, kb_s, powered, out_en : std_logic_vector(1 downto 0);
   signal pwr_eff, jpow, phold : std_logic_vector(1 downto 0);
+  signal vdip : std_logic_vector(1 downto 0);
+  type vdips_t is array (0 to 1) of unsigned(7 downto 0);
+  signal vdips : vdips_t := (others => (others => '0'));   -- issue 0071
   signal dstat : dut_status_arr_t;
   signal bstat : board_status_t;
   signal frames_sent : unsigned(31 downto 0);
@@ -553,11 +556,23 @@ begin
     -- everything off, JTAG included) and the shield power-off hold: CTRL
     -- bit i = DUT i's power (power board CTRLn = DUTn), issue 0056
     pwr_eff(i) <= bcfg.pwr_ctl(i) when bcfg.pwr_set = '1' else shd_status.pwr(i);
+    -- the sense is deglitched there: outputs drop only after 2 ms of low
+    -- sense (issue 0071); vio_dips counts the dips it filtered out
     og : entity work.dut_out_gate
+      generic map (OFF_CYCLES => CLK_HZ / 500)
       port map (clk => clk_sys, policy => cfg(i).out_policy, powered => powered(i),
                 shd_present => shd_status.flags(2), pwr_eff => pwr_eff(i),
                 out_en => out_en(i), jtag_pow => jpow(i), hold => phold(i),
-                tx_low => utx_low(i));
+                tx_low => utx_low(i), powered_f => open, dip => vdip(i));
+    process (clk_sys)
+    begin
+      if rising_edge(clk_sys) then
+        if vdip(i) = '1' and vdips(i) /= 255 then
+          vdips(i) <= vdips(i) + 1;
+        end if;
+      end if;
+    end process;
+    dstat(i).vio_dips <= vdips(i);
     baud(i) <= cfg(i).baud_inc;
 
     dc : block

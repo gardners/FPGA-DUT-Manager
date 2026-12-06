@@ -374,8 +374,9 @@ static void print_hb_kv(const char *ip, const dp_hdr_t *h, const dp_heartbeat_t 
            hb->link_speed, hb->rx_reneg);
   printf(" has_mem=%u", hb->has_mem);
   if (hb->has_mem)
-    printf(" mem_flags=%u mem_errors=%u mem_dq_fail=%u mem_test_kib=%u mem_first_err=%u",
-           hb->mem_flags, hb->mem_errors, hb->mem_dq_fail, hb->mem_test_kib, hb->mem_first_err);
+    printf(" mem_flags=%u vio_dips=%u mem_errors=%u mem_dq_fail=%u mem_test_kib=%u mem_first_err=%u",
+           hb->mem_flags, hb->vio_dips, hb->mem_errors, hb->mem_dq_fail, hb->mem_test_kib,
+           hb->mem_first_err);
   printf(" has_shield=%u", hb->has_shield);
   if (hb->has_shield)
     printf(" shd_flags=%u shd_revision=%u shd_features=%u shd_sense=%u shd_hdmi=%u shd_pwr=%u "
@@ -471,6 +472,9 @@ static int cmd_listen(int argc, char **argv)
     if (hb.has_link && hb.link_speed != DP_LINK_NONE)
       printf("  eth %s reneg %u%s", dp_link_speed_name(hb.link_speed), hb.rx_reneg,
              (hb.rx_link_flags & DP_RXF_PHY_HOLD) ? " PHY-HELD" : "");
+    /* issue 0071: power-sense dips the supervisor filtered out (bad VIO wire) */
+    if (hb.has_mem && hb.vio_dips)
+      printf("  VIO-DIPS %u%s", hb.vio_dips, hb.vio_dips == 255 ? "+" : "");
     if (hb.has_video) {
       if (hb.video_flags & DP_VF_CLOCK)
         printf("  video %s %ux%u of %ux%u %.3f MHz%s%s%s",

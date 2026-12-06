@@ -594,7 +594,7 @@ begin
               -- 140..151 memory block (ADR 0005 s3b, issue 0034)
               pf(140) <= "0000" & bstat.mem.st_pass & bstat.mem.st_done &
                          bstat.mem.st_running & bstat.mem.calibrated;
-              pf(141) <= x"00";
+              pf(141) <= std_logic_vector(st.vio_dips);   -- issue 0071
               pf(142) <= bu(bstat.mem.errors, 0);   pf(143) <= bu(bstat.mem.errors, 1);
               pf(144) <= bstat.mem.dq_fail(15 downto 8); pf(145) <= bstat.mem.dq_fail(7 downto 0);
               pf(146) <= bu(bstat.mem.test_kib, 0); pf(147) <= bu(bstat.mem.test_kib, 1);

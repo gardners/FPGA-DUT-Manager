@@ -187,7 +187,7 @@ block only when the payload is >= 144.
 | Off | Size | Field |
 |---|---|---|
 | 140 | 1 | mem_flags: b0 DDR3 calibrated, b1 self-test running, b2 self-test done, b3 self-test passed (valid with b2) |
-| 141 | 1 | reserved |
+| 141 | 1 | vio_dips (issue 0071; was reserved 0): times this DUT's power sense went low and came back high within the 2 ms deglitch window since configuration (the outputs, JTAG included, stayed driven), saturates at 255. Non-zero = a noisy or loose VIO/keyboard-3V3 sense wire |
 | 142 | 2 | mem_errors: self-test words read back wrong (saturates at 0xFFFF) |
 | 144 | 2 | mem_dq_fail: bit i = DDR3 data line DQ i returned a wrong bit at least once |
 | 146 | 2 | mem_test_kib: self-test region size in KiB (0 = no memory subsystem) |

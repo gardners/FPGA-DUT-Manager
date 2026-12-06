@@ -213,8 +213,8 @@ def decode_heartbeat(b):
          f["rx_link_flags"], f["rx_reneg"]) = struct.unpack(">BBHHBB", b[124:132])
         f["link_speed"] = (f["rx_link_flags"] >> 2) & 3   # issue 0070
     if len(b) >= 144:  # memory block (ADR 0005 section 3b), bytes 140..151 of the datagram
-        (f["mem_flags"], f["mem_errors"], f["mem_dq_fail"], f["mem_test_kib"],
-         f["mem_first_err"]) = struct.unpack(">BxHHHI", b[132:144])
+        (f["mem_flags"], f["vio_dips"], f["mem_errors"], f["mem_dq_fail"], f["mem_test_kib"],
+         f["mem_first_err"]) = struct.unpack(">BBHHHI", b[132:144])   # vio_dips: byte 141, issue 0071
     if len(b) >= 152:  # shield block (ADR 0005 section 3c), bytes 152..159 of the datagram
         (f["shd_flags"], f["shd_revision"], f["shd_features"], f["shd_sense"], f["shd_hdmi"],
          f["shd_pwr"], f["shd_i2c_errors"]) = struct.unpack(">BBBBBBH", b[144:152])
@@ -447,7 +447,7 @@ def encode_heartbeat(dut, f):
                          f["rx_bad_frames"], f["rx_link_flags"], f.get("rx_reneg", 0))
     if "mem_flags" in f:  # memory block (needs the link block) -> 144-byte payload
         assert len(b) == 132
-        b += struct.pack(">BBHHHI", f["mem_flags"], 0, f["mem_errors"], f["mem_dq_fail"],
+        b += struct.pack(">BBHHHI", f["mem_flags"], f.get("vio_dips", 0), f["mem_errors"], f["mem_dq_fail"],
                          f["mem_test_kib"], f["mem_first_err"])
     if "shd_flags" in f:  # shield block (needs the memory block) -> 152-byte payload
         assert len(b) == 144

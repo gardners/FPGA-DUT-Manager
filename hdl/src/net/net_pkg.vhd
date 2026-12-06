@@ -175,6 +175,7 @@ package net_pkg is
     rx_rejects    : unsigned(15 downto 0);
     addr_src      : std_logic_vector(7 downto 0);  -- 0 none, 1 DHCP, 2 fallback, 3 static
     dut_id        : std_logic_vector(7 downto 0);
+    vio_dips      : unsigned(7 downto 0);          -- filtered sense dips (0071)
   end record;
   type dut_status_arr_t is array (0 to 1) of dut_status_t;
 

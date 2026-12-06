@@ -170,6 +170,7 @@ typedef struct {
   /* memory block (ADR 0005 section 3b); valid only when has_mem (payload >= 144) */
   uint8_t has_mem;
   uint8_t mem_flags;      /* DP_MEM_* */
+  uint8_t vio_dips;       /* byte 141: power-sense dips filtered out since configuration (saturates), 0071 */
   uint16_t mem_errors;    /* self-test words that failed (saturates at 0xFFFF) */
   uint16_t mem_dq_fail;   /* bit i: DDR3 DQ i read a wrong bit */
   uint16_t mem_test_kib;  /* self-test region size, KiB */
