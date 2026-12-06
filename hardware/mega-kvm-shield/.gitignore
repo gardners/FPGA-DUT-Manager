@@ -4,3 +4,6 @@ _autosave-*
 fp-info-cache
 *.kicad_prl
 scripts/__pycache__/
+route/
+hs_err_pid*.log
+replay_pid*.log
