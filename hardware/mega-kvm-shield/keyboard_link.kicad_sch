@@ -2003,6 +2003,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
+			(at 27.94 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "426e14e2-dcae-5850-96b8-c182f67a738a")
 		)
@@ -2142,6 +2151,15 @@
 			)
 		)
 		(property "LCSC" "C25105"
+			(at 45.72 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
 			(at 45.72 50.8 0)
 			(effects
 				(font
@@ -2297,6 +2315,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
+			(at 63.5 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ac75058f-68d7-5f0d-b639-d93338620666")
 		)
@@ -2436,6 +2463,15 @@
 			)
 		)
 		(property "LCSC" "C25105"
+			(at 81.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
 			(at 81.28 50.8 0)
 			(effects
 				(font
@@ -2591,6 +2627,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
+			(at 99.06 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "34b77ed4-5365-59df-96b5-348facd031ac")
 		)
@@ -2730,6 +2775,15 @@
 			)
 		)
 		(property "LCSC" "C25105"
+			(at 116.84 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
 			(at 116.84 53.34 0)
 			(effects
 				(font
@@ -2885,6 +2939,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
+			(at 137.16 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "35de7518-8ed1-5d1e-8263-ec419ceaf1e3")
 		)
@@ -3032,6 +3095,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
+			(at 154.94 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "33e9bdf9-d8e0-5ce0-8441-20f575eaf0d5")
 		)
@@ -3171,6 +3243,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 172.72 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 172.72 55.88 0)
 			(effects
 				(font
@@ -3355,6 +3436,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 210.82 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C19193820"
+			(at 210.82 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Lian Xin XDFH-0259-2*5P"
 			(at 210.82 38.1 0)
 			(effects
 				(font
@@ -3728,6 +3827,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C70077"
+			(at 251.46 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TECHFUSE nSMD050-33V (0.5 A hold, 1 A trip)"
+			(at 251.46 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d132ef6a-1921-5b77-afca-06d058e569bb")
 		)
@@ -3902,6 +4019,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 269.24 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 269.24 50.8 0)
 			(effects
 				(font
@@ -4092,6 +4218,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1000TCE"
+			(at 287.02 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e88b085c-99c4-5748-9396-7988003c29f7")
 		)
@@ -4239,6 +4374,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1000TCE"
+			(at 304.8 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "abb3b77c-6d6f-5d29-94b8-489738b5759b")
 		)
@@ -4369,6 +4513,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 340.36 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C49257"
+			(at 340.36 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "BOOMELE 2.54-1*3P"
 			(at 340.36 35.56 0)
 			(effects
 				(font
@@ -4566,6 +4728,24 @@
 			)
 		)
 		(property "ki_fp_filters" "TSOT?23*"
+			(at 43.18 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2071056"
+			(at 43.18 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Diodes AP63205WU-7"
 			(at 43.18 91.44 0)
 			(effects
 				(font
@@ -4981,6 +5161,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C13585"
+			(at 83.82 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL31A106KBHNNNE (10 uF 50 V X5R)"
+			(at 83.82 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e5d43d45-7ad8-5b39-b86d-18ab1e4e7dc8")
 		)
@@ -5201,6 +5399,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 101.6 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 101.6 101.6 0)
 			(effects
 				(font
@@ -5437,6 +5644,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
+			(at 119.38 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "81b163f1-c9cc-58b9-965f-27d0385350de")
 		)
@@ -5537,7 +5753,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "4.7 uH >= 1.5 A, 5x5 mm"
+		(property "Description" "4.7 uH, 4.5 A sat, 5.4x5.2 mm"
 			(at 137.16 109.22 0)
 			(effects
 				(font
@@ -5556,6 +5772,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+			(at 137.16 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C177246"
+			(at 137.16 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "cjiang FXL0530-4R7-M"
 			(at 137.16 109.22 0)
 			(effects
 				(font
@@ -5729,6 +5963,24 @@
 			)
 		)
 		(property "ki_fp_filters" "C_*"
+			(at 154.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 154.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL21A226MAQNNNE (22 uF 25 V X5R)"
 			(at 154.94 101.6 0)
 			(effects
 				(font
@@ -5948,6 +6200,24 @@
 			)
 		)
 		(property "ki_fp_filters" "C_*"
+			(at 172.72 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 172.72 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL21A226MAQNNNE (22 uF 25 V X5R)"
 			(at 172.72 101.6 0)
 			(effects
 				(font

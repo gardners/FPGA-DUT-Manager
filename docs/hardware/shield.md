@@ -70,13 +70,13 @@ spare. The GS105 sits **behind** the boards (owner round 8).
 |---|---|
 | 0 | case floor |
 | 3.0-4.6 | keyboard sub-boards (3 mm standoffs) |
-| 4.6-13.5 | J5 headers (right-angle box header, 8.9 mm) |
+| 4.6-13.6 | J5 headers (right-angle box header, 9.0 mm: Lian Xin XDFH-0259) |
 | 5.5-7.1 | Mimas PCB (5.5 mm standoffs; 6.0-7.16 if the board is 1.16 mm thick as in the vendor STEP, see below) |
 | 7.1-~13.2 | Mimas HDMI IN/OUT (6.1 mm), mDP (4.2 mm), 7-segment display (5.7 mm) |
 | 7.1-21.2 | Mimas RJ45 magjack (14.1 mm): taller than the shield underside, so it sits in the cut-out |
-| ~15.1-18.1 | JB1 pin tails under the shield (<= 3 mm): **1.6 mm clear of the J5 tops, no clipping** |
+| ~15.1-18.1 | JB1 pin tails under the shield (<= 3 mm): **1.5 mm clear of the J5 tops, no clipping** |
 | 18.1-19.7 | shield: 8.5 mm sockets on the Mimas male headers; 11 mm 2x6 sockets on the sub-boards' standard 2x6 male headers (2.54 + 11 = 13.54 mm board gap) |
-| 19.7-~26.2 | header HDMI receptacles |
+| 19.7-25.9 | header HDMI receptacles (Amphenol 10029449-111RLF, 6.18 mm; opening centre ~3.1-3.25 above the shield top) |
 | 19.7-~28.7 | JB1 headers |
 
 The connectors top out at about 29 mm, so 1RU (about 38.5 mm inside with
@@ -124,7 +124,11 @@ drills and B-rep vertex bounding boxes; they live in
   | DUT1 JB1 | -24.6 .. -0.6 |
   | DUT2 JB1 | -48.8 .. -24.8 |
 
-  The header HDMI lips stand 1.5 mm proud; the box headers are flush.
+  The header HDMI receptacle fronts stand about **1.0 mm** proud of the
+  shield edge (Amphenol drawing: board edge 7.5 mm from the front shell
+  legs, front face 3.52 mm ahead of the rear legs = 0.92-0.97 mm past the
+  edge; the courtyard is what sits 1.54 mm proud); the box headers are
+  about flush (front face ~0.3 mm past the KiCad outline).
 * Cut-out x 0-18, y 12.4-78.0 so the RJ45, USB-B, power switch S12, P2
   jumper and DC jack stay reachable, **stepping out to x 23 over y
   59-78** for the RJ45 magjack body (x 21.8, 14.1 mm tall, above the
@@ -263,20 +267,109 @@ shifter (owner round 8), so a 5 V or a 3.3 V LCD backpack works.
 ## BOM / JLCPCB
 
 `out/bom-jlcpcb.csv` and `kbd-sub/out/bom-jlcpcb.csv` (columns: Comment,
-Designator, Footprint, LCSC, MPN, Qty; DNP straps left out). Passives are
-0402 JLC basic parts.
+Designator, Footprint, LCSC Part #, MPN, Qty, Assembly; DNP straps left
+out). No line is TBD. **Every LCSC number was checked against the JLCPCB
+parts API on 2026-12-06** (part type and stock below; stock changes daily,
+re-check before ordering). The LCSC numbers, MPNs and assembly class live in
+`scripts/design.py`.
 
-**All LCSC numbers were filled in from memory: check every one on lcsc.com
-before ordering.** Lines marked `TBD` still need a part chosen:
-* connectors: 2x40 and 2x6 sockets, box headers, HDMI receptacle, Mini-Fit
-  Jr, pin headers;
-* PCA9306DCUR, TCA6424ARGJR, TCA6416APWR, AP63205WU;
-* the 4.7 uH inductor, SMBJ15A, polyfuses, 1206 10 uF/25 V, 0805 22 uF;
-* the 11 mm-tall 2x6 female socket for the sub-board link (LCSC lists
-  2.54 mm female headers in 11 mm height; pick one).
+Assembly column: `SMT` = JLC SMT; `THT` = JLC through-hole (top side);
+`HAND` = through-hole parts on the shield **underside** (the two Mimas
+sockets and the two sub-board sockets): JLC hand-solders them or we fit
+them. The power-control 1x11 header is fitted complete; pull pin 2 for
+the key afterwards.
 
-The through-hole sockets on the shield's underside can be hand-soldered by
-JLC or fitted by us.
+| Ref (shield) | Part | LCSC | MPN | JLC type | Stock 2026-12-06 | Assy |
+|---|---|---|---|---|---|---|
+| R (0402 1 %) | all values | C25105 33R, C25076 100R, C25120 49.9R, C11702 1k, C25879 2.2k, C25900 4.7k, C25744 10k, C25756 15k, C25765 20k, C25792 47k, C25741 100k, C25764 200k | UNI-ROYAL 0402WGF* | Basic | 1.1 M - 26 M | SMT |
+| R 47R | 0402 1 % | C25118 | UNI-ROYAL 0402WGF470JTCE | Preferred ext. (no basic 47R) | 1.0 M | SMT |
+| C 100n | 0402 16 V X7R | C1525 | Samsung CL05B104KO5NNNC | Basic | 34.9 M | SMT |
+| C3 | 10 uF 0805 25 V | C15850 | Samsung CL21A106KAYNNNE | Basic | 9.2 M | SMT |
+| C1, C2, C18 | 10 uF 1206 **50 V** (12 V rail) | C13585 | Samsung CL31A106KBHNNNE | Basic | 4.05 M | SMT |
+| C21, C22 | 22 uF 0805 25 V | C45783 | Samsung CL21A226MAQNNNE | Basic | 4.38 M | SMT |
+| Q1/3/5 | AO3401A | C15127 | AOS AO3401A | Basic | 1.32 M | SMT |
+| Q2/4/6 | 2N7002 | C8545 | CJ 2N7002 | Basic | 5.29 M | SMT |
+| D1 | SMBJ15A | C113988 | MDD SMBJ15A | Extended | 75 k | SMT |
+| F1 | 0.5 A PTC 1206 | C70077 | TECHFUSE nSMD050-33V | Extended | 106 k | SMT |
+| L1 | 4.7 uH, 4.5 A, 5.4x5.2 | C177246 | cjiang FXL0530-4R7-M | Extended | 539 k | SMT |
+| U1/2/4/5/7/8 | TPD4E05U06DQAR | C138714 | TI | Extended | 32.7 k | SMT |
+| U3/6/9 | PCA9306DCUR | C33196 | TI | Extended | 16.8 k | SMT |
+| U10 | TCA6424ARGJR | C80692 | TI | Extended | 11.4 k | SMT |
+| U11 | TCA6416APWR | C130203 | TI | Extended | **995** | SMT |
+| U12 | AP63205WU-7 | C2071056 | Diodes | Extended | 26.4 k | SMT |
+| J2-J4 | HDMI A receptacle, R/A | C427307 | Amphenol 10029449-111RLF | Extended | 4641 | SMT (pin-in-paste shell legs) |
+| J5-J8 | 2x6 box header, R/A | C19193821 | Lian Xin XDFH-0259-2*6P | Extended | 4029 | THT |
+| J13 | 2x5 box header, R/A (physical keyboard) | C19193820 | Lian Xin XDFH-0259-2*5P | Extended | 1580 | THT |
+| J1 | Mini-Fit Jr 2-pin vertical | C234186 | Molex 39-28-1023 (5566-02A, no pegs) | Extended | 17.5 k | THT |
+| J11 | 1x11 pin header | C42372503 | hanxia HX PZ2.54-1x11P ZZ | Extended | 959 | THT |
+| J12 | 1x6 pin header R/A | C32713265 | hanxia HX PZ2.54-1x6P WZ | Extended | 7663 | THT |
+| J14 | 1x3 pin header | C49257 | BOOMELE 2.54-1*3P | Extended | 393 k | THT |
+| P1, P2 | 2x40 socket 8.5 mm = **2 x 2x20** butted | C5124634 (x2 each) | BOOMELE 2.54-2*20P | Extended | 5413 | HAND |
+| J9, J10 | 2x6 socket, **11 mm** body | C2685105 | Liansheng FH-00285 | Extended | **301** | HAND |
+
+| Ref (sub-board) | Part | LCSC | MPN | JLC type | Stock | Assy |
+|---|---|---|---|---|---|---|
+| J1 | 2x6 male header, 2.54 mm plastic | C225521 | CJT A2541WV-2x6P | Extended | 3963 | THT |
+| J2, J3 | 2x5 box header, R/A | C19193820 | Lian Xin XDFH-0259-2*5P | Extended | 1580 | THT |
+| R | 47R / 10k 0402 | C25118 / C25744 | as above | Pref. ext. / Basic | | SMT |
+
+Notes:
+* No 2x40 2.54 mm 8.5 mm through-hole socket is stocked in quantity; two
+  2x20 sockets end to end continue the 2.54 mm grid (each is 50.8 mm long).
+  Single-part alternative: YIXINYING YXY-PM2.54-2X40PIN-DIP-H8.5Y (C56435503,
+  35 in stock). The BOM line keeps one designator; order 2 x C5124634 per
+  socket.
+* Low stock to watch: TCA6416APWR (995), FH-00285 11 mm socket (301),
+  1x11 header (959). Alternative 11 mm stacking: hanxia "HX PM2.54-2xNP ZC
+  H11" has 2x5 and 2x7 but no 2x6 in stock.
+* The old MPN note "Molex 39-30-1020 class" for J1 was wrong: 39-30-1020 is
+  the right-angle (5569) header. The vertical 5566-02A without pegs is
+  39-28-1023, which the KiCad footprint (no peg holes) matches.
+* The 200k line was C25811, which is an **0603** part: now C25764 (0402).
+
+### Datasheet checks (2026-12-06)
+
+Pin numbers and land patterns were checked against the vendor datasheets
+(TI SCPS193D TCA6424A, SCPS194F TCA6416A, SCPS113O PCA9306, SLVSBO7O
+TPD4E05U06, Diodes DS41326 AP63205, Amphenol 10029449 rev V, Lian Xin
+XDFH-0259, BOOMELE A2540):
+
+* **TCA6424A (RGJ): the symbol was wrong on every pin.** It had INT 1,
+  VCCI 2, RESET 3, P0 4-11, P1 12-19, P2 20-27, ADDR 28, VCCP 31, GND 32;
+  the RGJ package is P00-P07 = 1-8, P10-P17 = 9-16, P20-P27 = 17-24, GND 25,
+  ADDR 26, VCCP 27, RESET 28, SCL 29, SDA 30, VCCI 31, INT 32 (only SCL 29
+  and SDA 30 were right). Exposed pad: "secondary ground or open" (kept on
+  GND). Fixed in `gen_sch.py` (symbol) and `design.py` (pin map).
+* **TCA6424A footprint**: RGJ is a UQFN-32 5x5 with a **3.15 mm** exposed
+  pad (TI land pattern 3.15 x 3.15, pads 0.6 x 0.25 at 0.5 mm); the board
+  used `QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm`. Now
+  `VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm` (TI-derived, EP 3.15, pads
+  0.875 x 0.25: longer outward, fine).
+* TCA6416A PW (via the PCAL6416APW symbol): pins match (INT 1, VCCI 2,
+  RESET 3, P0 4-11, GND 12, P1 13-20, ADDR 21, SCL 22, SDA 23, VCCP 24).
+  TSSOP-24 land pattern matches TI (1.5 x 0.45 at 5.8 mm centres vs KiCad
+  1.475 x 0.4 at 5.725).
+* PCA9306 DCU: pins match (GND 1, VREF1 2, SCL1 3, SDA1 4, SDA2 5, SCL2 6,
+  VREF2 7, EN 8). KiCad VSSOP-8 pads are 1.25 x 0.35 vs TI 0.85 x 0.3 at
+  3.1 mm centres: they cover TI's land, gap 0.15 mm (JLC-capable); kept.
+* TPD4E05U06 DQA: pins match (D1+ 1, D1- 2, GND 3/8, D2+ 4, D2- 5, NC
+  6/7/9/10). KiCad USON-10 pads 0.55 x 0.3 vs TI 0.565 x 0.2 (0.4 on the
+  GND pins 3/8); kept.
+* AP63205 TSOT-26: pins match (FB 1, EN 2, VIN 3, GND 4, SW 5, BST 6);
+  FB to VOUT is right for the fixed 5 V part; KiCad TSOT-23-6 pads
+  (1.325 x 0.6) cover the Diodes layout (1.0 x 0.7 at 2.2 mm centres).
+* AO3401A / 2N7002 SOT-23: G 1, S 2, D 3 as drawn.
+* HDMI (Amphenol 10029449-111RLF): KiCad pattern = datasheet recommended
+  layout (19 x 0.3 x 1.9 mm pads at 0.5 mm, pin 1 at +4.75; shell holes
+  4 x 1.3 mm at 14.5 / 15.7 mm spacing, 4.95 mm apart; board edge line
+  7.5 mm from the pads). No change.
+* Box headers (Lian Xin XDFH-0259): 2.54 grid, 1.02 mm holes, 8.9 x 9.0 mm
+  body: KiCad IDC horizontal pattern matches. Body height 9.0 mm:
+  `geometry.J5_HEIGHT` 8.9 -> 9.0 (stack asserts still pass: the JB1
+  tails now clear the J5 tops by 1.54 mm instead of 1.64).
+* SMBJ15A is unidirectional but drawn with the bidirectional `D_TVS`
+  symbol; pad 1 of `D_SMB` (cathode band) is on +12V, which is the right
+  way round. Cosmetic only.
 
 ## Before fab (checklist)
 
@@ -285,16 +378,16 @@ JLC or fitted by us.
    or the STEP's 1.16: set `geometry.MIMAS_PCB`)** and the RJ45 depth
    (x 21.8 in the STEP, 13.6 on the drawing). Check the stack: the JB1 tail length
    (<= 3 mm) against the J5 tops, and the 11 mm socket height.
-2. **Check the TCA6424A pin numbers** in `lib/shield.kicad_sym` against TI
-   SCPS193 (they were entered from memory of the RGJ pinout, including the
-   exposed pad).
+2. ~~Check the TCA6424A pin numbers~~ **Done 2026-12-06**: the symbol was
+   wrong (every pin) and is fixed against SCPS193D; see "Datasheet checks"
+   under the BOM.
 3. Route the boards:
    * TMDS as 100 ohm differential pairs on F.Cu over the In1 GND plane,
      with the terminations and ESD at the receptacle;
    * JB1 signals short and direct;
    * DDC, HPD and the keyboard lines are slow;
    * SMD power pins need vias to the planes.
-4. Settle the open choices below, pick the LCSC parts, rerun `make`, and
+4. ~~Pick the LCSC parts~~ (done 2026-12-06); rerun `make`, and
    get ERC/DRC clean (silk warnings acceptable).
 
 ## Owner decisions taken into the design
@@ -306,7 +399,12 @@ shifting goes on the front-panel board.
 
 ## Open choices for the owner
 
-1. The HDMI receptacle part (the Amphenol 10029449 land pattern is used):
-   pick an LCSC equivalent.
-2. The exact 11 mm socket part (or another JLC-sourceable stacking pair
-   with a 13.5 mm board gap).
+1. ~~The HDMI receptacle part~~ **Resolved 2026-12-06**: the genuine
+   Amphenol 10029449-111RLF is stocked at LCSC (C427307); the KiCad
+   `HDMI_A_Amphenol_10029449-x01xLF_Horizontal` pattern matches its
+   recommended layout exactly. Front face ~1.0 mm proud (not 1.5): the case
+   (`hardware/mega-kvm-case/config.py`) should use 1.0.
+2. ~~The exact 11 mm socket part~~ **Resolved 2026-12-06**: Liansheng
+   FH-00285 (C2685105, 2x6, 11 mm body, 3 mm tails) with a CJT A2541WV-2x6P
+   (C225521, 2.54 mm plastic) on the sub-board: 13.54 mm board gap as in
+   `geometry.py`. Only ~300 in stock: buy them with the first order.

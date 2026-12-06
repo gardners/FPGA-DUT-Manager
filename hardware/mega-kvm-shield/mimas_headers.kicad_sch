@@ -2563,6 +2563,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C5124634"
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "2 x BOOMELE 2.54-2*20P (2x20 female 8.5 mm) butted"
+			(at 55.88 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "A1"
 			(uuid "9b3c6638-e12e-59eb-9da8-6cdb1a6b117b")
 		)
@@ -6040,6 +6058,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C5124634"
+			(at 134.62 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "2 x BOOMELE 2.54-2*20P (2x20 female 8.5 mm) butted"
+			(at 134.62 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "A1"
 			(uuid "6a38d78c-9071-5d30-8bb0-5bdb63fa1945")
 		)
@@ -9507,7 +9543,16 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Molex 5566-02A (39-30-1020 class)"
+		(property "LCSC" "C234186"
+			(at 193.04 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Molex 39-28-1023 (5566-02A, no pegs)"
 			(at 193.04 33.02 0)
 			(effects
 				(font
@@ -9708,7 +9753,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "TVS 15 V standoff"
+		(property "Description" "TVS 15 V standoff, unidirectional"
 			(at 220.98 33.02 0)
 			(effects
 				(font
@@ -9727,6 +9772,24 @@
 			)
 		)
 		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 220.98 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C113988"
+			(at 220.98 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MDD SMBJ15A"
 			(at 220.98 33.02 0)
 			(effects
 				(font
@@ -9954,6 +10017,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C13585"
+			(at 246.38 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL31A106KBHNNNE (10 uF 50 V X5R)"
+			(at 246.38 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6d0c7c9c-11c2-567c-bdd0-1c5dbcbe05b6")
 		)
@@ -10165,6 +10246,24 @@
 			)
 		)
 		(property "ki_fp_filters" "C_*"
+			(at 264.16 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 264.16 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL31A106KBHNNNE (10 uF 50 V X5R)"
 			(at 264.16 45.72 0)
 			(effects
 				(font
@@ -10393,6 +10492,15 @@
 			)
 		)
 		(property "LCSC" "C15850"
+			(at 281.94 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL21A106KAYNNNE (25 V X5R)"
 			(at 281.94 45.72 0)
 			(effects
 				(font

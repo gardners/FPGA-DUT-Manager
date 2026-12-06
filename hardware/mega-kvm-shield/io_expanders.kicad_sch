@@ -534,7 +534,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm"
+			(property "Footprint" "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -552,7 +552,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "24-bit I2C I/O expander (TI TCA6424A, RGJ)"
+			(property "Description" "24-bit I2C I/O expander (TI TCA6424A, RGJ UQFN-32 5x5, EP 3.15)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -621,7 +621,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "32"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -639,7 +639,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "28"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -657,7 +657,7 @@
 							)
 						)
 					)
-					(number "28"
+					(number "26"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -675,7 +675,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "31"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -693,7 +693,7 @@
 							)
 						)
 					)
-					(number "31"
+					(number "27"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -711,7 +711,7 @@
 							)
 						)
 					)
-					(number "32"
+					(number "25"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -719,7 +719,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin passive line
 					(at 2.54 -43.18 90)
 					(length 2.54)
 					(name "EP"
@@ -747,7 +747,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -765,7 +765,7 @@
 							)
 						)
 					)
-					(number "5"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -783,7 +783,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -801,7 +801,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -819,7 +819,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -837,7 +837,7 @@
 							)
 						)
 					)
-					(number "9"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -855,7 +855,7 @@
 							)
 						)
 					)
-					(number "10"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -873,7 +873,7 @@
 							)
 						)
 					)
-					(number "11"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -891,7 +891,7 @@
 							)
 						)
 					)
-					(number "12"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -909,7 +909,7 @@
 							)
 						)
 					)
-					(number "13"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -927,7 +927,7 @@
 							)
 						)
 					)
-					(number "14"
+					(number "11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -945,7 +945,7 @@
 							)
 						)
 					)
-					(number "15"
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -963,7 +963,7 @@
 							)
 						)
 					)
-					(number "16"
+					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -981,7 +981,7 @@
 							)
 						)
 					)
-					(number "17"
+					(number "14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -999,7 +999,7 @@
 							)
 						)
 					)
-					(number "18"
+					(number "15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1017,7 +1017,7 @@
 							)
 						)
 					)
-					(number "19"
+					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1035,7 +1035,7 @@
 							)
 						)
 					)
-					(number "20"
+					(number "17"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1053,7 +1053,7 @@
 							)
 						)
 					)
-					(number "21"
+					(number "18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1071,7 +1071,7 @@
 							)
 						)
 					)
-					(number "22"
+					(number "19"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1089,7 +1089,7 @@
 							)
 						)
 					)
-					(number "23"
+					(number "20"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1107,7 +1107,7 @@
 							)
 						)
 					)
-					(number "24"
+					(number "21"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1125,7 +1125,7 @@
 							)
 						)
 					)
-					(number "25"
+					(number "22"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1143,7 +1143,7 @@
 							)
 						)
 					)
-					(number "26"
+					(number "23"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1161,7 +1161,7 @@
 							)
 						)
 					)
-					(number "27"
+					(number "24"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2502,7 +2502,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm"
+		(property "Footprint" "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm"
 			(at 58.42 86.36 0)
 			(effects
 				(font
@@ -2529,104 +2529,122 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C80692"
+			(at 58.42 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TI TCA6424ARGJR"
+			(at 58.42 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "30"
 			(uuid "903ca6ca-7b7c-5982-84ce-b25945f9a852")
 		)
 		(pin "29"
 			(uuid "bde79db2-99ea-5810-8c7a-e6e595ecd454")
 		)
-		(pin "1"
-			(uuid "6ba9aee5-8587-5fef-804e-bbb5953e62b3")
-		)
-		(pin "3"
-			(uuid "d0cc367f-6d24-545b-8af4-cedb0d23c713")
+		(pin "32"
+			(uuid "b9e28aec-8e5f-54f1-a8e0-a0f4681035b3")
 		)
 		(pin "28"
-			(uuid "f5b474ff-96d5-5ea7-bf8e-eac75a2bfd0b")
+			(uuid "c10f56c1-4042-579d-8bb3-096e14549976")
 		)
-		(pin "2"
-			(uuid "d6f47a3e-57d3-5fe6-9fb8-a764264c93ef")
+		(pin "26"
+			(uuid "c4c2f8a7-acb9-548a-a3e7-60c5ae032195")
 		)
 		(pin "31"
-			(uuid "6f8bf834-1fce-5f8d-b0b3-d212c14c68ca")
+			(uuid "4b8940e7-23d7-5f62-b0d5-3f09a17d8165")
 		)
-		(pin "32"
-			(uuid "910e310e-4845-5386-b3e2-138d11aa6901")
+		(pin "27"
+			(uuid "acf7aaf2-2e1d-53fb-975d-f296da76f5aa")
+		)
+		(pin "25"
+			(uuid "025d4e0a-2c5c-5d5c-b628-b96240c914b2")
 		)
 		(pin "33"
 			(uuid "b88be39b-8e5d-509d-95f9-cabde2f8c847")
 		)
+		(pin "1"
+			(uuid "d397d135-e04a-5d0d-b0dd-d7a3e82ff59a")
+		)
+		(pin "2"
+			(uuid "d90f77ba-3318-5135-bea3-945deea7d19f")
+		)
+		(pin "3"
+			(uuid "db9ad1a1-2269-5282-a348-6482a0b2a922")
+		)
 		(pin "4"
-			(uuid "b04ead6f-0837-577a-b87d-0552d0abe86f")
+			(uuid "69a0599c-6c4d-5017-9d05-8e4e6a17a126")
 		)
 		(pin "5"
-			(uuid "a4a017d3-4f22-5ca2-a08c-59a8053d7f75")
+			(uuid "6e3dfa38-e8a8-58f0-831f-c82aaf3edb74")
 		)
 		(pin "6"
-			(uuid "9fc67ca4-2de7-5f6f-95cf-7f399f8ee51b")
+			(uuid "f8038107-1044-5a76-b8e8-e8845bd1451e")
 		)
 		(pin "7"
-			(uuid "24849e08-8dd4-52e7-9d0a-4e7131623344")
+			(uuid "602c2b92-ab05-507a-807d-32640a539927")
 		)
 		(pin "8"
-			(uuid "ebb9b817-c8c8-57dc-9be9-33ba927f6ec1")
+			(uuid "ded3dbe5-84c7-5e03-bd47-d9f0d04d2cfd")
 		)
 		(pin "9"
-			(uuid "3d9355d4-6070-5da2-9d29-07713071e2ab")
+			(uuid "f320c97a-5f4a-5e8e-949a-e39c7405ad0c")
 		)
 		(pin "10"
-			(uuid "a1b7fd0e-5012-5457-878b-54597f5c33ea")
+			(uuid "2aed5079-c5ef-5b19-a14f-175716177359")
 		)
 		(pin "11"
-			(uuid "b396c7be-4a24-563e-8053-7c61339569c5")
+			(uuid "766d6249-b17a-5d3a-ad7f-cbeb35372562")
 		)
 		(pin "12"
-			(uuid "606161b0-c39a-5be0-b470-e16b9c5da8ab")
+			(uuid "8b051753-7d81-5c93-8516-acf4300d39f1")
 		)
 		(pin "13"
-			(uuid "c30335ae-bbfd-57e6-9787-5d9374e027e6")
+			(uuid "96679c40-70d8-5299-830f-e707a96e0088")
 		)
 		(pin "14"
-			(uuid "0acea5e2-7c02-52c1-b65c-f192553481fd")
+			(uuid "6b3bf8dc-3320-56c3-9997-ef06e5fc3ba4")
 		)
 		(pin "15"
-			(uuid "8b8f1c4b-2c3a-5f82-b169-8ee34a8f33d3")
+			(uuid "11168b7c-3e20-5533-9abd-ff0bc522bf11")
 		)
 		(pin "16"
-			(uuid "88933942-9086-5bdd-88c5-b42d01c08451")
+			(uuid "bf573316-9370-524d-9f24-d7a6dcc44dbc")
 		)
 		(pin "17"
-			(uuid "9a97884f-c201-5114-ae7a-81b412d29a9a")
+			(uuid "b97e0922-d89b-55c3-8f10-f33804e9fd1c")
 		)
 		(pin "18"
-			(uuid "fd82af95-dbe4-53f4-a0c7-c0fa29a49deb")
+			(uuid "e9d4eca4-42d1-50c8-8e81-8880dea5151c")
 		)
 		(pin "19"
-			(uuid "324a04a0-7178-5735-bffb-2f7b1bc34ab3")
+			(uuid "768ab8e7-b65f-5293-9a09-522121360f01")
 		)
 		(pin "20"
-			(uuid "f16047ec-861e-51aa-b4fe-0d811b60713a")
+			(uuid "bf117f23-10d2-591f-8e8d-b902775bd56d")
 		)
 		(pin "21"
-			(uuid "206dd031-0e29-5413-a0d7-311d06ba7e20")
+			(uuid "6b4385e1-080e-583c-9407-b6e0962f78f8")
 		)
 		(pin "22"
-			(uuid "1f519ddd-062d-54ec-bc3c-37893b082974")
+			(uuid "8e6ddb89-9bb7-5e1a-bed6-f7f0377c092f")
 		)
 		(pin "23"
-			(uuid "8f00bcc3-60e5-57a4-8d94-8abec658d1c8")
+			(uuid "8dee3412-3839-5f12-9877-9bed9a502958")
 		)
 		(pin "24"
-			(uuid "2fdad14f-924a-57fc-82ae-be60d936f740")
-		)
-		(pin "25"
-			(uuid "d1242b04-d80c-5940-8c42-19a113b1dbe4")
-		)
-		(pin "26"
-			(uuid "ea951d10-a344-5af7-b520-e5abeca9171f")
-		)
-		(pin "27"
-			(uuid "b503b606-6ee5-51e0-b094-69e15429384c")
+			(uuid "549dd12f-4bc2-52a6-a57c-edaffa2b31c4")
 		)
 		(instances
 			(project "mega-kvm-shield"
@@ -2710,7 +2728,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b44c816-bc7f-5d65-9bfe-a290dbf75e31")
+		(uuid "2e259d5a-018c-5c4e-b53c-0e554d397741")
 	)
 	(label "EXPA_INT_N"
 		(at 38.1 58.42 180)
@@ -2720,7 +2738,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "05739448-68f1-59cc-b57e-89af9c0fb42e")
+		(uuid "4cf27ee6-dfd4-5df0-846e-b982d88dac30")
 	)
 	(wire
 		(pts
@@ -2731,7 +2749,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "636ee435-7975-5d76-a0fa-4274cbc46ece")
+		(uuid "f3a14f2b-eb0e-5705-b89e-48576a7f0a15")
 	)
 	(label "EXP_RESET_N"
 		(at 38.1 60.96 180)
@@ -2741,7 +2759,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3a4744c8-a51f-5ad6-87d3-ee3b0e3ed481")
+		(uuid "17f8e002-6baa-5f09-ad17-84e9433aaa4f")
 	)
 	(wire
 		(pts
@@ -2752,7 +2770,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3a14f2b-eb0e-5705-b89e-48576a7f0a15")
+		(uuid "ba8d33ae-f173-530c-bb0f-818de2079879")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2819,7 +2837,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2a38c4a1-1ab9-5bca-8875-a0b4b6a34da1")
+		(uuid "4f930b8a-c2d4-5c9d-bb48-3661f137f769")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2886,7 +2904,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4f930b8a-c2d4-5c9d-bb48-3661f137f769")
+		(uuid "602805d3-4c42-5413-a2c4-c6bfd00fb7cb")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2953,7 +2971,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2e259d5a-018c-5c4e-b53c-0e554d397741")
+		(uuid "fa43c15d-744a-5dcc-b426-4a8c6e1f6e0a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3087,7 +3105,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "67a844de-f919-52f2-bbda-0c1fb9d3cb59")
+		(uuid "4b44c816-bc7f-5d65-9bfe-a290dbf75e31")
 	)
 	(label "SHD_REV0"
 		(at 78.74 50.8 0)
@@ -3097,7 +3115,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b3fcb352-3d79-5a76-9431-691f1e828ecd")
+		(uuid "05739448-68f1-59cc-b57e-89af9c0fb42e")
 	)
 	(wire
 		(pts
@@ -3108,7 +3126,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5f20b4ce-05dd-568a-82e1-bc387093345b")
+		(uuid "2a38c4a1-1ab9-5bca-8875-a0b4b6a34da1")
 	)
 	(label "SHD_REV1"
 		(at 78.74 53.34 0)
@@ -3118,7 +3136,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "722607b2-887b-5999-a746-2d0b37603bb5")
+		(uuid "fc02517b-d333-51ff-830b-3b2d3eaf9a99")
 	)
 	(wire
 		(pts
@@ -3129,7 +3147,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cfd50794-e073-52ea-9e13-21d6ef45b708")
+		(uuid "636ee435-7975-5d76-a0fa-4274cbc46ece")
 	)
 	(label "SHD_REV2"
 		(at 78.74 55.88 0)
@@ -3139,7 +3157,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9a71440a-e141-5900-8907-7ccaabd0d79b")
+		(uuid "3a4744c8-a51f-5ad6-87d3-ee3b0e3ed481")
 	)
 	(wire
 		(pts
@@ -3150,7 +3168,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a77afd6-8b35-5aea-bd47-a43d44a6d9db")
+		(uuid "67a844de-f919-52f2-bbda-0c1fb9d3cb59")
 	)
 	(label "SHD_REV3"
 		(at 78.74 58.42 0)
@@ -3160,7 +3178,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cc47d07c-85d7-5f2b-98cb-2dc8db17846e")
+		(uuid "b3fcb352-3d79-5a76-9431-691f1e828ecd")
 	)
 	(wire
 		(pts
@@ -3171,7 +3189,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a47a8505-600b-5a37-b6ec-850ea9b0f191")
+		(uuid "5f20b4ce-05dd-568a-82e1-bc387093345b")
 	)
 	(label "SHD_REV4"
 		(at 78.74 60.96 0)
@@ -3181,7 +3199,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "533ddc89-1dcf-5c8c-8c76-bfa17221bc4d")
+		(uuid "722607b2-887b-5999-a746-2d0b37603bb5")
 	)
 	(wire
 		(pts
@@ -3192,7 +3210,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9dc8b028-fd6a-5fae-bd75-69758b69cb09")
+		(uuid "cfd50794-e073-52ea-9e13-21d6ef45b708")
 	)
 	(label "SHD_REV5"
 		(at 78.74 63.5 0)
@@ -3202,7 +3220,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5234926a-d365-503d-a665-973fd9988e27")
+		(uuid "9a71440a-e141-5900-8907-7ccaabd0d79b")
 	)
 	(wire
 		(pts
@@ -3213,7 +3231,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ccb1114e-e732-5445-a3b6-e943c6be57ba")
+		(uuid "7a77afd6-8b35-5aea-bd47-a43d44a6d9db")
 	)
 	(label "SHD_REV6"
 		(at 78.74 66.04 0)
@@ -3223,7 +3241,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9683ae02-1fa5-54b0-97f0-5d5f03fbe6c3")
+		(uuid "cc47d07c-85d7-5f2b-98cb-2dc8db17846e")
 	)
 	(wire
 		(pts
@@ -3234,7 +3252,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "67a1f92a-a735-58fd-91e4-bd3b73241924")
+		(uuid "a47a8505-600b-5a37-b6ec-850ea9b0f191")
 	)
 	(label "SHD_REV7"
 		(at 78.74 68.58 0)
@@ -3244,7 +3262,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8894e97d-e82d-5f0f-a886-bc5fd58e8e5b")
+		(uuid "533ddc89-1dcf-5c8c-8c76-bfa17221bc4d")
 	)
 	(wire
 		(pts
@@ -3255,7 +3273,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ed145275-a799-591e-850c-92bf0b8feedc")
+		(uuid "9dc8b028-fd6a-5fae-bd75-69758b69cb09")
 	)
 	(label "SHD_FEAT0"
 		(at 78.74 73.66 0)
@@ -3265,7 +3283,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ff70651b-e240-522d-acbb-03934f466e5c")
+		(uuid "5234926a-d365-503d-a665-973fd9988e27")
 	)
 	(wire
 		(pts
@@ -3276,7 +3294,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "79ffa930-9d3f-59e3-8d58-f85d94cbbfc7")
+		(uuid "ccb1114e-e732-5445-a3b6-e943c6be57ba")
 	)
 	(label "SHD_FEAT1"
 		(at 78.74 76.2 0)
@@ -3286,7 +3304,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1572d0fd-d3a3-5007-ae96-d76beadf34ba")
+		(uuid "9683ae02-1fa5-54b0-97f0-5d5f03fbe6c3")
 	)
 	(wire
 		(pts
@@ -3297,7 +3315,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "14855a17-bcf2-5294-92a7-d7d492acb451")
+		(uuid "67a1f92a-a735-58fd-91e4-bd3b73241924")
 	)
 	(label "SHD_FEAT2"
 		(at 78.74 78.74 0)
@@ -3307,7 +3325,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d34d520a-9186-51f8-b90a-1b7d802065cc")
+		(uuid "8894e97d-e82d-5f0f-a886-bc5fd58e8e5b")
 	)
 	(wire
 		(pts
@@ -3318,7 +3336,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f101e1f0-8907-5d8f-90f5-d796f63ff7f3")
+		(uuid "ed145275-a799-591e-850c-92bf0b8feedc")
 	)
 	(label "SHD_FEAT3"
 		(at 78.74 81.28 0)
@@ -3328,7 +3346,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a9bec3e5-9128-5e8f-a933-73df2d08ab74")
+		(uuid "ff70651b-e240-522d-acbb-03934f466e5c")
 	)
 	(wire
 		(pts
@@ -3339,7 +3357,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7506fd1c-2d73-5e9b-ac3a-303d93cefd68")
+		(uuid "79ffa930-9d3f-59e3-8d58-f85d94cbbfc7")
 	)
 	(label "SHD_FEAT4"
 		(at 78.74 83.82 0)
@@ -3349,7 +3367,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "503ee80d-b1c8-5e8b-bb98-583e448b66de")
+		(uuid "1572d0fd-d3a3-5007-ae96-d76beadf34ba")
 	)
 	(wire
 		(pts
@@ -3360,7 +3378,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4855c876-962a-5c4e-99d5-aaea920db97f")
+		(uuid "14855a17-bcf2-5294-92a7-d7d492acb451")
 	)
 	(label "SHD_FEAT5"
 		(at 78.74 86.36 0)
@@ -3370,7 +3388,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bf9b66ab-bfd8-5bb3-9a23-363d5703b973")
+		(uuid "d34d520a-9186-51f8-b90a-1b7d802065cc")
 	)
 	(wire
 		(pts
@@ -3381,7 +3399,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3881c44-2319-57a6-b00d-d551812ecb11")
+		(uuid "f101e1f0-8907-5d8f-90f5-d796f63ff7f3")
 	)
 	(label "SHD_FEAT6"
 		(at 78.74 88.9 0)
@@ -3391,7 +3409,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f7101d8d-8fc8-5122-a1b0-242698d48f2b")
+		(uuid "a9bec3e5-9128-5e8f-a933-73df2d08ab74")
 	)
 	(wire
 		(pts
@@ -3402,7 +3420,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dd0d9505-90da-5ec1-8158-430018621d86")
+		(uuid "7506fd1c-2d73-5e9b-ac3a-303d93cefd68")
 	)
 	(label "SHD_FEAT7"
 		(at 78.74 91.44 0)
@@ -3412,7 +3430,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d165a489-6830-5a87-a446-de81b35311f4")
+		(uuid "503ee80d-b1c8-5e8b-bb98-583e448b66de")
 	)
 	(wire
 		(pts
@@ -3423,7 +3441,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "744ea12b-c3d2-5977-a53f-55e14d922619")
+		(uuid "4855c876-962a-5c4e-99d5-aaea920db97f")
 	)
 	(label "PWR_CTL0"
 		(at 78.74 96.52 0)
@@ -3433,7 +3451,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "54da07f5-ab9f-521a-9813-84fa2141311d")
+		(uuid "bf9b66ab-bfd8-5bb3-9a23-363d5703b973")
 	)
 	(wire
 		(pts
@@ -3444,7 +3462,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9419c799-ddc3-5d42-83d2-94681e45e5af")
+		(uuid "c3881c44-2319-57a6-b00d-d551812ecb11")
 	)
 	(label "PWR_CTL1"
 		(at 78.74 99.06 0)
@@ -3454,7 +3472,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "eaae7c10-8dbb-5a21-8385-30d9b4b0ca7d")
+		(uuid "f7101d8d-8fc8-5122-a1b0-242698d48f2b")
 	)
 	(wire
 		(pts
@@ -3465,7 +3483,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eef3c1c1-d068-5c87-8ba5-d1c4e67fb5c5")
+		(uuid "dd0d9505-90da-5ec1-8158-430018621d86")
 	)
 	(label "PWR_CTL2"
 		(at 78.74 101.6 0)
@@ -3475,7 +3493,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a85a6c26-56a3-5de1-a740-4dac7dec64f6")
+		(uuid "d165a489-6830-5a87-a446-de81b35311f4")
 	)
 	(wire
 		(pts
@@ -3486,7 +3504,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37f1e9cf-ff15-5d81-8a44-b351cb17eb2a")
+		(uuid "744ea12b-c3d2-5977-a53f-55e14d922619")
 	)
 	(label "PWR_CTL3"
 		(at 78.74 104.14 0)
@@ -3496,7 +3514,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fbc54d90-916f-59f3-95da-e646967b6ecc")
+		(uuid "54da07f5-ab9f-521a-9813-84fa2141311d")
 	)
 	(wire
 		(pts
@@ -3507,7 +3525,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0525e435-31ca-5e95-9998-62a2aed4d8ab")
+		(uuid "9419c799-ddc3-5d42-83d2-94681e45e5af")
 	)
 	(label "PWR_CTL4"
 		(at 78.74 106.68 0)
@@ -3517,7 +3535,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9a70c714-b20e-5890-894c-c011a1276942")
+		(uuid "eaae7c10-8dbb-5a21-8385-30d9b4b0ca7d")
 	)
 	(wire
 		(pts
@@ -3528,7 +3546,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa43c15d-744a-5dcc-b426-4a8c6e1f6e0a")
+		(uuid "eef3c1c1-d068-5c87-8ba5-d1c4e67fb5c5")
 	)
 	(label "PWR_CTL5"
 		(at 78.74 109.22 0)
@@ -3538,7 +3556,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a1775dc6-5c95-54bb-a546-e14434f63181")
+		(uuid "a85a6c26-56a3-5de1-a740-4dac7dec64f6")
 	)
 	(wire
 		(pts
@@ -3549,7 +3567,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba8d33ae-f173-530c-bb0f-818de2079879")
+		(uuid "37f1e9cf-ff15-5d81-8a44-b351cb17eb2a")
 	)
 	(label "PWR_CTL6"
 		(at 78.74 111.76 0)
@@ -3559,7 +3577,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6e3b1658-8ddb-5688-b85e-c2684d88f3d3")
+		(uuid "fbc54d90-916f-59f3-95da-e646967b6ecc")
 	)
 	(wire
 		(pts
@@ -3570,7 +3588,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "602805d3-4c42-5413-a2c4-c6bfd00fb7cb")
+		(uuid "0525e435-31ca-5e95-9998-62a2aed4d8ab")
 	)
 	(label "PWR_CTL7"
 		(at 78.74 114.3 0)
@@ -3580,7 +3598,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e682aa66-c93a-59d2-a5ff-9995207aebfc")
+		(uuid "9a70c714-b20e-5890-894c-c011a1276942")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3653,6 +3671,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 106.68 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 106.68 45.72 0)
 			(effects
 				(font
@@ -3889,6 +3916,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
+			(at 124.46 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ec2a157d-4c3e-563c-a014-12aa3d140205")
 		)
@@ -4117,6 +4153,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 142.24 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "03e92cb9-51ce-562a-9205-e648c2766249")
 		)
@@ -4291,6 +4336,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 160.02 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 160.02 45.72 0)
 			(effects
 				(font
@@ -4481,6 +4535,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 177.8 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b56f7ef9-232a-5cef-9024-d4a35ccc2a40")
 		)
@@ -4655,6 +4718,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 195.58 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 195.58 53.34 0)
 			(effects
 				(font
@@ -4845,6 +4917,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 213.36 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f58c8efd-309e-538d-b9e9-bcb57ee39fa5")
 		)
@@ -5019,6 +5100,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 231.14 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 231.14 53.34 0)
 			(effects
 				(font
@@ -5209,6 +5299,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 248.92 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6af4bc3c-77c6-523c-a3ff-81b60f9543b7")
 		)
@@ -5383,6 +5482,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 266.7 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 266.7 53.34 0)
 			(effects
 				(font
@@ -5573,6 +5681,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 284.48 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "33310cf0-ce8f-5f2c-b548-0a7eca5a9950")
 		)
@@ -5747,6 +5864,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 304.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 304.8 53.34 0)
 			(effects
 				(font
@@ -5937,6 +6063,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 322.58 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "095ebdba-5302-5f1e-a1b9-1e2f7b748c0b")
 		)
@@ -6111,6 +6246,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 340.36 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 340.36 53.34 0)
 			(effects
 				(font
@@ -6301,6 +6445,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 358.14 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "fbf49707-a5e9-5db2-bf47-61e223ac89a5")
 		)
@@ -6475,6 +6628,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 375.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 375.92 53.34 0)
 			(effects
 				(font
@@ -6665,6 +6827,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 393.7 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c92f1791-a1fb-5c3d-a9e0-69a7180c339e")
 		)
@@ -6839,6 +7010,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 411.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 411.48 53.34 0)
 			(effects
 				(font
@@ -7029,6 +7209,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 429.26 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d4706900-92a3-5ef7-9d83-8f35748bd95e")
 		)
@@ -7203,6 +7392,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 447.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 447.04 53.34 0)
 			(effects
 				(font
@@ -7393,6 +7591,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 464.82 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5279b784-703a-5561-9cf9-0f14a2f8c09b")
 		)
@@ -7567,6 +7774,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 482.6 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 482.6 55.88 0)
 			(effects
 				(font
@@ -7757,6 +7973,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 502.92 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "71cf4ad7-ec15-5052-bf04-022ffa06d54b")
 		)
@@ -7931,6 +8156,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 520.7 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 520.7 55.88 0)
 			(effects
 				(font
@@ -8121,6 +8355,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 538.48 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1bf3577b-df7c-5f4a-b9f5-29d807b7489a")
 		)
@@ -8295,6 +8538,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 556.26 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 556.26 55.88 0)
 			(effects
 				(font
@@ -8485,6 +8737,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 27.94 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0b66c832-e5cc-5918-9711-9af0eaeeec70")
 		)
@@ -8659,6 +8920,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 45.72 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 45.72 170.18 0)
 			(effects
 				(font
@@ -8849,6 +9119,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 63.5 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6fb42d5d-0a14-560c-9529-f3930581bd10")
 		)
@@ -9023,6 +9302,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 81.28 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 81.28 170.18 0)
 			(effects
 				(font
@@ -9213,6 +9501,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 99.06 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e40ae17b-8346-5984-90ed-d9ebe89ad6f0")
 		)
@@ -9387,6 +9684,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 116.84 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 116.84 170.18 0)
 			(effects
 				(font
@@ -9577,6 +9883,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 137.16 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "48b3389b-4323-5e6a-9fdb-89d308cf2529")
 		)
@@ -9751,6 +10066,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 154.94 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 154.94 170.18 0)
 			(effects
 				(font
@@ -9941,6 +10265,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 172.72 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e3547e52-af9e-5c9b-be83-5cfa2c6f0a97")
 		)
@@ -10115,6 +10448,15 @@
 			)
 		)
 		(property "LCSC" "C25744"
+			(at 190.5 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 190.5 170.18 0)
 			(effects
 				(font
@@ -10305,6 +10647,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
+			(at 208.28 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "95e629dc-8a21-5c0d-a6db-cf0ca77dff8e")
 		)
@@ -10479,6 +10830,15 @@
 			)
 		)
 		(property "LCSC" "C25765"
+			(at 226.06 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
 			(at 226.06 167.64 0)
 			(effects
 				(font
@@ -10669,6 +11029,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
+			(at 243.84 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c4e184e8-e034-5302-95d2-5fe8a8e509a1")
 		)
@@ -10843,6 +11212,15 @@
 			)
 		)
 		(property "LCSC" "C25765"
+			(at 261.62 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
 			(at 261.62 167.64 0)
 			(effects
 				(font
@@ -11033,6 +11411,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
+			(at 279.4 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5f113790-cb09-5eba-ac9e-b9dae35c9f57")
 		)
@@ -11207,6 +11594,15 @@
 			)
 		)
 		(property "LCSC" "C25765"
+			(at 297.18 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
 			(at 297.18 167.64 0)
 			(effects
 				(font
@@ -11397,6 +11793,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
+			(at 314.96 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d24df85f-bef1-53e3-a639-80e811523aa0")
 		)
@@ -11579,6 +11984,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF2002TCE"
+			(at 332.74 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "59e4ad73-d67c-5e77-a53a-9701dd7a08b3")
 		)
@@ -11744,6 +12158,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 373.38 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C42372503"
+			(at 373.38 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "hanxia HX PZ2.54-1x11P ZZ (pull pin 2 after assembly)"
 			(at 373.38 160.02 0)
 			(effects
 				(font
@@ -12133,6 +12565,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 391.16 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5f61ba4c-d06b-5d4e-bc19-d933e440ce80")
 		)
@@ -12298,6 +12739,24 @@
 			)
 		)
 		(property "ki_fp_filters" "TSSOP*4.4x7.8mm*P0.65mm*"
+			(at 439.42 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C130203"
+			(at 439.42 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TI TCA6416APWR"
 			(at 439.42 182.88 0)
 			(effects
 				(font
@@ -13341,6 +13800,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
+			(at 487.68 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9057edba-2bf6-5576-bacd-15f88cb48230")
 		)
@@ -13561,6 +14029,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 505.46 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC (16 V X7R)"
 			(at 505.46 160.02 0)
 			(effects
 				(font
@@ -13797,6 +14274,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 523.24 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8d7af4ee-bacb-5bf7-be51-d25bbdb8b490")
 		)
@@ -13971,6 +14457,15 @@
 			)
 		)
 		(property "LCSC" "C25879"
+			(at 541.02 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF2201TCE"
 			(at 541.02 160.02 0)
 			(effects
 				(font
@@ -14172,6 +14667,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF2201TCE"
+			(at 558.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "31e2c177-4dd4-5fef-89ce-ad77392acb3c")
 		)
@@ -14348,6 +14852,24 @@
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 48.26 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C32713265"
+			(at 48.26 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "hanxia HX PZ2.54-1x6P WZ"
 			(at 48.26 231.14 0)
 			(effects
 				(font

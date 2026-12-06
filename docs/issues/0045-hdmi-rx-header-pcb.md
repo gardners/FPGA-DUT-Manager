@@ -378,3 +378,50 @@ numbers; start routing what is safe to route.
 
 Lead: `geometry.py` RJ45 height 15.4 (still inside the cut-out; asserts
 pass), MIMAS_PCB 1.6 marked measured; case `config.py` likewise.
+
+## 2026-12-06 parts and pin checks (branch feature/shield-parts)
+
+Every IC pinout and land pattern checked against the vendor datasheets,
+and every BOM line given a JLCPCB-orderable part (LCSC numbers verified
+through the JLCPCB parts API today, with stock). Full tables in
+`docs/hardware/shield.md` "BOM / JLCPCB" and "Datasheet checks".
+
+Discrepancies found and fixed (in the generators, then regenerated):
+* **TCA6424A RGJ symbol wrong on every pin except SCL 29 / SDA 30.** Real
+  pinout (SCPS193D table 5-1): P0 1-8, P1 9-16, P2 17-24, GND 25, ADDR 26,
+  VCCP 27, RESET 28, SCL 29, SDA 30, VCCI 31, INT 32, EP = secondary GND or
+  open. Fixed in `gen_sch.py` (symbol) and `design.py` (pin map; ADDR low
+  -> 0x22, EP on GND).
+* TCA6424A footprint had a 3.45 mm exposed pad; RGJ's is 3.15 mm: now
+  `VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm` (only U10's pads change).
+* 200k resistor LCSC C25811 is an 0603 part: now C25764 (0402).
+* J1 MPN "Molex 39-30-1020 class" is the right-angle 5569 header: the
+  vertical 5566-02A without pegs (the footprint) is 39-28-1023 (C234186).
+* TCA6416A, PCA9306, TPD4E05U06, AP63205, AO3401A, 2N7002: pins correct;
+  KiCad land patterns within IPC of the vendor patterns (kept).
+
+Parts chosen (open choices 1 and 2 resolved):
+* HDMI: genuine **Amphenol 10029449-111RLF (C427307, 4641)**; the KiCad
+  pattern matches its recommended layout exactly. Body 6.18 mm tall, opening
+  centre ~3.1-3.25 above the shield top (case keeps 3.25); the front face
+  stands **~1.0 mm** proud of the shield edge, not 1.5 (case `config.py`
+  should use 1.0; not edited here).
+* Sub-board link: **Liansheng FH-00285 (C2685105) 2x6 socket, 11 mm body**
+  (only 301 in stock) + **CJT A2541WV-2x6P (C225521)**, 2.54 mm plastic:
+  13.54 mm gap unchanged.
+* Mimas sockets: **2 x BOOMELE 2.54-2*20P (C5124634, 8.5 mm)** butted per
+  2x40 (no 2x40 8.5 mm socket stocked in quantity; single-part alternative
+  C56435503, 35 in stock). HDR_STACK unchanged.
+* Box headers **Lian Xin XDFH-0259-2*6P / 2*5P (C19193821 / C19193820)**,
+  9.0 mm body: `geometry.J5_HEIGHT` 8.9 -> 9.0 (JB1 tail clearance 1.54 mm).
+* Mini-Fit Jr 39-28-1023, SMBJ15A (MDD C113988), PTC nSMD050-33V (C70077),
+  10 uF 50 V 1206 (C13585, basic), 22 uF 25 V 0805 (C45783, basic),
+  FXL0530-4R7-M (C177246), TCA6424ARGJR C80692, TCA6416APWR C130203 (995),
+  PCA9306DCUR C33196, AP63205WU-7 C2071056, pin headers.
+* BOM CSVs gain an `Assembly` column: SMT / THT (JLC) / HAND (underside
+  sockets: JLC hand-solder or fit by us).
+
+No footprint pads moved on the 2x40 sockets, JB1/J5 headers, link sockets,
+neighbour UART or power-control header. `make`: ERC 0/0 on both boards;
+DRC 0 errors on both (silk warnings only: 106 shield / 14 kbd-sub, plus the
+expected unrouted nets).
