@@ -91,7 +91,7 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
   pushed upstream as `long-keyboard-cable-protocol`; JTAG loads need
   FTDI_SERIAL with several boards (B0 = NL4IT7JQ). 0069 neighbour UART
   (P12 row 23, crossover to a second Mimas; same image, role by lower B):
-  known-good 9f4cebd2, standalone on B0; two-board test waits for Mimas #2.
+  known-good 9964d693 (was 9f4cebd2), standalone on B0; two-board test waits for Mimas #2.
   0068 test_dut image superseded (kept as a bench tool). Owner declined
   tunnelling over the neighbour link ("wait for Ethernet"; Catalyst 3750
   coming: needs `system mtu jumbo 9000` + reload).
@@ -126,7 +126,8 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
   owner confirmed 2026-12-07). Owner approved writing flash: **SPI flash = known-good
   9f4cebd2 since 2026-12-06 21:58** (`FTDI_SERIAL=NL4IT7JQ make flash
   BIT=bits/known-good.bit`; booted from flash, boot 7c3d32b2). Re-flash whenever
-  known-good changes.
+  known-good changes. **2026-12-07 20:40: known-good and flash = 9964d693**
+  (hwtest 69/0; booted from flash, boot 7a779dea).
 
 * `ls -t build/bits` mtimes are unreliable: use the build id / path the
   agent reports (a wrong old bitstream got loaded once).

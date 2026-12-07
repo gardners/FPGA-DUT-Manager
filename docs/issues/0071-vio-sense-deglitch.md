@@ -61,3 +61,9 @@ relay 2 was toggled around every K325T load or flash, about 10 times. Relay 2 po
 the K325T through the link pins: K325T configuration failed whenever it was powered (hardweb issue 0202).
 The relay-2 switching is the likely source of the 5 dips. If so, that would mean the old unfiltered gate was
 tri-stating the JTAG lines exactly at those moments.
+
+## 2026-12-07 20:40 promoted (lead)
+
+After the owner reconnected HDMI IN: **hwtest 69/0** (1 SKIP, DUT0 off). Promoted to known-good (main = 9964d69,
+bits/known-good.bit -> supervisor-9964d693.bit) and written to B0's SPI flash. B0 booted from flash (boot 7a779dea),
+hwtest --quick 64/0. Remaining: keep watching vio_dips. Issue stays open until a few days without JTAG errors.
