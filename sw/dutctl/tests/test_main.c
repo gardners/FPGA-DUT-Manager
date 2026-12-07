@@ -231,6 +231,21 @@ static void test_decoders(void)
   CHECK(hb.nb_rx_frames == 0x0102 && hb.nb_crc_errs == 3 && hb.nb_uart_errs == 4);
   CHECK(hb.nb_fmt_errs == 0xFFFE && hb.nb_tx_frames == 0x0506 && hb.nb_peer_seq == 0x0101);
   CHECK(strcmp(dp_nb_role_name(DP_NB_SECONDARY), "secondary") == 0 && strcmp(dp_nb_role_name(7), "?") == 0);
+  CHECK(!hb.has_kvm && hb.kvm_kbd_machine == 0xFF && hb.kvm_known == 0);
+
+  v = vec("heartbeat_kvm");
+  CHECK(dp_parse_hdr(v->data, v->len, &h) == 0 && h.length == 256 && h.dut == 1);
+  CHECK(dp_decode_heartbeat(v->data + 8, h.length, &hb) == 0);
+  CHECK(hb.has_nb && hb.nb_peer_seq == 0x0101 && hb.has_kvm);
+  CHECK(hb.kvm_flags == (DP_KVF_BUILD | DP_KVF_ENABLED | DP_KVF_KBD_REMOTE | DP_KVF_KBD_REACH | DP_KVF_LOCKED));
+  CHECK(hb.kvm_kbd_machine == 5 && hb.kvm_vid_machine == 0xFF && hb.kvm_remote == (DP_KVR_DUT1 | DP_KVR_STATUS));
+  CHECK(hb.kvm_known == 0x80000021 && hb.kvm_epoch == 0xBEEF && hb.kvm_tx_ctrl == 0x0102);
+  CHECK(hb.kvm_rx_ctrl == 3 && hb.kvm_rx_stale == 4 && hb.kvm_kbd_timeouts == 5 && hb.kvm_lines == 0xFFFF);
+  CHECK(hb.kvm_missing == 6 && hb.kvm_late == 7 && hb.kvm_resyncs == 8);
+  CHECK(hb.kvm_phase == -3 && hb.kvm_trim == -45);
+  v = vec("mgmt_kbd_target_m5");
+  CHECK(dp_parse_hdr(v->data, v->len, &h) == 0 && v->data[8 + 3] == DP_K_KBD_TARGET && v->data[8 + 5] == 1 &&
+        v->data[8 + 6] == (DP_TGT_MACHINE | 5));
 
   v = vec("snapshot");
   CHECK(dp_parse_hdr(v->data, v->len, &h) == 0 && h.type == DP_T_UART_SNAP);

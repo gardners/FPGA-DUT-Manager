@@ -89,3 +89,42 @@ Design notes (lead):
   status comes back in the same frame type. With no frames for ~100 ms, the
   remote keyboard is released (all keys up).
 * Audio could ride in the raster packets later.
+
+## 2026-12-07 sub-agent (branch feature/cross-board-kvm): step 1, ADR 0015
+
+Status: In progress. ADR 0015 (design), ADR 0005 section 3g (heartbeat KVM
+block, bytes 236..263, payload 256) and section 11 (frames), keys
+0x0030/0x0031 = 0x80 + machine, key 0x0048, capabilities b9; proto_pkg,
+dutproto.h, netproto.py (codec + selftest), C vectors. The FPGA sends the
+block as zeros until the implementation lands.
+
+Changes to the lead's notes, and why:
+* **No learned machine list**: the machine number (DIP switches, issue 0029)
+  is already global and stable, so the order is the machine number. Boards
+  learn *where* a machine lives from a 2 Hz broadcast ANNOUNCE on the
+  inter-board VLAN, not from heartbeats (host VLAN, maybe unicast to the
+  host) nor thumbnail traffic (only while someone selects).
+* **KVM_CTRL is a complete state** per target machine (keyboard bit, video
+  bit, epoch, bitmap): the video request rides in the same 1 ms frame, and
+  "release" is just a frame with neither bit, instead of separate request
+  and release messages.
+* **Stream frames reuse the raster datagram** (ADR 0005 s8 bytes 8..51)
+  behind an 8-byte relay prefix, so the remote board's existing raster
+  capture and net_tx raster path produce them.
+* **Line FIFO = 8 slots** (not 2-4): a remote may send an 8 KiB thumbnail
+  frame between two lines (~2 line periods); 8 slots keep ~3 lines of margin
+  each way around the target lag of 3 lines (6 BRAM36).
+* **Drift correction spread over the last 4 vertical blanking lines** (at
+  most ~35 pixels each, inside the 60/68-pixel back porch of 480p/576p):
+  shortening a single line by the full ~45 pixels per frame at 100 ppm
+  would cut into the HSYNC pulse.
+* **Phase is measured from all lines 0..63** of a frame (mean arrival time),
+  so switch jitter barely moves the lock; a PI loop tracks the drift.
+
+Veto-able defaults (owner):
+* Two masters selecting the same remote machine: the first owns it until it
+  releases or goes silent for 100 ms (not "latest wins").
+* Host raster capture (key 0x0040) of a board pauses while it streams to a
+  master (one HDMI IN, one stream).
+* Only ~27 MHz sources (480p60/576p50, the MEGA65 modes) can be followed,
+  because HDMI OUT stays on the console's 27 MHz clock.

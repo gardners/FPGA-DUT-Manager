@@ -55,8 +55,24 @@ package proto_pkg is
   -- payload lengths (after the 8-byte common header)
   -- 100 fixed + 24 video block + 8 link block + 12 memory block + 8
   -- shield block + 28 relay block + 8 relay receive load + 12 network block
-  -- + 28 neighbour block (ADR 0005 sections 3, 3a, 3b, 3c, 3d, 3e, 3f, 8)
-  constant HB_PAYLOAD_LEN   : natural := 228;
+  -- + 28 neighbour block + 28 KVM block (ADR 0005 sections 3, 3a..3g, 8)
+  constant HB_PAYLOAD_LEN   : natural := 256;
+  -- cross-board KVM (issue 0044, ADR 0015, ADR 0005 sections 3g and 11)
+  constant CAP_KVM      : natural := 9;          -- capabilities b9
+  constant KVM_SUB_ANNOUNCE : std_logic_vector(7 downto 0) := x"04";
+  constant KVM_SUB_CTRL     : std_logic_vector(7 downto 0) := x"05";
+  constant KVM_SUB_RASTER   : std_logic_vector(7 downto 0) := x"06";
+  constant KVM_SUB_STATUS   : std_logic_vector(7 downto 0) := x"07";
+  constant KVM_BODY_LEN     : natural := 22;     -- KVM_CTRL / KVM_STATUS body (ANNOUNCE 16)
+  constant KVM_RASTER_HDR   : natural := 52;     -- KVM_RASTER body before the pixels
+  constant KCF_KBD   : natural := 0;             -- KVM_CTRL flags
+  constant KCF_VIDEO : natural := 1;
+  constant KSF_POWERED : natural := 0;           -- KVM_STATUS flags
+  constant KSF_KBD     : natural := 1;
+  constant KSF_STREAM  : natural := 2;
+  constant KSF_VIDEO   : natural := 3;
+  constant SEL_REMOTE  : unsigned(3 downto 0) := x"E";   -- heartbeat byte 43 nibble
+  constant TGT_MACHINE : natural := 7;           -- keys 0x0030/0x0031: b7 = machine number in b4..0
   -- heartbeat byte 208 nb_flags (ADR 0005 section 3f, issue 0069)
   constant NBF_BUILD    : natural := 0;   -- bitstream has the neighbour link
   constant NBF_PRESENT  : natural := 1;   -- valid HELLO from another board in the last ~350 ms
@@ -109,6 +125,7 @@ package proto_pkg is
   constant K_RELAY_VIEW   : natural := 16#0045#;  -- relayed full view: 0 complete pictures, 1 live line by line (default), issue 0060
   constant K_HOST_VLAN    : natural := 16#0046#;  -- host VLAN ID u16 0..4094 (default 0 = untagged), issue 0062
   constant K_VLAN_BASE    : natural := 16#0047#;  -- VLAN subnet base IPv4 (/24, last octet 0; default 10.231.50.0), issue 0063
+  constant K_KVM          : natural := 16#0048#;  -- cross-board KVM: 1 on (default), 0 off (issue 0044, ADR 0015)
   constant K_HB_PERIOD    : natural := 16#0050#;
   constant K_OUT_POLICY   : natural := 16#0060#;  -- 0 auto (sense), 1 UART/KIO10 on, 2 all off incl. JTAG (issue 0056)
   constant K_PK_JTAG      : natural := 16#0061#;  -- physical kbd CPLD JTAG: 0 auto, 1 on, 2 off, 3 on + JTAGEN low (ADR 0014)
@@ -151,6 +168,8 @@ package proto_pkg is
   constant CON_SHOWN_PASSTHROUGH : std_logic_vector(7 downto 0) := x"03";
   -- 4: full-resolution relayed picture of the video target (issue 0060)
   constant CON_SHOWN_RELAYED     : std_logic_vector(7 downto 0) := x"04";
+  -- 5: a remote machine's live stream (issue 0044, ADR 0015)
+  constant CON_SHOWN_REMOTE      : std_logic_vector(7 downto 0) := x"05";
 
   constant DEFAULT_VLAN : unsigned(11 downto 0) := to_unsigned(1650, 12);   -- key 0x0043 (issue 0060)
   constant DEFAULT_VLAN_BASE : std_logic_vector(31 downto 0) := x"0AE7_3200"; -- key 0x0047: 10.231.50.0 (issue 0063)

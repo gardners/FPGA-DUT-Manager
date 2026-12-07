@@ -125,12 +125,12 @@ Sent per DUT at ~50 Hz (configurable period; 20 ms default), and expedited
 | 29 | 1 | topo_count |
 | 30 | 1 | dip_switches |
 | 31 | 1 | link_flags: b0 eth link up, b1 1000 Mb/s, b2 full duplex, b3 chain up-link ok, b4 chain down-link ok, b5 is master, b6 reserved (was DUT ID conflict; IDs cannot collide since ADR 0011 amendment) |
-| 32 | 4 | capabilities: b0 uart, b1 jtag, b2 kbd device, b3 phys kbd host, b4 hdmi capture, b5 chain, b6 audio, b7 thumbnails (section 10), b8 JTAG to the physical keyboard's CPLD (section 7, ADR 0014) |
+| 32 | 4 | capabilities: b0 uart, b1 jtag, b2 kbd device, b3 phys kbd host, b4 hdmi capture, b5 chain, b6 audio, b7 thumbnails (section 10), b8 JTAG to the physical keyboard's CPLD (section 7, ADR 0014), b9 cross-board KVM (section 11, ADR 0015) |
 | 36 | 4 | config_generation |
 | 40 | 1 | target_flags: b0 kbd 3V3 sense, b1 JTAG VREF sense, b2 outputs enabled (UART TXD, KIO10), b3 sense valid, b4 power-off hold: the shield power control switched this DUT's CTRL bit off and all its outputs, JTAG included, are forced off (key 0x0062, issue 0056) |
 | 41 | 1 | kbd_owner: 0 UDP, 1 physical |
 | 42 | 1 | kbd_policy: 0 REQUIRE_FRESH_PRESS, 1 ACCEPT_HELD |
-| 43 | 1 | selected: hi nibble video target 0..7/F none, lo nibble kbd target |
+| 43 | 1 | selected: hi nibble video target, lo nibble kbd target: 0/1 this board's DUT0/DUT1, 0xE a machine on another board (machine number in bytes 237/238, ADR 0015), 0xF none |
 | 44 | 10 | kbd_effective (80-bit, bit k = matrix key k, 1 = pressed) |
 | 54 | 10 | kbd_udp |
 | 64 | 10 | kbd_physical (master: raw physical bitmap; else zero) |
@@ -156,7 +156,8 @@ the relay receive load (section 3d, bytes 188..195, issue 0060) 196 bytes
 (header + 188); with the network block (section 3e, issue 0062) 200
 bytes (header + 192); with the VLAN identity (section 3e, bytes 200..207,
 issue 0063) 208 bytes (header + 200); with the neighbour block (section
-3f, issue 0069) 236 bytes (header + 228).
+3f, issue 0069) 236 bytes (header + 228); with the KVM block (section 3g,
+issue 0044) 264 bytes (header + 256).
 Decoders must accept >= 100 and use the blocks only when present.
 
 ### 3a. Heartbeat link block (bytes 132..139; payload >= 132)
@@ -290,6 +291,31 @@ board (b5), also after the peer is lost.
 | 232 | 2 | nb_tx_frames: HELLOs sent |
 | 234 | 2 | nb_peer_seq: low 16 bits of the peer's HELLO sequence number |
 
+### 3g. Heartbeat KVM block (bytes 236..263; payload >= 256)
+
+Cross-board KVM (issue 0044, ADR 0015, frames in section 11). Appended
+2026-12-07. Board-wide (both endpoints send the same values); counters are
+u16 and wrap.
+
+| Off | Size | Field |
+|---|---|---|
+| 236 | 1 | kvm_flags: b0 bitstream has cross-board KVM, b1 key 0x0048 on, b2 keyboard target is a remote machine, b3 video target is a remote machine, b4 keyboard target reachable (its board announced in the last 1.5 s), b5 video target reachable, b6 HDMI OUT shows the remote stream (locked), b7 this board streams its HDMI IN to a master |
+| 237 | 1 | kvm_kbd_machine: machine number of the keyboard target (local or remote), 0xFF none |
+| 238 | 1 | kvm_vid_machine: machine number of the video target, 0xFF none |
+| 239 | 1 | kvm_remote: b0 DUT0's keyboard is driven by a remote master, b1 DUT1's, b2 DUT of the outgoing stream (valid with byte 236 b7), b3 KVM_STATUS from the remote keyboard target fresh (last 200 ms, current epoch), b4 that status says powered, b5 machine-number clash (another board announced one of ours in the last 1.5 s), b6-b7 0 |
+| 240 | 4 | kvm_known: bit m = machine m announced by another board in the last 1.5 s (selectable) |
+| 244 | 2 | kvm_epoch: this board's selection epoch (+1 per keyboard/video target change) |
+| 246 | 2 | kvm_tx_ctrl: KVM_CTRL frames sent |
+| 248 | 2 | kvm_rx_ctrl: KVM_CTRL frames accepted for this board's machines |
+| 250 | 2 | kvm_rx_stale: KVM_CTRL frames dropped: older epoch from the owner, or another master owns the keyboard/stream (busy) |
+| 252 | 2 | kvm_kbd_timeouts: remote keyboards released by the 100 ms timeout |
+| 254 | 2 | kvm_lines: KVM_RASTER lines received good (FCS, header) for the video target with the current epoch |
+| 256 | 2 | kvm_missing: output lines shown black because their line had not arrived (underflow, or lost) |
+| 258 | 2 | kvm_late: output lines shown black because the slot already held a later line (overflow) |
+| 260 | 2 | kvm_resyncs: torn frames: output re-synchronised (stream start, mode switch, phase error > 2 lines) |
+| 262 | 1 | kvm_phase: signed, the last per-frame phase error of the video lock in units of 8 pixels (0 = centred) |
+| 263 | 1 | kvm_trim: signed, the lock's drift integral in pixels per frame (~ +-45 at +-100 ppm and 480p) |
+
 ## 4. Management (port 6500)
 
 `MGMT_SET` type 0x10, host → FPGA:
@@ -321,8 +347,8 @@ Keys (whole values, never toggles):
 | 0x0013 | 2 | UART snapshot period µs (default 1000) |
 | 0x0020 | 1 | keyboard held-key policy |
 | 0x0021 | 1 | keyboard ownership override: 0 none, 1 force UDP, 2 force physical, 3 all-up |
-| 0x0030 | 1 | keyboard target select (master only) |
-| 0x0031 | 1 | video target select (master only) |
+| 0x0030 | 1 | keyboard target select (master only): 0 DUT0, 1 DUT1 of this board; **0x80 + m** (m = 0..31) machine number m, this board's or another board's (ADR 0015, issue 0044; a remote machine not announced yet stays selected but unreachable) |
+| 0x0031 | 1 | video target select (master only): as key 0x0030 |
 | 0x0032 | 1 | coupled selection (1 = default) |
 | 0x0033 | 1 | physical keyboard LEDs (master): 0 status (power LED = machine colour, red pulse when the selected DUT is unpowered; default), 1 pass through the selected DUT's LED vector, 2 host vector (key 0x0034) |
 | 0x0034 | 12 | host LED vector for mode 2: LED0 R,G,B, LED1 R,G,B, LED2 R,G,B, LED3 R,G,B (LED0/1 drive LED, LED2/3 power LED) |
@@ -334,6 +360,7 @@ Keys (whole values, never toggles):
 | 0x0045 | 1 | relayed full view (section 10, issue 0060): 0 complete pictures only (triple buffered, never torn; a picture with any frame lost is never shown); 1 **live** line by line (default): every good 1/1 frame is written into the buffer being shown, so lines show up as they arrive and rows that are lost keep the previous picture's content (may tear). Values > 1 -> bad value. Board-wide |
 | 0x0046 | 2 | host VLAN ID (section 1, issue 0062): u16, 0 = untagged (default; the behaviour before 2026-11-27), 1..4094 = all host traffic tagged with this VID and host frames accepted only with it (untagged: ARP, ICMP echo and MGMT still answered, untagged); DHCP starts over on the new VLAN 1..2 ms after a change. Re-setting the current value changes nothing. Values > 4094 -> bad value. Board-wide. Bench: 0 (owner, 2026-11-28) |
 | 0x0047 | 4 | VLAN subnet base (section 1, issue 0063): IPv4, a /24 (the mask is implied); the VLAN identity is base + 16 + DIP[7:4] on the key 0x0043 VLAN. Default **10.231.50.0**. A last octet other than 0 -> bad value. Applies from the next request. Board-wide |
+| 0x0048 | 1 | cross-board KVM (section 11, ADR 0015, issue 0044): 1 (default) announce this board, serve remote masters (KVM_CTRL accepted, raster streamed) and drive remote machines selected here; 0 off (no KVM frames sent, received ones ignored, remote selections stay unreachable). Values > 1 -> bad value. Board-wide |
 | 0x0050 | 2 | heartbeat period ms |
 | 0x0060 | 1 | target output enable policy (issue 0056): 0 auto: UART TXD, KIO10 and JTAG driven while the DUT is sensed powered (default); 1 force UART TXD and KIO10 on (JTAG still follows the sense); 2 force all of them off, JTAG included (JTAG_REQ then answers status 4, a running transaction is aborted): the host sets 2 before it cuts the DUT's power (`dutctl relay ... power N off`). The shield power-off hold (key 0x0062) overrides 0 and 1. While forced off (2 or the hold) UART TXD is driven **low** rather than tri-stated (issue 0067); the other outputs are tri-stated |
 | 0x0061 | 1 | physical keyboard CPLD JTAG (section 7, ADR 0014): 0 auto (pins driven while a keyboard is detected and for 10 s after the last detection or keyboard JTAG transaction; default), 1 force on, 2 force off, 3 force on with KB_JTAGEN driven low (diagnostic: does J5 pin 3 gate the CPLD's JTAG port?). Board-wide |
@@ -491,7 +518,7 @@ to 124 bytes; decoders must accept >= 100)
 | Off | Size | Field |
 |---|---|---|
 | 108 | 1 | video_flags: b0 TMDS clock present, b1 locked (aligned + decoding), b2 capture enabled, b3 HDMI mode seen (video/data-island preambles; 0 = DVI source), b4 data islands seen (InfoFrames/audio), both over the last two frames and only while locked (issue 0040; guard bands and islands never count as pixels), b5-b7 reserved (0) |
-| 109 | 1 | HDMI OUT shown: 0 editable, 1 no video, 2 select (console screens, issue 0029), 3 passthrough of HDMI IN (issue 0032), 4 full-resolution relayed picture of the video target (section 10, issue 0060) |
+| 109 | 1 | HDMI OUT shown: 0 editable, 1 no video, 2 select (console screens, issue 0029), 3 passthrough of HDMI IN (issue 0032), 4 full-resolution relayed picture of the video target (section 10, issue 0060), 5 remote machine's live stream (section 11, issue 0044) |
 | 110 | 2 | h_total |
 | 112 | 2 | v_total |
 | 114 | 2 | h_active |
@@ -640,3 +667,88 @@ the output switches to the last complete picture at its vertical blank, so
 a picture is never shown torn. Without a complete picture (live: a good
 1/1 frame) in the last second the console shows its "no video" screen. Passthrough is used only for a video
 target that owns the HDMI IN.
+
+## 11. Cross-board KVM (raw Ethernet, EtherType 0x88B5, subtypes 4..7)
+
+Issue 0044, ADR 0015 (design and rationale). Same framing as section 10:
+body = version (1), subtype, magic 0x4D36, ...; offsets after the Ethernet
+header (and the 802.1Q tag, which every KVM frame carries: VID = key
+0x0043, default 1650; untagged only while the key is 0). Sent from the
+board's DUT0 MAC; unicast frames go to the other board's DUT0 MAC (learnt
+from its ANNOUNCE). Receivers drop frames with a bad FCS, another VID,
+another version/magic, or (unicast subtypes) not to one of their MACs.
+Key 0x0048 = 0: nothing sent, nothing accepted. Machine numbers m =
+DUT-ID nibble * 2 + half (0..31). Multi-byte fields big-endian; the key
+bitmap and LED vector use the KBD_SET / heartbeat byte order.
+
+**ANNOUNCE** (subtype 4), broadcast every 500 ms, 16 bytes:
+
+| Off | Size | Field |
+|---|---|---|
+| 0 | 4 | version 1, subtype 4, magic |
+| 4 | 1 | DIP switches (B = bits 7..4) |
+| 5 | 1 | flags: b0 DUT0 powered, b1 DUT1 powered, b2 HDMI IN video decoded, b3 serves remote masters (key 0x0048) |
+| 6 | 1 | machine number of DUT0 |
+| 7 | 1 | machine number of DUT1 |
+| 8 | 4 | build_id |
+| 12 | 4 | reserved, 0 |
+
+A machine is known for 1.5 s after an ANNOUNCE naming it; the sender's MAC
+is where KVM_CTRL for it goes. Machine numbers equal to the receiver's own
+are ignored (clash flag, section 3g).
+
+**KVM_CTRL** (subtype 5), master -> the board hosting machine m, unicast,
+every 1 ms per target and at once on a key change, 22 bytes:
+
+| Off | Size | Field |
+|---|---|---|
+| 0 | 4 | version 1, subtype 5, magic |
+| 4 | 1 | target machine m |
+| 5 | 1 | flags: b0 keyboard (bytes 8..17 valid; the target's keyboard follows them), b1 video (stream m's raster to the sender), b2-b7 0. b0 = b1 = 0: release (the sender no longer selects m) |
+| 6 | 2 | epoch (sender's selection epoch) |
+| 8 | 10 | key bitmap (80 bits, 1 = pressed; byte 8 bit 0 = matrix key 0) |
+| 18 | 1 | sender's DIP switches |
+| 19 | 1 | reserved, 0 |
+| 20 | 2 | seq: +1 per KVM_CTRL frame sent by this sender (wraps) |
+
+Example: machine 5, keyboard, epoch 7, key 10 pressed, DIP 0x10, seq 1:
+`01 05 4D 36 05 01 00 07 00 04 00 00 00 00 00 00 00 00 10 00 00 01`.
+
+Receiver, per machine (keyboard) and per board (stream): the first sender
+with b0 (b1) becomes the owner; the owner's frames are accepted when
+(epoch - last accepted) mod 2^16 < 2^15, else dropped as stale; other
+senders' frames are dropped (busy) while the owner is active; both count in
+kvm_rx_stale. An owner's frame without b0 (b1) releases at once. 100 ms
+without an accepted frame releases (keys all up; stream stops).
+
+**KVM_STATUS** (subtype 7), remote -> the keyboard owner (else the stream
+owner) of machine m, unicast, on a change of bytes 5 or 8..19 (>= 1 ms
+apart) and every 50 ms, 22 bytes:
+
+| Off | Size | Field |
+|---|---|---|
+| 0 | 4 | version 1, subtype 7, magic |
+| 4 | 1 | machine m |
+| 5 | 1 | flags: b0 DUT powered (sense), b1 the receiver owns m's keyboard, b2 m's raster is streaming to the receiver, b3 the remote's HDMI IN video for m is decoded, b4-b7 0 |
+| 6 | 2 | epoch: the last one accepted from the receiver |
+| 8 | 12 | m's MK-I LED vector (as heartbeat bytes 94..105) |
+| 20 | 2 | seq: +1 per KVM_STATUS sent by this board (wraps) |
+
+The master uses a status only from the board of its keyboard target, for
+that machine, with its current epoch.
+
+**KVM_RASTER** (subtype 6), remote -> the stream owner, unicast, one frame
+per active line of the HDMI IN while it carries machine m, 52 + n bytes:
+
+| Off | Size | Field |
+|---|---|---|
+| 0 | 4 | version 1, subtype 6, magic |
+| 4 | 1 | machine m |
+| 5 | 1 | epoch low 8 bits (of the stream owner's KVM_CTRL that started/kept the stream) |
+| 6 | 2 | reserved, 0 |
+| 8 | 44 | raster header: exactly bytes 8..51 of a section 8 raster datagram (raster_version 1, encoding, flags, frame, line, h_total, v_total, active_count, v_active, hs_start, hs_end, payload_bytes, uart_rx_seq, uart_rx_history) |
+| 52 | n | pixels (encoding 0 RAW888; the FPGA always sends RAW888, receivers drop other encodings) |
+
+A 720-pixel line is 2212 bytes of body, 2234 on the wire with tag and FCS
+(jumbo). Receivers take lines only for their video target with the current
+epoch's low 8 bits (else stale, not counted as lines).

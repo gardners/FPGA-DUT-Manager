@@ -69,6 +69,7 @@ enum dp_key {
   DP_K_VLAN_BASE = 0x0047,   /* VLAN subnet base IPv4 (/24, last octet 0; default 10.231.50.0):
                                 the board answers ARP/ping for base + 16 + DIP[7:4] tagged
                                 with the key 0x0043 VLAN, issue 0063 */
+  DP_K_KVM = 0x0048,         /* cross-board KVM: 1 on (default), 0 off (issue 0044, ADR 0015) */
   DP_K_HB_PERIOD = 0x0050,
   DP_K_OUT_POLICY = 0x0060, /* 0 auto (sense), 1 UART/KIO10 forced on (JTAG follows the
                                sense), 2 all outputs off, JTAG included (issue 0056) */
@@ -238,6 +239,25 @@ typedef struct {
   uint16_t nb_fmt_errs;     /* bad length / HELLO header, byte timeout mid-frame */
   uint16_t nb_tx_frames;    /* HELLOs sent */
   uint16_t nb_peer_seq;     /* low 16 bits of the peer's HELLO sequence number */
+  /* KVM block (bytes 236..263, issue 0044, ADR 0015); valid only when has_kvm
+     (payload >= 256). Board-wide; counters u16, wrapping. */
+  uint8_t has_kvm;
+  uint8_t kvm_flags;        /* DP_KVF_* */
+  uint8_t kvm_kbd_machine;  /* keyboard target's machine number, 0xFF none */
+  uint8_t kvm_vid_machine;  /* video target's machine number, 0xFF none */
+  uint8_t kvm_remote;       /* DP_KVR_* */
+  uint32_t kvm_known;       /* bit m: machine m announced by another board (last 1.5 s) */
+  uint16_t kvm_epoch;       /* selection epoch */
+  uint16_t kvm_tx_ctrl;     /* KVM_CTRL frames sent */
+  uint16_t kvm_rx_ctrl;     /* KVM_CTRL frames accepted for this board's machines */
+  uint16_t kvm_rx_stale;    /* KVM_CTRL dropped: older epoch / another master owns it */
+  uint16_t kvm_kbd_timeouts;/* remote keyboards released by the 100 ms timeout */
+  uint16_t kvm_lines;       /* stream lines received good */
+  uint16_t kvm_missing;     /* output lines black: line not arrived (underflow / lost) */
+  uint16_t kvm_late;        /* output lines black: slot already newer (overflow) */
+  uint16_t kvm_resyncs;     /* torn frames (lock, mode switch, phase error) */
+  int8_t kvm_phase;         /* last phase error, 8-pixel units */
+  int8_t kvm_trim;          /* drift integral, pixels per frame */
 } dp_heartbeat_t;
 
 /* heartbeat nb_flags (byte 208, ADR 0005 section 3f, issue 0069) */
@@ -253,6 +273,32 @@ enum dp_nb_flag {
 /* heartbeat nb_role / nb_peer_role (bytes 209/211) */
 enum dp_nb_role { DP_NB_STANDALONE = 0, DP_NB_PRIMARY = 1, DP_NB_SECONDARY = 2 };
 const char *dp_nb_role_name(unsigned role);
+
+/* heartbeat kvm_flags (byte 236, ADR 0005 section 3g, issue 0044) */
+enum dp_kvm_flag {
+  DP_KVF_BUILD = 0x01,      /* bitstream has cross-board KVM */
+  DP_KVF_ENABLED = 0x02,    /* key 0x0048 on */
+  DP_KVF_KBD_REMOTE = 0x04, /* keyboard target is on another board */
+  DP_KVF_VID_REMOTE = 0x08, /* video target is on another board */
+  DP_KVF_KBD_REACH = 0x10,  /* keyboard target's board announced (last 1.5 s) */
+  DP_KVF_VID_REACH = 0x20,  /* video target's board announced */
+  DP_KVF_LOCKED = 0x40,     /* HDMI OUT shows the remote stream */
+  DP_KVF_STREAMING = 0x80,  /* this board streams its HDMI IN to a master */
+};
+/* heartbeat kvm_remote (byte 239) */
+enum dp_kvm_remote {
+  DP_KVR_DUT0 = 0x01,       /* DUT0's keyboard driven by a remote master */
+  DP_KVR_DUT1 = 0x02,
+  DP_KVR_STREAM_DUT1 = 0x04,/* outgoing stream is DUT1's (with DP_KVF_STREAMING) */
+  DP_KVR_STATUS = 0x08,     /* KVM_STATUS from the remote keyboard target fresh */
+  DP_KVR_POWERED = 0x10,    /* ... and it says powered */
+  DP_KVR_CLASH = 0x20,      /* another board announced one of our machine numbers */
+};
+#define DP_SEL_REMOTE 0xE      /* heartbeat byte 43 nibble: a machine on another board */
+#define DP_TGT_MACHINE 0x80    /* keys 0x0030/0x0031: 0x80 + machine number */
+#define DP_CAP_KVM (1u << 9)   /* heartbeat capabilities bit (ADR 0015) */
+/* KVM frames (ADR 0005 section 11), EtherType 0x88B5 subtypes */
+enum dp_kvm_sub { DP_KVM_ANNOUNCE = 4, DP_KVM_CTRL = 5, DP_KVM_RASTER = 6, DP_KVM_STATUS = 7 };
 
 /* heartbeat relay_flags (byte 184, ADR 0005 section 3d, issue 0061) */
 enum dp_relay_flag {
@@ -367,6 +413,7 @@ enum {
   DP_CON_SELECT = 2,
   DP_CON_PASSTHROUGH = 3, /* HDMI IN passed through (issue 0032) */
   DP_CON_RELAYED = 4,     /* full-resolution relayed picture of the video target (issue 0060) */
+  DP_CON_REMOTE = 5,      /* a remote machine's live stream (issue 0044) */
 };
 const char *dp_con_shown_name(int v); /* "editable" .. "relayed", "?" */
 /* heartbeat byte 138 (rx_link_flags), ADR 0005 section 3a */

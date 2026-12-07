@@ -700,6 +700,7 @@ begin
   bstat.rx_reneg    <= link_reneg;
   bstat.mem         <= mem_status;
   bstat.nb          <= nb_st;
+  bstat.kvm         <= KVM_STATUS_NONE;
   bstat.shd         <= shd_status;
   pwr_ctl           <= bcfg.pwr_ctl;
   pwr_set           <= bcfg.pwr_set;

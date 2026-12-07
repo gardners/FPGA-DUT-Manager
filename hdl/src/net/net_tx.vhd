@@ -141,7 +141,7 @@ architecture rtl of net_tx is
   type state_t is (S_IDLE, S_DISCARD, S_LATCH, S_HIST, S_PREP, S_CSUM, S_START, S_WRITE, S_WAIT_MAC);
   signal state : state_t := S_IDLE;
 
-  constant PF_MAX : natural := 236;   -- heartbeat: 8 + 228
+  constant PF_MAX : natural := 264;   -- heartbeat: 8 + 256
   type pf_t is array (0 to PF_MAX - 1) of byte_t;
   type hdr_t is array (0 to 41) of byte_t;
   signal hdr   : hdr_t := (others => (others => '0'));
@@ -653,6 +653,22 @@ begin
                 pf(232 + i) <= bu(bstat.nb.tx_frames, i);
                 pf(234 + i) <= bu(bstat.nb.peer_seq(15 downto 0), i);
               end loop;
+              -- 236..263 KVM block (ADR 0005 s3g, issue 0044)
+              pf(236) <= bstat.kvm.flags;  pf(237) <= bstat.kvm.kbd_m;
+              pf(238) <= bstat.kvm.vid_m;  pf(239) <= bstat.kvm.remote;
+              for i in 0 to 3 loop pf(240 + i) <= b(bstat.kvm.known, i); end loop;
+              for i in 0 to 1 loop
+                pf(244 + i) <= bu(bstat.kvm.epoch, i);
+                pf(246 + i) <= bu(bstat.kvm.tx_ctrl, i);
+                pf(248 + i) <= bu(bstat.kvm.rx_ctrl, i);
+                pf(250 + i) <= bu(bstat.kvm.rx_stale, i);
+                pf(252 + i) <= bu(bstat.kvm.timeouts, i);
+                pf(254 + i) <= bu(bstat.kvm.lines, i);
+                pf(256 + i) <= bu(bstat.kvm.missing, i);
+                pf(258 + i) <= bu(bstat.kvm.late, i);
+                pf(260 + i) <= bu(bstat.kvm.resyncs, i);
+              end loop;
+              pf(262) <= bstat.kvm.phase;  pf(263) <= bstat.kvm.trim;
             when others => null;
           end case;
 
