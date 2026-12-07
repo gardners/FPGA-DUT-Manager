@@ -141,6 +141,15 @@ architecture rtl of kvm_ctrl is
   signal s_gap : std_logic_vector(1 downto 0) := "00";   -- >= 1 ms since the last status
 
   signal txv : std_logic := '0';
+  -- MAC table in distributed RAM (one write port; reads: the keyboard
+  -- target's MAC, and the frame being built one cycle before it is offered)
+  signal mt_we : std_logic := '0';
+  signal mt_wa : unsigned(4 downto 0) := (others => '0');
+  signal an2 : std_logic := '0';                 -- second machine of an announce
+  signal an2_m : unsigned(4 downto 0) := (others => '0');
+  signal kmac_r : std_logic_vector(47 downto 0) := (others => '0');
+  signal txs, tx_lu : std_logic := '0';
+  signal tx_m : unsigned(4 downto 0) := (others => '0');
   signal n_tx, n_rx, n_stale, n_to : unsigned(15 downto 0) := (others => '0');
 
   type bytes22_t is array (0 to 21) of std_logic_vector(7 downto 0);
@@ -174,6 +183,14 @@ begin
   st_ep8 <= std_logic_vector(sep(7 downto 0));
   st_m <= m1 when sdut = 1 else m0;
   tx_valid <= txv;
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      if mt_we = '1' then
+        mac_tab(to_integer(mt_wa)) <= sm_src;    -- held until the next small frame
+      end if;
+    end if;
+  end process;
   c_tx_ctrl <= n_tx; c_rx_ctrl <= n_rx; c_stale <= n_stale; c_timeouts <= n_to;
 
   process (clk)
@@ -234,6 +251,12 @@ begin
       end if;
 
       ------------------------------------------------ received frames
+      kmac_r <= mac_tab(to_integer(kbd_m));
+      mt_we <= '0';
+      an2 <= '0';
+      if an2 = '1' then
+        mt_we <= '1'; mt_wa <= an2_m;
+      end if;
       if sm_stb = '1' and enable = '1' then
         if sm_sub = KVM_SUB_ANNOUNCE then
           for k in 0 to 1 loop
@@ -243,14 +266,15 @@ begin
               if tm = m0 or tm = m1 then
                 clash_age <= (others => '0');
               else
-                mac_tab(to_integer(tm)) <= sm_src;
+                -- table writes one per clock: DUT0's now, DUT1's next
+                if k = 0 then mt_we <= '1'; mt_wa <= tm; else an2 <= '1'; an2_m <= tm; end if;
                 age(to_integer(tm)) <= (others => '0');
               end if;
             end if;
           end loop;
         elsif sm_sub = KVM_SUB_STATUS then
           if kbd_remote = '1' and kb(sm_body, 4) = "000" & std_logic_vector(kbd_m) and
-             sm_src = mac_tab(to_integer(kbd_m)) and
+             sm_src = kmac_r and
              unsigned(kb(sm_body, 6)) & unsigned(kb(sm_body, 7)) = epoch then
             rs_pw  <= kb(sm_body, 5)(KSF_POWERED);
             rs_l   <= sm_body(111 downto 16);         -- bytes 8..19
@@ -325,7 +349,13 @@ begin
 
       ------------------------------------------------ TX
       if tx_taken = '1' then txv <= '0'; end if;
-      if txv = '0' and tx_taken = '0' then
+      -- stage 2: destination from the table, offer the frame
+      if txs = '1' then
+        txs <= '0';
+        txv <= '1';
+        if tx_lu = '1' then tx_dst <= mac_tab(to_integer(tx_m)); end if;
+      end if;
+      if txv = '0' and txs = '0' and tx_taken = '0' then
         x := (others => x"00");
         x(0) := TH_VERSION; x(2) := TH_MAGIC(15 downto 8); x(3) := TH_MAGIC(7 downto 0);
         x(18) := dip;
@@ -335,15 +365,15 @@ begin
           x(20) := std_logic_vector(seq_c(15 downto 8)); x(21) := std_logic_vector(seq_c(7 downto 0));
           seq_c <= seq_c + 1;
           n_tx <= n_tx + 1;
-          txv <= '1';
+          txs <= '1'; tx_lu <= '1';
           if prk = '1' then
             prk <= '0';
             x(4) := "000" & std_logic_vector(rel_k);
-            tx_dst <= mac_tab(to_integer(rel_k));
+            tx_m <= rel_k;
           elsif prv = '1' then
             prv <= '0';
             x(4) := "000" & std_logic_vector(rel_v);
-            tx_dst <= mac_tab(to_integer(rel_v));
+            tx_m <= rel_v;
           elsif pk = '1' then
             pk <= '0';
             x(4) := "000" & std_logic_vector(kbd_m);
@@ -352,12 +382,12 @@ begin
             if keys_valid = '1' then
               for k in 0 to 9 loop x(8 + k) := keys(8 * k + 7 downto 8 * k); end loop;
             end if;
-            tx_dst <= mac_tab(to_integer(kbd_m));
+            tx_m <= kbd_m;
           else
             pv <= '0';
             x(4) := "000" & std_logic_vector(vid_m);
             x(5)(KCF_VIDEO) := '1';
-            tx_dst <= mac_tab(to_integer(vid_m));
+            tx_m <= vid_m;
           end if;
           tx_body <= pack(x);
         elsif ps /= "00" then
@@ -388,7 +418,7 @@ begin
           x(20) := std_logic_vector(seq_s(15 downto 8)); x(21) := std_logic_vector(seq_s(7 downto 0));
           seq_s <= seq_s + 1;
           tx_body <= pack(x);
-          txv <= '1';
+          txs <= '1'; tx_lu <= '0';
         elsif pa = '1' then
           pa <= '0';
           x(1) := KVM_SUB_ANNOUNCE;
@@ -400,7 +430,7 @@ begin
           x(18) := x"00";
           tx_dst <= (others => '1');
           tx_body <= pack(x);
-          txv <= '1';
+          txs <= '1'; tx_lu <= '0';
         end if;
       end if;
     end if;
