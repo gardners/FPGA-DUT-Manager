@@ -117,6 +117,17 @@ entity net_tx is
     treq_flags : in  std_logic_vector(7 downto 0) := x"00";   -- issue 0060: b0 targeted, b1 priority
     treq_target: in  std_logic_vector(7 downto 0) := x"00";
     treq_taken : out std_logic;
+    -- cross-board KVM (issue 0044, ADR 0005 s11): small relay frames
+    -- (ANNOUNCE / KVM_CTRL / KVM_STATUS, 22-byte body after the Ethernet
+    -- header) and, with rast_relay, raster lines as KVM_RASTER frames to
+    -- rast_rmac (prefix bytes 4..7 = rast_rpre) on the inter-board VLAN
+    kvm_valid  : in  std_logic := '0';
+    kvm_dst    : in  std_logic_vector(47 downto 0) := (others => '0');
+    kvm_body   : in  std_logic_vector(175 downto 0) := (others => '0');
+    kvm_taken  : out std_logic;
+    rast_relay : in  std_logic := '0';
+    rast_rmac  : in  std_logic_vector(47 downto 0) := (others => '0');
+    rast_rpre  : in  std_logic_vector(31 downto 0) := (others => '0');
     -- MAC
     mac_start  : out std_logic;
     mac_base   : out unsigned(13 downto 0);
@@ -132,7 +143,7 @@ entity net_tx is
 end entity;
 
 architecture rtl of net_tx is
-  type kind_t is (K_NONE, K_RAST, K_ARP, K_JRESP, K_ACK, K_ICMP, K_DHCP, K_THUMB, K_TREQ, K_SNAP, K_HB);
+  type kind_t is (K_NONE, K_RAST, K_ARP, K_JRESP, K_ACK, K_KVM, K_ICMP, K_DHCP, K_THUMB, K_TREQ, K_SNAP, K_HB);
   signal kind : kind_t := K_NONE;
   signal d    : integer range 0 to 1 := 0;
   attribute max_fanout : integer;
@@ -187,6 +198,7 @@ architecture rtl of net_tx is
   signal rast_frames : unsigned(31 downto 0) := (others => '0');
   signal rast_drops  : unsigned(15 downto 0) := (others => '0');
   signal last_rast   : std_logic := '0';    -- previous frame built was raster
+  signal rrel        : std_logic := '0';    -- this raster line goes as KVM_RASTER (issue 0044)
   signal ep_ok       : std_logic_vector(1 downto 0) := "00";  -- enabled and addressed (registered, timing)
   -- DHCP inputs of endpoint d, registered every cycle (timing): d is fixed
   -- from S_LATCH on, so in S_PREP these hold dhcp(d), cfg(d).mac and the
@@ -311,6 +323,8 @@ begin
     variable nbytes  : unsigned(31 downto 0);
     variable wb      : byte_t;
     variable st      : dut_status_t;
+    type rv_t is array (8 to 51) of byte_t;
+    variable rv      : rv_t;
   begin
     if rising_edge(clk) then
       arp_taken  <= '0';
@@ -325,6 +339,7 @@ begin
       hist_latch <= "00";
       th_taken   <= '0';
       treq_taken <= '0';
+      kvm_taken  <= '0';
       for i in 0 to 1 loop
         if ep_enable(i) = '1' and ip_eff(i) /= x"00000000" then ep_ok(i) <= '1'; else ep_ok(i) <= '0'; end if;
       end loop;
@@ -367,6 +382,8 @@ begin
           elsif jr(1).pend = '1' then k := K_JRESP; dd := 1; jj := 1;
           elsif jr(JT_KBD).pend = '1' then k := K_JRESP; dd := jr(JT_KBD).dut; jj := JT_KBD;
           elsif ack.pend = '1' then k := K_ACK; dd := ack.dut;
+          -- cross-board KVM control (1 kHz keyboard snapshots): tiny, ahead of the rest
+          elsif kvm_valid = '1' and ep_enable(0) = '1' then k := K_KVM; dd := 0;
           elsif icmp.pend = '1' then k := K_ICMP; dd := icmp.dut;
           elsif dhcp(0).req = '1' and ep_enable(0) = '1' then k := K_DHCP; dd := 0;
           elsif dhcp(1).req = '1' and ep_enable(1) = '1' then k := K_DHCP; dd := 1;
@@ -397,6 +414,7 @@ begin
           elsif k /= K_NONE and pend_valid = '0' then
             rr    <= not rr;
             if k = K_RAST then last_rast <= '1'; else last_rast <= '0'; end if;
+            rrel  <= rast_relay;
             kind  <= k;
             d     <= dd;
             jtg   <= jj;
@@ -411,6 +429,7 @@ begin
               when K_DHCP => dhcp_taken(dd) <= '1';
               when K_RAST => hist_latch(dd) <= '1';
               when K_TREQ => treq_taken <= '1';
+              when K_KVM  => kvm_taken <= '1';
               when others => null;
             end case;
           end if;
@@ -455,6 +474,7 @@ begin
           dport := (others => '0'); sport := 0; typ := x"00"; plen := 0; tl := 0;
           proto := x"11";
           pf <= (others => (others => '0'));
+          rv := (others => (others => '0'));
           case kind is
             when K_ARP =>
               dmac := arp.mac; dip := arp.ip;
@@ -524,23 +544,33 @@ begin
               typ := T_RASTER;
               plen := RASTER_FIXED_LEN + to_integer(rast_nb);
               tl   := to_integer(rast_nb);
-              pf(8) <= RASTER_VERSION; pf(9) <= x"00";       -- raw RGB888
-              pf(10) <= rast_desc.flags; pf(11) <= x"00";
+              rv(8) := RASTER_VERSION; rv(9) := x"00";       -- raw RGB888
+              rv(10) := rast_desc.flags; rv(11) := x"00";
               for i in 0 to 3 loop
-                pf(12 + i) <= bu(rast_desc.frame, i);
-                pf(32 + i) <= bu(rast_rxseq, i);
+                rv(12 + i) := bu(rast_desc.frame, i);
+                rv(32 + i) := bu(rast_rxseq, i);
               end loop;
               for i in 0 to 1 loop
-                pf(16 + i) <= bu(rast_desc.line, i);
-                pf(18 + i) <= bu(bstat.vid_h_total, i);
-                pf(20 + i) <= bu(bstat.vid_v_total, i);
-                pf(22 + i) <= bu(resize(rast_desc.count, 16), i);
-                pf(24 + i) <= bu(bstat.vid_v_active, i);
-                pf(26 + i) <= bu(rast_desc.hs_start, i);
-                pf(28 + i) <= bu(rast_desc.hs_end, i);
-                pf(30 + i) <= bu(resize(rast_nb, 16), i);
+                rv(16 + i) := bu(rast_desc.line, i);
+                rv(18 + i) := bu(bstat.vid_h_total, i);
+                rv(20 + i) := bu(bstat.vid_v_total, i);
+                rv(22 + i) := bu(resize(rast_desc.count, 16), i);
+                rv(24 + i) := bu(bstat.vid_v_active, i);
+                rv(26 + i) := bu(rast_desc.hs_start, i);
+                rv(28 + i) := bu(rast_desc.hs_end, i);
+                rv(30 + i) := bu(resize(rast_nb, 16), i);
               end loop;
-              for i in 0 to 15 loop pf(36 + i) <= hist_sr(i); end loop;
+              for i in 0 to 15 loop rv(36 + i) := hist_sr(i); end loop;
+              if rrel = '1' then
+                -- KVM_RASTER: raster bytes 8..27 follow the relay prefix in
+                -- hdr (22..41), bytes 28..51 are pf(0..23)
+                dmac := rast_rmac;
+                for i in 0 to 23 loop pf(i) <= rv(28 + i); end loop;
+              else
+                for i in 8 to 51 loop pf(i) <= rv(i); end loop;
+              end if;
+            when K_KVM =>
+              dmac := kvm_dst;
             when K_HB =>
               sport := PORT_HB; dport := std_logic_vector(to_unsigned(PORT_HB, 16));
               typ := T_HEARTBEAT; plen := HB_PAYLOAD_LEN;
@@ -679,13 +709,17 @@ begin
             when K_ACK   => fvid <= ack.vid;
             when K_JRESP => fvid <= jr(jtg).vid;
             when K_TREQ  => fvid <= bcfg.vlan;
+            when K_KVM   => fvid <= bcfg.vlan;
+            when K_RAST  =>
+              if rrel = '1' then fvid <= bcfg.vlan; else fvid <= bcfg.host_vlan; end if;
             when K_THUMB =>
               if th_pkt.tag = '1' then fvid <= bcfg.vlan; else fvid <= bcfg.host_vlan; end if;
             when others  => fvid <= bcfg.host_vlan;
           end case;
 
           -- common custom header
-          if kind /= K_ARP and kind /= K_ICMP and kind /= K_DHCP and kind /= K_THUMB and kind /= K_TREQ then
+          if kind /= K_ARP and kind /= K_ICMP and kind /= K_DHCP and kind /= K_THUMB and kind /= K_TREQ and
+             kind /= K_KVM and not (kind = K_RAST and rrel = '1') then
             pf(0) <= PROTO_MAGIC(15 downto 8); pf(1) <= PROTO_MAGIC(7 downto 0);
             pf(2) <= PROTO_VERSION; pf(3) <= typ;
             pf(4) <= bu(to_unsigned(plen, 16), 0); pf(5) <= bu(to_unsigned(plen, 16), 1);
@@ -718,6 +752,27 @@ begin
             c_len    <= (others => '0');
             total    <= to_unsigned(42, 13);
             state    <= S_START;
+          elsif kind = K_KVM or (kind = K_RAST and rrel = '1') then
+            -- cross-board KVM (issue 0044): raw Ethernet, EtherType 0x88B5;
+            -- the MAC adds the VLAN tag (fvid)
+            hdr(12) <= TH_ETYPE(15 downto 8); hdr(13) <= TH_ETYPE(7 downto 0);
+            c_len <= (others => '0');
+            if kind = K_KVM then
+              for i in 0 to 21 loop hdr(14 + i) <= kvm_body(175 - 8 * i downto 168 - 8 * i); end loop;
+              for i in 36 to 41 loop hdr(i) <= x"00"; end loop;
+              a_len <= to_unsigned(42, 13);
+              b_len <= (others => '0');
+              total <= to_unsigned(42, 13);
+            else
+              hdr(14) <= TH_VERSION; hdr(15) <= KVM_SUB_RASTER;
+              hdr(16) <= TH_MAGIC(15 downto 8); hdr(17) <= TH_MAGIC(7 downto 0);
+              for i in 0 to 3 loop hdr(18 + i) <= rast_rpre(31 - 8 * i downto 24 - 8 * i); end loop;
+              for i in 8 to 27 loop hdr(14 + i) <= rv(i); end loop;
+              a_len <= to_unsigned(14 + KVM_RASTER_HDR, 13);
+              b_len <= resize(rast_nb, 13);
+              total <= to_unsigned(14 + KVM_RASTER_HDR, 13) + rast_nb;
+            end if;
+            state <= S_START;
           elsif kind = K_THUMB or kind = K_TREQ then
             -- raw Ethernet: EtherType 0x88B5, version, subtype, magic, ...
             -- (the MAC adds the VLAN tag, see fvid)

@@ -25,7 +25,8 @@ entity tb_supervisor_core is
   generic (
     VEC_IN  : string := "core_vectors.txt";
     CAP_OUT : string := "core_capture.txt";
-    RUN_US  : natural := 4800
+    RUN_US  : natural := 11000;
+    CHECK_US : natural := 4800      -- thumbnail / passthrough / full-view checks (before the KVM part)
   );
 end entity;
 
@@ -59,6 +60,7 @@ architecture tb of tb_supervisor_core is
   signal th_seen, th_fresh, th_cur, th_q : std_logic_vector(31 downto 0);
   signal nb_core_tx, nb_peer_tx, nb_tick : std_logic := '0';
   signal nb_peer, nb_core : nb_status_t;
+  signal kvm_on : std_logic;
 begin
   clk_sys <= not clk_sys after 4 ns when not done;
   clk_rx  <= not clk_rx after 4.0016 ns when not done;   -- 200 ppm offset
@@ -74,7 +76,8 @@ begin
   dut : entity work.supervisor_core
     generic map (CLK_HZ => 125_000_000, BUILD_ID => x"C0DE0001",
                  DHCP_FALLBACK_MS => 1, DHCP_MS_PER_S => 1, THUMB_MS_PER_S => 1,
-                 NB_HELLO_MS => 1, NB_LOST_MS => 3)
+                 NB_HELLO_MS => 1, NB_LOST_MS => 3,
+                 KVM_ANNOUNCE_MS => 1, KVM_AGE_MS => 1, KVM_TIMEOUT_MS => 2, KVM_STATUS_MS => 1)
     port map (
       clk_sys => clk_sys, clk_rx => clk_rx,
       rx_dv => rx_dv, rx_er => rx_er, rxd => rxd, tx_en => tx_en, txd => txd,
@@ -101,7 +104,8 @@ begin
       thumb_mem_req => mreq, thumb_mem_rsp => mrsp,
       thumb_seen => th_seen, thumb_fresh => th_fresh, thumb_cur => th_cur, thumb_quarter => th_q,
       full_on => full_on,
-      nb_txd => nb_core_tx, nb_rxd => nb_peer_tx, nb_status => nb_core);
+      nb_txd => nb_core_tx, nb_rxd => nb_peer_tx, nb_status => nb_core,
+      clk_pix => pclk, kvm_on => kvm_on);
 
   -- the unit's other supervisor (issue 0069)
   nb_ticker : process (clk_sys)
@@ -217,13 +221,7 @@ begin
 
   stop : process
   begin
-    wait for RUN_US * 1 us;
-    report "captured " & integer'image(captured) & " frames; rx good " &
-      integer'image(to_integer(good)) & " bad " & integer'image(to_integer(bad));
-    -- two drops: the deliberately oversize JTAG_REQ (issue 0059) and the
-    -- 2214-byte relay frame (longer than a MAC slot, taken by thumb_rx_tap)
-    assert bad = 2 report "RX CRC errors/drops" severity failure;
-    assert good = 64 report "expected 64 good RX frames" severity failure;
+    wait for CHECK_US * 1 us;
     assert pk_jtagen_seen_low report "JTAGEN never driven low in key 0x0061 mode 3" severity failure;
     -- thumbnails: local machines 0 (DUT0, video target: captured) and 3
     -- (DUT1) seen; machine 5's picture from a peer stored at 1/4 scale
@@ -249,6 +247,16 @@ begin
       nb_peer.rx_frames >= 3 report "neighbour: errors at the other board" severity failure;
     assert nb_core.role = NB_ROLE_SECONDARY and nb_core.primary = '0'
       report "neighbour: core role (status port)" severity failure;
+    -- cross-board KVM (issue 0044): the scenario's checks; the core's own
+    -- video target (machine 5) never streams here, so HDMI OUT stays local
+    wait for (RUN_US - CHECK_US) * 1 us;
+    report "captured " & integer'image(captured) & " frames; rx good " &
+      integer'image(to_integer(good)) & " bad " & integer'image(to_integer(bad));
+    -- two drops: the deliberately oversize JTAG_REQ (issue 0059) and the
+    -- 2214-byte relay frame (longer than a MAC slot, taken by thumb_rx_tap)
+    assert bad = 2 report "RX CRC errors/drops" severity failure;
+    assert good = 78 report "expected 78 good RX frames" severity failure;
+    assert kvm_on = '0' report "KVM video locked without a stream" severity failure;
     report "tb_supervisor_core PASSED (frame-level); run core_scenario.py check";
     done <= true;
     wait;

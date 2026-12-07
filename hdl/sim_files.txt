@@ -48,6 +48,10 @@ hdl/src/uart/uart_bridge.vhd
 hdl/src/jtag/jtag_engine.vhd
 hdl/src/proto/proto_pkg.vhd
 hdl/src/net/net_pkg.vhd
+hdl/src/net/kvm_pkg.vhd
+hdl/src/net/kvm_rx_tap.vhd
+hdl/src/net/kvm_ctrl.vhd
+hdl/src/video/kvm_video_out.vhd
 hdl/src/net/neighbour_link.vhd
 hdl/src/eth/eth_mac_rx.vhd
 hdl/src/eth/eth_mac_tx.vhd

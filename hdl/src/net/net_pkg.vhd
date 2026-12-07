@@ -63,6 +63,8 @@ package net_pkg is
     -- VLAN subnet base (key 0x0047, issue 0063): /24, last octet 0; the
     -- board's VLAN identity is base + 16 + DIP[7:4] on the key 0x0043 VLAN
     vlan_base  : ip_t;
+    -- cross-board KVM (key 0x0048, issue 0044): 1 on (default)
+    kvm_en     : std_logic;
   end record;
 
   -- a pending reply addressed to a requester
