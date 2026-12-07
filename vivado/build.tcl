@@ -69,7 +69,16 @@ foreach g $gen { lappend sargs -generic $g }
 synth_design {*}$sargs
 opt_design
 place_design
+# Issue 0044: with the cross-board KVM the design is ~77 % LUTs and the
+# failing paths are route-dominated (scattered, -0.25 ns); physical
+# optimisation after placement (and after routing while still failing)
+# recovers them. Costs a few minutes when timing is already met.
+phys_opt_design
 route_design
+if {[get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]] < 0} {
+  phys_opt_design
+  route_design
+}
 report_timing_summary -file $out/timing.rpt
 report_timing -setup -max_paths 40 -nworst 1 -unique_pins -sort_by slack -file $out/timing_paths.rpt
 report_drc -file $out/drc.rpt

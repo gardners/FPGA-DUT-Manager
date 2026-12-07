@@ -187,3 +187,17 @@ Two-board hardware test plan (lead): see the sub-agent report / below.
    DUT0 kbd_eff follows (`dutctl status`), CAPS LOCK LED follows; unplug
    B0's Ethernet: board 2 releases within 100 ms (kbd_timeouts +1).
 5. `scripts/hwtest.sh` with HWTEST_DNA=<B0 DNA>: "kvm remote video" PASS.
+
+## 2026-12-07 sub-agent: bitstream
+
+* First build unplaceable (34.5k LUTs): kvm_ctrl's 32 x 48-bit MAC table
+  as flip-flops with five 32:1 read muxes. Now distributed RAM (one write,
+  two reads): kvm_ctrl 5.2k -> 1.1k LUTs out of context.
+* Build **d8f4f20** (Vivado 2023.2, worktree build/vivado/supervisor-d8f4f20.bit):
+  **TIMING MET, WNS +0.012 ns, WHS +0.038 ns**; 24987 LUTs (76.7 %, was
+  ~21.8k / 66.8 %), 28774 FFs (44 %), 59.5 BRAM tiles (79 %). Without
+  phys_opt_design the same netlist missed by -0.248 ns on scattered,
+  route-dominated paths in older modules (thumb_rx_writer, net_rx, net_tx,
+  jtag_engine): vivado/build.tcl now runs phys_opt_design after placement
+  (and again after routing if still failing). The margin is thin: the
+  device is getting full (LUTs 77 %, BRAM 79 %).
