@@ -56,3 +56,8 @@ since 9f4cebd2 (main..9964d69 touches net/, top/, seg7 only). So the likely caus
 cable on HDMI IN since the move to the shelf panel. To confirm before promoting.
 The heartbeat now shows **VIO-DIPS 5** on DUT1: the filter has caught 5 sense dips shorter than 2 ms since the load
 (boot 7de2db04). On the old build each one would have tri-stated JTAG/UART.
+hardweb's account of DUT1 events today: the owner reseated the K325T (~07:20), relay 5 was cycled once (10:32), and
+relay 2 was toggled around every K325T load or flash, about 10 times. Relay 2 powers the link Mimas, which back-feeds
+the K325T through the link pins: K325T configuration failed whenever it was powered (hardweb issue 0202).
+The relay-2 switching is the likely source of the 5 dips. If so, that would mean the old unfiltered gate was
+tri-stating the JTAG lines exactly at those moments.
