@@ -9,7 +9,7 @@ import json
 import re
 import sys
 
-EXCL = {'HDMI1', 'HDMI2', 'HDMI3', 'HDMI1J', 'HDMI2J', 'HDMI3J', 'EXP', 'BUCK'}   # = route.EXCLUDED_CLUSTERS
+EXCL = set()   # = route.EXCLUDED_CLUSTERS (round 2: nothing is left out)
 
 rpt, netlist = sys.argv[1], sys.argv[2]
 nl = json.load(open(netlist))

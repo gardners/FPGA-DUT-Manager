@@ -50,7 +50,7 @@ BOARDS = {
 }
 
 # Clusters (design.py) whose footprints/placement may still change: not routed.
-EXCLUDED_CLUSTERS = {'HDMI1', 'HDMI2', 'HDMI3', 'HDMI1J', 'HDMI2J', 'HDMI3J', 'EXP', 'BUCK'}
+EXCLUDED_CLUSTERS = set()       # round 2 (2026-12-07): everything is routed
 # Per-net widths (mm) for the router; everything else uses the board default (0.2).
 WIDE = {'+12V': 1.0, 'GND': 0.4, '+3V3': 0.4, 'PK_3V3': 0.5}
 # Freerouting necks tracks down at pads; widen back on import.
