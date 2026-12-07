@@ -225,6 +225,9 @@ static int cmd_set(int argc, char **argv)
             "usage: dutctl set IP NAME VALUE\n"
             "  names: mac ip dhcp dest-ip dest-mac baud uart-fast uart-snap uart-period-us\n"
             "         kbd-policy kbd-override kbd-target video-target coupled capture\n"
+            "         kbd-target / video-target: 0 / 1 this board's DUT0 / DUT1, mN machine N on\n"
+            "                     any board (cross-board KVM, issue 0044), e.g. kbd-target m5\n"
+            "         kvm (cross-board KVM: 1 on (default), 0 off: no announces, no remote control)\n"
             "         hb-period-ms out-policy (0 auto, 1 UART/KIO10 on, 2 all off incl. JTAG)\n"
             "         kbd-leds (physical keyboard LEDs: 0 status colour, 1 DUT's, 2 host)\n"
             "         console-screen (0 auto incl. passthrough, 1 editable, 2 no video, 3 select)\n"
@@ -411,6 +414,14 @@ static void print_hb_kv(const char *ip, const dp_hdr_t *h, const dp_heartbeat_t 
            hb->nb_flags, hb->nb_role, hb->nb_peer_dip, hb->nb_peer_dip >> 4, hb->nb_peer_role,
            (unsigned long long)hb->nb_peer_dna, hb->nb_peer_build, hb->nb_rx_frames, hb->nb_crc_errs,
            hb->nb_uart_errs, hb->nb_fmt_errs, hb->nb_tx_frames, hb->nb_peer_seq);
+  printf(" has_kvm=%u", hb->has_kvm);
+  if (hb->has_kvm)
+    printf(" kvm_flags=%u kvm_kbd_machine=%u kvm_vid_machine=%u kvm_remote=%u kvm_known=%08x kvm_epoch=%u "
+           "kvm_tx_ctrl=%u kvm_rx_ctrl=%u kvm_rx_stale=%u kvm_kbd_timeouts=%u kvm_lines=%u kvm_missing=%u "
+           "kvm_late=%u kvm_resyncs=%u kvm_phase=%d kvm_trim=%d",
+           hb->kvm_flags, hb->kvm_kbd_machine, hb->kvm_vid_machine, hb->kvm_remote, hb->kvm_known,
+           hb->kvm_epoch, hb->kvm_tx_ctrl, hb->kvm_rx_ctrl, hb->kvm_rx_stale, hb->kvm_kbd_timeouts,
+           hb->kvm_lines, hb->kvm_missing, hb->kvm_late, hb->kvm_resyncs, hb->kvm_phase, hb->kvm_trim);
   printf("\n");
   fflush(stdout);
 }
@@ -547,6 +558,12 @@ static int cmd_listen(int argc, char **argv)
       printf(" rx %u tx %u", hb.nb_rx_frames, hb.nb_tx_frames);
       if (hb.nb_crc_errs | hb.nb_uart_errs | hb.nb_fmt_errs)
         printf(" err crc %u uart %u fmt %u", hb.nb_crc_errs, hb.nb_uart_errs, hb.nb_fmt_errs);
+    }
+    if (hb.has_kvm && (hb.kvm_flags & DP_KVF_BUILD)) {
+      /* cross-board KVM (issue 0044): selection, known machines, counters */
+      char kvm[256];
+      dp_kvm_summary(&hb, kvm, sizeof kvm);
+      printf("  kvm %s", kvm);
     }
     if (hb.phys_type) {
       printf("  phys");

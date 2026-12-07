@@ -273,6 +273,9 @@ enum dp_nb_flag {
 /* heartbeat nb_role / nb_peer_role (bytes 209/211) */
 enum dp_nb_role { DP_NB_STANDALONE = 0, DP_NB_PRIMARY = 1, DP_NB_SECONDARY = 2 };
 const char *dp_nb_role_name(unsigned role);
+/* one-line text of the heartbeat KVM block (issue 0044): "kbd m5 (remote,
+   reachable) video m5 ... known m4,m5 ..."; empty when !has_kvm */
+void dp_kvm_summary(const dp_heartbeat_t *hb, char *out, size_t n);
 
 /* heartbeat kvm_flags (byte 236, ADR 0005 section 3g, issue 0044) */
 enum dp_kvm_flag {

@@ -34,14 +34,14 @@ static const struct {
     {"jtag-tdo-vote", DP_K_TDO_VOTE, 1}, {"vlan", DP_K_VLAN, 2},
     {"hdmi-owner", DP_K_HDMI_OWNER, 1}, {"host-vlan", DP_K_HOST_VLAN, 2},
     {"relay-view", DP_K_RELAY_VIEW, 1}, {"vlan-base", DP_K_VLAN_BASE, DS_IP},
-    {"kbd-led-rgb", DP_K_PK_LED_HOST, DS_RGB},
+    {"kbd-led-rgb", DP_K_PK_LED_HOST, DS_RGB}, {"kvm", DP_K_KVM, 1},
 };
 
 const char *const ds_names[] = {
     "mac", "ip", "dhcp", "dest-ip", "dest-mac", "baud", "uart-fast", "uart-snap", "uart-period-us",
     "kbd-policy", "kbd-override", "kbd-target", "video-target", "coupled", "capture", "hb-period-ms",
     "out-policy", "kbd-leds", "console-screen", "kbd-jtag", "power-ctl", "kbd-jtag-quiet",
-    "jtag-tdo-vote", "vlan", "hdmi-owner", "host-vlan", "relay-view", "vlan-base", "kbd-led-rgb", NULL,
+    "jtag-tdo-vote", "vlan", "hdmi-owner", "host-vlan", "relay-view", "vlan-base", "kbd-led-rgb", "kvm", NULL,
 };
 
 static int bad(const char **why, const char *msg)
@@ -89,6 +89,18 @@ int ds_encode(const char *name, const char *value, uint16_t *key, uint8_t v[DS_M
       if (inet_pton(AF_INET, value, v) != 1)
         return bad(why, "bad IPv4 address");
       *vlen = 4;
+      return DS_OK;
+    }
+    /* kbd-target / video-target: mN = machine number N on any board
+       (0x80 + N, issue 0044); 0 / 1 = this board's DUT0 / DUT1 */
+    if ((tab[i].key == DP_K_KBD_TARGET || tab[i].key == DP_K_VID_TARGET) && value[0] == 'm') {
+      char *e;
+      errno = 0;
+      unsigned long m = strtoul(value + 1, &e, 10);
+      if (!value[1] || *e || errno || m > 31)
+        return bad(why, "expected mN, machine number N = 0..31");
+      v[0] = (uint8_t)(DP_TGT_MACHINE | m);
+      *vlen = 1;
       return DS_OK;
     }
     char *end;

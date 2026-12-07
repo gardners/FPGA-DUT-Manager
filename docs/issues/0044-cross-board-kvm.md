@@ -128,3 +128,62 @@ Veto-able defaults (owner):
   master (one HDMI IN, one stream).
 * Only ~27 MHz sources (480p60/576p50, the MEGA65 modes) can be followed,
   because HDMI OUT stays on the console's 27 MHz clock.
+
+## 2026-12-07 sub-agent: steps 2-5 implemented (simulation)
+
+* `hdl/src/net/kvm_rx_tap.vhd` (clk_rx, beside the MAC): ANNOUNCE /
+  KVM_CTRL / KVM_STATUS to clk_sys; KVM_RASTER pixels straight into the
+  line FIFO, committed at a good FCS; a slot whose overwrite starts loses
+  its tag at once (an overflowing line is blanked, not mixed).
+* `hdl/src/net/kvm_ctrl.vhd` (clk_sys): announce/table, master KVM_CTRL
+  (1 ms + on change, releases), remote ownership/epochs/100 ms timeout,
+  KVM_STATUS (change + 50 ms), stream ownership.
+* `hdl/src/video/kvm_video_out.vhd` (console pixel clock): 8-line FIFO
+  (6 BRAM36), timing from the stream, lock 3 lines behind, PI drift loop
+  over the last 4 blanking lines, missing/late/re-sync counters.
+* `supervisor_core`: global selection (0xE + machine; hotkey digits,
+  buttons scan next/previous over local + known machines, keys
+  0x0030/0x0031 = 0x80 + m), epoch, remote keyboard as the DUT's physical
+  input, physical-keyboard LEDs from KVM_STATUS, raster capture diverted to
+  the master as KVM_RASTER (net_tx K_KVM / relay raster), heartbeat KVM
+  block, select-screen slots include known machines. `mimas_a7_top`: HDMI
+  OUT = remote stream while locked (VIC 3/18 from its geometry).
+* Tests: `tb_kvm_video` (rx tap + video out; +-3600 ppm on a 256x48 frame =
+  45 px/frame, the same as +-100 ppm at 480p; jitter 0..2 us plus a 2-line
+  delay every 7th frame): phase error <= 8 px at +3600, <= 72 px after a
+  step to -3600 ppm, trim -43 / +46 px/frame, no missing/late lines, valid
+  output timing and pixels; 3 lost lines = 3 missing; stall -> missing +
+  re-sync; 6-line jump -> late + re-sync; mode switch -> one re-sync; stream
+  stop -> unlocked. `tb_kvm_ctrl` (3 boards on a modelled switch):
+  discovery/age, keyboard within 1 ms and on change (1.5 us), LED/powered
+  return, stale epoch and busy master dropped, 100 ms timeout, takeover,
+  video ownership move DUT0 -> DUT1, release on deselect, clash.
+  `tb_supervisor_core` scenario: peer announce, key 0x0048 bad value,
+  key 0x0030 = 0x85 -> KVM_CTRL to the peer every 1 ms (video only, no
+  physical keyboard), the peer drives DUT0 (heartbeat kbd_eff = its keys,
+  KVM_STATUS powered/kbd/stream/video), KVM_RASTER lines byte-exact,
+  stale epoch counted, timeout release.
+* Not simulated: the front-panel button scan with remote machines (8 ms
+  debounce is too slow for tb_supervisor_core); the hotkey uses the same
+  `pick` path as management.
+* dutctl: heartbeat KVM block in `status`/`listen` (one-line summary
+  `dp_kvm_summary`, all fields in `listen --kv`), `dutctl set IP kbd-target
+  m5` / `video-target mN` / `kvm 0|1`. hwtest: KVM INFO line; "kvm remote
+  video" selects the first machine another board announced as video target
+  for 5 s and checks lock/missing/late/re-syncs; SKIPs without the
+  capability, with key 0x0048 = 0, with only one board, or with --quick.
+  HWTEST_DNA picks the board under test when several are on the segment.
+
+Two-board hardware test plan (lead): see the sub-agent report / below.
+1. Second Mimas with this image, DIP B different from B0 (e.g. 0x11 ->
+   machines 2, 3), both on the gigabit switch with VLAN 1650 + jumbo.
+2. `dutctl listen` on each: kvm_known shows the other's machines within
+   1 s; no MACHINE-CLASH.
+3. Video: MEGA65 (or any 480p/576p source) on board 2's HDMI IN; on B0
+   `dutctl set B0IP video-target m2`: HDMI OUT shows it (byte 109 = 5),
+   kvm LOCKED, missing/late ~0, resyncs 1, trim within +-50; board 2 shows
+   "streaming DUT0". Switch the MEGA65 between PAL/NTSC: one re-sync each.
+4. Keyboard: hotkey digit 3 (machine 2) on B0's keyboard, type: board 2's
+   DUT0 kbd_eff follows (`dutctl status`), CAPS LOCK LED follows; unplug
+   B0's Ethernet: board 2 releases within 100 ms (kbd_timeouts +1).
+5. `scripts/hwtest.sh` with HWTEST_DNA=<B0 DNA>: "kvm remote video" PASS.

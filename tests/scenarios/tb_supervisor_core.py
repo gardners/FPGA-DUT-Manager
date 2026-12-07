@@ -167,7 +167,94 @@ def scenario():
     # relay-rx-speed: key 0x0045 relay view, bad value 2, then 1 (live, the default)
     f.append((20, udp_to(0, P.PORT_MGMT, P.mgmt_set(0, 32, P.K_RELAY_VIEW, b"\x02"))))
     f.append((5, udp_to(0, P.PORT_MGMT, P.mgmt_set(0, 33, P.K_RELAY_VIEW, b"\x01"))))
+    f.extend(kvm_scenario())
     return f
+
+
+# cross-board KVM (issue 0044, ADR 0015): a peer board (PEER_MAC, DIP 0x22:
+# machines 4 and 5) announces itself; at ~4.9 ms (after the thumbnail and
+# full-view checks of the testbench at 4.8 ms) the core selects machine 5
+# (key 0x0030 = 0x85, coupled: video too) and sends KVM_CTRL (video, no
+# physical keyboard) every 1 ms. The peer, as a master, drives the core's
+# DUT0 (machine 0): no keys, then keys 20 + 30 (key-down -> owned), video
+# wanted -> KVM_RASTER lines of the HDMI IN to the peer and KVM_STATUS; an
+# older epoch is dropped (stale); then it falls silent -> released after
+# the 2 ms timeout (testbench generic).
+KVM_KEYS = [20, 30]
+KVM_EP = 0x0101
+
+
+def kvm_scenario():
+    f = []
+    f.append((60, P.with_fcs(P.kvm_announce(PEER_MAC, 0x22, 0x0B, 4, 5, 0xC0DE0022))))
+    f.append((1450, udp_to(0, P.PORT_MGMT, P.mgmt_set(0, 34, P.K_KVM, b"\x02"))))       # bad value
+    f.append((5, udp_to(0, P.PORT_MGMT, P.mgmt_set(0, 35, P.K_KBD_TARGET, bytes([P.TGT_MACHINE | 5])))))
+    ctl = P.KCF_KBD | P.KCF_VIDEO
+    f.append((100, P.with_fcs(P.kvm_ctrl(DUT_MAC[0], PEER_MAC, 0, ctl, KVM_EP, [], 0x22, 1))))
+    for i in range(8):
+        f.append((400, P.with_fcs(P.kvm_ctrl(DUT_MAC[0], PEER_MAC, 0, ctl, KVM_EP, KVM_KEYS, 0x22, 2 + i))))
+    f.append((100, P.with_fcs(P.kvm_ctrl(DUT_MAC[0], PEER_MAC, 0, ctl, KVM_EP - 1, [], 0x22, 10))))  # stale
+    f.append((100, P.with_fcs(P.kvm_announce(PEER_MAC, 0x22, 0x0B, 4, 5, 0xC0DE0022))))
+    return f
+
+
+def check_kvm(frames, hb0, err):
+    tagged = [P.vlan_untag(fr[:-4]) for fr in frames]
+    kv = [(vid, u, P.decode_kvm(u[14:])) for vid, u in tagged
+          if vid is not None and u[12:14] == b"\x88\xb5" and u[15] in (4, 5, 6, 7)]
+    ann = [(u, k) for vid, u, k in kv if k["sub"] == P.KVM_ANNOUNCE]
+    ctrl = [(u, k) for vid, u, k in kv if k["sub"] == P.KVM_CTRL]
+    stat = [(u, k) for vid, u, k in kv if k["sub"] == P.KVM_STATUS]
+    rast = [(u, k) for vid, u, k in kv if k["sub"] == P.KVM_RASTER]
+    if any(vid != VLAN for vid, u, k in kv):
+        err("KVM frame not on VLAN %d" % VLAN)
+    if len(ann) < 5 or any(u[:6] != BCAST or u[6:12] != DUT_MAC[0] or
+                           (k["dip"], k["m0"], k["m1"], k["build_id"]) != (0x10, 0, 3, 0xC0DE0001) for u, k in ann):
+        err("announces: %d %r" % (len(ann), ann[:1]))
+    # the core's KVM_CTRL to the peer for machine 5: video only (no keyboard)
+    if len(ctrl) < 3 or any(u[:6] != PEER_MAC or u[6:12] != DUT_MAC[0] or k["machine"] != 5 or
+                            k["flags"] != P.KCF_VIDEO or k["keys"] or k["dip"] != 0x10 for u, k in ctrl):
+        err("KVM_CTRL from the core: %d %r" % (len(ctrl), [k for u, k in ctrl[:2]]))
+    elif [k["seq"] for u, k in ctrl] != list(range(ctrl[0][1]["seq"], ctrl[0][1]["seq"] + len(ctrl))) or \
+            len(set(k["epoch"] for u, k in ctrl)) != 1:
+        err("KVM_CTRL seq/epoch %r" % [(k["seq"], k["epoch"]) for u, k in ctrl])
+    # KVM_STATUS to the peer for machine 0: powered, keyboard, streaming, video
+    full = P.KSF_POWERED | P.KSF_KBD | P.KSF_STREAM | P.KSF_VIDEO
+    if not stat or any(u[:6] != PEER_MAC or k["machine"] != 0 or k["epoch"] != KVM_EP for u, k in stat) or \
+            not any(k["flags"] == full for u, k in stat):
+        err("KVM_STATUS %r" % [(k["machine"], k["flags"], k["epoch"]) for u, k in stat])
+    # KVM_RASTER of the HDMI IN to the peer
+    if len(rast) < V_VA:
+        err("expected >= %d KVM_RASTER lines, got %d" % (V_VA, len(rast)))
+    for u, k in rast:
+        if u[:6] != PEER_MAC or u[6:12] != DUT_MAC[0] or k["machine"] != 0 or k["epoch8"] != KVM_EP & 0xFF or \
+                (k["h_total"], k["v_total"], k["v_active"], k["active_count"], k["hs_start"], k["hs_end"]) != \
+                (V_HT, V_VT, V_VA, V_HA, V_HS0, V_HS1) or k["pixels"] != pattern_line(k["line"]):
+            err("KVM_RASTER line %d frame %d wrong" % (k["line"], k["frame"]))
+            break
+    # heartbeat KVM block
+    if any("kvm_flags" not in h or not h["kvm_flags"] & P.KVF_BUILD for h in hb0):
+        err("heartbeat without the KVM block (expected 256-byte payload)")
+        return
+    sel = [h for h in hb0 if h["kvm_flags"] & P.KVF_KBD_REMOTE]
+    want_f = P.KVF_BUILD | P.KVF_ENABLED | P.KVF_KBD_REMOTE | P.KVF_VID_REMOTE | P.KVF_KBD_REACH | P.KVF_VID_REACH
+    if not sel or any(h["kvm_flags"] & ~P.KVF_STREAMING != want_f or h["kvm_kbd_machine"] != 5 or
+                      h["kvm_vid_machine"] != 5 or h["kvm_known"] != 0x30 or h["selected"] != 0xEE for h in sel):
+        err("heartbeat KVM selection %r" % [(h["kvm_flags"], h["kvm_kbd_machine"], h["kvm_known"], h["selected"])
+                                             for h in sel[:2]])
+    if any(h["kvm_kbd_machine"] != 0 for h in hb0[:3]):
+        err("heartbeat KVM kbd machine before the selection %r" % [h["kvm_kbd_machine"] for h in hb0[:3]])
+    drv = [h for h in hb0 if h["kvm_remote"] & P.KVR_DUT0]
+    keys = sum(1 << k for k in KVM_KEYS)
+    if not any(h["kbd_eff"] == keys for h in drv) or not any(h["kvm_flags"] & P.KVF_STREAMING for h in drv):
+        err("DUT0 not driven by the peer: %r" % [(h["kvm_remote"], hex(h["kbd_eff"])) for h in drv[:3]])
+    last = hb0[-1]
+    if last["kvm_remote"] & P.KVR_DUT0 or last["kvm_kbd_timeouts"] != 1 or last["kvm_rx_stale"] != 1 or \
+            last["kvm_rx_ctrl"] != 9 or last["kvm_tx_ctrl"] < 3:
+        err("heartbeat KVM counters at the end %r" % {k: last[k] for k in P.KVM_FIELDS})
+    print("KVM: %d announces, %d KVM_CTRL sent, %d KVM_STATUS, %d KVM_RASTER lines; %d heartbeats with DUT0 "
+          "driven by the peer; counters %s" % (len(ann), len(ctrl), len(stat), len(rast), len(drv),
+                                               " ".join("%s=%d" % (k[4:], last[k]) for k in P.KVM_FIELDS[5:12])))
 
 
 def gen(path):
@@ -252,14 +339,15 @@ def check(path):
             (23, P.K_TDO_VOTE, 0), (24, P.K_KJ_QUIET, 0),
             (25, P.K_OUT_POLICY, 0), (26, P.K_OUT_POLICY, 0),
             (27, P.K_HDMI_OWNER, 0), (28, P.K_HDMI_OWNER, 3), (29, P.K_VLAN, 3),
-            (30, P.K_CON_SCREEN, 0), (31, 0x0031, 0), (32, P.K_RELAY_VIEW, 3), (33, P.K_RELAY_VIEW, 0)]
+            (30, P.K_CON_SCREEN, 0), (31, 0x0031, 0), (32, P.K_RELAY_VIEW, 3), (33, P.K_RELAY_VIEW, 0),
+            (34, P.K_KVM, 3), (35, P.K_KBD_TARGET, 0)]
     got = [(a["cmd_id"], a["key"], a["status"]) for a in acks]
     if got != want:
         err("MGMT acks %r != %r" % (got, want))
-    elif acks[-1]["cfg_gen"] != 22:  # baud, hb period, LED mode, LED vector, dest x2, capture,
+    elif acks[-1]["cfg_gen"] != 23:  # baud, hb period, LED mode, LED vector, dest x2, capture,
         # thumb force, DUT1 hb period, console screen, kbd JTAG x2, power, quiet x2, vote,
-        # out-policy x2, HDMI owner, console screen, video target, relay view
-        err("cfg_gen %d != 22" % acks[-1]["cfg_gen"])
+        # out-policy x2, HDMI owner, console screen, video target, relay view, kbd target m5
+        err("cfg_gen %d != 23" % acks[-1]["cfg_gen"])
 
     jrall = [(d["dut"], P.decode_jtag_resp(d["body"])) for d in parsed
              if d.get("kind") == "udp" and d.get("ptype") == P.T_JTAG_RESP]
@@ -489,7 +577,7 @@ def check(path):
     for vid, u in tagged:
         if vid != VLAN or u[12:14] != b"\x88\xb5":
             err("tagged frame VID %d EtherType %s" % (vid, u[12:14].hex()))
-    treqs = [(u, P.decode_thumb(u[14:])) for vid, u in tagged if u[12:14] == b"\x88\xb5"]
+    treqs = [(u, P.decode_thumb(u[14:])) for vid, u in tagged if u[12:14] == b"\x88\xb5" and u[15] < 4]
     full = [u for u, t in treqs if t["sub"] == P.TH_SUB_REQ]
     if not full:
         err("no tagged requests for the full view")
@@ -504,8 +592,9 @@ def check(path):
     # relay counters (issue 0061) in the last heartbeat: one request heard,
     # good lines frames (two thumbnails, the full pictures, the long one),
     # the untagged frame dropped, the long frame counted and not taken
-    if hb0:
-        r = {k: hb0[-1][k] for k in P.RELAY_FIELDS}
+    hpre = [h for h in hb0 if not h.get("kvm_flags", 0) & P.KVF_VID_REMOTE]
+    if hpre:
+        r = {k: hpre[-1][k] for k in P.RELAY_FIELDS}
         nfull = sum(1 for k in (1, 2) for _ in P.thumb_packets(DUT_MAC[0], PEER_MAC, 3, k, FULL_PIC,
                                                                 P.TH_SCALE_FULL, budget=1000))
         want = dict(rl_rx_req=1, rl_rx_lines=3 + nfull, rl_rx_bad=0, rl_rx_ovf=0, rl_rx_vlan=1,
@@ -516,7 +605,7 @@ def check(path):
                 r["rl_flags"] & P.RLF_LAST_NOSRC:
             err("relay counters %r (want %r, requests >= %d)" % (r, want, len(full)))
         # relay-rx-speed: live view by default, receive load block
-        x = {k: hb0[-1][k] for k in P.RXLOAD_FIELDS}
+        x = {k: hpre[-1][k] for k in P.RXLOAD_FIELDS}
         if not r["rl_flags"] & P.RLF_LIVE or x["rl_fifo_aw"] != 14 or x["rl_wf_hwm"] > 255:
             err("relay view / receive load %r flags %#x" % (x, r["rl_flags"]))
         print("receive load: %s" % " ".join("%s=%d" % (k[3:], v) for k, v in x.items()))
@@ -551,6 +640,7 @@ def check(path):
     print("full view: %d tagged requests (%s), console shown %r"
           % (len(full), full[0][14:22].hex() if full else "-", shown))
 
+    check_kvm(frames, hb0, err)
     print("DHCP: %d DISCOVER, %d REQUEST" % (len(disc), len(reqs)))
     print("captured %d frames: %d ARP, %d ICMP, %d ACK, %d JTAG (%d keyboard), %d snapshots, %d heartbeats"
           % (len(frames), len(arps), len(icmps), len(acks), len(jrall), len(jk), len(snaps), len(hbs)))
