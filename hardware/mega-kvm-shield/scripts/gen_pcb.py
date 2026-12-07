@@ -442,7 +442,7 @@ for cl, reg in HDMI_REGIONS.items():
 # 5 V sense, DUT sense) inside the Mimas area between the HDMI2 and HDMI3
 # buses; A (straps, power control) in the P13 overhang beside J11.
 pack('EXPB', (31.0, 59.0, 75.0, 69.6), M=0.7, halo={'TCA6416APWR': 1.5})
-pack('EXPA', (44.0, -40.0, 84.0, -9.0), M=0.8, halo={'TCA6424ARGJR': 2.5})
+pack('EXPA', (44.0, -40.0, 84.0, -9.0), M=0.8, halo={'TCA6424ARGJR': 4.0})
 pack('PK', (16.0, MIMAS_H + 1, 45.0, Y_TOP - 1))
 pack('LINK', (30.0, Y_BOT + 1, 60.0, Y_BOT + 20))
 pack('MISC', (22.0, 20.0, 70.0, 40.0))
@@ -642,8 +642,15 @@ _u10 = [r for r in by_cluster.get('EXPA', []) if nl[r]['value'] == 'TCA6424ARGJR
 if _u10:
     # TCA6424A: ADDR (26) and GND (25) into the exposed pad, a via in the EP
     _pd = {p.GetNumber(): p.GetPosition() for p in fps[_u10[0]].Pads()}
-    track(_pd['25'], _pd['26'], 'GND', 0.25)          # adjacent pins, then straight into the EP
-    track(_pd['26'], pcbnew.VECTOR2I(_pd['26'].x, _pd['33'].y), 'GND', 0.25)
+    # each straight inwards into the exposed pad (pin 25 is past the EP's edge:
+    # down past the corner, then across)
+    # pin 26 straight into the EP; pin 25 (past the EP's edge) joins pin 26
+    # just outside the package
+    track(_pd['26'], pcbnew.VECTOR2I(_pd['26'].x, _pd['33'].y), 'GND', 0.2)
+    _o = _pd['25'].y - MM(0.65)
+    track(_pd['25'], pcbnew.VECTOR2I(_pd['25'].x, _o), 'GND', 0.2)
+    track(pcbnew.VECTOR2I(_pd['25'].x, _o), pcbnew.VECTOR2I(_pd['26'].x, _o), 'GND', 0.2)
+    track(pcbnew.VECTOR2I(_pd['26'].x, _o), _pd['26'], 'GND', 0.2)
     v = pcbnew.PCB_VIA(board)
     v.SetPosition(_pd['33'])
     v.SetWidth(MM(0.6))
@@ -742,6 +749,12 @@ def _fan_ok(netname, pad, vx, vy, sx, sy):
     for n, a, b, w in fan_obst_trk:
         if n != netname and _seg_dist(vx, vy, a, b) < rv + w / 2 + FAN_CLR:
             return False
+        if n != netname:                    # the stub against other nets' tracks
+            for k in range(11):
+                x = sx + (vx - sx) * k / 10
+                y = sy + (vy - sy) * k / 10
+                if _seg_dist(x, y, a, b) < STUB_W / 2 + w / 2 + STUB_CLR:
+                    return False
     for (x, y) in fan_vias:
         if ((x - vx) ** 2 + (y - vy) ** 2) ** 0.5 < VIA_D + FAN_CLR:
             return False

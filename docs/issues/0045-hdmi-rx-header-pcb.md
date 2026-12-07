@@ -451,3 +451,55 @@ rerouted on top of it; no placement changes.
   HDMI3 corridor; moving it towards the front would help the TMDS routing.
 * `make`: ERC 0/0 on both boards; DRC 0 errors on both (silk warnings: 106
   shield, 14 kbd-sub; plus the 391 expected unrouted items on the shield).
+
+## 2026-12-07 owner: next routing round (approved)
+
+"Your recommended action of moving things around so that the HDMI routing
+is cleaner makes sense." Goal: a complete, fab-ready shield (placement,
+TMDS pairs, remaining nets, silkscreen, JLC fab package). No order or
+upload.
+
+## 2026-12-07 progress: routing round 2 (branch feature/shield-route2)
+
+Done; details and how to re-run in `docs/hardware/shield.md` "Routing".
+
+* **Placement.** Expander B (HPD / 5 V sense / DUT sense) between the
+  HDMI2 and HDMI3 buses; expander A with its 32 strap footprints and the
+  PWR_CTL pull-downs in the P13 overhang beside J11; HDMI low-speed parts
+  between the buses next to their DDC/HPD pins; J1 (12 V in) next to P13
+  rows 1-2 with D1/C1/C2 hand-routed; the 5 V buck in the P12 overhang by
+  J12 with a datasheet-style hand layout. Fixed parts untouched (socket
+  pads, JB1/J5, J9/J10, J11, J14, rear slots, holes): `placement.json`
+  and the case are unaffected.
+* **TMDS** (`scripts/tmds.py`, generated and protected for the router):
+  JLC04161H-7628, W 0.20 / S 0.15 mm = 99.5 ohm (`scripts/zdiff.py`, 2D
+  field solver with JLC's stackup numbers; IPC-2141 cross-check 102 ohm
+  before mask). HDMI3 all F.Cu, no via. **HDMI1/HDMI2 cannot be routed on
+  one layer**: P13 interleaves the ports and has their lanes in the
+  reverse order of the receptacle pins. Each P13 pair is an L with a B.Cu
+  vertical and an F.Cu horizontal; the 6 crossed pairs change layer once
+  (via pair + 2 GND stitching vias; 6 is the minimum for this pin order).
+  In2 gets a GND island under the B.Cu sections, so every pair segment
+  has a solid GND reference and no plane split. In-pair skew 0.000 mm
+  (accordion bumps after the escape); inter-pair spread within a port
+  13-22 mm (not matched: ~0.15 ns vs HDMI's ~4.5 ns budget). Flow-through
+  TPD4E05U06 (NC pins carry the line nets in `design.py`); the 49.9 ohm
+  terminations moved to the header pins (the receiver end). No P/N swaps.
+* **Remaining nets** by Freerouting (~35 min run). Router classes: TMDS
+  0.14 mm, expander A's nets 0.13 mm (0.5 mm-pitch QFN); `route.py` import
+  now de-duplicates protected wires with a tolerance and keeps the
+  fine-pitch necks. Result: **0 unconnected**, `unrouted.py` 0.
+* **Silkscreen**: labels placed by `scripts/silk.py` clear of pads,
+  courtyards and edges: "J5 DUT0 JTAG/UART" etc. with a two-line JB1 pin
+  legend at every JTAG port, "J2 HDMI1 (DUT1)" etc., J numbers, +12V/GND at
+  J1, board name and revision. J12 uses a copy of the pin-header footprint
+  without the silk past the board edge (`gen_fp.py`).
+* **Checks**: ERC 0/0 on both boards; DRC **0 errors, 0 warnings** on both
+  (silk warnings were 106 shield / 14 sub-board).
+* **Fab**: `make fab` -> `hardware/mega-kvm-shield/fab/`: Gerber+drill
+  zips, JLC BOM and CPL (rotation corrections, to be checked in JLC's
+  preview) for both boards, plus the hand-fitted underside sockets.
+  Stock: no part changed since the 2026-12-06 check; low-stock items
+  flagged in shield.md (TCA6416APWR, FH-00285, 1x11 header).
+* Open choices for the owner: shield.md "Open choices" 3-5 (In2 GND
+  island, inter-pair length matching, a rev B pin plan without TMDS vias).

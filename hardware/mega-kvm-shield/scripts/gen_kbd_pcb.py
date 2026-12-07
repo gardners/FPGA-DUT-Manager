@@ -162,6 +162,13 @@ o.NewOutline()
 for (mx, my) in pts:
     o.Append(MM(X0 + mx), MM(Y0 - my))
 board.Add(z)
+# GND pins of the connectors straight into the pour (routed tracks can leave
+# a thermal relief with a single spoke)
+for f in fps.values():
+    if f.GetReference()[0] == 'J':
+        for p in f.Pads():
+            if p.GetNetname() == 'GND':
+                p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 for slot, yc in KBD_J5.items():
     j = only('KBD%sJ' % slot)

@@ -5458,9 +5458,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 236.22 33.02)
-		(uuid "809c475e-1ef8-528f-897f-34859948f718")
+	(wire
+		(pts
+			(xy 236.22 33.02)
+			(xy 231.14 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d512b89-29a7-56cd-8334-0434fd053355")
+	)
+	(global_label "HDMI1_D2_P"
+		(shape bidirectional)
+		(at 231.14 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e8f1ca81-9878-586b-b943-2c7156992f4d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 33.02 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5526,9 +5554,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 236.22 48.26)
-		(uuid "93dec213-2722-5f89-aeed-151cc6f1e1c1")
+	(wire
+		(pts
+			(xy 236.22 48.26)
+			(xy 231.14 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4e5e921-2fab-5537-b3a1-c97ed6990e3b")
+	)
+	(global_label "HDMI1_D2_N"
+		(shape bidirectional)
+		(at 231.14 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4889ef0a-8f88-5d8a-9ae2-41d9a63d6ec6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 48.26 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5597,9 +5653,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 261.62 33.02)
-		(uuid "6a7ab4f5-3e10-5b85-9504-265dfd852d31")
+	(wire
+		(pts
+			(xy 261.62 33.02)
+			(xy 266.7 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cee0791e-d9dd-53d1-9326-259eee80c8c9")
+	)
+	(global_label "HDMI1_D1_P"
+		(shape bidirectional)
+		(at 266.7 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b33beeea-4202-5116-a2cf-39ea823fc9a3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 266.7 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5665,9 +5749,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 261.62 48.26)
-		(uuid "d5ae7a53-2426-5431-b8eb-f713facaadd4")
+	(wire
+		(pts
+			(xy 261.62 48.26)
+			(xy 266.7 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8a2ea5e-aa0c-5509-aa18-3a9049e1652f")
+	)
+	(global_label "HDMI1_D1_N"
+		(shape bidirectional)
+		(at 266.7 48.26 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "60b0f570-fc8d-5c6d-a0bd-12a4868c0d76")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 266.7 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Power_Protection:TPD4E05U06DQA")
@@ -5796,9 +5908,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 309.88 33.02)
-		(uuid "692d7e3f-bbcf-595e-8153-7c430051b203")
+	(wire
+		(pts
+			(xy 309.88 33.02)
+			(xy 304.8 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00d12d06-b2c8-5db8-8bf3-fa6b17ccb17f")
+	)
+	(global_label "HDMI1_D0_P"
+		(shape bidirectional)
+		(at 304.8 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9bd6c583-1f46-512d-acd9-e94c35e52712")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.8 33.02 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5864,9 +6004,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 309.88 48.26)
-		(uuid "0fef007b-3660-5647-a7bf-6763e4c1c357")
+	(wire
+		(pts
+			(xy 309.88 48.26)
+			(xy 304.8 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf90d2c3-1c82-5dd0-95b7-7d2d6f949ee5")
+	)
+	(global_label "HDMI1_D0_N"
+		(shape bidirectional)
+		(at 304.8 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bc9959ce-a73a-5b65-9635-a1e1d7bb7c19")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.8 48.26 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5935,9 +6103,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 335.28 33.02)
-		(uuid "6a820425-9ad7-53c4-8807-e95731763726")
+	(wire
+		(pts
+			(xy 335.28 33.02)
+			(xy 340.36 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06414e0c-aa55-5be4-95ad-6c95c4fe3292")
+	)
+	(global_label "HDMI1_CLK_P"
+		(shape bidirectional)
+		(at 340.36 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fec8663d-e5e3-5db5-9eca-ff654a35656b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -6003,9 +6199,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 335.28 48.26)
-		(uuid "f69dd88c-429b-593b-a3d5-7d9508743475")
+	(wire
+		(pts
+			(xy 335.28 48.26)
+			(xy 340.36 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0a3206c-e130-5023-9735-50273301d1de")
+	)
+	(global_label "HDMI1_CLK_N"
+		(shape bidirectional)
+		(at 340.36 48.26 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "802e2d64-21aa-5c1b-ac12-ce9f1cc47913")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Interface:PCA9306DC")
