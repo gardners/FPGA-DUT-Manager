@@ -166,10 +166,10 @@ board.Add(z)
 for slot, yc in KBD_J5.items():
     j = only('KBD%sJ' % slot)
     j.Reference().SetVisible(False)      # in the label instead (it sat on the board edge)
-    add_text('%s  KEYBOARD %s (J5)' % (j.GetReference(), slot), 101.5, yc, 1.2, 90)
+    add_text('%s  KEYBOARD %s (J5)' % (j.GetReference(), slot), 102.7, yc, 1.2, 90)
 B = pcbnew.B_SilkS
-add_text('A: DUT0 (P12) / DUT2 (P13)', 101.5, KBD_J5['A'], 1.0, 90, B)
-add_text('B: DUT3 (P12) / DUT1 (P13)', 101.5, KBD_J5['B'], 1.0, 90, B)
+add_text('A: DUT0 (P12) / DUT2 (P13)', 102.7, KBD_J5['A'], 1.0, 90, B)
+add_text('B: DUT3 (P12) / DUT1 (P13)', 102.7, KBD_J5['B'], 1.0, 90, B)
 add_text('MEGA-KVM keyboard sub-board rev A 2026-12', 96.0, (KBD_Y0 + KBD_Y1) / 2, 1.0, 90, B)
 
 from route import apply_tracks  # noqa: E402

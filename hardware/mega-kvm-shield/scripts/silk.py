@@ -61,7 +61,12 @@ class Placer:
             self.obst[layer].append(r)
             return t
         if required:
-            self.misses.append(text)
+            t.SetPosition(self.K(*cands[0]))
+            r = t.GetBoundingBox()
+            r = self._r(r)
+            hit = [o for o in self.obst[layer] if r[0] < o[2] and r[2] > o[0] and r[1] < o[3] and r[3] > o[1]]
+            self.misses.append('%s (at %s: inside %s, hits %s)' % (text, cands[0], self.inside(*r),
+                                                                 [tuple(round(v, 1) for v in o) for o in hit[:3]]))
         return None
 
 

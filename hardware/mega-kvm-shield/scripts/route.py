@@ -154,6 +154,14 @@ def export(which):
             cls += ('    (class w_%s %s\n      (circuit (use_via "Via[0-3]_600:300_um"))\n'
                     '      (rule (width %d) (clearance %d))\n    )\n'
                     % (re.sub(r'\W', '', n), n, round(w * 1000), ROUTE_CLEARANCE_UM))
+    # TMDS pairs (generated, protected): their own class so the 0.15 mm in-pair
+    # gap is not a clearance violation for the router (it counted ~400 of them)
+    tm = sorted(set(re.findall(r'\(net (HDMI\d_(?:D\d|CLK)_[PN])\s', txt)))
+    if tm:
+        for n in tm:
+            txt = re.sub(r'(\(class kicad_default[^(]*?)\s%s(?=\s)' % re.escape(n), r'\1', txt)
+        cls += ('    (class tmds %s\n      (circuit (use_via "Via[0-3]_600:300_um"))\n'
+                '      (rule (width 200) (clearance 140))\n    )\n' % ' '.join(tm))
     txt = txt.replace('    (class kicad_default', cls + '    (class kicad_default', 1)
     open(dsn, 'w').write(txt)
     shrink_boundary(dsn, EDGE_INSET_UM)

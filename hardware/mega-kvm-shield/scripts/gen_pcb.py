@@ -331,6 +331,23 @@ if by_cluster.get('BUCK'):
     place_pad(fps[_c22[1]], '1', ux + 7.65, uy - 6.6, '+x')
     placed.update(by_cluster['BUCK'])
 
+# 12 V input: TVS and the two 10 uF beside J1, +12V pads facing it (hand
+# tracks below), so the 1 mm 12 V runs are not left to the autorouter
+_pwr = {}
+for r in sorted(by_cluster['PWR']):
+    _pwr.setdefault(nl[r]['value'], []).append(r)
+place_pad(fps[_pwr['10u'][0]], '1', 25.5, -5.2, '+x')
+place_pad(fps[_pwr['10u'][1]], '1', 25.5, -8.4, '+x')
+place_pad(fps[_pwr['SMBJ15A'][0]], '1', 25.5, -12.2, '+x')
+placed.update(r for r in by_cluster['PWR'] if r != pwrj)
+HAND_12V = [  # (layer, width, Mimas points)
+    ('F', 1.0, [(20.0, -4.2), (21.5, -5.2), (25.5, -5.2)]),
+    ('F', 1.0, [(25.5, -5.2), (24.6, -6.1), (24.6, -11.3), (25.5, -12.2)]),
+    ('F', 0.6, [(24.6, -8.4), (25.5, -8.4)]),
+    # P12 rows 1-2 -> buck input capacitor (C18 pad 1)
+    ('F', 1.0, [(13.005, 88.646), (17.0, 92.641), (17.0, 120.0), (19.3, 122.3), (25.525, 122.3)]),
+]
+
 # ---------------------------------------------------------------- clusters
 occupied = []
 
@@ -342,9 +359,16 @@ def box_of(fp):
 
 for f in fps.values():
     if f.GetReference()[0] in 'JPH' or f.GetReference() in placed:
-        occupied.append(crt(f))
+        c = crt(f)
+        e = 0.6 if f.GetReference()[0] == 'J' else 0.0     # header silk (pin-1 marks) stands off the courtyard
+        occupied.append([c[0] - e, c[1] - e, c[2] + e, c[3] + e])
 for (x0, y0, x1, y1) in TM['keep']:          # TMDS tracks and vias (Mimas rects -> KiCad)
     occupied.append([X0 + x0, Y0 - y1, X0 + x1, Y0 - y0])
+for (_, w, pts) in HAND_12V:
+    for a, b in zip(pts, pts[1:]):
+        x0, x1 = min(a[0], b[0]) - w, max(a[0], b[0]) + w
+        y0, y1 = min(a[1], b[1]) - w, max(a[1], b[1]) + w
+        occupied.append([X0 + x0, Y0 - y1, X0 + x1, Y0 - y0])
 
 
 def free(c):
@@ -365,7 +389,7 @@ def free(c):
     return True
 
 
-def pack(cluster, region, step=0.5):
+def pack(cluster, region, step=0.5, M=0.4, halo=None):
     """Place a cluster's parts in region (mx0, my0, mx1, my1), scanning
     from the rear edge inwards, rows along y."""
     refs = sorted(by_cluster.get(cluster, []),
@@ -377,7 +401,6 @@ def pack(cluster, region, step=0.5):
         f = fps[r]
         f.SetOrientationDegrees(0)
         c = crt(f)
-        M = 0.4                       # spacing between courtyards
         w, h = c[2] - c[0] + 2 * M, c[3] - c[1] + 2 * M
         done = False
         x = mx1 - w
@@ -387,7 +410,9 @@ def pack(cluster, region, step=0.5):
                 cand = [X0 + x, Y0 - y, X0 + x + w, Y0 - y + h]
                 if free(cand):
                     move_crt(f, left=cand[0] + M, top=cand[1] + M)
-                    occupied.append(crt(f))
+                    c2 = crt(f)
+                    e = (halo or {}).get(nl[r]['value'], 0.0)   # routing room around fine-pitch parts
+                    occupied.append([c2[0] - e, c2[1] - e, c2[2] + e, c2[3] + e])
                     done = True
                     break
                 y -= step
@@ -412,13 +437,12 @@ for n in range(4):
 HDMI_REGIONS = {'HDMI1': (80.0, 6.0, 109.6, 26.3), 'HDMI2': (76.0, 37.4, 109.6, 47.7),
                 'HDMI3': (76.0, 58.9, 109.6, 69.6)}
 for cl, reg in HDMI_REGIONS.items():
-    pack(cl, reg)
+    pack(cl, reg, M=0.6, halo={'PCA9306DCUR': 1.0})
 # Expanders (round 2, owner 2026-12-07): out of the HDMI3 corridor. B (HPD,
 # 5 V sense, DUT sense) inside the Mimas area between the HDMI2 and HDMI3
 # buses; A (straps, power control) in the P13 overhang beside J11.
-pack('EXPB', (31.0, 59.0, 75.0, 69.6))
-pack('EXPA', (44.0, -40.0, 84.0, -9.0))
-pack('PWR', (10.0, -28.0, 31.0, -15.0))
+pack('EXPB', (31.0, 59.0, 75.0, 69.6), M=0.7, halo={'TCA6416APWR': 1.5})
+pack('EXPA', (44.0, -40.0, 84.0, -9.0), M=0.8, halo={'TCA6424ARGJR': 2.5})
 pack('PK', (16.0, MIMAS_H + 1, 45.0, Y_TOP - 1))
 pack('LINK', (30.0, Y_BOT + 1, 60.0, Y_BOT + 20))
 pack('MISC', (22.0, 20.0, 70.0, 40.0))
@@ -449,21 +473,69 @@ for dy in (0.0, KBD_DY):
     add_text('keyboard sub-board (Mimas level)', (KBD_X0 + KBD_X1) / 2, KBD_Y0 + dy + 3, 1.0, 0, U, False)
 
 # ---------------------------------------------------------------- silkscreen
-LBL = {'HDMI': 'DUT%s HDMI IN', 'JTAG': 'DUT%s JTAG/UART'}
-for cl, (y0, y1) in placed_slots.items():
+# Labels go where silk.Placer finds room (clear of pads, courtyards, the
+# edge and each other), so the silk DRC checks stay quiet. Owner round 2:
+# DUT0-3 on the JTAG/UART ports (with a pin legend), HDMI1-3 on the
+# receptacles, J-numbers, 12 V polarity, board name and revision.
+import silk  # noqa: E402
+
+
+def _inside(x0, y0, x1, y1):
+    mx0, mx1 = x0 - X0, x1 - X0
+    my0, my1 = Y0 - y1, Y0 - y0
+    if mx0 < 0.6 or mx1 > REAR - 0.6 or my0 < Y_BOT + 0.6 or my1 > Y_TOP - 0.6:
+        return False
+    return not any(mx0 < nx1 + 0.6 and my1 > ny0 - 0.6 and my0 < ny1 + 0.6 for (_, ny0, nx1, ny1) in NOTCHES)
+
+
+for f in fps.values():                 # references: J/P on silk only where they help
+    r = f.GetReference()
+    if r[0] == 'H' or r in [only(c).GetReference() for c in placed_slots]:
+        f.Reference().SetVisible(False)
+# the sockets' "34-39 NC" note: re-placed by the label placer below
+for cl in ('P12', 'P13'):
+    for g in list(only(cl).GraphicalItems()):
+        if g.GetClass() == 'PCB_TEXT' and 'NC' in g.GetText():
+            only(cl).Remove(g)
+SP = silk.Placer(board, K, _inside)
+JB1_LEGEND = ('1/2 GND  3 DUT-TX  4 TCK  6 VIO', '7 DUT-RX  8 TDO  10 TDI  12 TMS')
+for cl, (y0, y1) in sorted(placed_slots.items()):
     kind = cl.rstrip('0123456789J')
     n = cl[len(kind):-1]
-    depth = 12.5 if kind == 'HDMI' else 16.5
-    add_text(LBL[kind] % n, REAR - depth - 1.5, (y0 + y1) / 2, 1.2, 90)
-add_text('PHYSICAL KEYBOARD (J5 + JTAG)', 18.0, MIMAS_H + 13.0, 1.2, 90)
-add_text('I2C: GND 5V 3V3 SDA SCL INT', 13.0, MIMAS_H + 32.5, 1.0, 90)
-add_text('NEIGHBOUR UART: GND TX RX', 40.0, Y_BOT + 9.0, 1.0, 0)
+    ref = only(cl).GetReference()
+    yc = (y0 + y1) / 2
+    if kind == 'JTAG':
+        c = crt(only(cl))
+        xr = c[0] - X0                    # front face of the header body (Mimas x)
+        t = SP.place('%s DUT%s JTAG/UART' % (ref, n), silk.grid(xr - 4.5, xr - 16.0, yc, yc - 3 if yc < 0 else yc + 3, 0.25),
+                     1.3, 90, bold=True)
+        x = pcbnew.ToMM(t.GetPosition().x) - X0 if t else xr - 8
+        for k, line in enumerate(JB1_LEGEND):
+            SP.place(line, silk.grid(x - 1.7 - 1.2 * k, x - 12.0, yc, yc - 3 if yc < 0 else yc + 3, 0.25), 0.8, 90)
+    else:
+        SP.place('%s HDMI%s (DUT%s)' % (ref, n, n), silk.grid(108.6, 84.0, yc, yc, 0.25), 1.3, 90, bold=True)
+SP.place('J13 KEYBOARD (master, JTAG)', silk.grid(17.6, 22.0, 103.0, 106.0, 0.25), 1.0, 90, bold=True)
+only('I2CJ').Reference().SetVisible(False)
+SP.place('J12 I2C: GND 5V 3V3 SDA SCL INT', silk.grid(8.0, 10.0, 125.0, 130.0, 0.25), 0.8, 90)
+SP.place('J14  NEIGHBOUR UART: GND TX RX', silk.grid(40.0, 40.0, Y_BOT + 6.0, Y_BOT + 14.0, 0.25), 1.0, 0)
+_j1 = fps[pwrj]
+_p1, _p2 = [tomimas(p.GetPosition()) for p in sorted(_j1.Pads(), key=lambda p: p.GetNumber())]
+SP.place('+12V', silk.grid(_p1[0] - 5.5, _p1[0] - 8.0, _p1[1], _p1[1] - 1.0, 0.25), 1.2, 0, bold=True)
+SP.place('GND', silk.grid(_p2[0] - 5.5, _p2[0] - 8.0, _p2[1], _p2[1] - 1.0, 0.25), 1.2, 0, bold=True)
+SP.place('J1 12V IN', silk.grid(_p1[0], _p1[0] + 4, _p2[1] - 6.0, _p2[1] - 9.0, 0.25), 1.0, 0)
 for side, dy in (('P12', 0.0), ('P13', KBD_DY)):
-    add_text('KBD SUB-BOARD (under)', KBD_B2B[0] - 5.0, KBD_B2B[1] + dy, 1.0, 90)
-add_text('MEGA-KVM shield rev A (draft) - issue 0045', 45.0, 30.0, 1.5, 0)
-add_text('Mimas RJ45 / USB / S12 / P2 / DC jack cut-out', 9.0, 45.0, 1.0, 90)
-add_text('P12', ROW1_X - 5, P12_A_Y - 4.5, 1.5, 0)
-add_text('P13', ROW1_X - 5, P13_A_Y + 7.0, 1.5, 0)
+    SP.place('KBD SUB-BOARD (under)', silk.grid(KBD_B2B[0] - 5.0, KBD_B2B[0] - 9.0, KBD_B2B[1] + dy, KBD_B2B[1] + dy, 0.25), 1.0, 90)
+SP.place('MEGA-KVM SHIELD rev A', silk.grid(80.0, 70.0, 80.5, 78.5, 0.25), 1.6, 0, bold=True)
+SP.place('2026-12  issue 0045', silk.grid(80.0, 70.0, 77.8, 76.0, 0.25), 1.0, 0)
+SP.place('Mimas RJ45 / USB / S12 / P2 / DC jack cut-out', silk.grid(9.0, 9.0, 45.0, 45.0), 1.0, 90, required=False)
+SP.place('P12', silk.grid(10.0, 14.0, 80.0, 81.0, 0.25), 1.5, 0, bold=True)
+SP.place('P13', silk.grid(ROW1_X - 5, ROW1_X - 7, P13_A_Y + 7.0, P13_A_Y + 9.5, 0.25), 1.5, 0, bold=True)
+_xnc = ROW1_X + 35.5 * 2.54
+SP.place('34-39 NC', silk.grid(_xnc, _xnc, P12_A_Y - 2.6, P12_A_Y - 5.0, 0.25), 0.8, 0)
+SP.place('34-39 NC', silk.grid(_xnc, _xnc - 4, P13_A_Y + 2.54 + 2.4, P13_A_Y + 2.54 + 4.0, 0.25)
+         + silk.grid(_xnc, _xnc - 4, P13_A_Y - 2.4, P13_A_Y - 4.0, 0.25), 0.8, 0, required=False)
+if SP.misses:
+    print('  silk: no room for', SP.misses)
 
 # ---------------------------------------------------------------- planes
 def zone(layer, netname, prio=0, pts=None):
@@ -559,10 +631,25 @@ def via_at(netname, mx, my, d=VIA_D_STD, drill=0.3):
     board.Add(v)
 
 
+for (ly, w, pts) in HAND_12V:
+    for a, b in zip(pts, pts[1:]):
+        track(K(*a), K(*b), '+12V', w, pcbnew.F_Cu if ly == 'F' else pcbnew.B_Cu)
 for (layer, netname, w, a, b) in TM['tracks']:
     track(K(*a), K(*b), netname, w, LAYER[layer])
 for (netname, mx, my) in TM['vias']:
     via_at(netname, mx, my)
+_u10 = [r for r in by_cluster.get('EXPA', []) if nl[r]['value'] == 'TCA6424ARGJR']
+if _u10:
+    # TCA6424A: ADDR (26) and GND (25) into the exposed pad, a via in the EP
+    _pd = {p.GetNumber(): p.GetPosition() for p in fps[_u10[0]].Pads()}
+    track(_pd['25'], _pd['26'], 'GND', 0.25)          # adjacent pins, then straight into the EP
+    track(_pd['26'], pcbnew.VECTOR2I(_pd['26'].x, _pd['33'].y), 'GND', 0.25)
+    v = pcbnew.PCB_VIA(board)
+    v.SetPosition(_pd['33'])
+    v.SetWidth(MM(0.6))
+    v.SetDrill(MM(0.3))
+    v.SetNet(net('GND'))
+    board.Add(v)
 if by_cluster.get('BUCK'):
     ux, uy = BUCK_AT
 
@@ -588,7 +675,8 @@ if by_cluster.get('BUCK'):
 # (Freerouting does not connect SMD pads to planes by itself). Parts that are
 # not routed yet (route.EXCLUDED_CLUSTERS) are left alone.
 from route import EXCLUDED_CLUSTERS  # noqa: E402
-VIA_D, VIA_DRILL, STUB_W, FAN_CLR = 0.6, 0.3, 0.3, 0.25
+VIA_D, VIA_DRILL, STUB_W, FAN_CLR = 0.6, 0.3, 0.25, 0.25
+STUB_CLR = 0.14                   # stub to other copper (board rule 0.127): fine-pitch pads
 
 
 def _rect_dist(px, py, r):
@@ -624,7 +712,7 @@ fan_vias = []
 fan_skip = set()
 for port in hdmi_pads:
     for r in by_cluster['HDMI%dJ' % port]:
-        fan_skip.update((r, k) for k in ('2', '5', '8', '11'))
+        fan_skip.update((r, k) for k in ('2', '5', '8', '11', '17'))
     for r in by_cluster['HDMI%d' % port]:
         if nl[r]['value'] == 'TPD4E05U06':
             fan_skip.update((r, k) for k in ('3', '8'))
@@ -633,6 +721,9 @@ res_boxes = []            # filled below from RESERVED (kept clear of fan-out vi
 
 def _fan_ok(netname, pad, vx, vy, sx, sy):
     rv = VIA_D / 2
+    bb = pad.GetBoundingBox()
+    own = (pcbnew.ToMM(bb.GetLeft()) + STUB_W / 2, pcbnew.ToMM(bb.GetTop()) + STUB_W / 2,
+           pcbnew.ToMM(bb.GetRight()) - STUB_W / 2, pcbnew.ToMM(bb.GetBottom()) - STUB_W / 2)
     for n, r, p in fan_obst_pads:
         if p is pad:
             continue
@@ -640,11 +731,13 @@ def _fan_ok(netname, pad, vx, vy, sx, sy):
         if _rect_dist(vx, vy, r) < lim:
             return False
         if n != netname:
-            # stub from the pad to the via
+            # stub from the pad to the via (the part inside its own pad is pad copper)
             for k in range(11):
                 x = sx + (vx - sx) * k / 10
                 y = sy + (vy - sy) * k / 10
-                if _rect_dist(x, y, r) < STUB_W / 2 + FAN_CLR:
+                if _rect_dist(x, y, own) == 0.0:
+                    continue
+                if _rect_dist(x, y, r) < STUB_W / 2 + STUB_CLR:
                     return False
     for n, a, b, w in fan_obst_trk:
         if n != netname and _seg_dist(vx, vy, a, b) < rv + w / 2 + FAN_CLR:
@@ -676,6 +769,8 @@ def fanout(reserved):
                 continue
             if (ref, p.GetNumber()) in fan_skip:
                 continue
+            if nl[ref]['value'] == 'TCA6424ARGJR' and p.GetNumber() in ('25', '26', '33'):
+                continue                    # tied to the exposed pad and its via
             sx, sy = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
             # prefer pointing away from the part centre
             ox, oy = sx - pcbnew.ToMM(fc.x), sy - pcbnew.ToMM(fc.y)
@@ -683,7 +778,7 @@ def fanout(reserved):
             dirs = [(ox / L, oy / L), (0, -1), (0, 1), (-1, 0), (1, 0),
                     (0.707, 0.707), (-0.707, 0.707), (0.707, -0.707), (-0.707, -0.707)]
             done = False
-            for d in (0.9, 1.1, 1.3, 1.6, 2.0):
+            for d in (0.9, 1.1, 1.3, 1.6, 2.0, 2.4, 2.8):
                 for (ux, uy) in dirs:
                     vx, vy = sx + ux * d, sy + uy * d
                     if netname == '+3V3' and any(r[0] - 0.8 < vx - X0 < r[2] + 0.8 and r[1] - 0.8 < Y0 - vy < r[3] + 0.8

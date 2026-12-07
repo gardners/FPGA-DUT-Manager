@@ -304,7 +304,7 @@ def build(hdmi_pads, plan):
         for (x, y) in e.values():
             poly('F.Cu', 'GND', [(x + 0.385, y), (x - 0.385, y), (x - 1.4, y)], STUB_W)
             via('GND', x - 1.4, y)
-        for pin in ('2', '5', '8', '11'):
+        for pin in ('2', '5', '8', '11', '17'):
             x, y = hdmi_pads[port][pin]
             poly('F.Cu', 'GND', [(x, y), (113.25, y)], 0.25)
             via('GND', 113.25, y)

@@ -384,7 +384,7 @@ R('10k', '+3V3', 'EXPB_INT_N', S_EXP, 'EXPB')
 R('2.2k', '+3V3', 'I2C_SCL', S_EXP, 'EXPB')
 R('2.2k', '+3V3', 'I2C_SDA', S_EXP, 'EXPB')
 part('J', 'Connector_Generic:Conn_01x06', 'I2C (front panel)',
-     'Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Horizontal',
+     'shield:PinHeader_1x06_P2.54mm_Horizontal_EdgeMount',
      {'1': 'GND', '2': '+5V', '3': '+3V3', '4': 'I2C_SDA', '5': 'I2C_SCL', '6': 'EXPB_INT_N'},
      S_EXP, 'I2CJ', descr='1x6 right-angle header: GND 5V 3V3 SDA SCL INT',
      lcsc='C32713265', mpn='hanxia HX PZ2.54-1x6P WZ', assembly='THT')
