@@ -1,0 +1,219 @@
+\chapter{Hardware options}
+\label{ch:hardware}
+
+A MEGA KVM can be put together at several levels of finish. Today it is a
+bench arrangement: bare Mimas A7 boards, jumper-wire harnesses, an Arduino
+and a relay board. The designs for a tidy version --- a shield on each
+Mimas, our own power board, a front panel and a rack --- exist as generated
+KiCad and laser-cut files but have not been built. This chapter describes
+each option, so you can tell what you have in front of you and what to
+expect next.
+
+\section{The bench supervisor: Numato Mimas A7 (pre-V4)}
+\label{sec:mimas}
+
+\begin{implemented}
+Every function marked ``proven'' in this manual was proven on this board.
+The reference bench has one supervisor, board number 0 (FTDI serial
+\texttt{NL4IT7JQ}); a second one is on its way.
+\end{implemented}
+
+The supervisor is the full-size Numato Mimas A7 with a USB Type-B socket
+(USB ID \texttt{2a19:1009}), board revision V3.0. The V4 board (USB-C,
+different Ethernet PHY) is \emph{not} supported: its pins differ.
+
+\begin{longtable}{@{}P{0.27\linewidth} P{\dimexpr0.73\linewidth-2\tabcolsep\relax}@{}}
+\toprule \textbf{Part} & \textbf{What the supervisor uses it for} \\ \midrule \endhead
+\bottomrule \endlastfoot
+FPGA XC7A50T-1FGG484 & the supervisor design (Vivado build) \\
+DC jack (12\,V) & board power; \textbf{always use it}, USB power alone browns out \\
+USB-B (FT2232H) & channel A: the supervisor's own UART (\file{/dev/mimas-<serial>});
+  channel B: JTAG for loading the supervisor bitstream \\
+Gigabit Ethernet (RTL8211E) & everything the host does; one PHY, two endpoints \\
+HDMI IN & capture of one DUT's video (shared by DUT0 and DUT1, see \S\ref{sec:hdmi}) \\
+HDMI OUT & the local console: text screens, passthrough, select screen \\
+DDR3, 256\,MiB & thumbnail store and the relayed full-screen buffer only \\
+8 DIP switches & DUT IDs: DIP[3:0] for DUT0, DIP[7:4] for DUT1 (also the board number) \\
+8 green LEDs & selected machine, one-hot (\S\ref{sec:frontpanel-mimas}) \\
+4-digit seven-segment & DUT IDs, or the network state (\S\ref{sec:frontpanel-mimas}) \\
+4 push buttons & previous / next machine (two of them) \\
+Headers P12 and P13 (2$\times$40) & DUT0 on P12, DUT1 on P13 at identical positions; physical keyboard and neighbour link on P12 \\
+SPI flash & boots the known-good supervisor image at power-on \\
+\end{longtable}
+
+\begin{warning}
+Header rows 1 and 2 carry the raw DC-jack voltage (12\,V) and rows 34--39 of
+P13 are FPGA configuration pins. Never put a full-width ribbon cable on a
+Mimas header; use the jumper strips of Chapter~\ref{ch:connect} or the
+shield.
+\end{warning}
+
+\subsection{Bitstream variants}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Normal (bench) build] \cmd{make bitstream}: the image in
+  \file{bits/known-good.bit} and in the bench board's SPI flash. All the
+  pins of the jumper harnesses.
+\item[Shield build] The same design with \texttt{VIVADO\_GENERICS=SHIELD\_RX=3}:
+  three extra HDMI receivers on the header pins and the keyboard JTAG moved
+  to the shield's pins. It met timing as a gate build; there is no shield
+  to run it on yet.
+\item[test\_dut] \cmd{make bitstream-test-dut}: a separate small image that
+  turns a second Mimas into a fake DUT for testing (\issue{0068}). It is a
+  bench tool; the second Mimas is now planned as a second supervisor
+  instead.
+\end{description}
+
+\section{Two supervisors per unit and the neighbour link}
+\label{sec:neighbour}
+
+A KVM unit is planned with two Mimas boards, each serving its own DUTs with
+the same image. Each board talks to the host over its own Ethernet port.
+The optional \emph{neighbour link} is a crossed 3-wire UART between the two
+boards (P12 row 23) that only exchanges ``hello'' frames: board identity,
+build, and a role claim. The board with the lower board number $B$
+(DIP[7:4]) is \emph{primary}; equal numbers are broken by the FPGA's DNA;
+a board that hears no peer is \emph{standalone}.
+
+\begin{implemented}
+The link runs in the known-good image and reports
+\texttt{nb standalone (no peer)} on the single bench board, sending about
+10 hellos a second. The two-board test waits for the second Mimas.
+The owner decided not to tunnel host traffic over it: each board gets its
+own gigabit link.
+\end{implemented}
+
+\section{The MEGA KVM shield and keyboard sub-boards}
+\label{sec:shield}
+
+\begin{planned}
+Schematics complete (ERC clean), parts placed, keyboard sub-board routed,
+shield partly routed (December 2026). KiCad projects in
+\file{hardware/mega-kvm-shield/}, description in
+\file{docs/hardware/shield.md}. Not ready for fabrication.
+\end{planned}
+
+The shield plugs onto both Mimas headers and replaces every jumper harness
+with proper connectors, so that ordinary straight IDC cables run to each
+MEGA65. One shielded Mimas serves up to \textbf{four} DUTs:
+
+\begin{itemize}
+\item four JTAG/UART box headers with the MEGA65 JB1 (TE0790) pinout, with
+  47\,$\Omega$ series resistors;
+\item four keyboard box headers with the MEGA65 J5 pinout, on two small
+  keyboard sub-boards below the shield;
+\item three more HDMI inputs (for DUT1--DUT3; DUT0 keeps the Mimas's own
+  HDMI IN), with DDC level shifters, ESD protection and host-controlled hot
+  plug;
+\item the physical keyboard connector (J5 pinout including the keyboard's
+  JTAG, 3.3\,V through a polyfuse), on the master only;
+\item a 12\,V input from the power board, a 1$\times$11 power-control header
+  (eight switched outputs on the power board, master only), an I2C header
+  for the front panel, and the neighbour UART header;
+\item two I2C expanders that report the shield revision, the power sense of
+  every DUT, HDMI +5\,V presence, and drive the power outputs. The
+  heartbeat's shield block (Appendix~\ref{app:heartbeat}) shows them.
+\end{itemize}
+
+\begin{simulated}
+The FPGA side of the shield is already in the design: the I2C master, the
+expander polling, the power-control key \texttt{power-ctl} (0x0062) with its
+\emph{power-off hold} (the DUT's outputs go off before its power does) and
+the heartbeat shield block. On the bench board the block reads ``no shield''.
+\end{simulated}
+
+\section{The power board}
+\label{sec:powerboard}
+
+\begin{planned}
+Draft v0.4: generated schematic (ERC clean), placed board (DRC clean), not
+routed. KiCad in \file{hardware/mega-kvm-power/}, description in
+\file{docs/hardware/power-board.md} (\issue{0047}, \issue{0052},
+\issue{0055}).
+\end{planned}
+
+One board at the front of the KVM deck replaces the Arduino, the relay
+board and the loose 12\,V wiring:
+
+\begin{itemize}
+\item three 12\,V inputs (4\,mm banana, PCIe 8-pin, Molex 4-pin) with
+  automatic priority selection, so two supplies never feed each other;
+\item a backlit master rocker on the front panel; off means \emph{every}
+  output is off;
+\item eight switched DUT outputs (12\,V, electronic fuses), of which
+  channels 5--7 can be jumpered to 5\,V, and a dedicated 6\,V outlet for the
+  QMTECH K325T;
+\item an always-on group for the two Mimas boards, the Ethernet switch and
+  the fans;
+\item eight PWM fan headers with I2C fan control and a temperature sensor.
+\end{itemize}
+
+The supervisor switches the outputs through the shield's power-control
+header (\texttt{dutctl set IP power-ctl 0x05} switches outputs 0 and 2
+on); outputs 0 and 1 belong to the master's DUT0 and DUT1, which is what
+the power-off hold relies on.
+
+\section{The front panel}
+\label{sec:frontpanel}
+
+\begin{planned}
+Draft v0.1, 140$\times$66\,mm two-row board, ERC/DRC clean, a JLCPCB
+package can be made with \cmd{make pcb-fab}; routing in progress
+(\file{hardware/mega-kvm-front/}, \file{docs/hardware/front-panel.md},
+\issue{0050}). The display modes below are ideas, not yet designed in the
+FPGA.
+\end{planned}
+
+\begin{itemize}
+\item a 16$\times$2 character LCD (HD44780 with an I2C backpack);
+\item per DUT, a red LED (powered) and a green LED (selected), for eight DUTs;
+\item five buttons: PREV, NEXT, MODE and two spares;
+\item on the master shield's I2C header (1$\times$6: GND, 5\,V, 3.3\,V, SDA,
+  SCL, INT).
+\end{itemize}
+
+Display modes discussed for MODE: \emph{fixed} (today's behaviour),
+\emph{scan} (cycle through the machines that have video) and \emph{PIP}
+(the selected machine full screen with small live insets).
+
+\section{Rack case, shelves and bench plate}
+\label{sec:case}
+
+\begin{planned}
+Laser-cut designs generated in \file{hardware/mega-kvm-case/}
+(\file{docs/hardware/case.md}, \issue{0048}, \issue{0051}) and
+\file{hardware/bench-plate/} (\issue{0058}). Nothing cut yet.
+\end{planned}
+
+The rack layout is 11 rack units: four sliding plywood shelves (one MEGA65
+each, with a strain bar for its cables), a 3RU KVM unit on slides (power
+board at the front, two Mimas bays at the rear, two 120\,mm fans and the
+front panel behind a laser-cut front plate), and four more shelves. Each
+group of four shelves has a 4RU fan plate. A separate bench plate holds the
+K325T, two Mimas boards, the relay board and the Arduino for bench work.
+
+\section{Devices under test}
+\label{sec:duts}
+
+\subsection{MEGA65}
+The primary DUT. Its JTAG and debug UART are on JB1 (the TE0790 socket:
+remove the TE0790 first), its keyboard on J5. The supervisor senses that a
+MEGA65 is powered from the 3.3\,V on J5 pin 2 (and optionally VIO on JB1
+pin 6), and keeps all its outputs off otherwise. Video comes from the
+MEGA65's HDMI output into the supervisor's HDMI IN.
+
+\begin{tbc}
+The JB1 and J5 pinouts used here are from the MEGA65 R6 schematic. R3, R4
+and R5 boards are assumed to be the same (\issue{0006} is still open):
+Q3 in QUESTIONS.md.
+\end{tbc}
+
+\subsection{Other FPGA boards (QMTECH XC7K325T)}
+Any 3.3\,V JTAG target can be a DUT. On the reference bench DUT1 is a
+QMTECH XC7K325T board with a daughter board, running HewnWeb: JTAG from its
+6-pin header, UART from the daughter board, power switched by relay channel 5 (it prefers a 6\,V supply, hence the power board's 6\,V outlet). It
+has no HDMI cable to the supervisor; instead it streams its picture over
+the network as a relay \emph{source} (\S\ref{sec:relayed}). The wiring is
+in \S\ref{sec:k325t-wiring}; the board belongs to the HewnWeb project,
+which has its own documentation (\file{docs/hardware/qmtech-k325t.md} here
+has the pin map).

@@ -1,0 +1,43 @@
+% Copyright and licence notices shared by every page (title page, notices
+% verso and running footer). Edit the wording here only.
+\newcommand{\kvmcopyrightline}{Copyright \textcopyright\ 2026 Paul Gardner-Stephen and contributors.}
+\newcommand{\kvmlicenceline}{Licensed under the GNU LGPL, version 2.1 or (at your option) any later version.}
+\newcommand{\kvmnoticefooter}{%
+  \parbox[t]{\textwidth}{\centering\fontsize{6}{7}\selectfont\sffamily
+    \kvmcopyrightline\ LGPL-2.1-or-later.\par\vspace{1pt}%
+    \small\rmfamily\thepage}}
+\newcommand{\kvmnoticespage}{%
+  \clearpage
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  {\small
+  \textbf{\kvmcopyrightline}\par
+  \medskip
+  This manual is part of FPGA-DUT-Manager (the MEGA KVM). It is free
+  documentation: you can redistribute it and/or modify it under the terms of
+  the GNU Lesser General Public License as published by the Free Software
+  Foundation, either version 2.1 of the License or (at your option) any later
+  version, the same licence as the HDL, host software and firmware it
+  describes. See the file \texttt{LICENSE} in the repository.\par
+  \medskip
+  It is distributed in the hope that it will be useful, but \textbf{without
+  any warranty}; without even the implied warranty of merchantability or
+  fitness for a particular purpose. Hardware described as \emph{planned} has
+  not been built; follow the electrical warnings, and check every cable with
+  a meter before you power anything.\par
+  \medskip
+  \textbf{Third-party components.} Code imported under \texttt{third\_party/}
+  (for example the Digilent \texttt{dvi2rgb} receiver), parts taken from
+  \texttt{mega65-core} and the Terminus-derived console font (SIL OFL 1.1)
+  keep their own licences, recorded with their provenance in the
+  repository.\par
+  \medskip
+  \textbf{Typesetting.} The page layout and the status boxes are adapted from
+  the documentation layout of the author's HewnWeb project, which was in turn
+  informed by the MEGA65 User's Guide (MEGA65/mega65-user-guide, GNU FDL 1.3
+  or later); see \texttt{docs/manuals/NOTICE}.\par
+  \medskip
+  Built from commit \texttt{\kvmgitcommit}\ on \kvmbuilddate.\par
+  }%
+  \clearpage
+}

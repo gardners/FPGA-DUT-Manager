@@ -1,0 +1,66 @@
+\chapter*{How to read this manual}
+\addcontentsline{toc}{chapter}{How to read this manual}
+\markboth{How to read this manual}{}
+
+This is one book for two kinds of reader. If you sit at the bench with a
+MEGA65 keyboard and a monitor, read Chapter~\ref{ch:overview} and then
+Chapter~\ref{ch:keyboard}. If you are setting up a supervisor board, cabling
+devices under test or running test scripts, read the chapters in order:
+the hardware options (Chapter~\ref{ch:hardware}), bring-up
+(Chapter~\ref{ch:bringup}), cabling (Chapter~\ref{ch:connect}), and the
+features with their \cmd{dutctl} commands (Chapter~\ref{ch:features}).
+Chapter~\ref{ch:trouble} collects the problems we have actually met on the
+bench, and the appendices hold reference tables.
+
+The MEGA KVM is under active development. Some parts run on the bench
+every day; others exist only in simulation, or only as a design. Each
+section says which, with one of these boxes:
+
+\begin{implemented}
+Built, loaded on the bench supervisor and checked there (by
+\file{scripts/hwtest.sh}, by the owner, or both). The known-good bitstream
+at the time of writing is \texttt{\knowngoodid} (commit
+\texttt{\knowngoodcommit}, verified \knowngooddate, hardware smoke test
+\knowngoodhwtest{} PASS/FAIL).
+\end{implemented}
+
+\begin{simulated}
+Implemented in the HDL or the host software and passing its testbench or
+unit tests, but not yet exercised with real hardware on the other end.
+\end{simulated}
+
+\begin{planned}
+Designed (schematics, layouts or an issue with a plan) or only proposed.
+Nothing here can be bought or built from this manual alone yet.
+\end{planned}
+
+\begin{tbc}
+A fact the author could not settle from the sources (code, ADRs, issues,
+bench logs). Each one is listed, with a recommended answer, in
+\file{docs/manuals/QUESTIONS.md}.
+\end{tbc}
+
+\begin{warning}
+Something that can damage a board, back-power a device or cost you a day.
+\end{warning}
+
+\section*{Conventions}
+
+\begin{itemize}
+\item Shell commands are run from the top of a checkout of the
+  FPGA-DUT-Manager repository unless stated. \cmd{dutctl} means
+  \file{sw/dutctl/build/dutctl} (or an installed copy on your
+  \texttt{PATH}).
+\item \texttt{IP} in a command is the address of one supervisor
+  \emph{endpoint}: every supervisor has one IP address per device under test
+  it serves.
+\item Keys on the MEGA65 keyboard are shown like \key{MEGA}, \key{LEFT SHIFT}
+  or \key{1}.
+\item \emph{Issue NNNN} and \emph{ADR NNNN} refer to
+  \file{docs/issues/} and \file{docs/adrs/} in the repository; they hold the
+  full history and the reasoning behind each feature.
+\item The reference tables in the appendices are generated from the
+  protocol document (ADR~0005), the \cmd{dutctl} sources and its help text
+  each time the manual is built, so they match the code of the commit the
+  manual was built from.
+\end{itemize}

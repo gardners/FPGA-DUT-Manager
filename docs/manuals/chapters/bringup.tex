@@ -1,0 +1,280 @@
+\chapter{Bringing up a supervisor}
+\label{ch:bringup}
+
+This chapter takes a bare Mimas A7 to a running supervisor that the host can
+see. It assumes the bench build (\S\ref{sec:mimas}); the cabling to DUTs
+follows in Chapter~\ref{ch:connect}. Do the steps in order: each one checks
+the previous.
+
+\section{What you need}
+
+\begin{itemize}
+\item A pre-V4 Numato Mimas A7 (USB Type-B, USB ID \texttt{2a19:1009}).
+\item A 12\,V supply for its DC jack. \textbf{USB power alone is not enough}:
+  the full design browns out a few seconds after configuration (about when
+  the gigabit link comes up), the FPGA reloads from flash and appears dead.
+\item A USB-B cable to the host (for loading bitstreams and the board's own
+  UART; not needed in normal operation once the image is in flash).
+\item A \textbf{gigabit} Ethernet switch on the host's network segment,
+  preferably with jumbo frames enabled. A 100\,Mb/s link is not supported:
+  the board renegotiates and shows \texttt{\ 100} on its display
+  (\S\ref{sec:sevenseg}).
+\item A DHCP server on that segment (recommended; see \S\ref{sec:addresses}).
+\item A Linux host (Debian or Ubuntu are what the scripts know).
+\item Optional: an HDMI monitor and a MEGA65 keyboard for the master.
+\end{itemize}
+
+\section{Host software}
+
+\begin{shell}[]
+make deps                       # list / apt-get install the system packages
+make dutctl                     # sw/dutctl/build/dutctl
+make -C sw/dutctl install       # optional: ~/.local/bin/dutctl
+make tool-openfpgaloader        # openFPGALoader in tools/ (or use the distro's)
+sudo scripts/setup-mimas-udev-rule.sh   # once; then unplug and replug the board
+make list-boards                # USB serial and UART tty of every Mimas
+\end{shell}
+
+The udev rule does three things: it lets your user open the board without
+root, it gives the board's UART a stable name \file{/dev/mimas-<serial>},
+and it keeps ModemManager and the \texttt{ftdi\_sio} driver off FTDI
+channel~B. Without it, ModemManager probing the JTAG channel can reprogram
+the FPGA from flash under your feet.
+
+\section{Set the DIP switches}
+\label{sec:dip}
+
+The eight DIP switches set the identity of the two DUTs the board serves
+(\S\ref{sec:numbering}): DIP[3:0] for DUT0 (P12), DIP[7:4] for DUT1 (P13)
+and the board number $B$. For a single board leave them all off: DUT IDs
+\texttt{0x00} and \texttt{0x10}, machines 0 and 1, board 0.
+
+\begin{tbc}
+The design reads the switches continuously, so a change takes effect at
+once (new MAC, a new DHCP exchange). Set them with the board off to be
+safe. Whether switch ``1'' on the board's legend is DIP[0] has not been
+written down (ADR~0011 says ``to verify against the switch legend''):
+Q4 in QUESTIONS.md.
+\end{tbc}
+
+\section{Power up and load the known-good image}
+
+Connect the 12\,V supply, Ethernet and USB. On power-up the FPGA loads
+whatever is in its SPI flash; on the reference bench that is the known-good
+image. To load the known-good bitstream into the FPGA's configuration RAM
+over JTAG (lost at the next power cycle):
+
+\begin{shell}[]
+make detect                                  # IDCODE of the XC7A50T: 0x0362c093
+make jtagload-good                           # bits/known-good.bit
+make jtagload-good FTDI_SERIAL=NL4IT7JQ      # with several Mimas on USB
+make jtagload BIT=build/vivado/supervisor.bit   # any other bitstream
+\end{shell}
+
+With more than one Mimas on the host's USB, every load must name its board
+with \texttt{FTDI\_SERIAL}; the Makefile refuses an ambiguous load so that
+you never program the wrong board.
+
+\subsection{Writing the SPI flash}
+
+Once an SRAM load has been shown to work, make it permanent:
+
+\begin{shell}[]
+make flash BIT=bits/known-good.bit FTDI_SERIAL=NL4IT7JQ
+\end{shell}
+
+\begin{warning}
+Never write the flash with an image that has not first worked as an SRAM
+load. Re-flash whenever the known-good image changes: a board that falls
+back to an old flash image (after a brown-out or a cable move) behaves like
+an old build and rejects newer management keys (\S\ref{tr:oldbuild}).
+\end{warning}
+
+\section{Network and addresses}
+\label{sec:addresses}
+
+Each endpoint (one per DUT) asks for an address by DHCP, with client
+identifier = its MAC \texttt{02:4D:36:35:00:<ID>} and host name
+\texttt{m65dut<id>}. Put reservations for those MACs in your DHCP server and
+the addresses never change, whichever supervisor serves the DUT. While an
+endpoint has no lease it does nothing but DHCP: no ARP, no heartbeats. The
+seven-segment display blinks \texttt{dHCP} until both endpoints are
+addressed, then shows the two DUT IDs.
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Fallback address] A build option (\texttt{DHCP\_FALLBACK\_MS}, off in
+  the normal build) uses \texttt{192.168.65.(16 + ID)} after a timeout.
+\item[Static address] \cmd{dutctl set IP ip A.B.C.D} sets a static address
+  and stops DHCP on that endpoint until the next reload or
+  \cmd{dutctl set IP dhcp 1}.
+\item[Host VLAN] Host traffic is untagged by default. \cmd{dutctl set IP
+  host-vlan VID} tags all of it with an 802.1Q VLAN instead; ARP, ping and
+  management are still answered untagged, so you can always set it back.
+\item[Inter-board VLAN] Traffic between boards (thumbnails, relayed video,
+  later keyboard frames) uses VLAN \textbf{1650} by default
+  (\texttt{vlan}). On it each board answers ARP and ping at a fixed
+  address, \texttt{10.231.50.(16 + B)} (base \texttt{vlan-base}), with no
+  DHCP. Video sources such as the K325T use \texttt{10.231.50.(32 + M)}.
+\end{description}
+
+\begin{bench}
+Host \texttt{bob}, NIC \texttt{eno2} at MTU 9000 (made permanent by
+\file{scripts/setup-jumbo-mtu.sh}); endpoints DUT0 =
+\texttt{203.28.176.86}, DUT1 = \texttt{203.28.176.87} from the lab DHCP;
+VLAN 1650 reachable as \texttt{eno2.1650}, board 0 at
+\texttt{10.231.50.16}.
+\end{bench}
+
+\subsection{Jumbo frames}
+
+Raster capture sends one line per packet (a 720-pixel line is 2212 bytes of
+UDP), and relayed thumbnails use frames of up to about 8\,kB. The host NIC,
+every switch port on the path and the switch itself need an MTU of 9000 for
+\cmd{dutctl video}, \cmd{dutctl screenshot} and \cmd{dutctl thumbs}. Everything
+else fits 1500 bytes; JTAG requests are split to fit the path MTU
+(\S\ref{sec:jtag}). For a quick test: \cmd{sudo ip link set dev eth0 mtu 9000}.
+
+\section{First contact: heartbeats}
+\label{sec:firstcontact}
+
+By default every endpoint broadcasts a heartbeat to UDP port 6501 fifty
+times a second. Any host on the segment can listen:
+
+\begin{shell}[]
+dutctl listen -t 2          # decode for two seconds
+dutctl listen -n 2 --kv     # two heartbeats as key=value pairs, for scripts
+\end{shell}
+
+A real heartbeat from the bench (one line per heartbeat, wrapped here):
+
+\begin{outputbox}[]
+[DUT 16 dhcp    ] 203.28.176.87   dut1 seq 108418   boot 7a779dea build 9964d693 dna 00124c296998c854 dip 00 link 03 power vio=1 kb=0 out=1  uart rx 17562576 tx 123  jtag next 1558783164 st 02  rej 22  keys  kbd none  rx phase 0 eye 0 hunts 0 bad 0  eth 1000M reneg 0  video locked 720x480 of 858x525 27.000 MHz DVI  screen no-video  ddr3 ok (1024 KiB tested)  relay req 4326 (full 4325) heard 0  rx lines 0 bad 0 (ovf 0) nosrc 0 vlan-drop 0 long 0 foreign 0  full pics 0 shown 0 NO-PICTURE age 2040 ms live-view  rx fifo peak 0/16384 wf peak 0 stall 0 wait 0  host-vlan 0 (vlan drops 1501)  vlan-ip 10.231.50.16 (vlan 1650, answered 6)  nb standalone (no peer) rx 0 tx 21744
+\end{outputbox}
+
+Read it from the left:
+
+\begin{longtable}{@{}>{\ttfamily}P{0.30\linewidth} P{\dimexpr0.70\linewidth-2\tabcolsep\relax}@{}}
+\toprule \textrm{\textbf{Field}} & \textbf{Meaning} \\ \midrule \endhead
+\bottomrule \endlastfoot
+[DUT 16 dhcp] & DUT ID 16 (\texttt{0x10}), address from DHCP \\
+203.28.176.87 dut1 & the endpoint's IP and which half of the board \\
+boot / build / dna & changes on every reload / bitstream's git hash / the board's identity \\
+power vio=1 kb=0 out=1 & DUT power sense (JB1 VIO, keyboard 3.3\,V); out=1: the supervisor drives the DUT's inputs \\
+uart rx / tx & bytes received from / sent to the DUT since configuration \\
+jtag next \dots{} st & JTAG sequence number and status bits \\
+kbd none & physical keyboard type on this board (none, MK-I, MK-II, type3) \\
+rx phase / eth 1000M & Ethernet receive calibration; link speed and renegotiations \\
+video locked 720x480 \dots & HDMI IN state, geometry, pixel clock, DVI or HDMI \\
+screen no-video & what HDMI OUT shows (editable, no-video, select, passthrough, relayed) \\
+ddr3 ok & DDR3 calibrated and its start-up self-test passed \\
+relay \dots, full pics \dots & thumbnail relay and relayed full-view counters \\
+host-vlan / vlan-ip & host VLAN key; the board's VLAN identity and how often it answered \\
+nb standalone & neighbour link role \\
+\end{longtable}
+
+Appendix~\ref{app:heartbeat} lists every byte of the heartbeat.
+
+\section{Smoke tests}
+
+\begin{shell}[]
+scripts/hwcheck.sh bits/known-good.bit   # load, wait for addresses, ping, one mgmt round trip
+scripts/hwcheck.sh                       # the same without loading
+scripts/hwtest.sh                        # full smoke test (about 70 checks)
+scripts/hwtest.sh --quick
+\end{shell}
+
+The smoke test never loads a bitstream; it tests whatever is running. It
+prints one PASS/FAIL/SKIP/WARN line per check and a summary (the known-good
+image passed \knowngoodhwtest). It changes management keys during the test
+and resets them to their power-up defaults at the end, so run
+\cmd{dutctl apply} afterwards if your bench needs non-default settings
+(next section). Checks for a DUT that is switched off are skipped, not
+failed.
+
+\section{Settings that survive a reload}
+\label{sec:keeper}
+
+Management settings live in FPGA registers: a JTAG load, a boot from flash
+or a brown-out returns every key to its default. Keep the settings your
+bench needs in the \cmd{dutctl} configuration file, keyed by the board's
+DNA (shown as \texttt{dna} by \cmd{dutctl listen}):
+
+\begin{shell}[]
+# ~/.config/dutctl/duts.conf
+[board 00124c296998c854]
+set = hdmi-owner 1          # any number of "set = NAME VALUE" lines
+\end{shell}
+
+\cmd{dutctl apply} sends them once to every board it hears.
+\cmd{dutctl keeper} watches the heartbeats and re-applies them whenever a
+board's boot id changes; run it as a user service:
+
+\begin{shell}[]
+make -C sw/dutctl install
+install -D -m644 sw/dutctl/systemd/dutctl-keeper.service \
+    ~/.config/systemd/user/dutctl-keeper.service
+systemctl --user daemon-reload
+systemctl --user enable --now dutctl-keeper
+loginctl enable-linger "$USER"      # optional: keep it running without a login
+journalctl --user -u dutctl-keeper -f
+systemctl --user reload dutctl-keeper   # after editing duts.conf
+\end{shell}
+
+\begin{implemented}
+Verified on a real reload: the keeper logged
+\texttt{boot 4cda5eb9 -> 4cdbd847: hdmi-owner 1 - applied}.
+\end{implemented}
+
+\section{Building your own bitstream}
+
+\begin{shell}[]
+make test            # HDL testbenches (nvc), dutctl and relay firmware unit tests
+make bitstream       # Vivado: build/vivado/supervisor.bit (start it with the tests)
+make jtagload BIT=build/vivado/supervisor.bit FTDI_SERIAL=...
+scripts/hwtest.sh
+\end{shell}
+
+A Vivado build takes a few minutes and about 3\,GB of RAM; the build prints
+a timing verdict (worst negative slack) into
+\file{build/vivado/timing_verdict.txt}. The heartbeat's \texttt{build} field
+is the short git hash of the commit the bitstream was built from
+(uncommitted changes are not marked, so commit before a build you want to
+keep). The project keeps every
+hardware-verified bitstream in \file{bits/}, \file{bits/known-good.bit}
+points at the latest, and the \texttt{main} branch is always the exact
+commit it was built from, so \cmd{git checkout main \&\& make bitstream}
+rebuilds it. An open-source flow (\texttt{FLOW=openxc7}) is kept but paused.
+
+\section{The relay controller}
+\label{sec:relay-bringup}
+
+\begin{shell}[]
+make relay-flash PORT=/dev/ttyACM0      # build with arduino-cli and upload (Uno)
+dutctl relay /dev/ttyACM0 VERSION        # OK VERSION relay-controller 3 LIMIT 8
+dutctl relay /dev/ttyACM0 STATUS
+\end{shell}
+
+The sketch builds unchanged for an Uno or a Nano (\texttt{RELAY\_FQBN}). At
+reset it drives every relay input low before enabling the outputs, so the
+relays stay off while the Arduino boots. Wire it as in
+\S\ref{sec:relay-wiring}.
+
+\section{Bringing up the planned hardware}
+
+\begin{planned}
+There is no bring-up procedure yet for the shield, power board and front
+panel; they have not been made. What the design already provides for it:
+\begin{itemize}
+\item The shield build of the bitstream probes the shield's I2C expanders
+  at start-up; the heartbeat shield block then shows \emph{shield present},
+  its revision and feature straps, the sense lines and the I2C error
+  count (\cmd{dutctl listen} decodes them).
+\item The power board reports itself on the shield's \texttt{PRESENT} pin.
+  Its outputs follow \cmd{dutctl set IP power-ctl MASK}; the state survives
+  an FPGA reload while the shield stays powered.
+\item The front panel's buttons and LEDs are on I2C expanders the FPGA does
+  not drive yet.
+\end{itemize}
+The checklists before fabrication are in \file{docs/hardware/shield.md}
+(``Before fab'') and \file{docs/hardware/power-board.md}.
+\end{planned}

@@ -1,0 +1,20 @@
+Typesetting source provenance (MEGA KVM manual, docs/manuals)
+
+The layout (common-header.tex, fonts.tex, syntax.tex, the Makefile pattern
+and the implemented/planned status boxes) is adapted from the author's
+HewnWeb documentation project (hewnweb-script, docs/manuals), whose own
+typesetting organisation was informed by MEGA65/mega65-user-guide at
+ab6409efac6896ac1d686c8acc384203f19a3010
+(https://github.com/MEGA65/mega65-user-guide). That guide's publication
+notice credits Paul Gardner-Stephen, the MEGA Museum of Electronic Games &
+Art e.V. and contributors and identifies GNU FDL 1.3 or later. The HewnWeb
+prose, listing definitions, font choices and layout settings were
+project-specific there and are reused here by the same author.
+
+The HewnWeb confidentiality and NDA notices are deliberately not carried
+over: this manual, like the rest of FPGA-DUT-Manager, is LGPL-2.1-or-later
+(notices.tex). Fonts are the installed TeX Gyre Heros, DejaVu Sans and
+DejaVu Sans Mono (GUST Font License / Bitstream Vera licence); no font
+files are copied into the repository.
+
+This source provenance notice is not part of the rendered manual.

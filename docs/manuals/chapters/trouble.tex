@@ -1,0 +1,175 @@
+\chapter{Troubleshooting}
+\label{ch:trouble}
+
+Every entry here happened on the reference bench at least once. Start with
+\cmd{dutctl listen}: almost every problem shows in the heartbeat.
+
+\newcommand{\trouble}[3]{%
+  \par\medskip\noindent\begin{tcolorbox}[breakable,colback=white,colframe=kvmKeyword!40,
+    boxrule=0.4pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm,
+    title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=kvmCode]
+  \textbf{Cause.} #2\par\smallskip
+  \textbf{Fix.} #3
+  \end{tcolorbox}}
+
+\section{Power and loading}
+
+\trouble{The board works for a few seconds after loading, then goes dead}
+{The Mimas is powered from USB only. When the gigabit link comes up the
+full design draws more than USB can supply: DONE drops, the FPGA reloads
+from flash (or stays dead), and JTAG readbacks fail intermittently.}
+{Power the board from its DC jack. If a loaded design ``dies'' after a few
+seconds, check the power first.}
+
+\label{tr:oldbuild}
+\trouble{Heartbeats show another \texttt{build} and a new \texttt{boot}; newer keys are rejected; a DUT's UART is dead}
+{The supervisor lost power or was reset (a cable move, a brown-out) and
+booted the image in its SPI flash, which is older than what you loaded
+over JTAG. \cmd{dutctl set} then answers ``bad key'' (or an old
+\cmd{dutctl} says ``unknown setting'') for keys that image does not have.}
+{Reload the known-good image (\texttt{scripts/hwcheck.sh
+bits/known-good.bit}), and write it to the flash so the next power cycle
+boots it too (\texttt{make flash BIT=bits/known-good.bit}). Re-flash every
+time the known-good image changes.}
+
+\trouble{\texttt{make jtagload} refuses to run}
+{Either several Mimas boards are on the host's USB and the Makefile will not
+guess which one to program, or the board's UART tty is not bound (the udev
+rule is missing or the board was not replugged after installing it).}
+{\texttt{make list-boards}, then \texttt{make jtagload \dots\
+FTDI\_SERIAL=<serial>}. Install the rule with
+\texttt{scripts/setup-mimas-udev-rule.sh} and replug.}
+
+\trouble{The FPGA reprograms itself when the board is plugged in}
+{ModemManager probes new serial ports. On FTDI channel B that wiggles the
+JTAG lines and reloads the FPGA from flash.}
+{Install the udev rule: it tells ModemManager to ignore the board and keeps
+\texttt{ftdi\_sio} off channel B.}
+
+\trouble{The wrong bitstream was loaded}
+{File modification times in build directories are unreliable when several
+builds run in parallel worktrees.}
+{Load by explicit path and check the \texttt{build} field of the heartbeat
+against the commit you expect.}
+
+\section{Network}
+
+\trouble{No heartbeats at all}
+{Look at the seven-segment display. \texttt{dHCP}: no lease (no DHCP
+server, or the host VLAN key points at a VLAN without one).
+\texttt{noLk}: no link. \texttt{\ 100} or \texttt{\ \ 10}: the switch port
+is not gigabit. Otherwise: the host is on another segment (broadcasts do not
+cross routers), a firewall drops UDP 6501, or the telemetry destination
+was pointed at another host (\texttt{dest-ip}) by an interrupted tool.}
+{Fix the DHCP server, cable or switch port. Open UDP 6501--6508 on the host.
+\cmd{dutctl set IP dest-ip 255.255.255.255} and \cmd{dutctl set IP dest-mac
+ff:ff:ff:ff:ff:ff} restore broadcast; a reload resets everything.}
+
+\trouble{The board stopped answering after a VLAN change}
+{\texttt{host-vlan} tags all host traffic; DHCP starts again on the new
+VLAN and the endpoint is silent until it gets a lease there.}
+{Untagged ARP, ping and management are still answered at the endpoint's
+address, so \cmd{dutctl set IP host-vlan 0} works from the untagged LAN.
+A reload always returns the key to 0.}
+
+\trouble{\cmd{dutctl screenshot} or \cmd{dutctl video} times out, or every frame is incomplete}
+{The host NIC (or a switch on the way) has an MTU below the raster packet
+size (2240 bytes for a 720-pixel line). The packets are dropped silently.
+Only the board's current video target can be captured, and only while it
+has video.}
+{Set MTU 9000 on the NIC and the switch (on the bench:
+\file{scripts/setup-jumbo-mtu.sh}). Check \texttt{video locked} in the
+heartbeat.}
+
+\trouble{The select screen shows only frowns for another board's machines}
+{Thumbnails travel as raw Ethernet frames on VLAN 1650. The switch must
+carry that VLAN between the supervisor ports (and to the host for
+\cmd{dutctl thumbs}).}
+{Allow VLAN 1650 (tagged) on the supervisor ports. The heartbeat's relay
+counters show whether requests are heard and lines arrive.}
+
+\section{JTAG}
+
+\trouble{No IDCODE; JTAG answers ``aborted-unpowered''; heartbeat shows \texttt{out=0}}
+{The supervisor does not see the DUT as powered, so its JTAG outputs stay
+off: the keyboard harness (J5 pin 2) and the VIO wire are both missing, the
+DUT is really off, or \texttt{out-policy} 2 is still set from a relay
+\texttt{OFF} done with \texttt{--raw} or by hand.}
+{Wire the sense (\S\ref{sec:sense}); check \texttt{power vio= kb=} in the
+heartbeat; \cmd{dutctl set IP out-policy 0}.}
+
+\trouble{Occasional wrong bits, failed bitstream loads}
+{TCK too fast for the cable, cross-talk, or a noisy power-sense wire that
+briefly switches the outputs off. Before build 9964d693 a sense glitch
+could cut a transaction short; now glitches under 2\,ms are filtered and
+counted in \texttt{vio\_dips}.}
+{\cmd{dutctl jtag-speed \dots\ --save} and use the recommendation; try
+\texttt{jtag-tdo-vote} 1; a rising \texttt{vio\_dips} means a loose sense
+wire. For the keyboard CPLD keep \texttt{kbd-jtag-quiet} at 1.}
+
+\trouble{Long JTAG shifts are never answered; XVC loads lose the end of a bitstream}
+{Requests above 7904 bits, or larger than the path MTU, are dropped or
+rejected. Old \cmd{dutctl} versions did not split them, and openFPGALoader
+keeps XVC burst sizes in 16 bits.}
+{Use the current \cmd{dutctl} (it splits per \texttt{--mtu} and advertises
+16384 bytes to XVC clients); pass \texttt{--mtu} if the path is below 1500.}
+
+\section{Keyboard and console}
+
+\trouble{\texttt{kbd none}: the physical keyboard is not detected}
+{Its pin 2 must reach the 3.3\,V row 15 A (it is the keyboard's supply);
+the strips must start at the GND row 14; \texttt{kbd-jtag-quiet} 2 stops
+the keyboard host altogether.}
+{Check the harness against \S\ref{sec:physkbd-wiring};
+\cmd{dutctl set IP kbd-jtag-quiet 1}.}
+
+\trouble{The hotkey does nothing}
+{The keyboard must be on this supervisor's physical port (the master). Both
+SHIFTs must be held a full second before \key{MEGA} is tapped. A digit for
+a machine on another board is ignored for now.}
+{Watch the power LED: a double red blink means the selection is waiting for
+a digit. Try the one-handed LSHIFT/MEGA train.}
+
+\trouble{``No video source found'' although the DUT is running}
+{The DUT's HDMI is not on HDMI IN, \texttt{hdmi-owner} says another DUT
+owns the input, the DUT outputs a mode other than 720$\times$480p60 or
+720$\times$576p50 (the receiver takes only 27\,MHz modes), or a relayed
+source is not streaming.}
+{Check \texttt{video} in the heartbeat (\texttt{locked} and the
+geometry), and \texttt{hdmi-owner}.}
+
+\trouble{A bench setting is gone after a reload}
+{Keys are volatile; \file{scripts/hwtest.sh} also resets them to their
+defaults when it finishes.}
+{\cmd{dutctl apply}; run \cmd{dutctl keeper} as a service
+(\S\ref{sec:keeper}). Agent or SSH shells may need
+\texttt{XDG\_RUNTIME\_DIR=/run/user/\$(id -u)} for \texttt{systemctl --user}.}
+
+\section{Power and DUTs}
+
+\trouble{A switched-off DUT stays partly powered (its sense stays high)}
+{It is fed through its inputs: by an old bitstream that left TMS/TDI high
+between JTAG transactions, by UART TXD idling high, or by the DUT's keyboard
+lines.}
+{Use a current bitstream (idle JTAG parked low, UART TXD driven low when the
+DUT is known off), switch power with \cmd{dutctl relay} (sets
+\texttt{out-policy} 2 first), and keep the 1\,k$\Omega$ series resistor in
+the sense wire.}
+
+\trouble{A relay does not switch, or \texttt{ERR LIMIT}}
+{5\,V into the Uno's barrel cannot pull in 12\,V relays; the controller
+refuses to have more relays on than its limit; a loose joint on a
+channel.}
+{Feed 12\,V into the barrel and the module from VIN; check
+\texttt{VERSION} for the limit; \texttt{STATUS} for the latched state.}
+
+\section{Host tools}
+
+\trouble{\cmd{dutctl uart} exits at once in a script}
+{It ends at end-of-file on standard input.}
+{Keep stdin open: \texttt{sleep 60 | dutctl uart IP}.}
+
+\trouble{Installing a new \cmd{dutctl}: ``Text file busy''}
+{A running \cmd{dutctl} (a UART bridge, the keeper) holds the binary.}
+{Copy to a temporary name in the same directory and \texttt{mv} it over;
+or \texttt{make -C sw/dutctl install}. Restart the keeper afterwards.}

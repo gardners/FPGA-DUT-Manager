@@ -14,6 +14,7 @@
 #   make bitstream-test-dut  # test_dut for a 2nd Mimas on DUT0 (issue 0068)
 #   make pcb-routing # autoroute generated PCBs whose generator changed (Freerouting)
 #   make pcb-fab     # front panel: DRC/ERC, Gerbers+drill zip, JLC BOM/CPL (out/fab)
+#   make manual      # MEGA KVM manual (XeLaTeX): build/manuals/mega-kvm-manual.pdf
 #
 # JOBS controls toolchain compile parallelism (default: min(nproc/2, free GB/3)).
 
@@ -60,12 +61,12 @@ endif
 .DELETE_ON_ERROR:
 FORCE:
 .PHONY: vivado bitstream-test-dut all help deps toolchain test test-hdl test-sw bitstream jtagload jtagload-good flash relay-fw relay-flash \
-        detect dutctl list-boards check-board clean distclean pcb-routing pcb-fab
+        detect dutctl list-boards check-board clean distclean pcb-routing pcb-fab manual
 
 all: test bitstream dutctl
 
 help:
-	@sed -n '2,16p' $(REPO)/Makefile
+	@sed -n '2,17p' $(REPO)/Makefile
 
 # ---------------------------------------------------------------- toolchain
 deps:
@@ -202,6 +203,15 @@ flash: $(BIT) check-board | $(STAMPS)/openfpgaloader
 # ---------------------------------------------------------------- host software
 dutctl:
 	$(MAKE) -C $(REPO)/sw/dutctl
+
+# ---------------------------------------------------------------- manual (issue 0072)
+# Reference tables (management keys, heartbeat fields, dutctl usage, key
+# names, relay commands, known-good builds) are regenerated from the ADRs,
+# the dutctl sources and its help output, then XeLaTeX typesets the book.
+manual: dutctl
+	python3 -I $(REPO)/scripts/gen_manual_tables.py
+	$(MAKE) -C $(REPO)/docs/manuals OUT=$(BUILD)/manuals \
+	    COMMIT=$$(git -C $(REPO) rev-parse --short=8 HEAD 2>/dev/null || echo unknown)
 
 # ---------------------------------------------------------------- relay controller (issue 0041)
 # The arduino:avr core is kept in tools/arduino (git-ignored).

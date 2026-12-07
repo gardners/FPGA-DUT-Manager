@@ -1,0 +1,50 @@
+% Mimas A7 P12/P13 header map for the bench build (ADR 0008 amendments 2-7,
+% docs/cabling/dut-cable.md). Rows run left to right; column A on top.
+\begin{tikzpicture}[x=3.9mm,y=4mm,font=\sffamily\tiny]
+  \def\pinrow#1#2#3{% row, colour A, colour B
+    \fill[#2] (#1-0.42,0.58) rectangle (#1+0.42,1.42);
+    \fill[#3] (#1-0.42,-0.42) rectangle (#1+0.42,0.42);
+    \draw[gray!70,line width=0.2pt] (#1-0.42,0.58) rectangle (#1+0.42,1.42);
+    \draw[gray!70,line width=0.2pt] (#1-0.42,-0.42) rectangle (#1+0.42,0.42);}
+  \colorlet{cVIN}{red!75}
+  \colorlet{cGND}{black!65}
+  \colorlet{cV}{orange!80}
+  \colorlet{cJT}{blue!45}
+  \colorlet{cPK}{violet!45}
+  \colorlet{cDK}{green!50!black!45}
+  \colorlet{cNB}{cyan!45}
+  \colorlet{cCF}{red!25}
+  \colorlet{cFree}{white}
+  \foreach \r in {1,2} {\pinrow{\r}{cVIN}{cVIN}}
+  \foreach \r in {3,8,14,20,24,27,30,33,40} {\pinrow{\r}{cGND}{cGND}}
+  \foreach \r in {9,15,21} {\pinrow{\r}{cV}{cV}}
+  \foreach \r in {4,5,6,7} {\pinrow{\r}{cJT}{cJT}}
+  \foreach \r in {10,11,12,13} {\pinrow{\r}{cPK}{cPK}}
+  \foreach \r in {16,17,18,19} {\pinrow{\r}{cDK}{cDK}}
+  \pinrow{22}{cDK}{cFree}
+  \pinrow{23}{cNB}{cNB}
+  \foreach \r in {25,26,28,29,31,32} {\pinrow{\r}{cFree}{cFree}}
+  \foreach \r in {34,35,36,37,38,39} {\pinrow{\r}{cCF}{cCF}}
+  \foreach \r in {1,5,10,15,20,25,30,35,40} {\node at (\r,-1.0) {\r};}
+  \node[anchor=east] at (0.3,1) {A};
+  \node[anchor=east] at (0.3,0) {B};
+  \node[anchor=east] at (0.3,-1.0) {row};
+  % group labels
+  \def\grp#1#2#3{\draw[decorate,decoration={brace,amplitude=2pt}] (#1-0.45,1.6) -- (#2+0.45,1.6) node[midway,above=2pt,align=center] {#3};}
+  \grp{1}{2}{VIN\\12\,V}
+  \grp{4}{7}{DUT JTAG\\+ UART}
+  \grp{10}{14}{physical\\keyboard*}
+  \grp{16}{20}{DUT\\keyboard}
+  \grp{22}{23}{sense A,\\nb UART*}
+  \grp{34}{39}{FPGA configuration\\keep clear}
+  % legend
+  \begin{scope}[shift={(1,-3.2)}]
+    \foreach [count=\i] \c/\t in {cVIN/12\,V VIN,cGND/GND,cV/3.3\,V (VADJ),cJT/JTAG + UART,cPK/physical keyboard,cDK/DUT keyboard,cNB/neighbour UART,cCF/configuration,cFree/free} {
+      \pgfmathsetmacro\xx{mod(\i-1,5)*8}
+      \pgfmathsetmacro\yy{-floor((\i-1)/5)*1.2}
+      \fill[\c] (\xx,\yy-0.35) rectangle ++(0.8,0.7);
+      \draw[gray!70,line width=0.2pt] (\xx,\yy-0.35) rectangle ++(0.8,0.7);
+      \node[anchor=west] at (\xx+0.9,\yy) {\t};
+    }
+  \end{scope}
+\end{tikzpicture}

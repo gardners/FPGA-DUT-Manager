@@ -1,0 +1,13 @@
+\chapter{Management keys}
+\label{app:keys}
+
+Generated from section 4 of ADR~0005 (the protocol document) and the name
+table of \cmd{dutctl set}; every key is checked against
+\file{sw/dutctl/include/dutproto.h} and \file{tests/netproto.py} when the
+manual is built. Set a key by name with \cmd{dutctl set IP NAME VALUE}, or
+any key with \cmd{dutctl mgmt IP KEY HEXVALUE}. Lengths are in bytes;
+multi-byte values are big-endian. All keys are volatile.
+
+{\small
+\input{generated/mgmt-keys}
+}
