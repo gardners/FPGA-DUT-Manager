@@ -46,3 +46,13 @@ K325T loads still end DONE=0 (STAT 0x6000190c) with a clean JTAG path and
 the same stack as 2026-12-05, so that is on the K325T side (hardweb, 0057).
 Merged into feature/foundation (fast-forward). Next: full hwtest, then
 promote to known-good and re-flash.
+
+## 2026-12-07 20:10 hwtest on 9964d693 (lead)
+
+`scripts/hwtest.sh`, with DUT1 handed over idle by hardweb: 66 passed, 3 failed, 1 skipped (DUT0 unpowered).
+All 3 FAILs are HDMI IN with no signal: `video dut0` and `video dut1` report flags 0, 0x0, 0.000 MHz and 0 TMDS errors,
+and `raster dut1` received 0 of 2 frames. There is no TMDS clock at all, and nothing on the video path changed
+since 9f4cebd2 (main..9964d69 touches net/, top/, seg7 only). So the likely cause is the bench: no source or loop
+cable on HDMI IN since the move to the shelf panel. To confirm before promoting.
+The heartbeat now shows **VIO-DIPS 5** on DUT1: the filter has caught 5 sense dips shorter than 2 ms since the load
+(boot 7de2db04). On the old build each one would have tri-stated JTAG/UART.
