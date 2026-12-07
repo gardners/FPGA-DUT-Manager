@@ -122,8 +122,8 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
   than known-good, this is why. Owner question: write known-good to flash.
   Happened again between 2026-11-28 and 12-04 (boot 7d12dcd7); reloaded
   known-good 2026-12-04 09:06 (boot 7d88cfc9), keeper re-applied.
-  Third time 2026-12-06 (owner moved B0 to the shelf panel, now on **relay 4**
-  per the hardweb session). Owner approved writing flash: **SPI flash = known-good
+  Third time 2026-12-06 (owner moved B0 to the shelf panel, now on **relay 4**,
+  owner confirmed 2026-12-07). Owner approved writing flash: **SPI flash = known-good
   9f4cebd2 since 2026-12-06 21:58** (`FTDI_SERIAL=NL4IT7JQ make flash
   BIT=bits/known-good.bit`; booted from flash, boot 7c3d32b2). Re-flash whenever
   known-good changes.

@@ -31,3 +31,18 @@ the timing.
 * Heartbeat byte 141 (was reserved): `vio_dips`, the number of times the
   sense went low and came back within the window since configuration,
   saturating at 255. Diagnoses a bad sense wire from the host.
+
+## 2026-12-07 on hardware (lead + hardweb)
+
+Build 9964d693 (TIMING MET, WNS 0.100 / WHS 0.014; the previous known-good
+9f4cebd2 met with only +0.006) in RAM on B0, hwcheck PASS (boot 7de2db04).
+hardweb's bypass test is now **clean**: 0 errors in 4M bits at 1024- and
+65536-bit shifts, 40M bits at 65536, and the whole 75.7 Mbit K325T bitstream
+streamed through BYPASS (was ~1 error per 1500 bits). But `vio_dips`
+stayed **0**, so the filter never fired: the cause is not proven (marginal
+timing in the old build, or a noise source that has since gone). Kept
+anyway: it costs nothing and the counter will catch a bad sense wire.
+K325T loads still end DONE=0 (STAT 0x6000190c) with a clean JTAG path and
+the same stack as 2026-12-05, so that is on the K325T side (hardweb, 0057).
+Merged into feature/foundation (fast-forward). Next: full hwtest, then
+promote to known-good and re-flash.
