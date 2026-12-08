@@ -451,3 +451,13 @@ Lead decisions:
   the Arduino reaches the chain through the half it plugs into, so that half
   (half 0) must be powered.
 * ERC 0, DRC 0 (unrouted), 304 parts. Case list: three I2C headers per half.
+
+### 2026-12-09 owner: JLC assembles; SMD except where THT makes sense mechanically
+
+Owner: "ok, make it all SMD except where THT makes sense mechanically, and we get JLC to assemble. I'm not going to SMD
+something like this without practice and a decent oven, neither of which is on my radar soon."
+
+So: the MCP23017 goes back to SMD (MCP23017-E/SO, SOIC-28W, C47023; the DIP-28 socket is dropped, reversing the
+earlier THT preference). Connectors, fuse holders, banana sockets, fan headers and the ID jumper headers stay THT
+(mechanical). Every fitted part gets a real LCSC number (no "TBD") and the BOM/CPL are made JLC-assembly ready,
+THT parts included where JLC can fit them.
