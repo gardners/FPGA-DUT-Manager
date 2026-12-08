@@ -449,6 +449,36 @@
   "uuid": "295793a0-764a-5ac0-952b-98243e91c334",
   "value": "100n"
  },
+ "C409": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ARD5V",
+   "2": "GND"
+  },
+  "uuid": "b53d033c-92ee-5858-9443-26b77503e4a7",
+  "value": "100n"
+ },
+ "C411": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "1ed0a9b1-c49e-5e52-9b09-09a3b0d37f3f",
+  "value": "100n"
+ },
  "C5": {
   "dnp": false,
   "fields": {
@@ -1963,7 +1993,7 @@
    "3": "SCL"
   },
   "uuid": "907c6065-6ac9-5f34-a852-7a993da314a3",
-  "value": "I2C IN"
+  "value": "3V3 IN"
  },
  "J50": {
   "dnp": false,
@@ -2067,7 +2097,7 @@
    "3": "SCL"
   },
   "uuid": "c25329f0-6d79-51d8-a05f-8765945f47c7",
-  "value": "I2C OUT"
+  "value": "3V3 OUT"
  },
  "J61": {
   "dnp": false,
@@ -2102,6 +2132,24 @@
   },
   "uuid": "ee4ac42a-e1d1-51d0-ad40-8b966d0fbeb9",
   "value": "5VB 5V ONLY"
+ },
+ "J7": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C131334",
+   "MPN": "JST B4B-PH-K-S 2.0 mm 4-pin vertical",
+   "Note": "5 V Arduino only: 1 GND, 2 +5V (from the Arduino: supplies U19 only), 3 SDA, 4 SCL. 4 pins so it cannot be swapped with the 3-pin 3.3 V headers. One controller per chain"
+  },
+  "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "ARD5V",
+   "3": "ASDA",
+   "4": "ASCL"
+  },
+  "uuid": "b2a22d43-a5d4-5e98-baf8-7d76fd2cbbdb",
+  "value": "5V IN"
  },
  "JP2": {
   "dnp": false,
@@ -2966,6 +3014,38 @@
   },
   "uuid": "8276a38b-94f4-50cf-80f9-2e2ef90d8a38",
   "value": "113k"
+ },
+ "R20": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "5 V side pull-up to the Arduino 5 V (Wire's internal pull-ups are only ~30-50 k)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ARD5V",
+   "2": "ASDA"
+  },
+  "uuid": "0ed35bd9-e3a9-57b2-bc05-78e2b5918c84",
+  "value": "10k"
+ },
+ "R21": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "5 V side pull-up to the Arduino 5 V (Wire's internal pull-ups are only ~30-50 k)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ARD5V",
+   "2": "ASCL"
+  },
+  "uuid": "04436b3a-80ec-5576-b336-4ea3fcf42195",
+  "value": "10k"
  },
  "R3": {
   "dnp": false,
@@ -4490,6 +4570,28 @@
   },
   "uuid": "8ab7dc49-43b6-5e99-8957-946c4e537659",
   "value": "TCA4307DGKR"
+ },
+ "U19": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C201698",
+   "MPN": "TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant",
+   "Note": "A = shared 3.3 V chain (VCCA local 3.3 V: reference only), B = Arduino (VCCB = its 5 V, powers the part); EN tied to VCCB; off and high-Z without the Arduino or with this half unpowered"
+  },
+  "footprint": "Package_SO:MSOP-8_3x3mm_P0.65mm",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "SCL",
+   "3": "SDA",
+   "4": "GND",
+   "5": "ARD5V",
+   "6": "ASDA",
+   "7": "ASCL",
+   "8": "ARD5V"
+  },
+  "uuid": "a712e450-514a-5f78-8b95-cdd875154d8f",
+  "value": "TCA9517ADGKR"
  },
  "U2": {
   "dnp": false,

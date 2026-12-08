@@ -52,6 +52,12 @@ EXPANDER = dict(lib='Interface_Expansion:MCP23017x-x-SP', fp='Package_DIP:DIP-28
                         'Assembly': 'THT (socket); the IC is plugged in at assembly'})
 # Round 17c: plain 3.3 V chain; same-voltage isolation buffer (MCP23017 SDA/SCL clamp to VDD: datasheet
 # abs max "-0.6 V to (VDD + 0.6 V)" on all pins, input clamp current IIK for VI > VDD).
+# Round 17d: "5V IN" for a 5 V Arduino: TCA9517A, B side (VCCB, ~0.5 V buffered low) = the Arduino's 5 V bus,
+# A side (VCCA, hard low, no offset) = the shared 3.3 V chain. SCPS245E: any supply order (9), I/Os 5.5 V tolerant
+# and drivers off while VCCB < 2.5 V or VCCA < 0.8 V, A side may meet other buffers / accelerators (7.1).
+REPEATER = dict(lib='Logic_LevelTranslator:TCA9517ADGK', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA9517ADGKR',
+                fields={'LCSC': 'C201698', 'MPN': 'TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, '
+                                                  'B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant'})
 TCA4307 = dict(lib='mega-kvm-power:TCA4307', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA4307DGKR',
                fields={'LCSC': 'C880333', 'MPN': 'TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance '
                                                 'SDA/SCL, stuck-bus recovery, MSOP-8'})
@@ -277,8 +283,26 @@ P(BAT54WS, 'D14', bx + 66.04, by + 71.12, {'A': '+3V3', 'K': 'VPU'}, rot=180,
 for k, net in enumerate(['SDA', 'SCL']):
     P(r('10k'), 'R%d' % (8 + k), bx + 66.04 + k * 7.62, by + 81.28, {'1': 'VPU', '2': net},
       fields={'Note': 'chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)'})
+# 5V IN (round 17d): a 5 V Arduino joins the 3.3 V chain through U19 on whichever half it plugs into.
+P(REPEATER, 'U19', bx + 76.2, by + 111.76,
+  {'VCCA': '+3V3', 'SCLA': 'SCL', 'SDAA': 'SDA', 'GND': 'GND', 'EN': 'ARD5V', 'SDAB': 'ASDA', 'SCLB': 'ASCL',
+   'VCCB': 'ARD5V'},
+  fields={'Note': 'A = shared 3.3 V chain (VCCA local 3.3 V: reference only), B = Arduino (VCCB = its 5 V, powers the '
+                  'part); EN tied to VCCB; off and high-Z without the Arduino or with this half unpowered'})
+P(c('100n'), 'C409', bx + 96.52, by + 106.68, {'1': 'ARD5V', '2': 'GND'})
+P(c('100n'), 'C411', bx + 96.52, by + 116.84, {'1': '+3V3', '2': 'GND'})
+for k, net in enumerate(['ASDA', 'ASCL']):
+    P(r('10k'), 'R%d' % (20 + k), bx + 60.96 + k * 7.62, by + 121.92, {'1': 'ARD5V', '2': net},
+      fields={'Note': '5 V side pull-up to the Arduino 5 V (Wire\'s internal pull-ups are only ~30-50 k)'})
+S.place('Connector_Generic:Conn_01x04', 'J7', '5V IN', bx + 86.36, by + 127.0,
+        {'1': 'GND', '2': 'ARD5V', '3': 'ASDA', '4': 'ASCL'},
+        footprint='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical',
+        fields={'MPN': 'JST B4B-PH-K-S 2.0 mm 4-pin vertical', 'LCSC': 'C131334',
+                'Note': '5 V Arduino only: 1 GND, 2 +5V (from the Arduino: supplies U19 only), 3 SDA, 4 SCL. 4 pins so '
+                        'it cannot be swapped with the 3-pin 3.3 V headers. One controller per chain'})
+S.pwr_flag('ARD5V', bx + 96.52, by + 127.0)
 I2C_PINS = {'1': 'GND', '2': 'SDA', '3': 'SCL'}
-for ref, lab, x in (('J5', 'I2C IN', bx + 12.7), ('J6', 'I2C OUT', bx + 43.18)):
+for ref, lab, x in (('J5', '3V3 IN', bx + 12.7), ('J6', '3V3 OUT', bx + 43.18)):
     S.place('Connector_Generic:Conn_01x03', ref, lab, x, by + 106.68, I2C_PINS,
             footprint='Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
             fields={'MPN': 'JST B3B-PH-K-S 2.0 mm 3-pin vertical', 'LCSC': 'C131339',
@@ -294,7 +318,8 @@ S.text('Notes (half-board, 0055 round 17)\n'
        '* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n'
        '* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n'
        '* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n'
-       '* I2C chain: J5 IN = J6 OUT (1:1): GND, SDA, SCL at 3.3 V; U18 TCA4307 isolates this half when it is off.\n'
+       '* I2C chain: J5 3V3 IN = J6 3V3 OUT (1:1): GND, SDA, SCL at 3.3 V; U18 TCA4307 isolates this half when off.\n'
+       '* J7 5V IN (PH 4-pin): a 5 V Arduino joins the chain through U19 TCA9517A. One controller per chain.\n'
        '* Copper: 2 oz both layers. See docs/hardware/power-board.md "Two half-boards (round 17)".',
        213.36, 154.94, 1.5)
 
