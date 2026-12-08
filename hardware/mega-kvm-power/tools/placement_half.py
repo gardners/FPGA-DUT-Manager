@@ -6,7 +6,7 @@ footprint. Origin rear-left, y grows towards the front (inputs on the front
 edge, as on the one board). Rear edge, left to right: CH0-3 screw terminals |
 Mimas Mini-Fit + GS105 jack (always-on) | 5VA / 5VB JST VH columns.
 Middle: the logic pocket on the left (x 1-27, y 40.4-80.9: I2C IN J5,
-TCA9517A U18, ID jumpers JP3/JP4, the MCP23017 U11 in a DIP-28 socket and
+TCA4307 U18, ID jumpers JP3/JP4, the MCP23017 U11 in a DIP-28 socket and
 its passives); the VBUS pour (x 27.6-56, and full width at y 24-40 and
 81-86) with the bulk caps, LDO and the two buck input eFuses; the fan/mux
 column (x 57-79.5); the always-on corridor (x 79.8-83.6) down to the 2 x 2
@@ -48,7 +48,7 @@ def build(MAIN):
         'C504': (47.5, 79.5, 0), 'C505': (49.5, 83.5, 90), 'C516': (56, 92, 90),
         # left logic pocket: I2C IN + repeater, ID jumpers, MCP23017 (DIP-28 socket) and its passives
         'J5': (3.5, 62.5, 270), 'JP3': (3.5, 47), 'JP4': (3.5, 54.8),
-        'U18': (8.5, 55.5, 90), 'C408': (7.5, 61), 'C410': (7.5, 50.5), 'R8': (7.5, 47), 'R9': (7.5, 45),
+        'U18': (8.5, 55.5, 90), 'C408': (7.5, 61), 'D14': (7.5, 50.5), 'R8': (7.5, 47), 'R9': (7.5, 45),
         'U11': (13, 43),
         'C7': (24.8, 42.5), 'R7': (24.8, 44.5), 'C11': (24.8, 46.5), 'R13': (24.8, 48.5), 'R14': (24.8, 50.5),
         'R17': (24.8, 52.5), 'D15': (24.8, 54.5), 'R15': (24.8, 56.5), 'R16': (24.8, 58.5),
@@ -173,7 +173,7 @@ def build(MAIN):
                   ('5V BUCK INPUT EFUSES', 49.5, 40.2, 'F', 0.8),
                   ('CH0 12V', 8.5, 14.7, 'F', 0.8), ('CH3 12V', 49, 14.7, 'F', 0.8),
                   ('MIMAS (always on)', 62, 10.5, 'F', 0.8),
-                  ('I2C IN', 8.5, 69.5, 'F', 0.8), ('I2C 1 GND 2 VIO 3 SDA 4 SCL  JP3/4 = ID0/1', 16, 80, 'F', 0.8),
+                  ('I2C IN', 8.5, 69.5, 'F', 0.8), ('I2C 3.3V: 1 GND 2 SDA 3 SCL  JP3/4 = ID0/1', 16, 80, 'F', 0.8),
                   ('I2C OUT', 112, 74.5, 'F', 0.8),
                   ('FANS 1 GND 2 +12V 3 TACH 4 PWM', 96, 62.2, 'F', 0.8)]
                  + [('5V%s 5V ONLY' % five_volt.HALF_TAGS[i], cx + 4.4, 13.3, 'F', 0.8) for i, cx in enumerate(col5)]

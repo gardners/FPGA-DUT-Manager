@@ -17,11 +17,13 @@ Each half is self-contained, with no power link to the other half:
   can change an output's voltage.  All EN lines have pull-downs: off at
   power-up, while the expander is in reset/unpowered and while its pins are
   inputs (the MCP23017 power-on state);
-* I2C IN / I2C OUT (JST PH 4-pin: GND, VIO, SDA, SCL; wired 1:1) so identical
-  boards daisy-chain with identical cables.  VIO is the controller's logic
-  supply (reference only).  A TCA9517A repeater per half translates between
-  the VIO bus and the local 3.3 V bus and is high impedance when this half is
-  unpowered; a 2-bit ID (JP3/JP4) sets the addresses: MCP23017 0x20 + ID,
+* I2C IN / I2C OUT (JST PH 3-pin: GND, SDA, SCL; wired 1:1) so identical
+  boards daisy-chain with identical cables: a plain 3.3 V bus, no level
+  translator (owner, round 17c), so the controller must be 3.3 V.  A
+  TCA4307 (3.3 V on both sides) isolates the local devices, because the
+  MCP23017's SDA/SCL clamp to its VDD; the chain pull-ups come from the
+  half's own 3.3 V through a Schottky, so an unpowered half neither clamps
+  nor back-powers the bus; a 2-bit ID (JP3/JP4) sets the addresses: MCP23017 0x20 + ID,
   TCA9548A 0x70 + ID, TMP75 0x48 + ID (the chain is its own bus).
 """
 import os
@@ -31,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kigen import Schematic, write_project  # noqa: E402
 import input_stage  # noqa: E402
 import five_volt  # noqa: E402
-from parts import (EFUSE_A, FAN_CTRL, FAN_HDR, FAN_SW, FP_C1206,  # noqa: E402,F401
+from parts import (BAT54WS, EFUSE_A, FAN_CTRL, FAN_HDR, FAN_SW, FP_C1206,  # noqa: E402,F401
                    HOLE_M3, I2C_MUX, LDO, LED_G, NFET, SS34, TSENS, c, r)
 
 NAME = 'mega-kvm-power-half'
@@ -48,13 +50,11 @@ EXPANDER = dict(lib='Interface_Expansion:MCP23017x-x-SP', fp='Package_DIP:DIP-28
                         'MPN': 'Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in '
                                'DIP socket; GPA7/GPB7 output-only on current silicon',
                         'Assembly': 'THT (socket); the IC is plugged in at assembly'})
-# Round 17b: VIO-referenced chain bus <-> local 3.3 V bus.  TCA9517A rather than the PCA9306 the lead named:
-# the PCA9306 needs VREF1 <= VREF2 - 0.6 V (VREF1 <= 3.3 V), so with the local 3.3 V on VREF2/EN it cannot take a
-# 5 V controller, and with VIO on VREF2/EN an unpowered half would not be isolated.  The TCA9517A has an A side
-# of 0.9-5.5 V and a B side of 2.7-5.5 V in either order, and high-impedance I2C pins when either side is off.
-REPEATER = dict(lib='Logic_LevelTranslator:TCA9517ADGK', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA9517ADGKR',
-                fields={'LCSC': 'C201698', 'MPN': 'TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, '
-                                                  'B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant'})
+# Round 17c: plain 3.3 V chain; same-voltage isolation buffer (MCP23017 SDA/SCL clamp to VDD: datasheet
+# abs max "-0.6 V to (VDD + 0.6 V)" on all pins, input clamp current IIK for VI > VDD).
+TCA4307 = dict(lib='mega-kvm-power:TCA4307', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA4307DGKR',
+               fields={'LCSC': 'C880333', 'MPN': 'TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance '
+                                                'SDA/SCL, stuck-bus recovery, MSOP-8'})
 
 def P(part, ref, x, y, nets, value=None, dnp=False, nc=(), fp=None, fields=None, rot=0):
     f = dict(part.get('fields', {}))
@@ -227,7 +227,7 @@ S.text('VBUS 12 V of THIS half only (no link to the other half). Sum of limits\n
 # ---------------------------------------------------------------- MCP23017 + chain I2C + ID
 bx, by = 302.26, 81.28
 S.box(bx, by, bx + 104.14, by + 130.56,
-      'MCP23017 U11 (0x20 + ID): switches all 6 outputs; I2C IN/OUT chain via TCA9517A U18; ID')
+      'MCP23017 U11 (0x20 + ID): switches all 6 outputs; 3.3 V I2C IN/OUT chain via TCA4307 U18; ID')
 ex, ey = bx + 25.4, by + 40.64
 nets = {'SDA': 'LSDA', 'SCK': 'LSCL', 'INTA': None, 'INTB': None, 'V_{DD}': '+3V3', 'V_{SS}': 'GND',
         'A0': 'ID0', 'A1': 'ID1', 'A2': 'GND', '~{RESET}': 'EXRST'}
@@ -264,29 +264,26 @@ for b in range(2):
                     'LCSC': 'C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, '
                             'fitted at box assembly',
                     'Note': 'shunt = ID%d is 1. Half 0: no shunts; half 1: JP3 only' % b})
-# TCA9517A: A side = chain bus at VIO (controller logic level), B side = local 3.3 V bus.
-P(REPEATER, 'U18', bx + 25.4, by + 86.36,
-  {'VCCA': 'VIO', 'SCLA': 'SCL', 'SDAA': 'SDA', 'GND': 'GND', 'EN': '+3V3', 'SDAB': 'LSDA', 'SCLB': 'LSCL',
-   'VCCB': '+3V3'},
-  fields={'Note': 'A = chain (VIO 0.9-5.5 V), B = local 3.3 V; EN from the local 3.3 V: an unpowered half is '
-                  'high impedance on both sides'})
+# TCA4307: chain bus (IN) <-> local 3.3 V bus (OUT). Same voltage both sides: isolation, not translation.
+P(TCA4307, 'U18', bx + 25.4, by + 86.36,
+  {'VCC': '+3V3', 'EN': '+3V3', 'SDAIN': 'SDA', 'SCLIN': 'SCL', 'SDAOUT': 'LSDA', 'SCLOUT': 'LSCL', 'GND': 'GND'},
+  nc=('READY',), fields={'Note': 'IN = chain, OUT = this half; high-Z below UVLO (TCA4307 7.3.5), so an unpowered '
+                                 'half does not load the chain'})
 P(c('100n'), 'C408', bx + 7.62, by + 81.28, {'1': '+3V3', '2': 'GND'})
-P(c('100n'), 'C410', bx + 7.62, by + 91.44, {'1': 'VIO', '2': 'GND'})
 P(r('4k7'), 'R15', bx + 45.72, by + 81.28, {'1': '+3V3', '2': 'LSDA'}, fields={'Note': 'local SDA pull-up'})
 P(r('4k7'), 'R16', bx + 53.34, by + 81.28, {'1': '+3V3', '2': 'LSCL'}, fields={'Note': 'local SCL pull-up'})
+P(BAT54WS, 'D14', bx + 66.04, by + 71.12, {'A': '+3V3', 'K': 'VPU'}, rot=180,
+  fields={'Note': 'chain pull-up supply: a dead half\'s 3.3 V rail cannot sink the chain; bus high ~3.0-3.3 V'})
 for k, net in enumerate(['SDA', 'SCL']):
-    P(r('10k'), 'R%d' % (8 + k), bx + 66.04 + k * 7.62, by + 81.28, {'1': 'VIO', '2': net},
-      fields={'Note': 'chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C '
-                      'sink spec; DNP on some halves if the controller adds its own)'})
-I2C_PINS = {'1': 'GND', '2': 'VIO', '3': 'SDA', '4': 'SCL'}
+    P(r('10k'), 'R%d' % (8 + k), bx + 66.04 + k * 7.62, by + 81.28, {'1': 'VPU', '2': net},
+      fields={'Note': 'chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)'})
+I2C_PINS = {'1': 'GND', '2': 'SDA', '3': 'SCL'}
 for ref, lab, x in (('J5', 'I2C IN', bx + 12.7), ('J6', 'I2C OUT', bx + 43.18)):
-    S.place('Connector_Generic:Conn_01x04', ref, lab, x, by + 106.68, I2C_PINS,
-            footprint='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical',
-            fields={'MPN': 'JST B4B-PH-K-S 2.0 mm 4-pin vertical', 'LCSC': 'C131334',
-                    'Note': '1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. '
-                            'J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. '
-                            'PH is used for nothing else on the board'})
-S.pwr_flag('VIO', bx + 22.86, by + 121.92)
+    S.place('Connector_Generic:Conn_01x03', ref, lab, x, by + 106.68, I2C_PINS,
+            footprint='Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
+            fields={'MPN': 'JST B3B-PH-K-S 2.0 mm 3-pin vertical', 'LCSC': 'C131339',
+                    'Note': '1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: '
+                            'identical PH 3-pin cables chain the halves. PH is used for nothing else on the board'})
 
 # mounting holes
 for k in range(5):
@@ -297,7 +294,7 @@ S.text('Notes (half-board, 0055 round 17)\n'
        '* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n'
        '* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n'
        '* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n'
-       '* I2C chain: J5 IN = J6 OUT (1:1): GND, VIO, SDA, SCL; VIO = controller logic level (1.8-5.5 V), U18 translates.\n'
+       '* I2C chain: J5 IN = J6 OUT (1:1): GND, SDA, SCL at 3.3 V; U18 TCA4307 isolates this half when it is off.\n'
        '* Copper: 2 oz both layers. See docs/hardware/power-board.md "Two half-boards (round 17)".',
        213.36, 154.94, 1.5)
 

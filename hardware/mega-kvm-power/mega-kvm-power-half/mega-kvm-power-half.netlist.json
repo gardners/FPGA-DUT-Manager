@@ -449,21 +449,6 @@
   "uuid": "295793a0-764a-5ac0-952b-98243e91c334",
   "value": "100n"
  },
- "C410": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C14663",
-   "Voltage": "25V"
-  },
-  "footprint": "Capacitor_SMD:C_0603_1608Metric",
-  "in_bom": true,
-  "pads": {
-   "1": "VIO",
-   "2": "GND"
-  },
-  "uuid": "e8612365-dbaa-55cd-a50c-709283f9bea9",
-  "value": "100n"
- },
  "C5": {
   "dnp": false,
   "fields": {
@@ -1398,6 +1383,22 @@
   "uuid": "ef0817a8-6f63-59de-8d83-2baa88e777e8",
   "value": "green"
  },
+ "D14": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "chain pull-up supply: a dead half's 3.3 V rail cannot sink the chain; bus high ~3.0-3.3 V"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "VPU",
+   "2": "+3V3"
+  },
+  "uuid": "de0dd8b8-e89a-5b0e-b306-14a4120e2dcf",
+  "value": "BAT54WS"
+ },
  "D15": {
   "dnp": false,
   "fields": {
@@ -1950,17 +1951,16 @@
  "J5": {
   "dnp": false,
   "fields": {
-   "LCSC": "C131334",
-   "MPN": "JST B4B-PH-K-S 2.0 mm 4-pin vertical",
-   "Note": "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
+   "LCSC": "C131339",
+   "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
+   "Note": "1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
   },
-  "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
   "in_bom": true,
   "pads": {
    "1": "GND",
-   "2": "VIO",
-   "3": "SDA",
-   "4": "SCL"
+   "2": "SDA",
+   "3": "SCL"
   },
   "uuid": "907c6065-6ac9-5f34-a852-7a993da314a3",
   "value": "I2C IN"
@@ -2055,17 +2055,16 @@
  "J6": {
   "dnp": false,
   "fields": {
-   "LCSC": "C131334",
-   "MPN": "JST B4B-PH-K-S 2.0 mm 4-pin vertical",
-   "Note": "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
+   "LCSC": "C131339",
+   "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
+   "Note": "1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
   },
-  "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
   "in_bom": true,
   "pads": {
    "1": "GND",
-   "2": "VIO",
-   "3": "SDA",
-   "4": "SCL"
+   "2": "SDA",
+   "3": "SCL"
   },
   "uuid": "c25329f0-6d79-51d8-a05f-8765945f47c7",
   "value": "I2C OUT"
@@ -4252,13 +4251,13 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)",
+   "Note": "chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "VIO",
+   "1": "VPU",
    "2": "SDA"
   },
   "uuid": "a1dae0a1-c1f0-5b5a-89d1-52811657b0ef",
@@ -4268,13 +4267,13 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)",
+   "Note": "chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "VIO",
+   "1": "VPU",
    "2": "SCL"
   },
   "uuid": "7e244ee6-a5a8-566e-b647-bf35cf23103b",
@@ -4473,24 +4472,24 @@
  "U18": {
   "dnp": false,
   "fields": {
-   "LCSC": "C201698",
-   "MPN": "TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant",
-   "Note": "A = chain (VIO 0.9-5.5 V), B = local 3.3 V; EN from the local 3.3 V: an unpowered half is high impedance on both sides"
+   "LCSC": "C880333",
+   "MPN": "TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance SDA/SCL, stuck-bus recovery, MSOP-8",
+   "Note": "IN = chain, OUT = this half; high-Z below UVLO (TCA4307 7.3.5), so an unpowered half does not load the chain"
   },
   "footprint": "Package_SO:MSOP-8_3x3mm_P0.65mm",
   "in_bom": true,
   "pads": {
-   "1": "VIO",
-   "2": "SCL",
-   "3": "SDA",
+   "1": "+3V3",
+   "2": "LSCL",
+   "3": "SCL",
    "4": "GND",
-   "5": "+3V3",
-   "6": "LSDA",
-   "7": "LSCL",
+   "5": "unconnected-(U18-READY-Pad5)",
+   "6": "SDA",
+   "7": "LSDA",
    "8": "+3V3"
   },
   "uuid": "8ab7dc49-43b6-5e99-8957-946c4e537659",
-  "value": "TCA9517ADGKR"
+  "value": "TCA4307DGKR"
  },
  "U2": {
   "dnp": false,

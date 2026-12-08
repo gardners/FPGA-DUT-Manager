@@ -4279,16 +4279,15 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Logic_LevelTranslator:TCA9517ADGK"
+		(symbol "mega-kvm-power:TCA4307"
+			(pin_names
+				(offset 0.762)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -10.16 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
+				(at -7.62 8.89 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4296,10 +4295,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "TCA9517ADGK"
-				(at 1.27 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
+			(property "Value" "TCA4307DGKR"
+				(at -7.62 -8.89 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4307,65 +4304,37 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
-				(at 1.27 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
+			(property "Footprint" "Package_SO:MSOP-8_3x3mm_P0.65mm"
+				(at 0 -11.43 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9517a.pdf"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Level-Translating I2C Bus Buffer/Repeater, VSSOP-8"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca4307.pdf"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "ki_keywords" "I2C buffer repeater"
+			(property "Description" "Hot-swappable I2C buffer with stuck-bus recovery; SDA/SCL high-impedance when VCC is off (power-off isolation), MSOP-8 (pinout as LTC4300A-1 / PCA9511A)"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "VSSOP*3x3mm*P0.65mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TCA9517ADGK_1_1"
+			(symbol "TCA4307_0_1"
 				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -10.16)
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -4374,188 +4343,30 @@
 						(type background)
 					)
 				)
-				(polyline
-					(pts
-						(xy -2.54 2.54)
-						(xy -2.54 3.556)
-						(xy -0.762 3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -2.54)
-						(xy -2.54 -1.524)
-						(xy -0.762 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 2.54)
-						(xy -0.762 4.572)
-						(xy 1.016 3.556)
-						(xy -0.762 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 1.524)
-						(xy -2.54 1.524)
-						(xy -2.54 2.54)
-						(xy -3.81 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 -2.54)
-						(xy -0.762 -0.508)
-						(xy 1.016 -1.524)
-						(xy -0.762 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 -3.556)
-						(xy -2.54 -3.556)
-						(xy -2.54 -2.54)
-						(xy -3.81 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 3.556)
-						(xy 2.794 3.556)
-						(xy 2.794 2.54)
-						(xy 4.064 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 2.54)
-						(xy 1.016 0.762)
-						(xy 1.016 0.508)
-						(xy -0.762 1.524)
-						(xy 1.016 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.524)
-						(xy 2.794 -1.524)
-						(xy 2.794 -2.54)
-						(xy 4.064 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -2.54)
-						(xy 1.016 -4.318)
-						(xy 1.016 -4.572)
-						(xy -0.762 -3.556)
-						(xy 1.016 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 2.54)
-						(xy 2.794 1.524)
-						(xy 1.016 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 -2.54)
-						(xy 2.794 -3.556)
-						(xy 1.016 -3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			)
+			(symbol "TCA4307_1_1"
 				(pin power_in line
-					(at -2.54 12.7 270)
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "VCCA"
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4571,16 +4382,16 @@
 					)
 				)
 				(pin bidirectional line
-					(at -12.7 2.54 0)
+					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "SCLA"
+					(name "SDAIN"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "2"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4589,9 +4400,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -12.7 -2.54 0)
+					(at -10.16 -5.08 0)
 					(length 2.54)
-					(name "SDAA"
+					(name "SCLIN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4606,8 +4417,62 @@
 						)
 					)
 				)
+				(pin open_collector line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "READY"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "SDAOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 -5.08 180)
+					(length 2.54)
+					(name "SCLOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin power_in line
-					(at 0 -12.7 90)
+					(at 0 -10.16 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -4624,35 +4489,149 @@
 						)
 					)
 				)
+			)
+		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin passive line
-					(at 12.7 -7.62 180)
-					(length 2.54)
-					(name "EN"
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "SDAB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4660,17 +4639,17 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "SCLB"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "7"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4678,17 +4657,17 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 2.54 12.7 270)
-					(length 2.54)
-					(name "VCCB"
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "8"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6357,193 +6336,6 @@
 						)
 					)
 					(number "24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x03"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x03"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x03_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -22789,7 +22581,7 @@
 		)
 		(uuid "8a851273-2c55-5b08-9e29-142559552ff3")
 	)
-	(text "MCP23017 U11 (0x20 + ID): switches all 6 outputs; I2C IN/OUT chain via TCA9517A U18; ID"
+	(text "MCP23017 U11 (0x20 + ID): switches all 6 outputs; 3.3 V I2C IN/OUT chain via TCA4307 U18; ID"
 		(exclude_from_sim no)
 		(at 303.53 82.55 0)
 		(effects
@@ -24248,88 +24040,82 @@
 			)
 		)
 	)
-	(label "VIO"
-		(at 325.12 154.94 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "1c2354fa-bb89-51a4-a96c-4556c9d37017")
-	)
-	(label "SCL"
-		(at 314.96 165.1 180)
+	(label "+3V3"
+		(at 317.5 162.56 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "8b435155-d14f-5ff2-9d75-e8c321ebc539")
+		(uuid "ecf6741d-e1b2-5ddc-8019-a9e6e7a66264")
+	)
+	(label "+3V3"
+		(at 317.5 167.64 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "802e663a-d2b0-56a5-ba6c-67afe9a3315b")
 	)
 	(label "SDA"
-		(at 314.96 170.18 180)
+		(at 317.5 170.18 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "e6a17eca-d7a5-5eb8-ba64-58a90c98cae4")
+		(uuid "0dc035a8-c57f-5590-835c-4bf2d527e29c")
 	)
-	(label "GND"
-		(at 327.66 180.34 270)
+	(label "SCL"
+		(at 317.5 172.72 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "84d91d50-cf2e-561d-a7bf-53f39c141364")
+		(uuid "ebe131ed-91e1-549f-99d1-90946285463d")
 	)
-	(label "+3V3"
-		(at 340.36 175.26 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "b2f587c6-50fd-5973-989b-6e433b8dc7c3")
+	(no_connect
+		(at 337.82 162.56)
+		(uuid "8f7e3dac-a074-550d-ac2f-6c9e63ae76a4")
 	)
 	(label "LSDA"
-		(at 340.36 170.18 0)
+		(at 337.82 170.18 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "3670b489-99fa-52b3-92e5-d66c573a45f5")
+		(uuid "b21052b0-fe67-59b7-a84e-1d924172fd23")
 	)
 	(label "LSCL"
-		(at 340.36 165.1 0)
+		(at 337.82 172.72 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "00843381-885e-56f8-a7bb-cf388cb2af20")
+		(uuid "ac79c651-b2ab-5133-9f92-1291e261525c")
 	)
-	(label "+3V3"
-		(at 330.2 154.94 90)
+	(label "GND"
+		(at 327.66 177.8 270)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "43440fef-f6df-57e6-8410-e5bae2773d0e")
+		(uuid "13fc4e0e-7a06-5944-bb22-761d393a99df")
 	)
 	(symbol
-		(lib_id "Logic_LevelTranslator:TCA9517ADGK")
+		(lib_id "mega-kvm-power:TCA4307")
 		(at 327.66 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -24338,15 +24124,15 @@
 		(dnp no)
 		(uuid "8ab7dc49-43b6-5e99-8957-946c4e537659")
 		(property "Reference" "U18"
-			(at 327.66 148.59 0)
+			(at 327.66 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "TCA9517ADGKR"
-			(at 327.66 151.13 0)
+		(property "Value" "TCA4307DGKR"
+			(at 327.66 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24380,7 +24166,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C201698"
+		(property "LCSC" "C880333"
 			(at 327.66 167.64 0)
 			(effects
 				(font
@@ -24389,7 +24175,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant"
+		(property "MPN" "TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance SDA/SCL, stuck-bus recovery, MSOP-8"
 			(at 327.66 167.64 0)
 			(effects
 				(font
@@ -24398,7 +24184,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "A = chain (VIO 0.9-5.5 V), B = local 3.3 V; EN from the local 3.3 V: an unpowered half is high impedance on both sides"
+		(property "Note" "IN = chain, OUT = this half; high-Z below UVLO (TCA4307 7.3.5), so an unpowered half does not load the chain"
 			(at 327.66 167.64 0)
 			(effects
 				(font
@@ -24406,30 +24192,30 @@
 				)
 				(hide yes)
 			)
+		)
+		(pin "8"
+			(uuid "c123059b-223d-5140-87db-97f27c0c5799")
 		)
 		(pin "1"
 			(uuid "c6aeec38-5a1f-5831-828c-5111d7d59b38")
 		)
-		(pin "2"
-			(uuid "40c0ac66-36f1-5df7-a2d5-b0894fd3406b")
+		(pin "6"
+			(uuid "e91abc43-a4d5-52bf-9db5-1dfb24cf0fd9")
 		)
 		(pin "3"
 			(uuid "a4082fc8-7421-51c7-9902-ae2434535c43")
 		)
-		(pin "4"
-			(uuid "a13f9503-4e92-5ccf-bf53-1462d679aba4")
-		)
 		(pin "5"
 			(uuid "cdd9603b-5718-5b2b-b4ff-f95a956ad6d3")
-		)
-		(pin "6"
-			(uuid "e91abc43-a4d5-52bf-9db5-1dfb24cf0fd9")
 		)
 		(pin "7"
 			(uuid "e83d0d78-57ae-5ce0-85a4-2ed6f92e683f")
 		)
-		(pin "8"
-			(uuid "c123059b-223d-5140-87db-97f27c0c5799")
+		(pin "2"
+			(uuid "40c0ac66-36f1-5df7-a2d5-b0894fd3406b")
+		)
+		(pin "4"
+			(uuid "a13f9503-4e92-5ccf-bf53-1462d679aba4")
 		)
 		(instances
 			(project "mega-kvm-power-half"
@@ -24542,113 +24328,6 @@
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "C408")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VIO"
-		(at 309.88 168.91 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "c9615690-733c-5e64-8433-816ab940ffbf")
-	)
-	(label "GND"
-		(at 309.88 176.53 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "86181397-85aa-5ecf-bcd8-377d710774e4")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 309.88 172.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e8612365-dbaa-55cd-a50c-709283f9bea9")
-		(property "Reference" "C410"
-			(at 312.42 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100n"
-			(at 312.42 173.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 309.88 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 309.88 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C14663"
-			(at 309.88 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Voltage" "25V"
-			(at 309.88 172.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1028569e-ef1e-535b-a3f2-73f41a473402")
-		)
-		(pin "2"
-			(uuid "7bbdc5d3-5255-5283-9219-536dc37a87cd")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "C410")
 					(unit 1)
 				)
 			)
@@ -24886,7 +24565,123 @@
 			)
 		)
 	)
-	(label "VIO"
+	(label "VPU"
+		(at 372.11 152.4 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "13b94077-8496-5c52-83b5-b1b716772c53")
+	)
+	(label "+3V3"
+		(at 364.49 152.4 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f0db2784-9b1d-5cf5-acf9-e60bef1cafea")
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 368.3 152.4 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de0dd8b8-e89a-5b0e-b306-14a4120e2dcf")
+		(property "Reference" "D14"
+			(at 370.84 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BAT54WS"
+			(at 370.84 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 368.3 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 368.3 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 368.3 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C124205"
+			(at 368.3 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323"
+			(at 368.3 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "chain pull-up supply: a dead half's 3.3 V rail cannot sink the chain; bus high ~3.0-3.3 V"
+			(at 368.3 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a10d0609-b5c8-5c74-82d8-d198e72b782e")
+		)
+		(pin "2"
+			(uuid "7c8575eb-0e3b-5554-8997-1026c8eb4565")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "D14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VPU"
 		(at 368.3 158.75 90)
 		(effects
 			(font
@@ -24894,7 +24689,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a228116d-a64c-5dca-94a3-e0730ebaecd5")
+		(uuid "929b7772-dfe8-559b-b412-841b82ae9d83")
 	)
 	(label "SDA"
 		(at 368.3 166.37 270)
@@ -24978,7 +24773,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)"
+		(property "Note" "chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)"
 			(at 368.3 162.56 0)
 			(effects
 				(font
@@ -25002,7 +24797,7 @@
 			)
 		)
 	)
-	(label "VIO"
+	(label "VPU"
 		(at 375.92 158.75 90)
 		(effects
 			(font
@@ -25010,7 +24805,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a841c9f0-7531-56d2-89d2-d9cf12497a1a")
+		(uuid "6c70e7ff-0fb1-5470-8bfa-a2a1b7cf650d")
 	)
 	(label "SCL"
 		(at 375.92 166.37 270)
@@ -25094,7 +24889,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)"
+		(property "Note" "chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)"
 			(at 375.92 162.56 0)
 			(effects
 				(font
@@ -25128,7 +24923,7 @@
 		)
 		(uuid "0b2e7bae-9438-509a-9f52-10b542c9a91b")
 	)
-	(label "VIO"
+	(label "SDA"
 		(at 309.88 187.96 180)
 		(effects
 			(font
@@ -25136,9 +24931,9 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4e4a3603-2895-597d-862d-0fb79e368442")
+		(uuid "6d6cd446-061f-5a2f-8ff1-49619f886c57")
 	)
-	(label "SDA"
+	(label "SCL"
 		(at 309.88 190.5 180)
 		(effects
 			(font
@@ -25146,20 +24941,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bf69c0eb-a91b-5c71-be1c-a24ba5b37eb9")
-	)
-	(label "SCL"
-		(at 309.88 193.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8840fae1-3c8e-59b3-9f69-b8db2b5091cb")
+		(uuid "71cbbaeb-5737-5818-8043-f211e2d6e254")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "Connector_Generic:Conn_01x03")
 		(at 314.96 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -25185,7 +24970,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
 			(at 314.96 187.96 0)
 			(effects
 				(font
@@ -25212,7 +24997,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "JST B4B-PH-K-S 2.0 mm 4-pin vertical"
+		(property "MPN" "JST B3B-PH-K-S 2.0 mm 3-pin vertical"
 			(at 314.96 187.96 0)
 			(effects
 				(font
@@ -25221,7 +25006,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C131334"
+		(property "LCSC" "C131339"
 			(at 314.96 187.96 0)
 			(effects
 				(font
@@ -25230,7 +25015,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
+		(property "Note" "1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
 			(at 314.96 187.96 0)
 			(effects
 				(font
@@ -25247,9 +25032,6 @@
 		)
 		(pin "3"
 			(uuid "a1ae5019-c415-5200-9770-360e9a218d62")
-		)
-		(pin "4"
-			(uuid "18470587-5655-5274-9f43-c2d7aa866a7d")
 		)
 		(instances
 			(project "mega-kvm-power-half"
@@ -25270,7 +25052,7 @@
 		)
 		(uuid "262f1cc6-d03a-5a14-a0fd-abd6a963c41f")
 	)
-	(label "VIO"
+	(label "SDA"
 		(at 340.36 187.96 180)
 		(effects
 			(font
@@ -25278,9 +25060,9 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0ff4b442-16b1-5519-8e80-9c14d7e1f1f1")
+		(uuid "bdf0baa0-851d-5fae-a901-b20a89e3aff2")
 	)
-	(label "SDA"
+	(label "SCL"
 		(at 340.36 190.5 180)
 		(effects
 			(font
@@ -25288,20 +25070,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4caa76c8-3194-528e-8212-aa14f3dc7cf7")
-	)
-	(label "SCL"
-		(at 340.36 193.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0ab909f3-b2b7-51a3-8e58-26274bd6910b")
+		(uuid "01c4809e-90da-514e-b88b-8cb9d379a91d")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "Connector_Generic:Conn_01x03")
 		(at 345.44 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -25327,7 +25099,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
 			(at 345.44 187.96 0)
 			(effects
 				(font
@@ -25354,7 +25126,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "JST B4B-PH-K-S 2.0 mm 4-pin vertical"
+		(property "MPN" "JST B3B-PH-K-S 2.0 mm 3-pin vertical"
 			(at 345.44 187.96 0)
 			(effects
 				(font
@@ -25363,7 +25135,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C131334"
+		(property "LCSC" "C131339"
 			(at 345.44 187.96 0)
 			(effects
 				(font
@@ -25372,7 +25144,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
+		(property "Note" "1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
 			(at 345.44 187.96 0)
 			(effects
 				(font
@@ -25390,90 +25162,10 @@
 		(pin "3"
 			(uuid "5c007ddd-bc82-546c-90e5-dd69d295ca0e")
 		)
-		(pin "4"
-			(uuid "178bd7e4-9b44-519d-8bc2-ae328a2ebf50")
-		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VIO"
-		(at 325.12 203.2 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "4af9fb78-7792-5b90-83a4-044f69eff07a")
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 325.12 203.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "6b8944d0-dfcc-554f-aad4-c4aa2e3efc59")
-		(property "Reference" "#FLG03"
-			(at 327.66 201.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 327.66 204.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 325.12 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 325.12 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4a6a91df-b0d3-51e7-81f7-c280c3c89390")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -25794,7 +25486,7 @@
 			)
 		)
 	)
-	(text "Notes (half-board, 0055 round 17)\n* Two identical halves per KVM; each has its own inputs and VBUS. No power link between halves.\n* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n* I2C chain: J5 IN = J6 OUT (1:1): GND, VIO, SDA, SCL; VIO = controller logic level (1.8-5.5 V), U18 translates.\n* Copper: 2 oz both layers. See docs/hardware/power-board.md \"Two half-boards (round 17)\"."
+	(text "Notes (half-board, 0055 round 17)\n* Two identical halves per KVM; each has its own inputs and VBUS. No power link between halves.\n* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n* I2C chain: J5 IN = J6 OUT (1:1): GND, SDA, SCL at 3.3 V; U18 TCA4307 isolates this half when it is off.\n* Copper: 2 oz both layers. See docs/hardware/power-board.md \"Two half-boards (round 17)\"."
 		(exclude_from_sim no)
 		(at 213.36 154.94 0)
 		(effects
@@ -32400,8 +32092,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "624d0614-0b2a-5581-a056-90b56ca10bcc")
-		(property "Reference" "#FLG04"
+		(uuid "6b8944d0-dfcc-554f-aad4-c4aa2e3efc59")
+		(property "Reference" "#FLG03"
 			(at 784.86 207.01 0)
 			(effects
 				(font
@@ -32448,12 +32140,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "060daf77-b725-588c-a025-0543dd58cbc0")
+			(uuid "4a6a91df-b0d3-51e7-81f7-c280c3c89390")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG04")
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -32477,8 +32169,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e6f13e31-998f-536b-99ad-8326e9e5292c")
-		(property "Reference" "#FLG05"
+		(uuid "624d0614-0b2a-5581-a056-90b56ca10bcc")
+		(property "Reference" "#FLG04"
 			(at 734.06 227.33 0)
 			(effects
 				(font
@@ -32525,12 +32217,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "055a65d0-01ff-56c3-9f74-cef6de24e013")
+			(uuid "060daf77-b725-588c-a025-0543dd58cbc0")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG05")
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -36808,8 +36500,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "be2cb213-0a6b-55c4-bbdc-48d3a746b72e")
-		(property "Reference" "#FLG06"
+		(uuid "e6f13e31-998f-536b-99ad-8326e9e5292c")
+		(property "Reference" "#FLG05"
 			(at 177.8 229.87 0)
 			(effects
 				(font
@@ -36856,12 +36548,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c2436738-20ad-55f7-8497-3c4010ce1f70")
+			(uuid "055a65d0-01ff-56c3-9f74-cef6de24e013")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG06")
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -41523,8 +41215,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "5f35fa64-bac3-55c3-9cad-4d4ffe12549a")
-		(property "Reference" "#FLG07"
+		(uuid "be2cb213-0a6b-55c4-bbdc-48d3a746b72e")
+		(property "Reference" "#FLG06"
 			(at 472.44 229.87 0)
 			(effects
 				(font
@@ -41571,12 +41263,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "33f6ce79-43ca-56a1-a8c5-3d3ecf41c3a4")
+			(uuid "c2436738-20ad-55f7-8497-3c4010ce1f70")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG07")
+					(reference "#FLG06")
 					(unit 1)
 				)
 			)
