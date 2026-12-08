@@ -6,7 +6,7 @@ KICAD_PY  ?= flatpak run --command=python3 org.kicad.KiCad
 PRJ = mega-kvm-shield
 KBD = kbd-sub/mega-kvm-kbdsub
 
-.PHONY: all sch pcb erc drc export clean route
+.PHONY: all sch pcb erc drc export clean route fab
 # Freerouting (pinned in the top-level Makefile: `make -C ../.. tools/dl/...`)
 FREEROUTING_JAR ?= $(abspath ../../tools/dl/freerouting/freerouting-2.5.0.jar)
 ifeq ($(wildcard $(FREEROUTING_JAR)),)
@@ -59,6 +59,27 @@ route: sch
 	  $(KICAD_PY) scripts/route.py import $$b 2>&1 | grep -v -i -E 'gtk|debug:' ; \
 	done
 	$(MAKE) pcb erc drc
+
+# JLCPCB fabrication + assembly package for both boards (fab/): Gerbers and
+# drill files zipped, BOM and CPL in JLC's column format (scripts/fab.py).
+# Nothing is uploaded or ordered.
+FAB = fab
+SHIELD_LAYERS = F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts
+KBD_LAYERS = F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts
+fab:
+	rm -rf $(FAB) && mkdir -p $(FAB)/shield-gerber $(FAB)/kbdsub-gerber
+	$(KICAD_CLI) pcb export gerbers --no-protel-ext -l $(SHIELD_LAYERS) -o $(FAB)/shield-gerber/ $(PRJ).kicad_pcb
+	$(KICAD_CLI) pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2 -o $(FAB)/shield-gerber/ $(PRJ).kicad_pcb
+	$(KICAD_CLI) pcb export gerbers --no-protel-ext -l $(KBD_LAYERS) -o $(FAB)/kbdsub-gerber/ $(KBD).kicad_pcb
+	$(KICAD_CLI) pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2 -o $(FAB)/kbdsub-gerber/ $(KBD).kicad_pcb
+	cd $(FAB)/shield-gerber && zip -q -r ../mega-kvm-shield-gerber.zip .
+	cd $(FAB)/kbdsub-gerber && zip -q -r ../mega-kvm-kbdsub-gerber.zip .
+	$(KICAD_CLI) pcb export pos --format csv --units mm --side both --exclude-dnp -o $(FAB)/shield-pos.csv $(PRJ).kicad_pcb
+	$(KICAD_CLI) pcb export pos --format csv --units mm --side both --exclude-dnp -o $(FAB)/kbdsub-pos.csv $(KBD).kicad_pcb
+	python3 scripts/fab.py $(FAB)/shield-pos.csv out/bom-jlcpcb.csv $(FAB) mega-kvm-shield
+	python3 scripts/fab.py $(FAB)/kbdsub-pos.csv kbd-sub/out/bom-jlcpcb.csv $(FAB) mega-kvm-kbdsub
+	rm -rf $(FAB)/shield-gerber $(FAB)/kbdsub-gerber $(FAB)/*-pos.csv
+	ls -l $(FAB)
 
 clean:
 	rm -f out/*.rpt out/*.pdf out/*.svg out/*.png kbd-sub/out/*.rpt kbd-sub/out/*.pdf kbd-sub/out/*.png

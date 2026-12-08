@@ -1,0 +1,5 @@
+Comment,Designator,Footprint,LCSC Part #,MPN,Qty
+KBD SUB P13 (B2B),J10,PinSocket_2x06_P2.54mm_Vertical,C2685105,"Liansheng FH-00285 (2x6 female, 11 mm body)",1
+KBD SUB P12 (B2B),J9,PinSocket_2x06_P2.54mm_Vertical,C2685105,"Liansheng FH-00285 (2x6 female, 11 mm body)",1
+P12 socket (DUT0/DUT3 side),P1,Mimas_Header_Socket_2x40,C5124634,2 x BOOMELE 2.54-2*20P (2x20 female 8.5 mm) butted,1
+P13 socket (DUT1/DUT2 side),P2,Mimas_Header_Socket_2x40,C5124634,2 x BOOMELE 2.54-2*20P (2x20 female 8.5 mm) butted,1

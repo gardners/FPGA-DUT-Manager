@@ -175,7 +175,7 @@ part('D', 'Device:D_TVS', 'SMBJ15A', 'Diode_SMD:D_SMB',
      lcsc='C113988', mpn='MDD SMBJ15A')
 C('10u', '+12V', 'GND', S_HDR, 'PWR', **C1206_10U)
 C('10u', '+12V', 'GND', S_HDR, 'PWR', **C1206_10U)
-C('10u', '+3V3', 'GND', S_HDR, 'EXP', fp='Capacitor_SMD:C_0805_2012Metric')
+C('10u', '+3V3', 'GND', S_HDR, 'EXPB', fp='Capacitor_SMD:C_0805_2012Metric')
 flag('+12V', S_HDR)
 flag('+3V3', S_HDR)
 flag('GND', S_HDR)
@@ -202,16 +202,20 @@ for n in HDMI_DUTS:
     for lane in ('D0', 'D1', 'D2', 'CLK'):
         for pol in 'PN':
             R('49.9', '+3V3', nm('%s_%s' % (lane, pol)), s, cl)
-    # low-capacitance ESD, flow-through
+    # low-capacitance ESD, flow-through (TI layout: each line runs over pin k
+    # and the NC pin opposite, 1-10, 2-9, 4-7, 5-6; the NC pins are 'free'
+    # pins in the symbol, so giving them the line's net is ERC-clean)
     part('U', 'Power_Protection:TPD4E05U06DQA', 'TPD4E05U06',
          'Package_SON:USON-10_2.5x1.0mm_P0.5mm',
          {'1': nm('D2_P'), '2': nm('D2_N'), '4': nm('D1_P'), '5': nm('D1_N'),
-          '3': 'GND', '8': 'GND', '6': None, '7': None, '9': None, '10': None},
+          '10': nm('D2_P'), '9': nm('D2_N'), '7': nm('D1_P'), '6': nm('D1_N'),
+          '3': 'GND', '8': 'GND'},
          s, cl, lcsc='C138714', mpn='TI TPD4E05U06DQAR')
     part('U', 'Power_Protection:TPD4E05U06DQA', 'TPD4E05U06',
          'Package_SON:USON-10_2.5x1.0mm_P0.5mm',
          {'1': nm('D0_P'), '2': nm('D0_N'), '4': nm('CLK_P'), '5': nm('CLK_N'),
-          '3': 'GND', '8': 'GND', '6': None, '7': None, '9': None, '10': None},
+          '10': nm('D0_P'), '9': nm('D0_N'), '7': nm('CLK_P'), '6': nm('CLK_N'),
+          '3': 'GND', '8': 'GND'},
          s, cl, lcsc='C138714', mpn='TI TPD4E05U06DQAR')
     # DDC level shifter: FPGA side 3.3 V, source side the source's +5 V
     part('U', 'Interface:PCA9306DC', 'PCA9306DCUR', 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm',
@@ -325,18 +329,18 @@ for b in range(8):
     exp24[str(9 + b)] = 'SHD_FEAT%d' % b
     exp24[str(17 + b)] = 'PWR_CTL%d' % b
 part('U', 'shield:TCA6424A', 'TCA6424ARGJR',
-     'Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm', exp24, S_EXP, 'EXP',
+     'Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm', exp24, S_EXP, 'EXPA',
      descr='24-bit I2C GPIO expander A, addr 0x22', lcsc='C80692', mpn='TI TCA6424ARGJR')
-C('100n', '+3V3', 'GND', S_EXP, 'EXP')
-C('100n', '+3V3', 'GND', S_EXP, 'EXP')
-R('10k', '+3V3', 'EXP_RESET_N', S_EXP, 'EXP')
-R('10k', '+3V3', 'EXPA_INT_N', S_EXP, 'EXP')
+C('100n', '+3V3', 'GND', S_EXP, 'EXPA')
+C('100n', '+3V3', 'GND', S_EXP, 'EXPA')
+R('10k', '+3V3', 'EXP_RESET_N', S_EXP, 'EXPA')
+R('10k', '+3V3', 'EXPA_INT_N', S_EXP, 'EXPA')
 
 
 def strap(netname, high):
     """Two footprints per strap bit, exactly one populated."""
-    R('10k', '+3V3', netname, S_EXP, 'EXP', dnp=not high)
-    R('10k', netname, 'GND', S_EXP, 'EXP', dnp=high)
+    R('10k', '+3V3', netname, S_EXP, 'EXPA', dnp=not high)
+    R('10k', netname, 'GND', S_EXP, 'EXPA', dnp=high)
 
 
 for b in range(8):
@@ -348,7 +352,7 @@ FEATURES = [1 in HDMI_DUTS, True, 2 in HDMI_DUTS, 3 in HDMI_DUTS,
 for b in range(8):
     strap('SHD_FEAT%d' % b, FEATURES[b])
 for b in range(8):
-    R('20k', 'PWR_CTL%d' % b, 'GND', S_EXP, 'EXP')
+    R('20k', 'PWR_CTL%d' % b, 'GND', S_EXP, 'EXPA')
 # power-control header to the power board: 1x11, pin 2 removed (key)
 relay = {'1': 'GND', '2': None, '11': 'PWRB_PRESENT'}
 for b in range(8):
@@ -358,7 +362,7 @@ part('J', 'Connector_Generic:Conn_01x11', 'POWER CTRL (pin 2 = key)',
      'RELAYJ', descr='1x11 pin header, pin 2 pulled for keying', lcsc='C42372503',
      mpn='hanxia HX PZ2.54-1x11P ZZ (pull pin 2 after assembly)', assembly='THT')
 # PRESENT: the power board pulls it to 3.3 V through 10 k; weak pull-down here
-R('100k', 'PWRB_PRESENT', 'GND', S_EXP, 'EXP')
+R('100k', 'PWRB_PRESENT', 'GND', S_EXP, 'EXPA')
 
 # Expander B, TCA6416A @0x20 (PCAL6416A symbol, same pinout): slow lines
 expb_p0 = ['HDMI1_HPD_EN', 'HDMI2_HPD_EN', 'HDMI3_HPD_EN', 'PK_JTAGEN',
@@ -370,17 +374,17 @@ for b in range(8):
     exp16[str(4 + b)] = expb_p0[b]
     exp16[str(13 + b)] = expb_p1[b]
 part('U', 'Interface_Expansion:PCAL6416APW', 'TCA6416APWR',
-     'Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm', exp16, S_EXP, 'EXP',
+     'Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm', exp16, S_EXP, 'EXPB',
      descr='16-bit I2C GPIO expander B, addr 0x20 (TI TCA6416A)', lcsc='C130203',
      mpn='TI TCA6416APWR')
-C('100n', '+3V3', 'GND', S_EXP, 'EXP')
-C('100n', '+3V3', 'GND', S_EXP, 'EXP')
-R('10k', '+3V3', 'EXPB_INT_N', S_EXP, 'EXP')
+C('100n', '+3V3', 'GND', S_EXP, 'EXPB')
+C('100n', '+3V3', 'GND', S_EXP, 'EXPB')
+R('10k', '+3V3', 'EXPB_INT_N', S_EXP, 'EXPB')
 # I2C bus pull-ups and the front-panel I2C header (issue 0050)
-R('2.2k', '+3V3', 'I2C_SCL', S_EXP, 'EXP')
-R('2.2k', '+3V3', 'I2C_SDA', S_EXP, 'EXP')
+R('2.2k', '+3V3', 'I2C_SCL', S_EXP, 'EXPB')
+R('2.2k', '+3V3', 'I2C_SDA', S_EXP, 'EXPB')
 part('J', 'Connector_Generic:Conn_01x06', 'I2C (front panel)',
-     'Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Horizontal',
+     'shield:PinHeader_1x06_P2.54mm_Horizontal_EdgeMount',
      {'1': 'GND', '2': '+5V', '3': '+3V3', '4': 'I2C_SDA', '5': 'I2C_SCL', '6': 'EXPB_INT_N'},
      S_EXP, 'I2CJ', descr='1x6 right-angle header: GND 5V 3V3 SDA SCL INT',
      lcsc='C32713265', mpn='hanxia HX PZ2.54-1x6P WZ', assembly='THT')

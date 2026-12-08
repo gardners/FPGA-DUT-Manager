@@ -70,8 +70,38 @@ def socket():
     return s
 
 
+STDFP = ['/usr/share/kicad/footprints', '/app/extensions/Library/footprints']
+
+
+def edge_header():
+    """The front-panel I2C header (1x6 right angle) overhangs the front edge
+    with its pins (a Dupont housing must clear the PCB). KiCad's footprint
+    draws silk along the pins, which then lies past the board edge: same
+    footprint without the silk beyond the plastic body (local x > 4.1)."""
+    from sexp import parse, dump, findall
+    name = 'PinHeader_1x06_P2.54mm_Horizontal'
+    src = [os.path.join(d, 'Connector_PinHeader_2.54mm.pretty', name + '.kicad_mod') for d in STDFP]
+    src = [p for p in src if os.path.exists(p)][0]
+    tree = parse(open(src).read())
+    tree[1] = name + '_EdgeMount'
+    keep = []
+    for e in tree:
+        if isinstance(e, list) and e and str(e[0]) in ('fp_line', 'fp_rect', 'fp_poly'):
+            lay = [x for x in e if isinstance(x, list) and x and str(x[0]) == 'layer']
+            if lay and str(lay[0][1]).strip('"') == 'F.SilkS':
+                xs = [float(x[1]) for x in e if isinstance(x, list) and x and str(x[0]) in ('start', 'end')]
+                for pts in findall(e, 'pts'):
+                    xs += [float(p[1]) for p in pts[1:] if isinstance(p, list)]
+                if xs and max(xs) > 4.1:
+                    continue
+        keep.append(e)
+    return dump(keep)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'Mimas_Header_Socket_2x40.kicad_mod'), 'w') as f:
         f.write(socket())
+    with open(os.path.join(OUT, 'PinHeader_1x06_P2.54mm_Horizontal_EdgeMount.kicad_mod'), 'w') as f:
+        f.write(edge_header())
     print('wrote', OUT)

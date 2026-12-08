@@ -61,7 +61,7 @@
  },
  "C13": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -76,7 +76,7 @@
  },
  "C14": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -91,7 +91,7 @@
  },
  "C15": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -106,7 +106,7 @@
  },
  "C16": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -226,7 +226,7 @@
  },
  "C3": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "",
   "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
@@ -523,7 +523,7 @@
   "cluster": "I2CJ",
   "descr": "1x6 right-angle header: GND 5V 3V3 SDA SCL INT",
   "dnp": false,
-  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Horizontal",
+  "fp": "shield:PinHeader_1x06_P2.54mm_Horizontal_EdgeMount",
   "lcsc": "C32713265",
   "mpn": "hanxia HX PZ2.54-1x6P WZ",
   "pads": {
@@ -1084,7 +1084,7 @@
  },
  "R100": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1099,7 +1099,7 @@
  },
  "R101": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1114,7 +1114,7 @@
  },
  "R102": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1129,7 +1129,7 @@
  },
  "R103": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1144,7 +1144,7 @@
  },
  "R104": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1159,7 +1159,7 @@
  },
  "R105": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1174,7 +1174,7 @@
  },
  "R106": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1189,7 +1189,7 @@
  },
  "R107": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1204,7 +1204,7 @@
  },
  "R108": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1219,7 +1219,7 @@
  },
  "R109": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1249,7 +1249,7 @@
  },
  "R110": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1264,7 +1264,7 @@
  },
  "R111": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1279,7 +1279,7 @@
  },
  "R112": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1294,7 +1294,7 @@
  },
  "R113": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1309,7 +1309,7 @@
  },
  "R114": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1324,7 +1324,7 @@
  },
  "R115": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1339,7 +1339,7 @@
  },
  "R116": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1354,7 +1354,7 @@
  },
  "R117": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1369,7 +1369,7 @@
  },
  "R118": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1384,7 +1384,7 @@
  },
  "R119": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1414,7 +1414,7 @@
  },
  "R120": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1429,7 +1429,7 @@
  },
  "R121": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1444,7 +1444,7 @@
  },
  "R122": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1459,7 +1459,7 @@
  },
  "R123": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1474,7 +1474,7 @@
  },
  "R124": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1489,7 +1489,7 @@
  },
  "R125": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1504,7 +1504,7 @@
  },
  "R126": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1519,7 +1519,7 @@
  },
  "R127": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1534,7 +1534,7 @@
  },
  "R128": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1549,7 +1549,7 @@
  },
  "R129": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1579,7 +1579,7 @@
  },
  "R130": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1594,7 +1594,7 @@
  },
  "R131": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1609,7 +1609,7 @@
  },
  "R132": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1624,7 +1624,7 @@
  },
  "R133": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1639,7 +1639,7 @@
  },
  "R134": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1654,7 +1654,7 @@
  },
  "R135": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1669,7 +1669,7 @@
  },
  "R136": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1684,7 +1684,7 @@
  },
  "R137": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1699,7 +1699,7 @@
  },
  "R138": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1714,7 +1714,7 @@
  },
  "R139": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3214,7 +3214,7 @@
  },
  "R94": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3229,7 +3229,7 @@
  },
  "R95": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3244,7 +3244,7 @@
  },
  "R96": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3259,7 +3259,7 @@
  },
  "R97": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3274,7 +3274,7 @@
  },
  "R98": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": true,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3289,7 +3289,7 @@
  },
  "R99": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "",
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -3312,18 +3312,22 @@
   "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI1_D2_P",
+   "10": "HDMI1_D2_P",
    "2": "HDMI1_D2_N",
    "3": "GND",
    "4": "HDMI1_D1_P",
    "5": "HDMI1_D1_N",
-   "8": "GND"
+   "6": "HDMI1_D1_N",
+   "7": "HDMI1_D1_P",
+   "8": "GND",
+   "9": "HDMI1_D2_N"
   },
   "sheet": "hdmi_rx_dut1",
   "value": "TPD4E05U06"
  },
  "U10": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPA",
   "descr": "24-bit I2C GPIO expander A, addr 0x22",
   "dnp": false,
   "fp": "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm",
@@ -3369,7 +3373,7 @@
  },
  "U11": {
   "assembly": "SMT",
-  "cluster": "EXP",
+  "cluster": "EXPB",
   "descr": "16-bit I2C GPIO expander B, addr 0x20 (TI TCA6416A)",
   "dnp": false,
   "fp": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
@@ -3433,11 +3437,15 @@
   "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI1_D0_P",
+   "10": "HDMI1_D0_P",
    "2": "HDMI1_D0_N",
    "3": "GND",
    "4": "HDMI1_CLK_P",
    "5": "HDMI1_CLK_N",
-   "8": "GND"
+   "6": "HDMI1_CLK_N",
+   "7": "HDMI1_CLK_P",
+   "8": "GND",
+   "9": "HDMI1_D0_N"
   },
   "sheet": "hdmi_rx_dut1",
   "value": "TPD4E05U06"
@@ -3473,11 +3481,15 @@
   "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI2_D2_P",
+   "10": "HDMI2_D2_P",
    "2": "HDMI2_D2_N",
    "3": "GND",
    "4": "HDMI2_D1_P",
    "5": "HDMI2_D1_N",
-   "8": "GND"
+   "6": "HDMI2_D1_N",
+   "7": "HDMI2_D1_P",
+   "8": "GND",
+   "9": "HDMI2_D2_N"
   },
   "sheet": "hdmi_rx_dut2",
   "value": "TPD4E05U06"
@@ -3492,11 +3504,15 @@
   "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI2_D0_P",
+   "10": "HDMI2_D0_P",
    "2": "HDMI2_D0_N",
    "3": "GND",
    "4": "HDMI2_CLK_P",
    "5": "HDMI2_CLK_N",
-   "8": "GND"
+   "6": "HDMI2_CLK_N",
+   "7": "HDMI2_CLK_P",
+   "8": "GND",
+   "9": "HDMI2_D0_N"
   },
   "sheet": "hdmi_rx_dut2",
   "value": "TPD4E05U06"
@@ -3532,11 +3548,15 @@
   "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI3_D2_P",
+   "10": "HDMI3_D2_P",
    "2": "HDMI3_D2_N",
    "3": "GND",
    "4": "HDMI3_D1_P",
    "5": "HDMI3_D1_N",
-   "8": "GND"
+   "6": "HDMI3_D1_N",
+   "7": "HDMI3_D1_P",
+   "8": "GND",
+   "9": "HDMI3_D2_N"
   },
   "sheet": "hdmi_rx_dut3",
   "value": "TPD4E05U06"
@@ -3551,11 +3571,15 @@
   "mpn": "TI TPD4E05U06DQAR",
   "pads": {
    "1": "HDMI3_D0_P",
+   "10": "HDMI3_D0_P",
    "2": "HDMI3_D0_N",
    "3": "GND",
    "4": "HDMI3_CLK_P",
    "5": "HDMI3_CLK_N",
-   "8": "GND"
+   "6": "HDMI3_CLK_N",
+   "7": "HDMI3_CLK_P",
+   "8": "GND",
+   "9": "HDMI3_D0_N"
   },
   "sheet": "hdmi_rx_dut3",
   "value": "TPD4E05U06"

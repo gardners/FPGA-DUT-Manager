@@ -50,7 +50,7 @@ BOARDS = {
 }
 
 # Clusters (design.py) whose footprints/placement may still change: not routed.
-EXCLUDED_CLUSTERS = {'HDMI1', 'HDMI2', 'HDMI3', 'HDMI1J', 'HDMI2J', 'HDMI3J', 'EXP', 'BUCK'}
+EXCLUDED_CLUSTERS = set()       # round 2 (2026-12-07): everything is routed
 # Per-net widths (mm) for the router; everything else uses the board default (0.2).
 WIDE = {'+12V': 1.0, 'GND': 0.4, '+3V3': 0.4, 'PK_3V3': 0.5}
 # Freerouting necks tracks down at pads; widen back on import.
@@ -65,8 +65,19 @@ def excluded_refs(netlist):
 
 
 def key(t):
-    a, b = t['a'], t['b']
-    return (t['net'], t['layer'], tuple(sorted([tuple(a), tuple(b)])))
+    # rounded to 1 um: Freerouting hands protected wires back at its own resolution
+    a, b = [tuple(round(v, 3) for v in p) for p in (t['a'], t['b'])]
+    return (t['net'], t['layer'], tuple(sorted([a, b])))
+
+
+FINE = re.compile(r'^(SHD_|PWR_CTL|EXPA_|EXP_RESET|I2C_)')   # the 'finepitch' router class
+
+
+def min_w(net):
+    """Width a necked-down router track is widened back to on import: the
+    fine-pitch class keeps Freerouting's 0.15 mm necks (widening them breaks
+    its 0.13 mm clearance at the QFN pins)."""
+    return 0.15 if FINE.match(net) else MIN_W
 
 
 def mm(v):
@@ -83,7 +94,7 @@ def board_items(b):
         else:
             tracks.append({'a': [mm(t.GetStart().x), mm(t.GetStart().y)],
                            'b': [mm(t.GetEnd().x), mm(t.GetEnd().y)],
-                           'w': max(mm(t.GetWidth()), MIN_W),
+                           'w': max(mm(t.GetWidth()), min_w(net)),
                            'layer': b.GetLayerName(t.GetLayer()), 'net': net})
     return tracks, vias
 
@@ -154,6 +165,22 @@ def export(which):
             cls += ('    (class w_%s %s\n      (circuit (use_via "Via[0-3]_600:300_um"))\n'
                     '      (rule (width %d) (clearance %d))\n    )\n'
                     % (re.sub(r'\W', '', n), n, round(w * 1000), ROUTE_CLEARANCE_UM))
+    # TMDS pairs (generated, protected): their own class so the 0.15 mm in-pair
+    # gap is not a clearance violation for the router (it counted ~400 of them)
+    tm = sorted(set(re.findall(r'\(net (HDMI\d_(?:D\d|CLK)_[PN])\s', txt)))
+    if tm:
+        for n in tm:
+            txt = re.sub(r'(\(class kicad_default[^(]*?)\s%s(?=\s)' % re.escape(n), r'\1', txt)
+        cls += ('    (class tmds %s\n      (circuit (use_via "Via[0-3]_600:300_um"))\n'
+                '      (rule (width 200) (clearance 140))\n    )\n' % ' '.join(tm))
+    # expander A's nets end on 0.5 mm-pitch QFN pins: a router clearance of
+    # 0.2 mm cannot reach them side by side, so they get 0.13 mm (board rule 0.127)
+    fine = sorted(set(re.findall(r'\(net ((?:SHD_|PWR_CTL|EXPA_|EXP_RESET|I2C_)\w*)\s', txt)))
+    if fine:
+        for n in fine:
+            txt = re.sub(r'(\(class kicad_default[^(]*?)\s%s(?=\s)' % re.escape(n), r'\1', txt)
+        cls += ('    (class finepitch %s\n      (circuit (use_via "Via[0-3]_600:300_um"))\n'
+                '      (rule (width 200) (clearance 130))\n    )\n' % ' '.join(fine))
     txt = txt.replace('    (class kicad_default', cls + '    (class kicad_default', 1)
     open(dsn, 'w').write(txt)
     shrink_boundary(dsn, EDGE_INSET_UM)
@@ -210,10 +237,21 @@ def collect(which):
     b = pcbnew.LoadBoard(os.path.join(RDIR, which + '-ses.kicad_pcb'))
     tracks, vias = board_items(b)
     base = json.load(open(os.path.join(RDIR, which + '-base.json')))
-    have = {key(t) for t in base['tracks']}
-    tracks = [t for t in tracks if key(t) not in have]
-    have_v = {(v['net'], tuple(v['at'])) for v in base['vias']}
-    vias = [v for v in vias if (v['net'], tuple(v['at'])) not in have_v]
+    # drop what the generator draws itself (protected wires come back from
+    # Freerouting at its own 1 um resolution: compare with a tolerance)
+    by_net = {}
+    for t in base['tracks']:
+        by_net.setdefault((t['net'], t['layer']), []).append((t['a'], t['b']))
+
+    def near(p, q):
+        return abs(p[0] - q[0]) < 0.003 and abs(p[1] - q[1]) < 0.003
+
+    def known(t):
+        return any((near(t['a'], a) and near(t['b'], b)) or (near(t['a'], b) and near(t['b'], a))
+                   for a, b in by_net.get((t['net'], t['layer']), ()))
+    tracks = [t for t in tracks if not known(t)]
+    vias = [v for v in vias if not any(v['net'] == b['net'] and abs(v['at'][0] - b['at'][0]) < 0.003
+                                       and abs(v['at'][1] - b['at'][1]) < 0.003 for b in base['vias'])]
     for t in tracks:                      # keep the requested power widths
         t['w'] = max(t['w'], WIDE.get(t['net'], 0.0) if t['net'] != '+12V' else 0.0)
     with open(cfg['tracks'], 'w') as f:

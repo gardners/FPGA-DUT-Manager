@@ -5,12 +5,12 @@ Issue 0045 (owner rounds 1-7), ADR 0007 (links between boards), pin plan
 `hardware/mega-kvm-shield/` (shield) and `hardware/mega-kvm-shield/kbd-sub/`
 (keyboard sub-board, two per Mimas).
 
-Status: **schematics complete (ERC 0 on both), parts placed, keyboard
-sub-board routed, shield partly routed** (2026-12-06: everything whose
-footprints are settled; the header HDMI inputs, the expanders and the 5 V
-buck are not routed yet, see "Routing"). DRC: 0 errors on both boards;
-what remains is silkscreen warnings and, on the shield, the deliberately
-unrouted nets. Not ready for fab: see "Before fab" and "Open choices".
+Status (2026-12-07, routing round 2): **both boards fully routed**,
+ERC 0/0 and DRC 0 errors / 0 warnings on both (silkscreen included), 0
+unconnected items. TMDS as generated 100 ohm pairs on the JLC04161H-7628
+stackup. `make fab` writes the JLCPCB package. Before ordering: see
+"Before fab" (Mimas measurements, the impedance check in JLC's calculator,
+rotation and stock checks) and "Open choices".
 
 ## How the projects are built
 
@@ -21,12 +21,16 @@ The KiCad files are **generated**. Edit the scripts, not the schematic.
 | `scripts/design.py` | the circuit as data (both boards): header pin plan, every part (symbol, footprint, LCSC number, pin -> net), `board` = shield or kbd |
 | `scripts/geometry.py` | the mechanical numbers both boards share: rear-edge slots, sub-board position, stack heights |
 | `scripts/gen_sch.py` | both schematics, `lib/shield.kicad_sym`, netlists and JLCPCB BOMs (`out/`, `kbd-sub/out/`) |
-| `scripts/gen_fp.py` | `lib/shield.pretty/Mimas_Header_Socket_2x40` (pads `A1..A40`, `B1..B40`) |
+| `scripts/gen_fp.py` | `lib/shield.pretty/Mimas_Header_Socket_2x40` (pads `A1..A40`, `B1..B40`) and `PinHeader_1x06_P2.54mm_Horizontal_EdgeMount` (J12: KiCad's footprint without the silk past the board edge) |
+| `scripts/tmds.py` | the TMDS pairs, their ESD parts and terminations, as generated geometry (see "TMDS layout"); `python3 scripts/tmds.py` prints the pair lengths |
+| `scripts/zdiff.py` | 2D field solver for the differential impedance of the stackup (see "Stackup and impedance") |
+| `scripts/silk.py` | silkscreen label placer (keeps labels off pads, courtyards and the edge) |
+| `scripts/fab.py` | JLCPCB BOM/CPL from KiCad's position file (`make fab`) |
 | `scripts/gen_pcb.py`, `gen_kbd_pcb.py` | the two boards (run inside the KiCad flatpak, they use pcbnew) |
 | `scripts/route.py` | autorouting round trip (Specctra DSN -> Freerouting -> tracks file), see "Routing" |
-| `scripts/unrouted.py` | DRC report -> unconnected items by net group; lists any that do not involve a deliberately unrouted part |
+| `scripts/unrouted.py` | DRC report -> unconnected items by net group (must be 0) |
 | `tracks-shield.json`, `kbd-sub/tracks-kbd.json` | the stored routing (tracks and vias, board mm), applied by the generators |
-| `Makefile` | `make` = schematics + boards + ERC + DRC + exports; `make route` = reroute both boards |
+| `Makefile` | `make` = schematics + boards + ERC + DRC + exports; `make route` = reroute both boards; `make fab` = JLCPCB package |
 
 Outputs:
 * `out/`: `mega-kvm-shield-schematic.pdf`, `-top.png`, `-bottom.png`, `-3d.png`,
@@ -39,77 +43,159 @@ so `make` keeps the boards routed. If a board is ever routed or edited by
 hand in KiCad, stop regenerating that board (`make sch erc` is still safe,
 but `gen_pcb.py` would overwrite the hand work).
 
-## Routing (2026-12-06, issue 0045)
+## Routing (round 2, 2026-12-07, issue 0045)
 
-**How to re-run.** `make route` in `hardware/mega-kvm-shield`: regenerates
-both boards without stored tracks (`NO_TRACKS=1`), exports
-`route/<board>.dsn` (`scripts/route.py export`), runs Freerouting 2.5.0
-headless (the jar pinned by the top-level Makefile in
-`tools/dl/freerouting/`; `FREEROUTING_JAR=` overrides), imports the
-session into `tracks-shield.json` / `kbd-sub/tracks-kbd.json`
-(`route.py import`) and runs `make pcb erc drc`. Then `make export`, and
-check `python3 scripts/unrouted.py out/drc.rpt out/netlist.json` (it must
-report 0 items "not involving an excluded part"). The optimizer is off
-(`-mt 0`): its multi-threaded pass crashed the JVM on the shield. Delete a
-tracks file to get that board unrouted. After a placement change, rerun
-`make route` (stale tracks show up as DRC errors). A run takes about a
-minute.
+**How to re-run.** In `hardware/mega-kvm-shield`:
 
-What the export does to the DSN: the inner layers become power planes (no
-signals on In1/In2); pins of parts that are not routed yet
-(`route.EXCLUDED_CLUSTERS`: the HDMI1-3 receptacles and clusters, EXP,
-BUCK) are taken out of their nets, so a net left with fewer than two pins
-is not routed and the others are routed only between the settled parts;
-the User.1 areas become keepouts for tracks and vias; the generator's 12 V
-tracks are protected; router clearance 0.2 mm (board rule 0.127), +12V 1.0
-mm wide. `gen_pcb.py` itself adds a stub + via to the plane for every
-GND/+3V3 SMD pad of a routed part (Freerouting does not connect SMD pads to
-planes), and connects the JB1 GND pins solidly to In1 (the escape vias
-around them left a single thermal spoke).
+* `make` regenerates everything from the scripts and the stored routing
+  (`tracks-shield.json`, `kbd-sub/tracks-kbd.json`), then runs ERC, DRC
+  and the exports. About 20 s.
+* `make route` re-routes both boards: it regenerates them without stored
+  tracks (`NO_TRACKS=1`), exports `route/<board>.dsn` (`scripts/route.py
+  export`), runs Freerouting 2.5.0 headless (the jar pinned by the
+  top-level Makefile in `tools/dl/freerouting/`; `FREEROUTING_JAR=`
+  overrides), imports the session into the tracks files (`route.py
+  import`) and runs `make pcb erc drc`. The optimizer is off (`-mt 0`): its
+  multi-threaded pass crashed the JVM. The shield takes about 35 minutes
+  (Freerouting stops by itself when its passes stop improving), the
+  sub-board a few seconds.
+  Rerun it after any placement change (stale tracks show up as DRC errors).
+* `make fab` writes the JLCPCB package (see "Fab package").
+* Check: `python3 scripts/unrouted.py out/drc.rpt out/netlist.json` must
+  report 0 unconnected items.
 
-**Keyboard sub-board**: fully routed (2 layers, GND as tracks plus the
-B.Cu pour), 0 unconnected.
+What is generated deterministically (and protected in the DSN, so
+Freerouting routes around it): the 12 V header feed, the **TMDS pairs**
+with their ESD parts, terminations and ground vias (`scripts/tmds.py`),
+the **5 V buck** power layout, and a stub + via into the plane for every
+GND/+3V3 SMD pad (Freerouting does not connect SMD pads to planes).
+Also by hand: the 12 V input cluster (J1, D1, C1, C2) and the 1 mm feed
+from P12 rows 1-2 to the buck, and the TCA6424A's ADDR/GND pins into its
+exposed pad (with a via in the pad). Everything else is Freerouting's:
+router clearance 0.2 mm (board rule 0.127), +12V 1.0 mm, GND/+3V3 0.4 mm,
+inner layers are planes only; the TMDS nets are a class of their own
+(clearance 0.14, so the 0.15 mm in-pair gap is not a violation for the
+router), and expander A's nets (straps, PWR_CTL, I2C, INT, RESET) get
+0.13 mm so the router can reach the TCA6424A's 0.5 mm-pitch pins.
 
-**Shield, routed**: DUT0-3 JTAG/UART (Mimas socket -> 47 ohm -> JB1, VIO
-pull-down), the DUT keyboard lines to the sub-board link sockets J9/J10 and
-their KB-sense pull-downs, the physical keyboard J13 (33 ohm, polyfuse,
-JTAGEN pull-down), the neighbour UART J14 (from P12 row 23 down the front
-lane x < 30 to the P13 overhang), I2C header J12 <-> P12 row 25, the 12 V
-input (J1, D1, C1, C2, rows 1-2 of both sockets) and the plane fan-out.
-JTAG runs straight along the overhangs from the socket pins to the JB1s
-(the DUT0/DUT1 TAP pins are rows 4-7 at the front end of the sockets, so
-those runs are about 90 mm whatever the routing).
+### Stackup and impedance
 
-**Shield, not routed (by design)**: 391 unconnected items (2026-12-06), all
-involving a deliberately unrouted part: HDMI1/2/3 nets 153 (TMDS, DDC, HPD,
-5 V, terminations, ESD), GND 91 and +3V3 66 (pins of the HDMI, expander and
-buck parts), expander straps / PWR_CTL / PRESENT / INT / RESET 55, DUT VIO
-and KB sense to expander B 8, I2C to the expanders and pull-ups 6, +12V and
-+5V at the buck 8, BUCK_SW/BST 3, PK_JTAGEN to expander B 1. J11 (power
-control) carries only expander nets, so only its GND pin is connected; J12
-pin 2 (+5 V) waits for the buck.
+JLCPCB 4-layer impedance-controlled stackup **JLC04161H-7628**, 1.6 mm
+(order it with impedance control and this stackup selected):
 
-**Reserved areas** (drawn by `gen_pcb.py`; User.1 = keepout for the router,
-User.2 = planned corridors, information only):
-
-| Layer | Area (Mimas mm) | For |
+| Layer | Copper | Use |
 |---|---|---|
-| User.1 | x 30-120, y 5.3-84.7 (the Mimas interior behind the front lane) | header HDMI receptacles + clusters, TMDS fan-out from P13 rows 8-28 and P12 rows 12-19, DDC/HPD, expanders A/B and their straps |
-| User.1 | x 69-84, y 113.5-139.8 | AP63205 buck and passives |
-| User.2 | P13 rows 10-25 (x 31-74 at y 5.3) -> x 100, y 12-61 | TMDS DUT1/DUT2 to HDMI1/HDMI2 |
-| User.2 | P12 rows 12-19 (x 36-58 at y 84.7) -> x 100, y 62-83 | TMDS DUT3 to HDMI3 |
+| F.Cu | 1 oz (finished ~1.6 mil) | signals, TMDS |
+| prepreg 7628, 0.2104 mm, er 4.4 | | |
+| In1.Cu | 0.5 oz | **GND**, solid |
+| core ~1.065 mm | | |
+| In2.Cu | 0.5 oz | **+3V3** plane, with a **GND island** under the B.Cu TMDS sections |
+| prepreg 7628, 0.2104 mm, er 4.4 | | |
+| B.Cu | 1 oz | signals, TMDS verticals of HDMI1/2, 12 V |
 
-So no routed track or via sits between the header TMDS pins and the
-receptacles on any layer, and the TMDS pairs can run on F.Cu over unbroken
-In1 GND. Notes for whoever routes them:
-* the expander column (x 71-80, y 41-82) sits across the HDMI3 corridor and
-  beside the HDMI2 one; moving it towards the front (x 30-60) would free
-  both;
-* P13's A row is the outer edge: A-row TMDS pins leave between the B-row
-  pads (0.84 mm gap) towards the receptacles, not downwards (the routed
-  DUT1/DUT2 keyboard lines leave rows 16, 17 and 22 downwards);
-* P12 rows 12-19 escape towards the Mimas interior (-y): the routed P12
-  nets leave towards +y, or (neighbour UART, 12 V) into the front lane x < 30.
+**TMDS: W = 0.20 mm, S = 0.15 mm (edge to edge) -> 99.5 ohm differential**
+on either outer layer. Computed with `scripts/zdiff.py`, a 2D quasi-static
+field solver (finite differences, odd mode) fed with JLC's published
+numbers for this stackup and its impedance calculator: 1.6 mil outer
+copper, trapezoidal etch (top = bottom - 0.7 mil), solder mask er 3.8,
+0.6 mil on copper and 1.2 mil between traces. Cross-checks: the IPC-2141
+coupled-microstrip formula gives 102 ohm without mask (mask takes 2-3 ohm
+off); the solver gives 51 ohm single-ended for 0.35 mm, the usual figure
+for this prepreg. Table (`python3 scripts/zdiff.py`, ohm):
+
+| W \ S (mm) | 0.127 | 0.15 | 0.18 | 0.20 | 0.25 |
+|---|---|---|---|---|---|
+| 0.18 | 98.5 | 103.2 | 108.1 | 110.9 | 116.5 |
+| **0.20** | 95.1 | **99.5** | 104.1 | 106.7 | 112.0 |
+| 0.22 | 92.0 | 96.1 | 100.5 | 102.9 | 107.8 |
+
+Before ordering, enter W 0.20 / S 0.15 in JLC's online impedance
+calculator for JLC04161H-7628, L1 and L4, differential, to confirm
+100 ohm +- 10 %; if it disagrees by more than a few ohm, change
+`tmds.W`/`tmds.S` and run `make route`.
+
+### TMDS layout (`scripts/tmds.py`)
+
+* **Why two layers.** HDMI3 (P12 rows 12/13/18/19) leaves its header in the
+  same order as its receptacle's pins, so all four pairs run on F.Cu with
+  no via: down from P12, one turn, straight into the receptacle. HDMI1 and
+  HDMI2 share P13 rows 10-25, interleaved and in the **reverse** order of
+  their receptacle pins (pin 1 = D2+ is the highest), so they cannot be
+  routed on one layer: the longest run of the 8 pairs already in the right
+  order is 2 pairs. Every P13 pair is therefore an "L": a vertical from the
+  header up to its own height, then a horizontal into its receptacle. A
+  horizontal crosses exactly the verticals east of it that turn higher;
+  those verticals run on **B.Cu** (straight out of the through-hole socket
+  pin, so no via there) and change to F.Cu once, just before their corner,
+  through a via pair with a **GND stitching via on each side**. HDMI1 D0
+  and CLK (rows 10/11) are crossed by nothing and stay on F.Cu. That is
+  **6 via transitions**, the minimum for this pin order (8 pairs minus 2).
+* **Reference planes.** F.Cu pairs run over In1 GND everywhere. Under the
+  B.Cu verticals In2 is a GND island (zone priority 1 over the +3V3 plane,
+  covering the escapes and the verticals with >= 1.8 mm margin), so they
+  run over solid GND as well, and the stitching vias tie In1 and the island
+  together at every layer change. No pair crosses a plane split.
+* **Long runs.** HDMI3 runs at the receptacle pitch (1.5 mm between pair
+  centres); HDMI1/2 run at 3.0 mm so each via pair fits between the
+  horizontals, and converge to 1.5 mm with 45-degree jogs at x 98-102.5.
+* **Escape.** At each socket pin pair the line on the outer pin (P13: A =
+  P; P12: B = N) passes through the gap between the inner row's pads, the
+  other goes straight; they join at 0.35 mm pitch 1.5 mm past the pins.
+  The outer line is ~3 mm longer there; **accordion bumps on the shorter
+  line right after the escape** bring the in-pair skew to **0.000 mm**
+  (computed on the generated geometry, corners included).
+* **Receptacle end.** Each port passes two TPD4E05U06 **flow-through**: the
+  pair runs over pins 1/2 -> 10/9 (and 4/5 -> 7/6) at 0.5 mm pitch, as in
+  TI's layout. The NC pins 6/7/9/10 therefore carry the line's net in
+  `design.py` (they are "free" pins in the symbol: ERC-clean). The two parts
+  are staggered in x (their courtyards are 3.09 mm long, the pair pitch is
+  1.5 mm). ESD GND: pin 3 <-> pin 8 under the part plus a via between the
+  pairs. Then a 0.25 mm jog to the receptacle's pads (P, GND, N at
+  0.5 mm); the receptacle GND pins 2/5/8/11 go to vias behind the pads
+  (under the body).
+* **Terminations at the receiver end.** The 8 x 49.9 ohm to +3V3 per port
+  now sit at the **header pins** (P13: south of the socket in the overhang;
+  P12: north of it) with 2-3 mm stubs, because the receiver is the FPGA a
+  few cm further on the Mimas; at the receptacle they left the whole shield
+  run as an unterminated stub. Their +3V3 vias land in the +3V3 plane
+  outside the GND island.
+* **Lengths** (mm, P = N in every pair):
+
+  | Port | CLK | D0 | D1 | D2 | spread | layers |
+  |---|---|---|---|---|---|---|
+  | HDMI1 (P13) | 102.7 | 108.9 | 105.2 | 96.1 | 12.8 | CLK, D0 F.Cu; D1, D2 B->F |
+  | HDMI2 (P13) | 122.1 | 107.9 | 101.4 | 99.9 | 22.2 | all B->F |
+  | HDMI3 (P12) | 92.5 | 88.4 | 74.2 | 70.2 | 22.3 | all F.Cu |
+
+  The pairs of a port are **not** length-matched to each other: the spread
+  comes from where the header pins are. HDMI allows 0.2 character + 1.78 ns
+  of inter-pair skew at the sink connector (4.5 ns at 742.5 Mbit/s); 22 mm
+  of FR4 is about 0.15 ns, and the receiver aligns each lane on its own
+  (IDELAY / bit slip) anyway. Matching to < 2 mm would need up to 22 mm of
+  pair meanders per port. See "Open choices".
+* No P/N swaps: `INVERT` stays all zero.
+
+### Placement round 2 (owner 2026-12-07: "moving things around so that the HDMI routing is cleaner")
+
+* **Expanders out of the HDMI corridors.** Expander B (TCA6416A: HPD,
+  5 V sense, DUT sense) sits inside the Mimas area between the HDMI2 and
+  HDMI3 buses (x 31-75, y 59-70); expander A (TCA6424A, its 32 strap
+  footprints and the PWR_CTL pull-downs) moved to the P13 overhang beside
+  the power-control header J11 (x 44-84, y -40..-9), so PWR_CTL0-7 are
+  short. `design.py` clusters `EXPA`/`EXPB`.
+* **HDMI low-speed parts** (PCA9306, HPD FETs, pull-ups, 5 V sense) each
+  sit between the buses next to their receptacle's DDC/HPD pins.
+* **12 V input J1** moved next to P13 rows 1-2 (pin 1 at x 20, y -4.2),
+  out of the P13 termination row; D1/C1/C2 beside it.
+* **5 V buck** moved from x 73-80 to the P12 overhang front, x 24-36,
+  y 120-131, next to the I2C header J12 that uses the 5 V. Layout after the
+  AP63205 datasheet: 100 nF + 10 uF input caps straight under VIN/GND, SW
+  1.4 mm to the inductor, bootstrap cap beside BST/SW, 2 x 22 uF past the
+  inductor, FB taken from the output caps on B.Cu (In1 GND between it and
+  the SW node), every GND pad to In1 with its own via.
+* Unchanged: the 2x40 socket pads, JB1/J5 headers, J9/J10, J14, J11, the
+  rear-edge slots and the mounting holes (so `hardware/mega-kvm-case` is
+  unaffected).
 
 ## Arrangement (owner rounds 5-7)
 
@@ -290,8 +376,10 @@ master board needs it.
 ### HDMI inputs (DUT1..DUT3), type-A right angle, on the shield above the Mimas
 
 Per input:
-* 8 x 49.9 ohm to +3V3 at the receptacle;
-* 2 x TPD4E05U06 (flow-through ESD);
+* 8 x 49.9 ohm to +3V3 at the **header pins** (the receiver end; round 2,
+  see "TMDS layout");
+* 2 x TPD4E05U06 (flow-through ESD at the receptacle; the NC pins 6/7/9/10
+  carry the line nets so the pairs run straight over the part);
 * a PCA9306 DDC level shifter: FPGA side 4.7 k to 3.3 V, source side 47 k
   to the source's +5 V, VREF2/EN from +5 V through 200 k;
 * HPD: expander B output -> 2N7002 -> AO3401A from the source's +5 V ->
@@ -399,7 +487,10 @@ Notes:
   35 in stock). The BOM line keeps one designator; order 2 x C5124634 per
   socket.
 * Low stock to watch: TCA6416APWR (995), FH-00285 11 mm socket (301),
-  1x11 header (959). Alternative 11 mm stacking: hanxia "HX PM2.54-2xNP ZC
+  1x11 header (959). **2026-12-07 (round 2)**: no part was added or
+  changed (J12 only got a footprint copy without the off-board silk, same
+  part); stock not re-queried (the figures above are one day old): re-check
+  these three and the 2x5 box header (1580) before ordering. Alternative 11 mm stacking: hanxia "HX PM2.54-2xNP ZC
   H11" has 2x5 and 2x7 but no 2x6 in stock.
 * The old MPN note "Molex 39-30-1020 class" for J1 was wrong: 39-30-1020 is
   the right-angle (5569) header. The vertical 5566-02A without pegs is
@@ -460,15 +551,34 @@ XDFH-0259, BOOMELE A2540):
 2. ~~Check the TCA6424A pin numbers~~ **Done 2026-12-06**: the symbol was
    wrong (every pin) and is fixed against SCPS193D; see "Datasheet checks"
    under the BOM.
-3. Route the boards (**partly done 2026-12-06**, see "Routing"; what is
-   left):
-   * TMDS as 100 ohm differential pairs on F.Cu over the In1 GND plane,
-     with the terminations and ESD at the receptacle;
-   * JB1 signals short and direct;
-   * DDC, HPD and the keyboard lines are slow;
-   * SMD power pins need vias to the planes.
-4. ~~Pick the LCSC parts~~ (done 2026-12-06); rerun `make`, and
-   get ERC/DRC clean (silk warnings acceptable).
+3. ~~Route the boards~~ **Done 2026-12-07** (round 2, see "Routing"):
+   both boards fully routed, TMDS as generated 100 ohm pairs.
+4. ~~Pick the LCSC parts~~ (done 2026-12-06); ~~ERC/DRC clean~~ (done
+   2026-12-07: ERC 0/0, DRC 0 errors and 0 warnings on both boards).
+5. Confirm W 0.20 / S 0.15 in JLC's impedance calculator for
+   JLC04161H-7628 (see "Stackup and impedance") and order with impedance
+   control on that stackup.
+6. In JLC's placement preview, check the rotation of every part (the CPL
+   carries the usual corrections, see "Fab package"), and re-check stock
+   (see "BOM / JLCPCB": TCA6416APWR, FH-00285 and the 1x11 header are low).
+
+## Fab package (`make fab`)
+
+`make fab` in `hardware/mega-kvm-shield` writes `fab/` (nothing is uploaded
+or ordered):
+
+| File | What |
+|---|---|
+| `mega-kvm-shield-gerber.zip` | Gerbers (F/In1/In2/B copper, paste, silk, mask, Edge.Cuts) + Excellon drill (PTH and NPTH separate) + drill maps: upload as the PCB, 4 layers, 1.6 mm, **JLC04161H-7628 impedance control** |
+| `mega-kvm-shield-bom-jlc.csv`, `-cpl-jlc.csv` | JLC assembly BOM (Comment, Designator, Footprint, LCSC Part #) and CPL (Designator, Mid X, Mid Y, Layer, Rotation) for the parts JLC places: SMT and top-side THT |
+| `mega-kvm-shield-hand.csv` | parts JLC does not place: the two 2x40 sockets (2 x 2x20 each) and the two 2x6 11 mm sockets on the underside |
+| `mega-kvm-kbdsub-*` | the same for the keyboard sub-board (2 layers, standard stackup; order 2 per shield) |
+
+CPL rotations: KiCad's footprints follow IPC-7351 (pin 1 top left), JLC's
+library often does not. `scripts/fab.py` adds the usual community
+corrections (SOT-23 / TSOT-23 180, TSSOP and QFN 270, VSSOP-8 180,
+USON-10 270, D_SMB 180); these are a starting point, **check each part
+in JLC's preview** before confirming an order.
 
 ## Owner decisions taken into the design
 
@@ -488,3 +598,18 @@ shifting goes on the front-panel board.
    FH-00285 (C2685105, 2x6, 11 mm body, 3 mm tails) with a CJT A2541WV-2x6P
    (C225521, 2.54 mm plastic) on the sub-board: 13.54 mm board gap as in
    `geometry.py`. Only ~300 in stock: buy them with the first order.
+3. **In2 is no longer one +3V3 plane** (round 2): a GND island replaces it
+   under the B.Cu TMDS sections so those pairs have a GND reference. The
+   +3V3 plane goes round the island; nothing on 3.3 V lies inside it.
+   Recommended: keep. Alternative: a full +3V3 plane with the B.Cu pairs
+   referenced to it and stitching capacitors at the layer changes.
+4. **TMDS inter-pair lengths are not matched** within a port (spread up to
+   ~22 mm, about 0.15 ns; HDMI allows ~4.5 ns at 742.5 Mbit/s and the FPGA
+   aligns each lane itself). Recommended: leave. Alternative: pair
+   meanders on the short pairs (more board area near the receptacles).
+5. **A pin-plan change would avoid the 6 TMDS vias** in rev B: if the
+   HDMI1/HDMI2 lanes on P13 were assigned in the receptacle order (D2 at
+   the low rows) and the two ports not interleaved, every pair could run on
+   F.Cu. That needs the FPGA pin constraints (and the clock-capable pins for
+   CLK) to move, so it is not done here. Recommended: keep the rev A pin
+   plan; revisit only if the vias show up as a problem.
