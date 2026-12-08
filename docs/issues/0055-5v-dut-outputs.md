@@ -160,3 +160,21 @@ in the case; 6.0 V at the buck vs ~6.1 V to offset the eFuse/lead drop at
 4 A; cable gauge/plug for the K325T; LCSC numbers for the 0.1 % feedback
 resistors. Host control (supervisor I2C writes to 0x24) is a follow-up with
 the fan control.
+
+## 2026-12-08 owner round 16: every 5 V output gets its own 5 A supply (logged before implementation)
+
+Context: the K325T (on relay 5 today, about 3 A) resets itself under load and at idle, with a power-on reset (hardweb).
+The design's 4 A 6 V outlet (J70) and the 3 A PSU-passthrough 5 V outputs (J61-J63) were judged too weak.
+
+Owner (2026-12-08): "making the K325T PSU be 5V instead of 6 is fine for consistency with 5V boards. But we should
+have a separate supply for each, so that each one can have 5A, which should be plenty."
+
+Lead interpretation (defaults, veto-able):
+* The **K325T outlet becomes 5 V** (no 6 V anywhere). It stays a separate, I2C-switched outlet (TCA9535 P1.5,
+  PG/FLT readback), so channels 5-7 stay free for other 5 V boards.
+* **Each 5 V output (J61-J63 and the K325T outlet: 4 in all) gets its own 12 V -> 5 V buck**, rated for 5 A
+  continuous with margin (buck rated >= 6 A), and its own output eFuse with its current limit set just above 5 A.
+  The PSU 5 V passthrough from Molex pin 4 is dropped, so the 5 V outputs now also work on banana and PCIe input.
+* Connector: the K325T outlet moves to the same JST VH 2-pin as J61-J63 ("5V ONLY"), so every 5 V lead is the same.
+* Budget: 4 x 25 W = 100 W, about 9.3 A at 12 V on top of the DUT 12 V outputs. The input fuses and the LTC4417 path
+  limit the sum, so check it against each input, especially the Molex 10 A input.
