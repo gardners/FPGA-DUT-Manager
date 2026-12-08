@@ -345,3 +345,39 @@ Lead decisions (veto-able):
 * Q4: faults read over I2C only; the STATUS header J4 is removed.
 * Q5: each half drives 4 of the 8 fans (the boards stay identical); which fans plug into which half is cabling:
   spread each area across both halves.
+
+### 2026-12-09 Progress: round 17b applied (agent, feature/power-halves)
+
+Implemented the owner answers / lead decisions above (details in
+power-board.md "Two half-boards (round 17)", rewritten):
+
+* Rocker on each half (J54); the J55 master link and its parts are gone.
+* Chain: JST PH 4-pin **GND, VIO, SDA, SCL** (B4B-PH-K-S C131334), IN = OUT
+  1:1. **Translator: TCA9517ADGKR** (C201698, 15k) instead of the PCA9306:
+  the PCA9306 datasheet requires VREF1 <= VREF2 - 0.6 V (VREF1 <= 3.3 V), so
+  with the local 3.3 V on VREF2/EN (needed to isolate an unpowered half) a
+  5 V controller fails, and with VIO on VREF2/EN 1.8/3.3 V controllers fail
+  and a dead half stays connected. The TCA9517A takes 0.9-5.5 V on the A side
+  and 2.7-5.5 V on the B side in either order, is high-Z when unpowered, and
+  puts its non-offset A side on the shared bus (halves in parallel), the
+  static-offset B side on the half's local 3.3 V bus. 10 k VIO pull-ups per
+  half (4 halves = 2.5 k, 2 mA at 5 V), 4.7 k local. 5 V Arduino, 3.3 V
+  Arduino and FPGA boards all connect directly (VIO from their I/O rail).
+  TCA4307 and the Schottky pull-ups removed.
+* **MCP23017-E/SP** (SPDIP-28, socket; C647352, only 97 in stock; SOIC
+  MCP23017-E/SO C47023, 2,836, as the same-chip fallback), local 3.3 V,
+  0x20 + ID, /RESET 10 k + 100 n. GPA0-5 = 6 enables, GPA7 (output-only) =
+  LOCATE LED, GPB7 unused; inputs /FLT0-3, /FLT_AON, /VALID1 and one OK line
+  per 5 V outlet (live and not faulted: /FLT on the PG divider, now
+  10 k / 15 k so it stays under VDD + 0.6 V at the 5.9 V OVLO).
+* STATUS header J4 removed. Fans: 4 per half; cabling spreads each area
+  over both halves (documented).
+* Address map (own bus): MCP23017 0x20-0x23, TCA9548A 0x70-0x73, TMP75
+  0x48-0x4B, EMC2302 0x2E behind each switch.
+* ERC 0, DRC 0 (unrouted), 298 parts. Case change list: two rocker holes,
+  new mounting holes, two halves, 5 V leads. Shield: no power-board
+  connection at all.
+
+Open (power-board.md "Round 17b: open questions"): 1 TCA9517A vs PCA9306,
+2 SPDIP socket vs SOIC, 3 combined 5 V OK line vs separate /FLT + PG,
+4 chain pull-ups on every half vs half 0 only.

@@ -3,7 +3,8 @@
 Status: draft **v0.5 (2026-12-09, owner round 17): two identical
 half-boards**, each 115 x 138.5 mm with its own inputs, 4 fixed 12 V
 channels, 2 fixed 5 V outlets, the always-on group and 4 fans, every output
-switched over I2C: see **"Two half-boards (round 17)"**, which supersedes
+switched over I2C by an MCP23017 on its own I2C chain (round 17b): see
+**"Two half-boards (round 17)"**, which supersedes
 the one-board text below where they differ. Earlier: v0.4 (2026-11-27: **one board**, owner round 12; earlier:
 round 5, round 9 and the fan control of issue 0052; issue 0055: 5 V DUT
 outputs. **2026-12-08, owner round 16: four 5 V outputs (DUT5-7 and the
@@ -33,21 +34,22 @@ ugly but exact; KiCad's netlist and the PCB parity check agree.
 
 ## Two half-boards (round 17)
 
-Owner round 17 (2026-12-09, issue 0055), with two owner refinements the same
-day. **This section is the current design.** Where the round-16 sections
-below disagree with it (8 DUT outputs on one board, JP5-JP7 12/5 V selectors,
-CSEL, the control header J3 and its CTRL lines, PRESENT, the K325T outlet
-J64, TCA9535 at 0x24, J5 I2C 1x5 with /INT and 3V3), they describe the
-superseded one board and are kept for history.
+Owner round 17 (2026-12-09, issue 0055), with the owner's refinements and
+answers of the same day (round 17b). **This section is the current
+design.** Where the round-16 sections below disagree with it (8 DUT outputs
+on one board, JP5-JP7 12/5 V selectors, CSEL, the control header J3 and its
+CTRL lines, PRESENT, the STATUS header, the K325T outlet J64, TCA9535 at
+0x24, J5 I2C 1x5 with /INT and 3V3), they describe the superseded one
+board and are kept for history.
 
 KiCad project `hardware/mega-kvm-power/mega-kvm-power-half/` (generator
 `tools/gen_half.py`, placement `tools/placement_half.py`, the 5 V chains
 from `tools/five_volt.py` with `half=True`, the input stage from
-`tools/input_stage.py` with `link=True`). `tools/build_all.sh` builds it;
-`LEGACY=1` also rebuilds the round-16 one board (`gen_main.py`,
-`mega-kvm-power-main/`), which the case generator still reads until the case
-follows round 17. Results (2026-12-09): **ERC 0, DRC 0** with schematic
-parity (unrouted: 499 unconnected pads, as in round 16), 302 parts.
+`tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
+rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
+which the case generator still reads until the case follows round 17.
+Results (2026-12-09, round 17b): **ERC 0, DRC 0** with schematic parity
+(unrouted: 499 unconnected pads, as in round 16), 298 parts.
 
 ### What changed and why
 
@@ -57,8 +59,9 @@ parity (unrouted: 499 unconnected pads, as in round 16), 302 parts.
   identical boards. One design, ordered twice (no panel).
 * **Each half is a complete supply**: its own banana pair, PCIe 8-pin and
   Molex 8981 inputs with fuses, TVS and LTC4417 priority selection
-  (unchanged circuit), its own VBUS, 3.3 V LDO and master-switch connector.
-  **No power link between halves**, so the halves run from separate sources
+  (unchanged circuit), its own VBUS, 3.3 V LDO and **its own master rocker**
+  (J54, JST XH 3-pin; owner: "rocker on each half"). **No power link and no
+  master link between halves**, so the halves run from separate sources
   (owner: "that's the whole point of this").
 * **Per half: 4 fixed 12 V channels CH0-CH3** (TPS259470A, 5 A, screw
   terminals J10-J13) and **2 fixed 5 V outlets 5VA/5VB** (J61/J62, JST VH
@@ -67,13 +70,12 @@ parity (unrouted: 499 unconnected pads, as in round 16), 302 parts.
   **No channel can switch voltage**: JP5-JP7, the CSEL nets and the 12/5 V
   choice are gone; a connector's voltage is fixed by the copper (screw
   terminal = 12 V, VH = 5 V). The K325T uses one of the four 5 V outlets.
-* **Every output is switched over I2C** (owner, 2026-12-09: "simplifies the
-  wiring loom from Arduino (or FPGA board) to the chain of power boards"):
-  the half's 16-bit expander U11 drives all six enables. The CTRL lines, the
-  11-pin control header J3, PRESENT and any CTRL forwarding are gone. The
-  shield's PWR_CTL0-7 (expander A P2.0-7) and PWRB_PRESENT (expander B P0.7)
-  are **no longer needed for the power board** (see "Changes needed
-  elsewhere").
+* **Every output is switched over I2C** by the half's MCP23017 (owner: it
+  "simplifies the wiring loom from Arduino (or FPGA board) to the chain of
+  power boards"). The CTRL lines, the 11-pin control header J3, PRESENT and
+  the STATUS header are gone: **faults are read over I2C only**. The power
+  chain is **its own I2C bus**, driven by the controller (an Arduino or an
+  FPGA board); **the shield has no connection to the power board any more**.
 * **Always-on group per half**: its own eFuse U9 (5 A, auto-retry, UVLO
   ~9.4 V), **one** Mimas outlet J20 (Mini-Fit Jr 2-pin), the GS105 barrel
   jack J22 (fitted on both halves, one used), **4 fan headers** J30-J33
@@ -83,44 +85,64 @@ parity (unrouted: 499 unconnected pads, as in round 16), 302 parts.
   fed from the output itself, so it lights only when the output is live and
   also bleeds an unloaded output: CH0-3 D101/D111/D121/D131 (4.7 k, ~2 mA,
   at the terminal), 5VA/5VB D602/D642 (1 k, ~3 mA, beside the VH), always-on
-  D181 (4.7 k, between the Mimas and GS105 connectors).
+  D181 (4.7 k, between the Mimas and GS105 connectors). A blue **LOCATE**
+  LED D15 on MCP23017 GPA7 lets the host identify a half.
 
-### I2C chain (owner refinements, 2026-12-09)
-
-The chain from the controller (shield, an Arduino or an FPGA board) and
-from half to half is **I2C + GND only**: no /INT, no supply, no PRESENT.
-The host polls the expanders for /FLT and PG.
+### I2C chain: connector, levels, translator
 
 | Ref | Connector | Pins |
 |---|---|---|
-| J5 "I2C IN" (left edge) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
+| J5 "I2C IN" (left edge) | JST PH 4-pin vertical, B4B-PH-K-S (C131334, 132k in stock, $0.05) | 1 GND, 2 VIO, 3 SDA, 4 SCL |
 | J6 "I2C OUT" (right edge) | same part | same pins, wired 1:1 to J5 (pass-through) |
 
-* **One connector type, identical cables**: a PH 3-pin to PH 3-pin cable
+* **One connector type, identical cables**: a PH 4-pin to PH 4-pin cable
   (pin 1 to 1) goes from the controller to the first half's IN and from each
-  OUT to the next IN. IN sits on the left edge and OUT on the right edge at
-  the same depth, so the left half's OUT is next to the right half's IN.
-  PH 2.0 mm is used for nothing else on the board (the master switch and the
-  link are XH, the fans KK-style), so a chain cable cannot land on 12 V.
-* **Bus level 3.3 V.** Each powered half pulls SDA/SCL up with 10 k
-  (R8/R9) from its own 3.3 V **through a Schottky (D14)**: high level
-  ~3.0 V; two powered halves give 5 k. A 3.3 V FPGA (Mimas, shield) connects
-  directly. **A 5 V Arduino needs a bidirectional level shifter**
-  (PCA9306 or a BSS138 module) at the controller end: the ATmega328 TWI
-  pins need 0.7 x 5 V = 3.5 V for a high, and its own 5 V pull-ups must not
-  sit on this bus. A 3.3 V Arduino-class board (Due, Zero, ESP32, RP2040)
-  connects directly.
-* **An unpowered half does not disturb the bus**: the local devices (U11,
-  U12, U13) sit behind a **TCA4307** hot-swap buffer U18 (C880333, 9,513
-  in stock, $2.69; datasheet: "powered-off high-impedance I2C pins", I/O
-  rated 5.5 V). D14 blocks the pull-ups from back-feeding the dead 3.3 V
-  rail. So with one half off (its source failed, its master switch off),
-  the other half, the shield and the front panel keep working. The TCA4307
-  also frees a local bus held low for ~40 ms (16 clocks on the local side).
-  It connects the local side only after a STOP or 1 bus-idle time.
-* Local side: 4.7 k pull-ups R15/R16 to the local 3.3 V.
+  OUT to the next IN. IN sits on the left edge and OUT on the right edge, so
+  the left half's OUT is next to the right half's IN. PH 2.0 mm is used for
+  nothing else on the board (rocker XH, fans KK-style), so a chain cable
+  cannot land on 12 V. No /INT: the host polls.
+* **VIO** = the controller's logic supply (1.8-5.5 V), a reference only:
+  it powers each half's translator A side (TCA9517A ICC(A) at most 1 mA per
+  half) and the bus pull-ups. Nothing on a half drives VIO.
+* **Translator per half: TCA9517ADGKR** (U18, C201698, 15,156 in stock,
+  $0.49). A side = the shared chain bus (VCCA = VIO), B side = the half's
+  local 3.3 V bus (VCCB = local 3.3 V), EN = local 3.3 V.
+  * A side 0.9-5.5 V, B side 2.7-5.5 V, **in either order** (the datasheet
+    imposes no VCCA <= VCCB), so **one board design serves any VIO from
+    1.8 to 5.5 V**: a 5 V Arduino (Uno/Mega), a 3.3 V Arduino-class board
+    (Due, Zero, ESP32, RP2040) or an FPGA board (Mimas 3.3 V I/O, or a 1.8 V
+    bank) all connect directly, VIO from the controller's I/O rail.
+  * **Static offset**: the B side (local) uses a buffered low (~0.5 V); the
+    A side has none and drives a true low. So the **non-offset A side sits on
+    the shared bus**, where 2-4 halves (and the controller) hang in
+    parallel, not in series; the offset side only sees the half's own
+    devices (MCP23017, TCA9548A, TMP75; VIL 0.3 x 3.3 V = 1 V >> 0.5 V).
+    Nothing with a static offset may be added on a half's local bus.
+  * **Unpowered half**: with the half's 3.3 V off, EN and VCCB are low and
+    the TCA9517A's I2C pins are high impedance ("over-voltage tolerant to
+    5.5 V, even when the device is unpowered"), so a dead half neither
+    clamps nor back-powers the chain; the other halves and the controller
+    carry on. With VIO absent (controller unplugged) the A side is off too.
+  * **Why not the PCA9306** (lead's first choice): TI's datasheet requires
+    VREF1 between 1.2 V and VREF2 - 0.6 V (VREF1 <= 3.3 V) and VREF2 between
+    VREF1 + 0.6 V and 5.5 V, with EN tied to VREF2 (via 200 k). With the
+    local 3.3 V on VREF2/EN (needed so an unpowered half disconnects), VIO
+    on VREF1 must stay <= 2.7 V: a 5 V Arduino fails. With VIO on VREF2/EN,
+    VIO must be >= 3.9 V (1.8/3.3 V controllers fail, apart from the
+    VREF1 = VREF2 switch mode) and an unpowered half is still enabled from
+    VIO, so its dead local side would load the chain. No fixed orientation
+    meets the requirement; the TCA9517A does.
+* **Pull-ups**:
+  * Chain (A side): 10 k to VIO per half (R8/R9). 2 halves = 5 k, 4 halves
+    = 2.5 k: at 5 V that is 2.0 mA, inside the 3 mA I2C sink spec, plus
+    the controller's own (an Arduino's internal ~30-50 k are negligible;
+    a controller board with 4.7 k adds ~1 mA: still inside at 4 halves).
+    R8/R9 may be left unfitted on some halves if the bus is fast enough
+    without them (100 kHz is the intended speed; the chain is short).
+  * Local (B side): 4.7 k to the local 3.3 V (R15/R16). The fan
+    controllers behind the TCA9548A keep their own 4.7 k per channel.
 
-### Address map (2-bit ID)
+### Address map (2-bit ID; the chain is its own bus)
 
 ID jumpers: **JP3 = ID bit 0, JP4 = ID bit 1** (1x2 2.54 mm headers +
 shunts, fitted at box assembly; open = 0, shunt = 1; 10 k pull-downs
@@ -129,70 +151,81 @@ free for more halves at no extra cost.
 
 | Device | ID 0 | ID 1 | ID 2 | ID 3 | Notes |
 |---|---|---|---|---|---|
-| U11 **TCA9539** expander (outputs, faults, PG) | **0x74** | **0x75** | 0x76 | 0x77 | A1A0 = ID |
+| U11 **MCP23017** expander (outputs, faults, OK) | **0x20** | **0x21** | 0x22 | 0x23 | A2 = 0, A1A0 = ID |
 | U12 TCA9548A I2C switch | **0x70** | **0x71** | 0x72 | 0x73 | A2 = 0, A1A0 = ID |
 | U13 TMP75 (input FETs) | **0x48** | **0x49** | 0x4A | 0x4B | A2 = 0, A1A0 = ID |
-| U14/U15 EMC2302-1 | 0x2E behind U12 ch. 0/1 | same | same | same | all halves' fan controllers are 0x2E: **deselect a half's switch (write 00h) before selecting another half's** |
+| U14/U15 EMC2302-1 | 0x2E behind U12 ch. 0/1 | same | same | same | every half's fan controllers are 0x2E: **write 00h to one half's switch before selecting another half's** |
 
-Clear of the shield (TCA6416A 0x20, TCA6424A 0x22; 0x21/0x23 also free) and
-the front panel (TCA9535 0x25/0x26, PCF8574 LCD backpack 0x27/0x3F), so the
-chain may share the shield's front-panel bus. **The TCA9539 replaces the
-TCA9535** for this reason: a TCA9535 with a 2-bit ID would need 0x24-0x27.
-TCA9539PWR: C131972, 6,956 in stock, $1.22 (NXP PCA9539PW C129516, 25k, as
-second source); same TSSOP-24, PCA9539 pinout (pin 3 = /RESET, pulled up by
-R7; no A2).
+All addresses are distinct across the four IDs. The chain does not share
+the shield's or the front panel's bus, so their 0x20/0x22/0x25-0x27 do not
+matter (if a controller ever puts both on one bus, the MCP23017 range
+collides with them).
 
-### U11 TCA9539 (0x74 + ID): pins and use
+### U11 MCP23017 (0x20 + ID): pins and use
+
+MCP23017-E/SP (SPDIP-28) in a 28-pin 0.3 in DIP socket (owner: THT where
+possible), powered from the local 3.3 V. **Stock risk**: the SPDIP part
+shows **only 97** at JLC (C647352, $3.17, 2026-12-09); the same chip as
+MCP23017-E/SO (SOIC-28W, C47023, 2,836, $1.76) needs the SOIC footprint
+(`Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm`, symbol `MCP23017x-x-SO`, same
+pins): if the THT part runs out, swap `EXPANDER` in `gen_half.py`.
+Current Microchip silicon makes **GPA7 and GPB7 output-only**: GPA7 drives
+the LOCATE LED, GPB7 is unused (set it as an output, low).
 
 | Pin | Dir | Net | Meaning |
 |---|---|---|---|
-| IO0.0-0.3 | out | CH0-3_CTRL | 12 V channel CH0-3 on (1 k series, 20 k pull-down at each eFuse EN) |
-| IO0.4 / 0.5 | out | 5VA_CTRL / 5VB_CTRL | 5 V outlet on (1 k series, 20 k pull-down on EN5VA/B: input eFuse EN + buck EN) |
-| IO0.6 | in | /VALID1 | low = banana input valid (= selected, top priority): full 12 V budget |
-| IO0.7 | in | /FLT_AON | always-on eFuse fault |
-| IO1.0-1.3 | in | /FLT0-3 | 12 V channel faults (pulse on every auto-retry) |
-| IO1.4 / 1.5 | in | /FLT5VA / /FLT5VB | either eFuse of the outlet (wire-OR) |
-| IO1.6 / 1.7 | in | 5VA_PG / 5VB_PG | outlet live (10 k / 20 k divider from OUT5Vx: 3.4 V at 5.1 V; TCA9539 VIH 2.3 V) |
+| GPA0-3 | out | CH0-3_CTRL | 12 V channel CH0-3 on (1 k series, 20 k pull-down at each eFuse EN) |
+| GPA4 / GPA5 | out | 5VA_CTRL / 5VB_CTRL | 5 V outlet on (1 k series, 20 k pull-down on EN5VA/B: input eFuse EN + buck EN) |
+| GPA6 | in | /VALID1 | low = banana input valid (= selected, top priority): full 12 V budget |
+| GPA7 | out | IDLED | LOCATE LED D15 (blue, 1 k) |
+| GPB0-3 | in | /FLT0-3 | 12 V channel faults (low; pulse on every auto-retry) |
+| GPB4 / GPB5 | in | 5VA_OK / 5VB_OK | high = outlet live **and** no fault: the 10 k / 15 k divider from OUT5Vx (3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO, under the MCP23017's VDD + 0.6 V) with both eFuses' open-drain /FLT on the same node |
+| GPB6 | in | /FLT_AON | always-on eFuse fault |
 
-* **Everything off by hardware** at power-up, while U11 is in reset or
-  unpowered, and while its pins are inputs (the power-on default): every
-  enable has a 20 k pull-down behind its 1 k series resistor; TCA9539 I/O is
-  high impedance (5 V tolerant, no clamp to VDD) when unpowered.
-* Registers (TCA9539 = PCA9539): 00h/01h input port 0/1, 02h/03h output
-  port 0/1, 04h/05h polarity, 06h/07h configuration (1 = input). Power-on:
-  outputs register FFh, all pins inputs.
-* **Bring-up**: write **02h <- 00h first** (so nothing turns on when the
-  pins become outputs), then **06h <- C0h** (IO0.0-0.5 outputs, IO0.6/0.7
-  inputs); port 1 stays all inputs. Then 02h bit n = output on (bits 0-3 =
-  CH0-3, bit 4 = 5VA, bit 5 = 5VB). Poll 00h/01h: /FLT bits are active
-  low; PG bits high = outlet live. Re-write 06h/02h after any read of 06h
-  that shows FFh (the half lost power and reset).
-* Output mapping for a host that still thinks in DUT numbers: DUT n =
-  half n div 4, channel n mod 4 (half 0 = DUT0-3, half 1 = DUT4-7); 5 V
-  outlets 5V0-3 = half 0 5VA/5VB, half 1 5VA/5VB.
+* The MCP23017 has 14 usable inputs-or-outputs plus two output-only pins;
+  with 6 enables the half has 8 inputs, so each 5 V outlet reports one OK
+  line instead of separate /FLT and PG: the host knows whether it switched
+  the outlet on, so OK low while on = fault (or output collapsed).
+* **Everything off by hardware** at power-up, during /RESET (10 k + 100 n,
+  ~1 ms) and while U11 is unpowered: MCP23017 pins come up as inputs and
+  every enable has a 20 k pull-down behind its 1 k series resistor.
+* Registers (IOCON.BANK = 0, power-on default): 00h IODIRA, 01h IODIRB
+  (1 = input), 12h GPIOA, 13h GPIOB, 14h OLATA, 15h OLATB.
+* **Bring-up**: write **14h (OLATA) <- 00h and 15h (OLATB) <- 00h first**,
+  then **00h (IODIRA) <- 40h** (GPA0-5 and GPA7 outputs, GPA6 input) and
+  **01h (IODIRB) <- 7Fh** (GPB7 output, the rest inputs). Then OLATA bit n
+  = output on (bits 0-3 = CH0-3, bit 4 = 5VA, bit 5 = 5VB, bit 7 = LOCATE).
+  Poll 12h/13h. If IODIRA reads FFh, the half lost power and reset: redo
+  the bring-up.
+* Output mapping for a host that thinks in DUT numbers: DUT n = half
+  n div 4, channel n mod 4 (half 0 = DUT0-3, half 1 = DUT4-7); 5 V outlets
+  5V0-3 = half 0 5VA/5VB, half 1 5VA/5VB.
 
-### Master switch per half, and the optional link
+### Controller wiring
 
-* Each half has its own rocker connector **J54** (JST XH 3-pin; unchanged
-  circuit) and JP2 bypass.
-* **J55 "MASTER LINK"** (JST XH 2-pin B2B-XH-A, C158012): 1 M_LINK, 2 GND.
-  Each half drives M_LINK from its own switched rocker line (EN_SW) through
-  a BAT54WS (D513) and 10 k (R544), and every half's LTC4417 EN also
-  follows M_LINK through 100 k (R545). With a 2-wire XH cable between the
-  two J55s, **one rocker (on either half) switches both halves**; the other
-  half needs no rocker. It is a signal (about 0.1 mA, diode-blocked), not a
-  power path, so the halves stay independently supplied: each half's VBUS
-  still comes only from its own inputs. EN from the link alone is about
-  2.1 V (2.7 V with the half's own rocker on): above the EN threshold
-  (about 1 V; check the LTC4417 datasheet value when routing). A shorted
-  link cable draws ~1.2 mA per half. With both rockers fitted and linked,
-  either rocker turns both on (OR), so fit one rocker per linked pair.
+| Controller | VIO (J5 pin 2) | Notes |
+|---|---|---|
+| 5 V Arduino (Uno, Nano, Mega) | the board's 5 V pin | SDA/SCL straight to A4/A5 (Uno/Nano) or 20/21 (Mega). No level shifter: the TCA9517A A side runs at 5 V. Wire's internal pull-ups are harmless |
+| 3.3 V Arduino-class (Due, Zero, ESP32, RP2040) | the board's 3.3 V pin | direct |
+| FPGA board (e.g. a Mimas A7 header, 3.3 V bank) | the bank's VCCO (3.3 V header pin) | direct; an open-drain I2C master in the FPGA. A 1.8 V bank works too (VIO = 1.8 V) |
+
+GND on pin 1 in every case. One cable from the controller to half 0's J5,
+one from half 0's J6 to half 1's J5. The controller must keep VIO up
+whenever it talks to the halves; it need not be on before the halves.
+
+### Master switch per half
+
+Each half has its own rocker connector **J54** (JST XH 3-pin: 1 SUPPLY,
+2 LOAD, 3 GND) and JP2 bypass, unchanged from round 12. Off = that half's
+VBUS off = all of its outputs off, including its Mimas, GS105 jack and
+fans. The front panel needs **two rocker holes** (one per half). The J55
+master link of round 17 is removed (owner, round 17b).
 
 ### Per-half input budget (12 V)
 
 | Load | Current at 12 V |
 |---|---|
-| Always-on: 1 Mimas (0.5-1 A), GS105 (~0.5 A, on one half only), 4 fans (0.08-0.2 A each; ~2 x at start), 3.3 V logic | **~2-2.5 A** running (up to ~3 A at master-on) |
+| Always-on: 1 Mimas (0.5-1 A), GS105 (~0.5 A, on one half only), 4 fans (0.08-0.2 A each; ~2 x at start), 3.3 V logic | **~2-2.5 A** running (up to ~3 A at power-on) |
 | 2 x 5 V outlets at 5 A | **4.54 A** (2 x 2.27 A; 5.2 A at a 10.5 V input) |
 | Always-on + both 5 V outlets full | **~6.8-7.0 A** |
 
@@ -205,9 +238,9 @@ R7; no A2).
 The split solves round 16's budget problem: each half carries half the 5 V
 load (two bucks instead of four), so the full-load 5 V case now fits inside
 the PCIe and Molex limits on every half, with a few amps left for the 12 V
-channels. The host can read IO0.6 (/VALID1) to know whether a half runs from
-the banana input (full budget) and budget the 12 V channels accordingly; the
-fuses and eFuses remain the hard limit.
+channels. The host can read GPA6 (/VALID1) to know whether a half runs from
+the banana input (full budget) and budget the 12 V channels accordingly;
+the fuses and eFuses remain the hard limit.
 
 ### Placement (115 x 138.5 mm, origin rear-left)
 
@@ -218,70 +251,66 @@ fuses and eFuses remain the hard limit.
   to y 63 at x 84-113.
 * **Front edge** (y 138.5): the round-12 input row unchanged: banana J50/J51
   (x 8 / 27.05), PCIe J52 (x 35.3-54.4), Molex J53 (x 57.3-80.0), fuse
-  holders F1-F3 21 mm behind the edge, then rocker J54 (x 83-94) and MASTER
-  LINK J55 (x 94.5-103). Input-selected LEDs D507-D509 behind the
-  connectors.
-* **Left edge pocket** (x 1-12, y 43-69): I2C IN J5 (pins at x 3.5, y
-  47.5/49.5/51.5), STATUS J4, ID jumpers JP3/JP4. **Right edge**: I2C OUT J6
-  (pins at x 112.5, y 70/72/74).
-* Middle: VBUS pour on the left (bulk caps, LDO, the two buck input eFuses
-  with B.Cu strips to the 5 V columns); the I2C column (U11, U12, U14/U15,
-  U18) at x 57-79; the always-on corridor (x 80-84) down to the 2 x 2 fan
+  holders F1-F3 21 mm behind the edge, then rocker J54 (x 83-94).
+  Input-selected LEDs D507-D509 behind the connectors.
+* **Logic pocket** on the left (x 1-27, y 40-81): ID jumpers JP3/JP4,
+  TCA9517A U18, I2C IN J5 (pins at x 3.5, y 62.5-68.5), the MCP23017 socket
+  (x 11.4-22.2, y 41.4-77.7) and its passives, the LOCATE LED.
+  **Right edge**: I2C OUT J6 (pins at x 112.5, y 64.5-70.5).
+* Middle: VBUS pour (bulk caps, LDO, the two buck input eFuses with B.Cu
+  strips to the 5 V columns); the mux / fan-controller column (U12, U14,
+  U15) at x 57-79; the always-on corridor (x 80-84) down to the 2 x 2 fan
   block (x 60-110, y 63-98); LTC4417 and LED logic at x 62-110, y 98-125.
-* **Mounting holes (M3)**: H1 (3.5, 40), H2 (3.5, 76.5), H3 (111.7, 8),
+* **Mounting holes (M3)**: H1 (3.5, 40), H2 (3.5, 77), H3 (111.7, 8),
   H5 (111.5, 99.5), H4 (111.5, 135) in board coordinates (x from the left
   edge, y from the rear edge).
-* **STATUS J4** (1x8 2.54 mm, optional): 1 GND, 2-5 /FLT0-3, 6 /FLT_AON,
-  7 /FLT5VA, 8 /FLT5VB (open drain, 10 k to the local 3.3 V); the same
-  faults are on U11, so it may stay unfitted.
 
 ### New parts (JLC stock checked with jlcsearch, 2026-12-09)
 
 | Part | Use | LCSC | Stock / price |
 |---|---|---|---|
-| TI TCA9539PWR | U11 output/status expander (replaces the TCA9535) | C131972 (NXP PCA9539PW C129516) | 6,956, $1.22 (25k, $1.34) |
-| TI TCA4307DGKR | U18 I2C isolation / hot-swap buffer | C880333 | 9,513, $2.69 |
-| JST B3B-PH-K-S | J5/J6 I2C IN/OUT | C131339 | 63.9k, $0.05 |
-| JST B2B-XH-A | J55 master link | C158012 | 358k, $0.04 |
-| BAT54WS | D14 (pull-up supply), D513 (link) | C124205 | as round 13 |
+| Microchip MCP23017-E/SP (SPDIP-28) + 28-pin 0.3 in DIP socket | U11 output/status expander | C647352 (SOIC-28 MCP23017-E/SO C47023 as same-chip fallback) | **97** ($3.17); SOIC 2,836 ($1.76). Socket: TBD (JLC-stocked 28-pin 0.3 in) |
+| TI TCA9517ADGKR | U18 chain translator / isolation | C201698 | 15,156, $0.49 |
+| JST B4B-PH-K-S | J5/J6 I2C IN/OUT | C131334 | 132k, $0.05 |
 | 1x2 2.54 mm header + shunt | JP3/JP4 ID | C2902690 (any 1x2 header) + C100114 shunt | 948; shunts loose, fitted at box assembly |
+| 0603 blue LED + 1 k | D15/R17 LOCATE | TBD (JLC basic) | |
 
 Also: J54's XH 3-pin is C144394 (B3B-XH-A, 48k; the note said C144395
-"verify"). Removed from the half: J3 (CTRL 1x11), JP1 (3V3 to I2C), JP5-JP7,
-J21 (second Mimas), J34-J37 + U34-U37 (fans 4-7), U16/U17 (EMC2302 2-3),
-U5-U8 (12 V eFuses 4-7), the third/fourth 5 V chains (U63/U64, U67/U68,
-U73/U74, J63/J64), R5/R6 (TCA9535 address straps), R10/R12 (/INT
-pull-ups), R4 (PRESENT). Per half 302 parts; two halves need 2 x the BOM
-(`out/mega-kvm-power-half-bom.csv` is per board).
+"verify"). Removed from the half (vs round 16): J3 (CTRL 1x11), J4 STATUS,
+JP1 (3V3 to I2C), JP5-JP7, J21 (second Mimas), J34-J37 + U34-U37 (fans
+4-7), U16/U17 (EMC2302 2-3), U5-U8 (12 V eFuses 4-7), the third/fourth 5 V
+chains (U63/U64, U67/U68, U73/U74, J63/J64), the TCA9535, R4-R6, R10/R12,
+and the 5 V outlets' separate /FLT pull-ups. Per half 298 parts; two
+halves need 2 x the BOM (`out/mega-kvm-power-half-bom.csv` is per board).
+Evaluated and not used: TCA4307 (round 17 first cut; isolates but does not
+translate), PCA9306 (see above), TCA9539/TCA9535 (owner prefers THT;
+MCP23017 is 1.8-5.5 V and THT-available).
 
-### Fan assignment (recommendation)
+### Fans
 
-8 fans as before (KVM front panel 2, shelf plate A 3, plate B 3), 4 per
-half. Spread each group over both halves so losing one half leaves every
-group some airflow: half 0 FAN0-3 = KVM front 0, plate A 0, plate A 1,
+Each half drives 4 of the 8 fans; the boards stay identical (owner, Q5:
+"half and half"). Which fan plugs into which half is cabling: **spread
+each area over both halves**, so losing one half leaves every area some
+airflow. Suggested: half 0 FAN0-3 = KVM front 0, plate A 0, plate A 1,
 plate B 0; half 1 FAN0-3 = KVM front 1, plate A 2, plate B 1, plate B 2.
 
-### Round 17: open questions (defaults taken, veto-able)
+### Round 17b: open questions (defaults taken, veto-able)
 
-1. **Master switch.** Rec: one front-panel rocker on half 0's J54 plus the
-   J55 link cable, so one switch turns both halves on and off. Alt: a rocker
-   per half (no link cable; the front panel needs a second rocker hole), so
-   each half can be switched off alone. Reply "1 rec" or "1 alt".
-2. **5 V Arduino as controller.** Rec: 3.3 V bus; a 5 V Arduino uses a
-   PCA9306/BSS138 level shifter at its end (one part, off the board). Alt:
-   put a PCA9306 on each half's IN side (bus at the controller's level;
-   ~$0.40 and a VREF pin per half; the chain would then need a supply pin,
-   which the owner ruled out). Reply "2 rec" or "2 alt".
-3. **Expander part.** Rec: TCA9539 at 0x74-0x77 (same family, avoids the
-   front panel's 0x25/0x26/0x27). Alt: keep the TCA9535 and limit the halves
-   to IDs that are free (only 0x24; a second half would need the front
-   panel's expanders moved). Reply "3 rec" or "3 alt".
-4. **STATUS header J4.** Rec: keep the footprint, leave it unfitted (the
-   faults are on the TCA9539). Alt: remove it. Reply "4 rec" or "4 alt".
-5. **Fan assignment.** Rec: spread each fan group over both halves (see
-   "Fan assignment"). Alt: half 0 = KVM front + plate A, half 1 = plate B.
-   Reply "5 rec" or "5 alt".
-6. Unchanged from round 16 (see "5 V DUT outputs: open questions"): 5.1 vs
+1. **Translator part.** Rec: TCA9517A (works for every VIO 1.8-5.5 V,
+   non-offset side on the shared bus, isolates an unpowered half). Alt:
+   PCA9306 as first proposed, which then requires a 1.8-2.7 V controller
+   (no 5 V Arduino, no 3.3 V controller). Reply "1 rec" or "1 alt".
+2. **MCP23017 package.** Rec: SPDIP-28 in a socket (THT, as asked) and
+   buy the ICs separately if JLC's 97 run out. Alt: SOIC-28 (2,836 at JLC,
+   machine-placed, no socket). Reply "2 rec" or "2 alt".
+3. **5 V outlet status.** Rec: one OK line per outlet (live and not
+   faulted), as built: the MCP23017 has only 8 inputs left. Alt: separate
+   /FLT and PG per outlet by dropping /VALID1 and /FLT_AON from the
+   expander. Reply "3 rec" or "3 alt".
+4. **Chain pull-ups.** Rec: 10 k on every half (fitted). Alt: fit them only
+   on half 0 and leave R8/R9 unfitted on the others. Reply "4 rec" or
+   "4 alt".
+5. Unchanged from round 16 (see "5 V DUT outputs: open questions"): 5.1 vs
    5.0 V, no reverse blocking on the TPS25970A, buck corner heat (now ~3.5 W
    per half, half of round 16), large DUT input capacitance, inductor stock.
 
@@ -294,49 +323,42 @@ plate B 0; half 1 FAN0-3 = KVM front 1, plate A 2, plate B 1, plate B 2.
    placed twice side by side (x offset 115 mm, or 115 + gap if a gap is
    wanted between them); fallback size 115 x 138.5 each. Until then the case
    reads the legacy round-16 board, whose outline is the same 230 x 138.5.
-2. **Mounting holes**: per half H1 (3.5, 40), H2 (3.5, 76.5), H3 (111.7, 8),
+2. **Mounting holes**: per half H1 (3.5, 40), H2 (3.5, 77), H3 (111.7, 8),
    H5 (111.5, 99.5), H4 (111.5, 135) (board-local, x from the left edge,
-   y from the rear edge); the round-16 holes (H1-H8 of the 230 mm board)
-   no longer exist. The standoffs under the deck need moving to match.
-3. **Front-panel / rear items**: `ITEMS['dut_power']` stays 8 x 12 V DC
-   leads (4 per half) but `'extra': ['6V']` becomes **four 5 V leads**
-   (2 per half; label e.g. `['5V', '5V', '5V', '5V']`, one of which feeds
-   the K325T). The "6V" label is obsolete since round 16.
-4. **Two master rockers or one**: with the J55 link fitted, one front-panel
-   rocker is enough (it plugs into either half's J54). If the owner wants a
-   rocker per half (independent master switches), the front panel needs a
-   second rocker hole (`FRONT['rocker']`) and the 0050 front-panel layout
-   (`panel-holes.json`) a second position.
+   y from the rear edge); the round-16 holes no longer exist. The standoffs
+   under the deck need moving to match.
+3. **Two rocker holes** on the front panel (`FRONT['rocker']`, and the 0050
+   front-panel layout / `panel-holes.json`): one master rocker per half,
+   each on a 3-wire lead to that half's J54.
+4. **DUT leads**: `ITEMS['dut_power']` stays 8 x 12 V DC leads (4 per half)
+   but `'extra': ['6V']` becomes **four 5 V leads** (2 per half; e.g.
+   `['5V', '5V', '5V', '5V']`, one of which feeds the K325T). The "6V"
+   label is obsolete since round 16.
 5. **Input access**: each half has its own banana pair, PCIe and Molex
    connectors on its front edge (two of each across the 230 mm), plugged
    from the open top as before; banana positions x 8 / 27.05 and
    123 / 142.05 from the left edge of the pair (if the panel-mount banana
    sockets go through the panel, the panel needs two pairs of holes).
-6. Cables: a short PH 3-pin I2C cable between the halves (left half J6 to
-   right half J5, ~10 mm apart at the boards' adjacent edges, plus slack)
-   and, optionally, an XH 2-pin link cable between the two J55s.
+6. Cables: a PH 4-pin I2C cable from the controller to half 0's J5 and a
+   short one from half 0's J6 to half 1's J5; room for the controller
+   (Arduino or FPGA board) somewhere near the halves.
 
 **Shield** (`docs/hardware/shield-pinplan.md`, `hardware/mega-kvm-shield/`,
-shield agent):
+shield agent): **no connection to the power board any more.**
 
-1. The 1x11 keyed power-control header (PWR_CTL0-7 + PRESENT) is **no
-   longer used by the power board**. Expander A P2.0-7 (PWR_CTL0-7) are
-   free for other uses or can be removed; expander B P0.7 (PWRB_PRESENT)
-   likewise. The FPGA's `shield_io.vhd` write of PWR_CTL (MGMT key 0x0062)
-   becomes dead and is replaced by writes to the TCA9539s (0x74/0x75) if
-   the shield is the controller.
-2. If the shield is the controller: it needs an I2C output for the chain:
-   GND, SDA, SCL on a **JST PH 3-pin** (B3B-PH-K-S) at 3.3 V, on the
-   front-panel bus or a separate one. No 5 V or 3.3 V supply pin on that
-   connector, no /INT. Its existing 2.2 k pull-ups to 3.3 V are fine in
-   parallel with the halves' 10 k.
-3. The addresses 0x48-0x4B, 0x70-0x73, 0x74-0x77 (and 0x2E behind the
-   switches) are taken by the power halves on that bus.
+1. The 1x11 keyed power-control header (PWR_CTL0-7 + PRESENT) can go:
+   expander A P2.0-7 (PWR_CTL0-7) and expander B P0.7 (PWRB_PRESENT) are
+   free for other uses or can be removed. The FPGA's `shield_io.vhd` write of
+   PWR_CTL (MGMT key 0x0062) becomes dead.
+2. The shield does not drive the power chain's I2C and needs no PH
+   connector for it; the power chain's addresses (0x20-0x23, 0x48-0x4B,
+   0x70-0x73, 0x2E behind the switches) live on their own bus.
+3. The shield's 12 V input still comes from a Mimas outlet (J20) of a half.
 
 ## Block diagram
 
 > The sections from here on describe the **round-16 one board** (8 DUT
-> outputs, JP5-JP7, the CTRL header). They still hold for the circuits the
+> outputs, JP5-JP7, the CTRL header, the shield I2C bus). They still hold for the circuits the
 > half-board reuses unchanged (input stage, eFuse cells, 5 V chains, fans),
 > but not for counts, references, connectors or addresses: see "Two
 > half-boards (round 17)".

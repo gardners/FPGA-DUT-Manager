@@ -356,3 +356,7 @@ halves is I2C + GND only (JST PH 3-pin IN/OUT). The round-16 one board
 (`mega-kvm-power-main`) is legacy (`LEGACY=1`). ERC 0, DRC 0. Details:
 issue 0055 progress note of 2026-12-09 and power-board.md "Two half-boards
 (round 17)".
+
+2026-12-09 (round 17b): rocker per half (no master link); every output on an MCP23017 (DIP socket, 0x20 + ID);
+chain JST PH 4-pin GND/VIO/SDA/SCL through a TCA9517A per half (any controller 1.8-5.5 V, unpowered half isolated);
+STATUS header removed; the shield no longer connects to the power board. ERC 0, DRC 0.
