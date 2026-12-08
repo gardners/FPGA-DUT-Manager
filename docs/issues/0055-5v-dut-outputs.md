@@ -319,3 +319,29 @@ questions"): 1 one rocker + link vs rocker per half; 2 level shifter at a
 5 V controller vs on each half; 3 TCA9539 vs TCA9535; 4 STATUS header
 unfitted; 5 fan assignment spread over both halves. Case and shield changes
 listed in power-board.md "Changes needed elsewhere" (not done here).
+
+### 2026-12-09 owner answers on the half-board questions (logged before implementation)
+
+Owner: "Q1. Rocker on each half. Q2: level shifter on each half-board. Or just use 5V I2C expanders? They don't need
+to be fast... Q3: Whatever is available, 5V tolerant, and ideally THT? Q4: Faults read over I2C. Q5: half and half,
+so that the boards are identical. There is no shield in the end, just a 5V I2C lead to the Arduino? Or do we just
+specify a 3.3V arduino. That's probably easier, right? Then it also makes direct FPGA control easier. Or better, if
+we use 5V tolerant I2C, and make the I2C connector have I2C power and GND?"
+
+Lead decisions (veto-able):
+* Q1: a rocker on each half; the J55 master link goes.
+* Q2/Q3: chain connector becomes **4-pin GND, VIO, SDA, SCL**. VIO is the controller's logic supply (1.8-5.5 V), used
+  only as the level reference and for the controller-side pull-ups (microamps). Each half has a **PCA9306** (C123752,
+  58.8k in stock) between the VIO bus and its own 3.3 V bus; its EN follows the local 3.3 V, so an unpowered half is
+  isolated from the bus (replaces the TCA4307). So a 5 V Arduino, a 3.3 V Arduino and an FPGA board all plug in
+  directly; nothing has to be specified for the controller.
+* Expander: **MCP23017** (16 I/O, 1.8-5.5 V, all pins inputs at power-up, so the 20 k pull-downs keep outputs off).
+  THT **MCP23017-E/SP, SPDIP-28** (C647352, only 97 in stock on 2026-12-09) in a socket, with the SOIC-28
+  MCP23017-E/SO (C47023, 2,836) as the same-chip fallback footprint choice. Address 0x20-0x23 by the 2-bit ID. GPA7
+  and GPB7 used as outputs only (current silicon: output-only). PCF8574 rejected: its pins come up high with a weak
+  pull-up, which can switch an eFuse EN on at power-up.
+* The power chain is its own I2C bus, driven by the controller (Arduino or an FPGA board), not the shield's bus, so
+  address clashes with the shield/front panel no longer matter.
+* Q4: faults read over I2C only; the STATUS header J4 is removed.
+* Q5: each half drives 4 of the 8 fans (the boards stay identical); which fans plug into which half is cabling:
+  spread each area across both halves.
