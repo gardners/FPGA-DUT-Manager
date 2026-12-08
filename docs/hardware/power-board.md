@@ -1,9 +1,10 @@
 # MEGA-KVM power board (issue 0047)
 
 Status: draft v0.4 (2026-11-27: **one board**, owner round 12; earlier:
-round 5, round 9 and the fan control of issue 0052; **three 5 V DUT
-outputs**, issue 0055, 2026-11-27; **a dedicated 6 V outlet** with its own
-12 V -> 6 V buck, issue 0055 round 15, 2026-11-27). The schematic passes
+round 5, round 9 and the fan control of issue 0052; issue 0055: 5 V DUT
+outputs. **2026-12-08, owner round 16: four 5 V outputs (DUT5-7 and the
+K325T outlet), each with its own 12 V -> 5 V, 5 A buck**; the Molex 5 V
+passthrough and the 6 V outlet are gone). The schematic passes
 ERC and the placed board passes DRC with schematic parity. Polygons are
 sketched; the board is **not routed**.
 
@@ -11,11 +12,11 @@ KiCad 10 projects: `hardware/mega-kvm-power/`
 
 | Path | What |
 |---|---|
-| `mega-kvm-power-main/` | **the power board** (one board since round 12): 3 inputs with LTC4417CGN priority selection, master-switch connector, 8 switched DUT outputs (channels 5-7 switchable to 5 V, issue 0055), a 9th DUT outlet at 6 V (K325T, 0055 round 15), the always-on group, 8 PWM fan headers with I2C fan control, temperature (horizontal, 230 x 138.5 mm, at the front of the KVM deck) |
+| `mega-kvm-power-main/` | **the power board** (one board since round 12): 3 inputs with LTC4417CGN priority selection, master-switch connector, 8 switched DUT outputs (channels 5-7 switchable to 5 V, issue 0055), a K325T 5 V outlet, four 12 V -> 5 V 5 A bucks (0055 round 16), the always-on group, 8 PWM fan headers with I2C fan control, temperature (horizontal, 230 x 138.5 mm, at the front of the KVM deck) |
 | `mega-kvm-power-inputs/` | **legacy** (round 12): the separate input board (v0.3, 126 x 64 mm). Kept in the tree, not built or developed |
 | `mega-kvm-power-inputs-lm74700/` | **legacy**: JLC-stocked fallback input board (schematic only): 3 x LM74700-Q1 ideal diodes + P-FET switches + LM339 priority logic. Its circuit still applies if the LTC4417 cannot be sourced, but it would have to be ported into the one board |
-| `lib/` | project symbols (TPS259470, PMOS_TDSON8, NMOS_TDSON8, TVS_Uni, LTC4417 copy, BSP452) and footprints (TI RPW0010A, Molex 8981, MSOP-10 with 0.28 mm pads) |
-| `tools/` | generators: `gen_main.py` + `input_stage.py` (the schematic), `five_volt.py` (the 5 V outputs, 0055), `six_volt.py` (the 6 V outlet, 0055 round 15), `placement.py` + `pcb_build.py` (board), `build_all.sh` (one board; `LEGACY=1` also rebuilds `gen_inputs.py` / `gen_inputs_lm74700.py`); helpers `check_board.sh main\|inputs` (one board + ERC/DRC), `fpdump.py` (placed courtyards/pads), `fpbbox.py` (library footprint extents) |
+| `lib/` | project symbols (TPS259470, TPS25970, TPS56837, PMOS_TDSON8, NMOS_TDSON8, TVS_Uni, LTC4417 copy, BSP452) and footprints (TI RPW0010A and RPA0010A, Molex 8981, MSOP-10 with 0.28 mm pads) |
+| `tools/` | generators: `gen_main.py` + `input_stage.py` (the schematic), `five_volt.py` (the four 5 V buck outputs, 0055 round 16; `six_volt.py` is gone), `placement.py` + `pcb_build.py` (board), `build_all.sh` (one board; `LEGACY=1` also rebuilds `gen_inputs.py` / `gen_inputs_lm74700.py`); helpers `check_board.sh main\|inputs` (one board + ERC/DRC), `fpdump.py` (placed courtyards/pads), `fpbbox.py` (library footprint extents) |
 | `out/` | schematic PDFs, ERC/DRC reports, BOM and CPL CSVs, 3D renders (top/bottom PNG) |
 
 The schematics and boards are **generated**. Edit the Python and run
@@ -31,16 +32,17 @@ ugly but exact; KiCad's netlist and the PCB parity check agree.
  one board (horizontal, front of the KVM deck); inputs on the front edge, plugged from the open top
  ------------------------------------------------------------------------------------------------
  banana 4 mm --F1 25 A--TVS--V1--[Q501 Q502 (Q512) | Q503 Q504 (Q513)]--+
- PCIe 8-pin  --F2 15 A--TVS--V2--[Q505             | Q506            ]--+--VBUS--> 8 x TPS259470L (5 A) --> DUT0..7 terminals
+ PCIe 8-pin  --F2 15 A--TVS--V2--[Q505             | Q506            ]--+--VBUS--> 8 x TPS259470A (5 A) --> DUT0..7 terminals
  Molex 4-pin --F3 10 A--TVS--V3--[Q507             | Q508            ]--+    |
-   pin 4 +5 V --F4 10 A--TVS--+5V--> 3 x TPS259470L (3 A) --> DUT5-7 "5V ONLY" (JST VH)
+   (pin 4 +5 V not used since 0055 round 16)                                 |
                  (LTC4417 U50: V1 > V2 > V3)                                 +--> 1 x TPS259470A (5 A) --> AON12: 2 x Mimas,
  V1/V2/V3 --diode-OR--> VIN_OR --> J54 --> front-panel rocker --> EN              GS105 barrel, 8 x BSP452 --> FAN0..7
  input-selected LEDs D507-D509 by the connectors; TMP75 0x48 on the FET copper   CTRL 1x11 from the shield, STATUS,
                                                                                  J5 I2C: TCA9548A -> 4 x EMC2302
- CTRL5-7 --1 k--> JP5-7 (shunt 1-2: 12 V eFuse EN5-7 | 2-3: 5 V eFuse EN | none: both off)
- VBUS --U71 TPS259470A (5 A)--VIN6--U73 TPS565201 buck--+6V--U72 TPS259470A (4.66 A, OVLO 6.9 V)--> J70 "DUT 6V ONLY (K325T)"
- TCA9535 U11 (0x24, fitted): P1.5 -> 6V_EN (U71 EN, U72 release), P1.6 <- /FLT6V, P1.7 <- 6V_PG   (Micro-Fit 2x2)
+ CTRL5-7 --1 k--> JP5-7 (shunt 1-2: 12 V eFuse EN5-7 | 2-3: 5 V chain EN5V5-7 | none: both off)
+ 4 x: VBUS --TPS259470A (5 A)--VIN5Vx--TPS56837 8 A buck--B5Vx 5.1 V--TPS25970A (6.0 A, OVLO 5.9 V)--> JST VH "5V ONLY"
+      x = 5, 6, 7: J61-J63 (EN5V5-7 from JP5-7) | x = K: J64 "K325T 5V ONLY" (K5V_EN from TCA9535 U11 P1.5)
+ TCA9535 U11 (0x24, fitted): P1.1 <- /VALID1 (banana selected), P1.5 -> K325T on, P1.6 <- /FLTK, P1.7 <- K5V_PG
 ```
 
 * **One input at a time, automatic priority:** the LTC4417 connects the
@@ -182,10 +184,11 @@ need hand-fitting): all input-path parts are leaded or TDSON-8 (which JLC
 machine-places). The one exception is the **TPS259470 eFuse** (RPW, a
 2 x 2 mm QFN-HR with leads under the body and no thermal pad). It is stocked
 (C3662793) and machine-placed by JLC, never hand-fitted. No 5 A eFuse with
-reverse blocking comes in a leaded package. The 6 V outlet (round 15) adds
-two more of the same eFuse and otherwise only leaded parts: the TPS565201
-buck in TSOT-23-6 (no pad), a molded two-terminal inductor and a THT
-Micro-Fit header.
+reverse blocking comes in a leaded package. The 5 V outputs (round 16) add
+four more of these, four TPS25970A (the same RPW package) and four
+**TPS56837** bucks in the RPA VQFN-HR (3 x 3 mm, leads under the body,
+**no exposed pad**: the same kind of package as the eFuses, machine-placed
+by JLC). No leaded buck is rated >= 6 A (see "Converter choice").
 
 ## Connectors
 
@@ -199,13 +202,13 @@ side, plugged from above through the open top of the KVM unit.
 |---|---|---|---|---|---|
 | J50/J51 | 4 mm PCB-mount banana sockets, red +12 V / black GND (24.243.1/.2, C7437321/C7437322, 24 A, THT) | 8.0 / 27.05 (19.05 mm pitch), centres 7.5 mm from the edge | 1 each | 24 A (20 A design point; owner round 13: the 25 A fuse is accepted) | F1 25 A ATO |
 | J52 | PCIe 8-pin (Mini-Fit Jr 2x4 vertical header, PCIe keying) | 35.3-54.4 (pin 1 at 38.5) | 1-3 +12 V, 4-8 GND (sense pins tied to GND) | 150 W = 12.5 A by spec | F2 15 A ATO |
-| J53 | Molex 8981 4-pin peripheral ("5.25-inch drive") male header | 57.3-80.0 (pin 1 at 61.0) | 1 +12 V, 2-3 GND, 4 **+5 V** (since 0055: the 5 V DUT outputs) | ~11 A per contact | F3 10 A ATO (12 V); **F4 10 A ATO (5 V)** |
+| J53 | Molex 8981 4-pin peripheral ("5.25-inch drive") male header | 57.3-80.0 (pin 1 at 61.0) | 1 +12 V, 2-3 GND, 4 +5 V **not connected** (0055 round 16: the 5 V outputs have their own bucks) | ~11 A per contact | F3 10 A ATO |
 | J54 | JST XH 3-pin to the front-panel rocker | 83-94 (pin 1 at 86.0) | 1 SUPPLY (VIN_OR via 47 R), 2 LOAD/EN_SW (lamp +), 3 GND (lamp -) | signal | - |
 | D507/D508/D509 | green LEDs "IN1/IN2/IN3 selected", just behind each connector | 17.5 / 50 / 67 | - | - | - |
-| D601 | green LED "5V" (Molex +5 V present after F4; 0055), beside J53 pin 4 | 78.5 | - | - | - |
 
-The fuse holders (F1-F4) sit in a row 21 mm behind the front edge, also
-reachable from above (F4, the 5 V fuse, at x 77-98). No power connector passes through the front panel.
+The fuse holders (F1-F3) sit in a row 21 mm behind the front edge, also
+reachable from above. No power connector passes through the front panel.
+(F4, the Molex 5 V fuse of 0055, was removed in round 16.)
 
 Each input: blade fuse, then **SMCJ15A** unidirectional TVS (Vrwm 15 V,
 clamp 24.4 V at 61.5 A, below the 28 V abs max of the TPS25947 and the
@@ -221,13 +224,12 @@ board's 3.3 V LDO on VBUS, so they are dark when the master switch is off.
 | J10-J17 "DUT0-7 12V" | 1 + (OUTn), 2 - (GND) | 2-pole 5.08 mm **screw terminal** per DUT (MKDS 1,5/2-5,08 class, 13.5 A; JLC-stocked KF128/DG128 clone), for leads that end in barrel plugs (owner round 5) |
 | J20/J21 "MIMAS0/1 12V" | 1 +12 V (always on), 2 GND | Molex Mini-Fit Jr 2-pin (5566-02A), 9 A, latching, polarised: goes to the shield's 12 V input, then Mimas header VIN (0045) |
 | J22 "GS105 12V" | centre +12 V | CUI PJ-102AH 2.1 mm jack; needs a male-male 5.5/2.1 lead |
-| J61-J63 "DUT5-7 5V ONLY" | 1 +5 V (OUT5V5-7), 2 GND | **JST VH 2-pin** vertical B2P-VH (C160315), 3.96 mm, 10 A per contact, friction-lock latch, polarised. Rear edge x 171-210 (pin 1 at x 174 / 189 / 204, y 7.5). Mates VHR-2N (C595405) + SVH-21T-P1.1 crimps (C160349, 18-22 AWG). Nothing else on the board uses VH, so a 5 V lead cannot land on a 12 V output (issue 0055) |
-| **J70 "DUT 6V ONLY (K325T)"** | 1, 2 GND; 3, 4 +6 V (OUT6V) | **Molex Micro-Fit 3.0 2x2 right-angle header 43045-0400** (C122413), 3.0 mm, 8.5 A per contact, positive latch, polarised, two contacts per pole. Rear edge x 210.6-221.8 (pin 1 at x 214.7, y 9.5), mating face at the edge, the plug goes in from the rear like the screw-terminal leads. Mates 43025-0400 (C122417) + 43030-0001 crimps (C259786, 20-24 AWG). Nothing else on the board is Micro-Fit (5 V = VH 3.96 mm, Mimas = Mini-Fit Jr 4.2 mm), so no other lead mates. Green "6V" LED D741 beside it. See "6 V outlet" |
-| JP5-JP7 "CH5-7 12V/5V" | 1 EN5-7 (12 V eFuse), 2 CSEL (CTRLn via 1 k), 3 EN5V5-7 (5 V eFuse) | 1x3 2.54 mm header (C2932698) + shunt (C100114), by J3 at x 100/105/110. See "5 V DUT outputs" |
+| J61-J63 "DUT5-7 5V ONLY", **J64 "K325T 5V ONLY"** | 1 +5 V (OUT5V5-7, OUT5VK), 2 GND | **JST VH 2-pin** vertical B2P-VH (C160315), 3.96 mm, 10 A per contact, friction-lock latch, polarised. Rear edge, 14.7 mm pitch: pin 1 at x 172.4 / 187.1 / 201.8 / 216.5, y 7.5 (round 16; J61-J63 moved 1.6-2.2 mm left, J64 replaces the 6 V Micro-Fit J70). Mates VHR-2N (C595405) + SVH-21T-P1.1 crimps (C160349, 18-22 AWG). Nothing else on the board uses VH, so a 5 V lead cannot land on a 12 V output (issue 0055). Each is fed by its own 5 A buck: see "5 V DUT outputs" |
+| JP5-JP7 "CH5-7 12V/5V" | 1 EN5-7 (12 V eFuse), 2 CSEL (CTRLn via 1 k), 3 EN5V5-7 (5 V chain) | 1x3 2.54 mm header (C2932698) + shunt (C100114), by J3 at x 100/105/110. See "5 V DUT outputs" |
 | J30-J37 "FAN0-7" | 1 GND, 2 +12 V, 3 TACH, 4 PWM | Molex 47053-1000 4-pin PWM fan header (C240840). FAN0-1 KVM front panel, FAN2-4 shelf fan plate A, FAN5-7 plate B. 3-pin fans fit and run at full speed. See "Fans, I2C and temperature" |
 | **J3 "CTRL"** | see below | from the shield's 1x11 keyed header |
-| J4 "STATUS" 1x10 | 1 GND, 2-9 /FLT0-7, 10 /FLT_AON | open drain, 10 k pull-ups to the local 3.3 V (fan tach moved to I2C). /FLT5-7 = channel 5-7 fault, from whichever output (12 V or 5 V) JP5-7 selects (wire-OR, 0055) |
-| J5 "I2C" 1x5 | 1 GND, 2 3V3 (only via JP1), 3 SDA, 4 SCL, 5 /INT | shield I2C bus: fan controllers (via the mux), TMP75, TCA9535 U11 (fitted since 0055 round 15: it switches the 6 V outlet). /INT is a wire-OR of every ALERT and the TCA9535 /INT, 10 k pull-up (R12) |
+| J4 "STATUS" 1x10 | 1 GND, 2-9 /FLT0-7, 10 /FLT_AON | open drain, 10 k pull-ups to the local 3.3 V (fan tach moved to I2C). /FLT5-7 = channel 5-7 fault, from whichever output (12 V eFuse, or the 5 V chain's input or output eFuse) JP5-7 selects (wire-OR, 0055) |
+| J5 "I2C" 1x5 | 1 GND, 2 3V3 (only via JP1), 3 SDA, 4 SCL, 5 /INT | shield I2C bus: fan controllers (via the mux), TMP75, TCA9535 U11 (fitted since 0055 round 15: it switches the K325T outlet). /INT is a wire-OR of every ALERT and the TCA9535 /INT, 10 k pull-up (R12) |
 
 ### Control header (J3): pin order (adopted by the owner, round 5)
 
@@ -257,19 +259,18 @@ as the shield's own SHD_FEAT1 strap.
 | DUT outputs | 8 x 5.0 A current limit (R_ILM = 665 R: I = 3334 / R) | TPS25947 eq. 5; 750 R (4.45 A) if UL 2367 recognition matters |
 | Always-on group | 5.0 A shared, auto-retry; UVLO ~9.4 V (100 k / 14.7 k) | 2 Mimas (polyfuse 2.6 A each, ~0.5-1 A real) + GS105 (~0.5 A) + 8 x 120 mm fans (0.08-0.2 A each running, ~2 x that while starting). Running: ~2.6-4.1 A. **Master-on is the tight moment**: every fan starts at 100 % together with the Mimas boards; measure it (see the fan section) |
 | Fan headers | BSP452 per header: 160 mOhm, current limit 0.7 A min / 1.5 A typ / 2.4 A max, thermal shutdown with auto-restart | a shorted fan lead is limited to <= 2.4 A, so it cannot pull the always-on group into its 5 A limit |
-| Overvoltage | all 10 VBUS eFuses (8 DUT, always-on, the 6 V buck input U71) open above **14.8 V** (shared OVLO divider 113 k / 10 k) | the Mimas has no OVP of its own (0045 facts); the 17 V buck never sees more |
-| 6 V outlet (0055 round 15) | 6.0 V, 4 A continuous design, ILIM 4.66 A (715 R), OVLO 6.90 V, UVLO 5.38 V; from VBUS: **+2.2 A at 12 V** at 4 A out (2.5 A at 10.5 V), +1.6 A at 3 A | see "6 V outlet" |
+| Overvoltage | all 13 VBUS eFuses (8 DUT, always-on, the 4 x 5 V buck inputs U65-U68) open above **14.8 V** (shared OVLO divider 113 k / 10 k) | the Mimas has no OVP of its own (0045 facts); the bucks are rated 28 V anyway |
+| 5 V outputs (0055 round 16) | 4 x 5.10 V, **5 A continuous**, output ILIM 6.03 A (953 R, 5.5-6.4 A), OVLO 5.90 V; from VBUS **+2.27 A at 12 V each at 5 A out (2.6 A at 10.5 V), 9.1 A for all four** | see "5 V DUT outputs" and its budget table |
 | Inrush per output | ~0.9 V/ms (C_dVdt 2.2 nF), 0.45 A into 470 uF | TPS25947 eq. 4 |
 | Overcurrent blanking | ~4 ms (C_ITIMER 4.7 nF), up to 2 x ILIM meanwhile | |
-| Sum of limits | 8 x 5 + 5 + 5 (U71) = 50 A > 25 A input | the input fuse/PSU is the real total limit; MEGA65s draw far less. The 6 V outlet adds at most ~2.5 A to VBUS (U72 at its limit, VBUS at 10.5 V); on the Molex input (10 A) that is a quarter of the budget |
-| +5 V (0055) | from Molex pin 4 only, F4 **10 A**; 3 x 3.03 A limits = 9.1 A | Molex 8981 contact ~11 A; PSU 5 V lead 18 AWG; see "5 V DUT outputs" |
-| 5 V outputs | 3 x 3.03 A (R_ILM 1.1 k), OVLO 5.90 V rising / 5.36 V falling (392 k / 100 k), ~0.8 V/ms (2.2 nF), ~4 ms blanking (4.7 nF), auto-retry | TPS25947 eq. 5, OVLO thresholds 1.20 V / 1.09 V |
+| Sum of limits | 8 x 5 + 5 + 4 x 5 (5 V buck inputs) = 65 A > 25 A input | the input fuse/PSU is the real total limit. **The four 5 V outputs at full load plus the always-on group already exceed the PCIe spec and the Molex input**: see "5 V outputs: input budget" |
+| 5 V output eFuses | TPS25970A: ILIM 6.03 A (953 R), OVLO 5.90 V rising / 5.36 V falling (392 k / 100 k), 1.0 V/ms (3.3 nF), ~3.6 ms blanking (4.7 nF), auto-retry, EN = buck PG | TPS2597 eq. 4-6 |
 | eFuse dissipation | 5 A x 5 A x 28-45 mOhm = 0.7-1.1 W, about 30-47 K rise (RthJA 41.7 K/W EVM) | continuous 5 A per DUT is not expected |
 | Input FETs | BSC030P03NS3G, 3 mOhm; banana: 2 in parallel per side, 12.5 A each = ~0.5 W (pads for a third pair Q512/Q513, DNP); PCIe 15 A single = ~0.7 W | |
 | Copper | **2 oz** both layers (stackup set in the boards) | |
 | Polygon width | VBUS >= 12.5 mm on each layer at 25 A for a 10 K rise (IPC-2221, external, 70 um); >= 1 mm per 5 A output (polygons are wider) | main VBUS pour ~36 mm, joined directly to the output FETs' drains (v0.4, sketch) |
 | Board-to-board | none since round 12 (one board) | |
-| 3.3 V | L78L33 (30 V input, 100 mA) | FLT/tach/PWM pull-ups, PRESENT, 4 x EMC2302, mux, TMP75, TCA9535 (~1 uA + 0.15 mA into the 6V_EN divider), 3 input LEDs: < 30 mA, ~0.25 W in the SOT-89 (the 5 V and 6 V LEDs run from their own outputs, not from here) |
+| 3.3 V | L78L33 (30 V input, 100 mA) | FLT/tach/PWM pull-ups, PRESENT, 4 x EMC2302, mux, TMP75, TCA9535 (~1 uA + 0.15 mA into the K5V_EN pull-down), 3 input LEDs: < 30 mA, ~0.25 W in the SOT-89 (the 5 V output LEDs run from their own outputs, not from here) |
 
 Output discharge: the TPS25947 has no quick-output-discharge. The 4.7 k
 LED resistor on each output (about 2.5 mA) bleeds an unloaded output down.
@@ -284,7 +285,7 @@ fee. Check stock when ordering.
 
 | Part | Use | LCSC | Why / sourcing |
 |---|---|---|---|
-| TI **TPS259470ARPWR** | all 14 eFuses: 8 x 12 V DUT, 3 x 5 V DUT, always-on, 6 V buck input U71 and 6 V outlet U72 (auto-retry) | C3662799 (stocked, 3.8k on 2026-11-27, $1.38 / $0.88 at 100) | 5.5 A, 28 mOhm, true reverse blocking, adjustable ILIM/OVLO/dVdt, EN works with 3.3 V logic, FLT output. **Auto-retry** (owner 2026-11-27, because the latch-off TPS259470L, C3662793, showed 0 stock): a shorted DUT is retried by the eFuse itself; /FLTn pulses on every retry, so the host sees the fault and can switch CTRLn off. The L part is a drop-in (same footprint and pins) if latch-off is wanted later. |
+| TI **TPS259470ARPWR** | 13 eFuses: 8 x 12 V DUT, always-on, 4 x 5 V buck input U65-U68 (auto-retry) | C3662799 (stocked: 3.8k on 2026-11-27, **7,651 on 2026-12-08**, $1.38 / $0.88 at 100) | 5.5 A, 28 mOhm, true reverse blocking, adjustable ILIM/OVLO/dVdt, EN works with 3.3 V logic, FLT output. **Auto-retry** (owner 2026-11-27, because the latch-off TPS259470L, C3662793, showed 0 stock): a shorted DUT is retried by the eFuse itself; /FLTn pulses on every retry, so the host sees the fault and can switch CTRLn off. The L part is a drop-in (same footprint and pins) if latch-off is wanted later. |
 | ADI **LTC4417CGN** | 3-input priority PowerPath (gate controller) | C688500, **0 in stock at JLC on 2026-11-27** (was ~3) | Leaded SSOP-24, no exposed pad. Order through JLC global sourcing / parts pre-order; JLC places it, no hand-fitting. The fallback board is fully stocked (see above). |
 | TI **LM74700QDBVRQ1** (fallback) | ideal diode, 3 x | C2941042 (stocked) | SOT-23-6, leaded |
 | Infineon **BSC014N04LS** (fallback) | ideal-diode N-FETs | C2760081 | 40 V, 1.4 mOhm, TDSON-8 |
@@ -293,15 +294,12 @@ fee. Check stock when ordering.
 | **SMCJ15A** | input TVS x 3 | C2834490 (MDD) | 1500 W, clamps below every downstream abs max. |
 | SS34 / B5819W / 2N7002 | output clamps / diode-OR / LED logic | C8678 / C8598 / C8545 | JLC basic parts (verify). |
 | Diodes **BAT54WS-7-F** | LTC4417 gate turn-off diodes D510-D512 (round 13) | C124205 (43.8k), $0.10 | SOD-323, 30 V Schottky. |
-| **TCA9535PWR** | status/control expander U11, **fitted since 0055 round 15** (was DNP) | C130204 (extended), 11.9k in stock, $1.28 | /FLT0-7 on P0, /FLT_AON P1.0, 5V_PRESENT P1.1, EN5V5-7 P1.2-1.4 (0055), **P1.5 = 6 V outlet enable (output), P1.6 = /FLT6V, P1.7 = 6V_PG** (round 15). Address **0x24** (A2 high, R5-R7 now fitted), clear of the shield's 0x20/0x22. See "TCA9535 U11 (0x24)" in "6 V outlet". |
-| TI **TPS565201DDCR** (round 15) | 6 V buck U73 | C327676, 9.96k in stock, $0.78 / $0.54 at 100 | 4.5-17 V in, 5 A, 31/16 mOhm FETs, D-CAP2, 500 kHz, 1 ms soft start, hiccup OCP, TSOT-23-6 **without pad**. Why a 17 V part: see "6 V outlet". Symbol borrowed from the TPS565208 (same pinout). |
-| Changjiang **FXL1040-4R7-M** (round 15) | 6 V buck inductor L70 | C167230, 13.5k in stock, $0.28 | 4.7 uH, 20 mOhm, Irms 9 A, Isat 15 A, molded 11.5 x 10 mm. Second sources: Sunlord MWSA1004S-4R7MT (C408484, 1.9k, same size and ratings), FXL0840-4R7-M (8.8 x 8.2 mm, 26.5 mOhm, 9.5 A) |
-| Molex **43045-0400** (round 15) | 6 V outlet J70 | C122413, 44.5k in stock, $0.34 | Micro-Fit 3.0 2x2 right-angle, 8.5 A per contact. Cable: housing 43025-0400 (C122417, 42.6k, $0.10), crimps 43030-0001 (C259786, 2.07M, $0.015, 20-24 AWG) |
-| Samsung CL31A106KBHNNNE / CL31A226KAHNNNE (round 15) | buck input 3 x 10 uF 50 V / output 3 x 22 uF 25 V, 1206 X5R | C13585 / C12891 (JLC basic) | |
-| 1N4148WS (round 15) | D730, U72 release diode | C2128 (JLC basic) | silicon on purpose: a hot Schottky leaks enough to defeat U72's UVLO divider |
-| TI **TPS259470LRPWR** (0055) | 3 x 5 V DUT eFuses U61-U63 | C3662793 (same row as the 12 V eFuses: 11 per board) | Same part, same footprint, same stock problem (0 at JLC on 2026-11-27). |
-| **SMBJ5.0A** (0055) | +5 V input TVS D600 | C2758500, ~33k in stock, $0.04 | SMB, Vrwm 5.0 V, Vbr 6.4 V min, Vc 9.2 V. |
-| JST **B2P-VH(LF)(SN)** (0055) | 3 x 5 V output connectors J61-J63 | C160315, ~140k in stock, $0.06 | THT, 10 A per contact. Cable side VHR-2N (C595405, 23k) + SVH-21T-P1.1 (C160349, 306k). |
+| **TCA9535PWR** | status/control expander U11, **fitted since 0055 round 15** (was DNP) | C130204 (extended), 11.9k in stock, $1.28 | /FLT0-7 on P0, /FLT_AON P1.0, **/VALID1 P1.1** (round 16, was 5V_PRESENT), EN5V5-7 P1.2-1.4, **P1.5 = K325T outlet enable (output), P1.6 = /FLTK, P1.7 = K5V_PG**. Address **0x24** (A2 high, R5-R7 fitted), clear of the shield's 0x20/0x22. See "TCA9535 U11 (0x24)". |
+| TI **TPS56837RPAR** (round 16) | 4 x 5 V buck U71-U74 | **C22428366, 9,527 in stock on 2026-12-08**, $2.49 (1-9) | 4.5-28 V in, 8 A, 20.4/9.5 mOhm FETs, D-CAP3, Eco-mode, 500 kHz, MODE-selectable current limit, PG, 1.8 ms soft start, VQFN-HR-10 3 x 3 mm (no exposed pad). Pin-compatible: TPS56637RPAR (6 A, C841386, 1,672) and TPS56A37RPAR (10 A, C22392669, 11,071); MODE table to re-check if swapped. Why: see "Converter choice" |
+| Changjiang **FXL1040-3R3-M** (round 16) | 4 x buck inductor L61-L64 | C167229, $0.26 (jlcsearch shows no stock figure for this series; the 4R7 sibling had 13.5k on 2026-11-27: **confirm before ordering**) | 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, molded 11.5 x 10 mm. Second source Sunlord MWSA1004S-3R3MT (C408483, same size and ratings) |
+| Samsung CL31A106KBHNNNE / CL31A226KAHNNNE | per buck: input 3 x 10 uF 50 V / output 4 x 22 uF 25 V, 1206 X5R | C13585 / C12891 (JLC basic) | |
+| TI **TPS25970ARPWR** (round 16) | 4 x 5 V output eFuse U61-U64 | **C5219036, 2,986 in stock on 2026-12-08**, $0.97 | 2.7-23 V, 7 A continuous, 9.8 mOhm, ILIM 0.87-7.7 A (5747 / R_ILM), adjustable OVLO (1.2 us), FLT, auto-retry. Same RPW0010A package and pin numbers as the TPS259470 (pin 3 DNC). Single FET: **no reverse blocking** (see the 5 V open questions). Why not the TPS259470: its ILIM stops at 5.5 A |
+| JST **B2P-VH(LF)(SN)** (0055) | 4 x 5 V output connectors J61-J64 | C160315, **167k in stock on 2026-12-08**, $0.06 | THT, 10 A per contact. Cable side VHR-2N (C595405, 23k) + SVH-21T-P1.1 (C160349, 274k). |
 | 1x3 2.54 mm header + shunt (0055) | JP5-JP7 channel selectors | C2932698 (4.5k, $0.02) + C100114 shunt (339k, $0.01) | Shunts are loose parts, fitted at box assembly. |
 | L78L33ACUTR | 3.3 V, 30 V input | TBD | Survives the TVS clamp level. (AP7381, 40 V, is not at LCSC.) |
 | Microchip **EMC2302-1-AIZL-TR** | 4 x fan controller (2 fans each) | C626969, 217 in stock, $3.14 (1-9) / $2.66 (10+) | MSOP-10, no pad. 26 kHz PWM, tach per fan, watchdog to 100 %. Fixed address 0x2E, hence the mux. Extended part. |
@@ -316,282 +314,232 @@ Fuse holders: ATO blade (Littelfuse FLR 178.6165), so 10/15/25 A fuses
 are cheap and easy to swap. The holder's current rating must be checked
 against 25 A before ordering.
 
-## 5 V DUT outputs (issue 0055)
+## 5 V DUT outputs (issue 0055, owner round 16)
 
-Owner request (2026-11-27): three outputs for FPGA boards that take 5 V on
-a DC barrel. The 5 V comes only from the Molex input; banana and PCIe carry
-no 5 V, and there is no 12 V to 5 V converter (owner: "such is life").
-Generator: `tools/five_volt.py`.
-
-```
- J53 pin 4 --F4 10 A ATO--+5V--+-- D600 SMBJ5.0A, C600/C601 10 uF, D601 "5V" LED, R601/R602 -> 5V_PRESENT
- (+5V_RAW)                     +-- R604/R605 392 k / 100 k -> OVLO5 (5.90 V), shared
-                               +-- U61 TPS259470L 3 A --> J61 "DUT5 5V ONLY" (JST VH)
-                               +-- U62 TPS259470L 3 A --> J62 "DUT6 5V ONLY"
-                               +-- U63 TPS259470L 3 A --> J63 "DUT7 5V ONLY"
- CTRLn (n = 5..7) --1 k-- CSELn = JPn pin 2;  JPn pin 1 = ENn (12 V eFuse Un+1), pin 3 = EN5Vn (5 V eFuse)
-                                              each EN: 20 k to GND
-```
-
-**Source and fuse.** J53 pin 4 (+5 V of the Molex 8981 lead) goes through
-its own **10 A ATO fuse F4** (the same holder and fuse as F3), independent
-of the LTC4417 12 V selector. Sizing: three outputs limited to 3.03 A each
-= 9.1 A, below 10 A, so the eFuses act first and F4 only clears wiring
-faults (a shorted strip, a failed eFuse, 12 V on pin 4). An ATO blade
-carries 110 % of its rating for at least 100 h, so 9 A is fine. Upstream limits:
-the Molex 8981 contact is good for about 11 A, and a PC PSU's 5 V lead is
-18 AWG (about 10 A in chassis wiring). A 7.5 A fuse would protect a thin
-lead better but would blow with all three outputs near their limits.
-
-**Protection.** An **SMBJ5.0A** unidirectional TVS (C2758500; Vrwm 5.0 V,
-Vbr 6.4 V min, 9.2 V clamp at 65 A) after F4 catches hot-plug spikes. As on
-the 12 V inputs, a reversed supply forward-biases it and blows F4; until
-then the TPS25947 itself blocks down to -15 V (datasheet 7.3.1), and the
-supply-side OVLO resistor is >= 350 k as its note 4 asks. A 12 V lead on
-pin 4 (a miswired adapter) is held off by OVLO (outputs open within
-1.2 us) while the TVS conducts until F4 blows; the TVS may die short doing
-that, which is still safe. Slow over-voltage: OVLO opens all three 5 V
-outputs at **5.90 V** rising and lets them back on below 5.36 V (ATX allows
-5.25 V). The Molex connector is keyed, so a reversed lead needs a bodged
-adapter. No series FET: it would add 50-100 mV and parts for a case the
-eFuse already survives.
-
-**eFuses.** **TPS259470A** (auto-retry since 2026-11-27, see the key-parts
-table), the same part and footprint as the 12 V DUT eFuses; a shorted 5 V
-DUT is retried by the eFuse and shows as pulses on /FLTn. Settings, with the 12 V cell values where they suit 5 V too:
-
-| Setting | Part | Value | Why |
-|---|---|---|---|
-| ILIM | R612/R622/R632 1.1 k | 3334 / 1100 = **3.03 A** | the owner's "2-3 A each"; typical 5 V barrel boards draw 0.5-2 A; 3 x 3 A stays below F4. During the blanking time up to 2 x ILIM flows, so a board with large input capacitance still starts |
-| OVLO | R604 392 k / R605 100 k, C602 100 nF | 5.90 V rising, 5.36 V falling | 1.20 V / 1.09 V thresholds; above the 5.25 V ATX tolerance, below what 5 V barrel boards tolerate (their regulators are usually rated 6-7 V) |
-| dV/dt | 2.2 nF | ~0.8 V/ms, 0 -> 5 V in ~6 ms | 0.4 A into 470 uF, 0.8 A into 1000 uF: a barrel-jack board's bulk capacitor charges well inside the 3 A limit |
-| ITIMER | 4.7 nF | ~4 ms blanking | as the 12 V cells |
-| Output | SS34 to GND, 1 uF, 1 k + green LED (3 mA) | | negative-spike clamp, LED shows the output is live and bleeds an unloaded output |
-
-**Channel selector JP5-JP7.** The shield's 8 CTRL lines all drive 12 V
-outputs, so the 5 V outputs share CTRL5-7. Per channel, a **1x3 2.54 mm
-header with a shunt**: CTRLn goes through the existing 1 k to the middle
-pin (CSELn). Shunt on **1-2** = the 12 V output DUTn (as before), on
-**2-3** = the 5 V output, **no shunt = both off**. Each EN keeps its own
-20 k pull-down, so the unselected eFuse is always off.
-
-* **Header, not a solder jumper:** DUT boards move between slots, and a
-  shunt changes without tools and shows its position at a glance. A 1x3
-  header also cannot select both outputs: two shunts cannot share pin 2.
-  A three-pad solder jumper can, with one solder blob across all three pads.
-* **No shunt = both off (chosen) rather than 12 V:** a shunt that is lost
-  or never fitted turns the channel off, never on at the wrong voltage. The
-  board is not built yet, so no board in the field changes behaviour; fit
-  the three shunts on 1-2 (12 V) at box assembly to keep "channel n = 12 V"
-  as the default. JLC cannot fit shunts: they are loose parts (C100114).
-* Move a shunt only with the channel off: a shunt moved while CTRLn is high
-  switches the outputs immediately (the 12 V one off, the 5 V one on).
-* Only the selected eFuse can be on, and its output is on its own connector
-  type: the 12 V screw terminal never carries 5 V and the VH connector
-  never carries 12 V, whatever the shunt does. The selector only decides
-  which connector is live.
-
-**Connectors.** J61-J63: **JST VH 2-pin vertical** (B2P-VH, C160315):
-3.96 mm pitch, 10 A per contact, polarised, with a friction-lock latch on
-the housing (VHR-2N, C595405; crimps SVH-21T-P1.1, C160349, 18-22 AWG).
-Nothing else on the board is a VH: the 12 V outputs are 5.08 mm screw
-terminals, the Mimas feeds Mini-Fit Jr, the rocker JST XH. They sit on the
-rear edge with the other DUT outputs, right of the GS105 jack (x 171-210,
-15 mm pitch), silk "DUTn 5V ONLY", with "5V ONLY (JST VH): channel set by
-JP5-7" under them. The owner's leads use different barrel shank lengths at
-the DUT end (shorter = lower voltage).
-
-**Status to the host.**
-
-* **Faults:** the 5 V eFuse's /FLT is wire-ORed onto /FLTn of its channel
-  (the 10 k pull-up in the 12 V cell). Only one of the pair can be enabled;
-  the disabled one (EN low = UVLO) and an unpowered one (no Molex 5 V)
-  leave /FLT high. So /FLT5-7 mean "channel 5-7 faulted" whichever output
-  is selected, on J4 and on the TCA9535 P0.5-7, with no new lines.
-* **5 V present:** R601 10 k / R602 20 k from +5V (3.3 V at 5 V, logic high
-  above ~3.5 V) to the **TCA9535 U11 P1.1** (0x24, on the shield
-  I2C bus via J5). The shield's own expanders have no free input and the
-  1x11 CTRL cable is full (`shield-pinplan.md`), so this is the only host
-  path; U11 is fitted by default since round 15 (the 6 V outlet needs it). A green **"5V" LED D601** next to J53 pin 4
-  shows it on the board in any case.
-* **Selection readback:** U11 P1.2-P1.4 read EN5V5-7: high = channel on
-  and set to 5 V. With CTRLn high, EN5Vn low means the 12 V output is live
-  (or no shunt). The host cannot see the shunt while the channel is off.
-
-**Power budget.** The 5 V outputs draw from the PSU's 5 V rail, not from
-VBUS. Worst case 9.1 A (the three limits), typically 1-6 A. A channel set
-to 5 V draws nothing from VBUS, so the 12 V budget does not grow. Voltage at
-the DUT under load: F4 (~7 mOhm) + the B.Cu strip (~150 mm x 8 mm, 2 oz,
-~5 mOhm) + the eFuse (28-45 mOhm) + the PSU lead (18 AWG, 0.5 m out and
-back, ~20 mOhm) is about 32 mOhm shared plus the eFuse: **~0.4 V with all
-three outputs at 3 A**, ~0.2 V with one output at 3 A, ~0.1 V at 1 A. The
-lead to the DUT adds its own. eFuse loss at 3 A: 0.25-0.4 W each.
-
-**Layout.** F4 continues the fuse row (x 77-98); J53 pin 4 reaches it on a
-B.Cu strip. TVS, caps, LED and the sense divider sit right of F4 on a small
-F.Cu pour; the +5V bus runs on B.Cu (y 112.5-121, then up x 161.5-169 past
-H2, ~8 mm wide, about 15 A at a 10 K rise on 2 oz) to an F.Cu pour under
-the 5 V eFuse row. The strips cut the B.Cu GND plane: stitch GND around
-them when routing. To make room on the rear edge the fan block moved 39 mm
-forward (then y 40-111; round 15 moved it another 20 mm, now y 60-131, for
-the 6 V buck). The board outline (230 x 138.5 mm), the mounting
-holes and the connectors the case reads (J10-J17, J50-J54) did not move,
-so the case fit is unchanged (`hardware/mega-kvm-case` rebuilt: still
-"Conflicts / problems: none"; only the footprint order in its outputs
-changed, so they were not committed).
-
-### 5 V DUT outputs: open questions
-
-1. **TPS259470L stock:** LCSC/JLC show 0 for C3662793 (the same part as
-   the eight 12 V DUT eFuses, now 11 per board). Stocked alternatives in
-   the family: TPS259470A (auto-retry, C3662799, ~4k) or TPS259474L
-   (latch-off circuit breaker, adjustable OVLO, C2864845, ~5.9k; it has PG
-   instead of /FLT, so the fault wiring would change).
-2. ~~Fit U11 (TCA9535) by default?~~ Yes (owner round 15): it switches the
-   6 V outlet, so it is fitted, with its address straps.
-3. **Shunt default at assembly:** 1-2 (12 V) on all three, as proposed?
-4. **Rear lead holes:** the case has 8 DUT power lead holes, enough for one
-   lead per channel. If both leads of a channel stay plugged in, three more
-   holes are needed (`ITEMS['dut_power']` in the case config).
-5. **3 A per 5 V output** enough, and is 0.2-0.4 V of drop at full load
-   (from the PSU to the VH connector) acceptable for the boards in mind?
-
-## 6 V outlet (issue 0055, owner round 15)
-
-Owner (2026-11-27): the first board for the 5 V outputs is a **K325T FPGA
-board** that prefers **6 V**, needs at least 5 V and may draw ~3 A (gigabit
-Ethernet, SD card, GPIO). Rather than stretch the Molex 5 V path, it gets a
-**dedicated 6 V outlet**, a 9th DUT output with its own 12 V -> 6 V buck,
-behind an eFuse, switched from the power board's I2C expander. Designed for
-**4 A continuous** (3.5-4 A planned). Generator: `tools/six_volt.py`. The
-three 5 V outputs are unchanged.
+History: 2026-11-27 three 5 V outputs J61-J63 fed from the Molex pin 4
+(PSU 5 V) through F4, 3 A each; round 15 added a 6 V outlet J70 for a
+K325T board with its own 4 A buck. Owner round 16 (2026-12-08): the K325T
+resets under load at ~3 A, so **every 5 V output gets its own supply with
+5 A**, and the K325T outlet becomes 5 V too ("for consistency with 5 V
+boards"). Generator: `tools/five_volt.py` (one block, `chain()`, used four
+times); `six_volt.py` is gone.
 
 ```
- VBUS --U71 TPS259470A--VIN6--U73 TPS565201--SW6--L70 4.7 uH--+6V--U72 TPS259470A--OUT6V--> J70 pins 3, 4
-        5 A, OVLO 14.8 V        5 A, 500 kHz                     4.66 A, OVLO 6.90 V        D740 SS34, D741 "6V" LED
-        (shared OVLO net)       EN from VIN6 (100k/33k)          UVLO 5.38 V (348k/100k)    R741/R742 -> 6V_PG (U11 P1.7)
- U11 P1.5 --R700 1 k--6V_EN--+-- R701 20 k to GND (off while P1.5 is an input)
-                             +-- U71 EN/UVLO
-                             +-- D730 1N4148WS (K) -- (A) U72 EN/UVLO: 6V_EN low holds U72 off
- /FLT of U71 and U72 --> ~FLT6V (R702 10 k to 3V3) --> U11 P1.6
+ 4 x (x = 5, 6, 7, K):
+ VBUS --Ui TPS259470A--VIN5Vx--Ub TPS56837--SW5Vx--L 3.3 uH--B5Vx (5.10 V)--Uo TPS25970A--OUT5Vx--> J61-J64 JST VH
+        5 A, OVLO 14.8 V        8 A, 500 kHz                  4 x 22 uF       6.03 A, OVLO 5.9 V        SS34, LED
+        (shared OVLO net)       EN, PG, MODE 10 k               75 k / 10 k    EN = PG (100 k / 47 k)
+ control net ENx (20 k to GND) --+-- Ui EN/UVLO
+                                 +-- Ub EN
+ /FLT of Ui and Uo --> /FLT5-7 (channel n, pull-up in the 12 V cell) or ~FLTK (10 k, U11 P1.6)
+
+ DUT5-7:  CTRLn --1 k-- CSELn = JPn pin 2; pin 1 = ENn (12 V eFuse), pin 3 = EN5Vn (5 V chain)
+ K325T:   TCA9535 U11 P1.5 --1 k-- K5V_EN;  OUT5VK --10 k / 20 k--> K5V_PG (U11 P1.7)
 ```
 
-### Converter choice
+What was removed: the Molex 5 V path, i.e. **F4** (10 A ATO and holder),
+**D600 SMBJ5.0A**, C600/C601, the **5V_PRESENT divider** R601/R602,
+**D601** "5V" LED and R603, the shared 5 V OVLO divider, the +5V/+5V_RAW
+B.Cu strips; J53 pin 4 is now not connected (no-connect in the
+schematic, the header pin stays). The 6 V outlet (U71-U73, L70, D730,
+D740/D741, the 0.1 % feedback pair and the Micro-Fit J70). References
+6xx/7xx and U61-U74 are reused by the new chains. **U11 P1.1** (was
+5V_PRESENT) now reads **/VALID1** (banana input selected), for the input
+budget below.
 
-Wanted: a synchronous buck, >= 4 A, >= 24 V input, no exposed or concealed
-pad, JLC/LCSC stock. Checked on JLC/LCSC on 2026-11-27:
+### Why each part
 
-| Part | Vin max | Iout | Package | LCSC, stock | Verdict |
+* **One buck per output** (owner): each output gets 5 A regardless of the
+  others, and all four work from every input (banana, PCIe, Molex). The
+  load moves onto the 12 V bus: see the budget.
+* **Buck TPS56837** (8 A, 28 V): an 8 A part at 5 A keeps its current
+  limit (valley 6.0 A min, ILIM-1 option) above the eFuse's, runs cool
+  (20.4 / 9.5 mOhm FETs) and is rated above every VBUS spike (TVS clamp
+  24.4 V, VIN abs max 32 V), so it could even sit on VBUS without the input
+  eFuse. Best stock of the family. See "Converter choice".
+* **Input eFuse per buck** (TPS259470A, 5 A, OVLO 14.8 V shared): a failed
+  buck (a shorted input capacitor or switch FET) would otherwise pull
+  VBUS, i.e. the Mimas
+  boards, the switch and the fans, down until the input fuse blows. The
+  eFuse limits that to 5 A, retries by itself and reports on /FLT; off =
+  buck unpowered. A shared input eFuse would need ~13 A (TPS259827, 4 x 4
+  QFN, $4.90) and one fault would take all four outputs down; a fuse per
+  buck is one-shot (board rework after a buck failure). Four TPS259470A
+  cost ~$5.50 with passives and use the part the board already has 9 of.
+* **Output eFuse TPS25970A** (ILIM 6.03 A): the TPS259470 tops out at 5.5 A,
+  too close to 5 A. The TPS25970A is the 7 A sibling in the **same RPW
+  package and pinout**, 9.8 mOhm, adjustable OVLO, auto-retry, /FLT, JLC
+  stocked. It keeps the round-15 guarantee: **OVLO 5.90 V opens it within
+  1.2 us**, so a shorted buck high-side FET (12 V on B5Vx) never reaches a
+  5 V DUT. Its EN/UVLO comes from the buck's **PG** (open drain, 100 k pull-up
+  from B5Vx, 47 k to GND: 1.63 V at 5.1 V), so the output closes only once
+  the buck is in regulation and opens at once when the buck stops, is
+  disabled, or sees output OV (PG low above 115 % = 5.87 V) or UV.
+* **JST VH 2-pin** for all four (owner): one 5 V lead type; nothing else
+  on the board is VH.
+
+### Converter choice (checked on jlcsearch, 2026-12-08)
+
+Wanted: synchronous buck >= 6 A, VIN >= 17 V (VBUS <= 14.03 V in operation,
+14.8 V OVLO, TVS clamp 24.4 V), JLC/LCSC stock.
+
+| Part | Vin max | Iout | Package | LCSC, stock, price | Verdict |
 |---|---|---|---|---|---|
-| Silergy SY8205FCC | 30 V | 5 A | SO-8 **with EP** | C111875, 10k | exposed pad: out |
-| TI TPS54540 / TPS54560 / TPS54531 | 42 / 60 / 28 V | 5 A | HSOIC-8 PowerPAD (DDA) | many | exposed pad: out (LCSC lists some as "SO-8") |
-| TI LMR33640, LMR14050, AOZ1284, AP64500, SCT2450 | 36-42 V | 4-5 A | SO-8 EP / ESOP-8 | stocked | exposed pad: out |
-| TI LMR51440 / LMR51450 | 36 V | 4 / 5 A | WSON-12 | C6286872 / C6890985 | no leads: out |
-| TI TPS56637 | 28 V | 6 A | VQFN-HR (concealed leads) | C841386 | concealed pads: out |
-| JW5068A, SY8286, SY8368 | 23-28 V | 4-8 A | QFN | stocked | out |
-| TI LMR51430, TPS56339, SY8303, TPS563300, TPS62933 | 24-40 V | **3 A** | SOT-23-6 / TSOT-23-8 / SOT-583 | stocked | too small for 4 A |
-| TI TPS564201 | 17 V | 4 A | TSOT-23-6 | C464812, 26k, $0.29 | 4 A part at 4 A: no margin |
-| Silergy SY8105IADC | 18 V | 5 A | TSOT-23-6 | C2981547, 10k, $0.17 | possible second source (Silergy, thinner datasheet) |
-| **TI TPS565201DDCR** | **17 V** (19 V abs max) | **5 A** | **TSOT-23-6, no pad** | **C327676, 9.96k, $0.78 / $0.54** | **chosen** |
+| **TI TPS56837RPAR** | **28 V** | **8 A** | VQFN-HR-10 3 x 3, no exposed pad | **C22428366, 9,527, $2.49** | **chosen** |
+| TI TPS56637RPAR | 28 V | 6 A | same footprint (pin-compatible) | C841386, 1,672, $2.55 | drop-in; less stock, 6 A part at 5 A |
+| TI TPS56A37RPAR | 28 V | 10 A | same footprint | C22392669, 11,071, $2.08 | drop-in; higher short-circuit current |
+| TI TPS566238PRQFR / TPS566231RQFR | 18 V | 6 A | VQFN-HR 1.5 x 2 | C2876603, 3,920, $0.43 / C2870135, 1,883 | cheap, but 18 V and a tiny package to cool at 5 A |
+| TI TPS566242DRLR | 16 V | 6 A | SOT-563 | C5219277, 444 | 16 V, low stock |
+| TI TPS568230RJER, TPS54620RGYR | 18 / 17 V | 8 / 6 A | VQFN with exposed pad | C2878938, 2,075 / C29438, 15.6k | exposed pad |
+| Silergy SY8368AQQC | 28 V | 8 A | QFN-12 3 x 3 | C207642, 9,929, $0.65 | possible cheaper second source (other footprint, thinner datasheet) |
+| Silergy SY8286ARAC, SY8366HQQC | 23 / 28 V | 6 A | QFN with exposed pad | C178251 / C178253 | exposed pad |
+| TI TPS565201 (round 15) | 17 V | 5 A | TSOT-23-6 | C327676 | 5 A part: no margin at 5 A |
 
-No leaded part meets both >= 24 V and >= 4 A. The TPS565201 does 5 A in
-TSOT-23-6 and is well documented. Its 17 V rating is made safe by **U71**, a
-TPS259470A on VBUS (the same part as the other 13 eFuses) whose OVLO pin
-sits on the shared 14.8 V divider:
+No leaded (SOT/TSOT) buck reaches 6 A. The RPA package has its leads under
+the body like the RPW eFuses (no exposed pad), and JLC machine-places it.
 
-* The buck sees VBUS only through U71, which opens within 1.2 us above
-  14.8 V. Hot-plug spikes (the input TVS clamps up to 24.4 V) stop there,
-  as they do for every other load on VBUS (all of which sit behind an eFuse
-  with this OVLO). In normal operation VBUS cannot exceed 14.03 V anyway:
-  the LTC4417 drops any input above its OV threshold.
-* A failed buck (shorted input capacitor or IC) is held at 5 A by U71 and
-  retried, instead of pulling VBUS (and the Mimas and network) down.
-* Off means off: with 6V_EN low the buck is unpowered (no quiescent current,
-  no switching noise).
+**Output eFuse choice:** TPS25970ARPWR (C5219036, 2,986, $0.97) over the
+TPS259470A (5.5 A max ILIM), TPS25974A (circuit breaker with PG instead of
+/FLT, C3662834, $4.77), TPS16630 (60 V, ILIM tops out at 6 A, HTSSOP with
+exposed pad) and TPS259827 (15 A, 4 x 4 QFN, $4.90).
 
-The alternative, a buck that runs whenever VBUS is up with only its EN
-switched, would need a >= 24 V part (none leaded) and leaves a 17 V IC
-directly on VBUS. U71 costs about $1.40 and seven small parts.
-
-### Values
+### Values (per chain)
 
 | Item | Part | Value | Why |
 |---|---|---|---|
-| Output voltage | R722 27.0 k / R723 3.92 k, **0.1 %** | 0.760 x (1 + 27 / 3.92) = **5.995 V** | VFB is 753-767 mV (+-0.92 %) over temperature; 0.1 % resistors add +-0.17 %: **+-1.1 % worst case**. With 1 % resistors it would be +-2.7 % (+-1.8 % RSS), outside the +-2 % target. D-CAP2 adds roughly half the ripple (~5 mV) |
-| Inductor | L70 FXL1040-4R7-M, 4.7 uH | ripple 1.28 A p-p at 12 V, 1.52 A at 14.8 V | TI table: 3.3-4.7 uH for 5-6.5 V out; 4.7 uH keeps ripple ~30 % of 4 A. Peak 4.66 + 0.76 = 5.4 A at the eFuse limit; Isat 15 A also covers the buck's own current limit (valley 8 A max + ripple) during a short; Irms 9 A |
-| Output caps | C725-C727 3 x 22 uF 25 V X5R 1206 | ~40 uF effective at 6 V | TI range 20-68 uF; ripple ~1.28 A / (8 x 500 kHz x 40 uF) = 8 mV plus ~3 mV ESR |
-| Input caps | C720-C722 3 x 10 uF 50 V X5R 1206 + C723 100 nF | ~18 uF effective at 12 V | input rms current Iout x sqrt(D(1-D)) = 2.3 A at 4.66 A (~0.8 A per cap); ripple ~0.11 V p-p |
-| Bootstrap | C724 100 nF | | datasheet |
-| Buck EN | R720 100 k / R721 33 k from VIN6 | starts at VIN6 ~5.6-7.8 V | EN threshold 1.6 V max with the internal 120-400 k pull-down; 3.5 V on EN at 14.8 V. The buck runs whenever U71 is on |
-| Soft start | buck internal 1 ms; U71 and U72 dV/dt 2.2 nF | VIN6 and OUT6V ramp at ~0.9 V/ms | U72 ramps the outlet 0 -> 6 V in ~7 ms: 0.9 A into a 1000 uF DUT input capacitor |
-| U72 ILIM | R730 **715 R** | 3334 / 715 = **4.66 A**, +-10 %: 4.2-5.1 A | owner "~4.5 A". The minimum (4.2 A) stays above the 4 A design load; the maximum (5.1 A) stays below the buck's own limit (valley 5.3 A min = ~5.9 A average out), so the eFuse, not the buck's hiccup, is what trips on an overload, and /FLT6V reports it. During the 4 ms blanking up to 2 x ILIM may flow; the buck limits that to ~6-8 A and, if the output falls below 65 %, hiccups (then U72 sees UVLO and retries too) |
-| U72 OVLO | R731 475 k / R732 100 k, C732 100 nF | **6.90 V** rising, 6.27 V falling | opens within 1.2 us: a shorted buck high-side FET (VIN6 on +6V) never reaches the K325T |
-| U72 UVLO | R733 348 k / R734 100 k | 5.38 V rising, 4.88 V falling | the outlet only switches on once +6V is up, and cuts off before a sagging 6 V browns the DUT out. High impedance on purpose: see D730 |
-| U72 release | D730 1N4148WS, anode EN6O, cathode 6V_EN | | 6V_EN low pulls EN6O to ~0.5 V (< 1.09 V): U72 opens at once rather than when +6V has decayed. Through 348 k only ~15 uA flows back into 6V_EN, which the 20 k pull-down holds at ~0.3 V (< 1.2 V), so +6V cannot latch the outlet on when P1.5 is released. A Schottky would leak tens of uA when hot and lift EN6O by ~1 V |
-| U71 | R710 665 R, C710 2.2 nF, C711 4.7 nF, C712/C713 1 uF | ILIM 5.0 A, ~4 ms blanking | as the 12 V cells; it only guards the buck input (~2.2 A at 4 A out) |
-| Outlet | D740 SS34, C734 1 uF, R740 1 k + D741 green "6V", R741/R742 20 k / 20 k | | negative-spike clamp, LED (4 mA, also bleeds an unloaded outlet), 6V_PG = 3.0 V at 6 V (TCA9535 high above ~4.6 V on OUT6V) |
+| Output voltage | R_FBT 75.0 k / R_FBB 10.0 k (1 %), C_FF 120 pF | 0.6 V x 8.5 = **5.10 V** (4.93-5.27 V worst case, ~+-2.3 % RSS) | +0.1 V offsets the eFuse and the lead at 5 A (veto-able: 73.2 k = 4.99 V). TI table 7-2: 73.2 k / 10 k for 5 V, C_FF 100-200 pF |
+| Frequency, current limit | R_MODE 10.0 k | 500 kHz, **ILIM-1**: valley 6.0 / 7.2 / 8.5 A | lowest-loss frequency for 12 -> 5 V; buck output limit >= 6.0 + ripple/2 = 6.9 A, above the eFuse's 6.4 A maximum |
+| Inductor | FXL1040-3R3-M, 3.3 uH | ripple 1.78 A p-p at 12 V (2.1 A at 14.8 V) | TI table 7-2 for 5 V / 500 kHz; peak at the buck limit ~9.6 A typ (10.3 A at the 8.5 A max valley), Isat 16 A; Irms 11 A |
+| Output caps | 4 x 22 uF 25 V X5R 1206 | ~40 uF effective at 5 V | TI: 2 x 22 uF 1210 typical (35 uF), 10 x 22 uF max |
+| Input caps | 3 x 10 uF 50 V X5R 1206 + 100 nF | | input ripple I x sqrt(D(1-D)) = 2.5 A rms at 5 A |
+| Soft start | SS open | 1.8 ms | |
+| Buck EN | control net (20 k pull-down) | EN 1.18 V rising, abs max 6 V | on/off with the input eFuse |
+| Input eFuse | TPS259470A, R_ILM 665 R, 1 nF dV/dt, 4.7 nF ITIMER | 5.0 A, ~2 V/ms | ~2.3 A at 5 A out (3.4 A at the output limit and 10.5 V) |
+| Output eFuse ILIM | R_ILM 953 R | 5747 / 953 = **6.03 A** (5.5-6.4 A) | minimum above the 5 A design load, maximum below the buck's 6.9 A minimum: the eFuse trips first and /FLT reports it. Up to 2 x ILIM for ~3.6 ms (4.7 nF), during which the buck limits at ~7-9 A |
+| Output eFuse OVLO | 392 k / 100 k, 100 nF | 5.90 V rising, 5.36 V falling | as the old 5 V outputs; 5 V barrel boards' regulators are usually rated 6-7 V |
+| Output eFuse EN | 100 k (B5Vx -> PG) / 47 k | 1.63 V at 5.1 V; UVLO 3.70 V / 3.44 V | PG pull-up and divider in one; < 5 V recommended max |
+| Output dV/dt | 3.3 nF | 1.0 V/ms (3300 / C pF) | 1 A into a 1000 uF DUT input capacitor, 5 ms ramp |
+| Output | SS34 to GND, 1 uF, 1 k + green LED | | negative-spike clamp, LED (3 mA) shows the output is live and bleeds an unloaded output |
 
-### Efficiency, power budget and heat (estimates, at 4 A out, VBUS 12 V)
+**Voltage at the DUT** at 5 A: 5.10 V at the buck, minus the output eFuse
+(0.05-0.07 V) and copper (~0.01 V) = ~5.03-5.05 V at the VH header; an
+18 AWG lead of 0.5 m adds ~0.1 V (21 mOhm loop) plus the VH contacts, so the
+DUT sees ~4.9 V at 5 A and ~5.0 V at 3 A.
+
+### Efficiency, heat (estimates, per chain at 5 A out, VBUS 12 V)
 
 | Where | Loss | Basis |
 |---|---|---|
-| U73 conduction | ~0.5 W | 31 / 16 mOhm, x 1.3 hot, D = 0.5 |
-| U73 switching, gate, dead time | ~0.25 W | ~15 ns edges at 500 kHz |
-| L70 | ~0.45 W | 20 mOhm (24 hot) x 16 A^2 + core |
-| U72 (outlet eFuse) | 0.45-0.72 W | 28-45 mOhm x 16 A^2 |
-| U71 (input eFuse) | 0.13-0.22 W | ~2.2 A |
-| **Total** | **~1.8-2.1 W** | buck alone ~93-95 %, chain ~92 % |
+| Buck conduction | ~0.45 W | 20.4 / 9.5 mOhm x 1.3 hot, D = 0.43 |
+| Buck switching, gate, dead time | ~0.35 W | ~8 ns edges at 500 kHz |
+| Inductor | ~0.4 W | 11.8 mOhm x 1.2 hot x 25 A^2 + core |
+| Output eFuse | 0.25-0.35 W | 9.8 mOhm (hot ~13) x 25 A^2 |
+| Input eFuse | 0.15-0.23 W | 28-45 mOhm x 2.3 A^2 |
+| **Total** | **~1.7-1.8 W** | 25.5 W out, ~27.3 W in: **~93.5 %**, **2.27 A at 12 V** (2.6 A at 10.5 V) |
 
-* **VBUS budget:** 24 W out / ~0.92 = **~26 W = 2.2 A at 12 V** (2.5 A at
-  the 10.5 V UV limit; 2.4 A at the 4.66 A limit; 1.6 A at 3 A out). Fine on
-  every input (banana 20-25 A, PCIe 15 A, Molex 10 A), but on the Molex-only
-  input it is a quarter of the budget.
-* **U73:** RthJA 95.9 K/W on the JEDEC board (RthJB 16.4 K/W). On 2 oz
-  copper with the VIN6 / GND / +6V pours around it (about 2 cm2 each) and
-  GND vias under the GND pin, expect ~50-60 K/W: **+40-45 K** at 4 A, ~+50 K
-  at the 4.66 A limit. At 45 C inside the box that is ~90 C, inside the
-  125 C operating range (thermal shutdown 172 C).
-* **L70:** ~0.45 W in an 11.5 x 10 mm molded body: ~+20-25 K.
-* **U72:** RthJA ~42 K/W (TI EVM): +20-30 K.
-* **Output at the connector:** the buck regulates +6V; U72 drops 0.11-0.18 V
-  at 4 A, so J70 sees ~5.82-5.89 V at 4 A and ~5.9 V at 3 A, plus the lead's
-  own drop. If the K325T wants a full 6.0 V at its jack, R722 = 27.4 k gives
-  6.07 V at the buck.
+* **Buck:** RthJA 68 K/W (JEDEC, no vias), 30 K/W on TI's 4-layer EVM. On
+  2 oz two-layer copper with the VIN/SW/B5V pours and GND vias under PGND,
+  expect ~40-50 K/W: **+32-40 K** at 0.8 W; at 45 C inside the box ~85 C
+  (TJ max 150 C, thermal shutdown above that).
+* **Inductor** ~+20 K; **output eFuse** RthJA 50-72 K/W: +15-25 K; input
+  eFuse +8 K.
+* **All four at 5 A: ~7 W in the 58 x 63 mm rear-right corner**, next to
+  the fan block. The fans must move air over it (FAN0-1 on the KVM front
+  panel); measure the corner on the bench.
+* At the output limit (6.4 A max) a chain draws ~35 W from VBUS: 2.95 A at
+  12 V, 3.4 A at 10.5 V; input eFuse limit 5 A.
 
-### Control and default state
+### 5 V outputs: input budget
 
-* **Default off.** The TCA9535 powers up with every pin an input (and comes
-  back that way after any reset or brown-out), so R701 (20 k) holds 6V_EN
-  low: U71 open, buck unpowered, U72 held off by D730. The outlet comes on
-  only when the host drives P1.5 high. Master switch off, shield unplugged,
-  host crashed and the expander reset: all off.
-* **On:** 6V_EN = 3.1 V. U71 ramps VIN6, the buck starts at VIN6 ~6-8 V and
-  soft-starts in 1 ms, U72 closes once +6V passes 5.38 V and ramps the
-  outlet at ~0.9 V/ms. 6V_PG goes high after ~10-20 ms.
-* **Off:** P1.5 low: U71 opens (the buck loses its input) and D730 pulls
-  U72's EN/UVLO down at once, so the outlet opens within microseconds and
-  only D741 / R741-R742 bleed what remains on the cable.
-* **Faults:** U71 or U72 /FLT -> ~FLT6V (P1.6, low = fault). Both are
-  auto-retry parts: a short pulses /FLT6V roughly every 110 ms; the host
-  should switch P1.5 off after a few retries. OVLO trips also show on
-  6V_PG (P1.7) going low with P1.5 still high.
-* **Supply of U11:** VCC is the power board's own +3V3 (L78L33 from VBUS),
-  not the J5 pin 2 / JP1 path, so the optional 3V3 jumper is not needed. SDA
-  and SCL are pulled up on the shield (3.3 V, `shield-pinplan.md`); the
-  board's own pull-ups R8/R9 stay DNP. /INT shares R12 with the other ALERTs.
-  The address straps R5-R7 (A2 high = 0x24) are now fitted.
+Every 5 V output now loads VBUS. The LTC4417 selects one input; **nothing
+on the board limits the total below that input's fuse**: the 5 V and 12 V
+eFuses limit each output, not the sum.
+
+12 V current, VBUS 12 V (x 1.14 at the 10.5 V UV limit):
+
+| Load | Typical | At full rating |
+|---|---|---|
+| 4 x 5 V outputs | K325T ~3 A out = 1.35 A; other boards 1-2 A out each = 0.45-0.9 A | **4 x 5 A out = 9.1 A** (10.4 A at 10.5 V); at the output limits 11.8 A |
+| Always-on group (2 Mimas, GS105, 8 fans) | 2.6-4.1 A running | 5 A eFuse limit |
+| 8 x 12 V DUT outputs | MEGA65s: well below their 5 A limits | 8 x 5 A |
+| **4 x 5 V full + always-on** | | **13.2 A** (14.5 A at 10.5 V) |
+
+| Input | Continuous rating | 4 x 5 V full + always-on (13.2 A) | Left for the 12 V DUT outputs |
+|---|---|---|---|
+| Banana (F1 25 A) | 20 A design point (24 A sockets) | fits | ~6.8 A (11.8 A to the fuse) |
+| PCIe 8-pin (F2 15 A) | 12.5 A (150 W by spec; Mini-Fit HCS contacts carry more) | **0.7 A over the PCIe spec**, 1.8 A under the fuse | none within the spec |
+| Molex 8981 (F3 10 A) | 10 A (fuse; contact ~11 A) | **3.2 A over** | none |
+| LTC4417 FET path | banana 2 FETs per side; PCIe / Molex 1 per side | PCIe/Molex at 13.2 A: ~1 W per FET, +40-50 K | |
+
+**What happens with every output at full load on the weakest input
+(Molex):** VBUS draws >= 13.2 A (plus any 12 V DUT load) through the 10 A
+ATO fuse F3 and one FET pair. Nothing limits it earlier: the 5 V outputs do
+not brown out, and the LTC4417 only checks voltage. F3 carries 130-150 %
+and opens after seconds to tens of minutes (ATO time-current curve), or the
+PSU's 12 V OCP trips first. Either way **VBUS is lost and every output goes
+off, the always-on Mimas boards, switch and fans included**; the Molex is
+the lowest-priority input, so there is nothing to fall back to. On PCIe the
+same load is within the 15 A fuse but over the 150 W connector spec; the
+PSU's OCP on that cable is the real limit.
+
+This does not fit, so it is reported rather than hidden (options, owner to
+choose; see the open questions):
+
+* **A (recommended now): host power budget.** U11 P1.1 now reads /VALID1,
+  so the supervisor knows whether the banana input (the only one with the
+  full budget) is selected. On PCIe or Molex it enables at most a budgeted
+  number of 5 V outputs (e.g. Molex: one 5 V output at full load plus
+  ~3 A of 12 V DUTs; PCIe: two). Real loads (K325T ~3 A) are well below
+  5 A, so typical setups fit.
+* **B:** run a full rack from the banana input (a 12 V 20 A supply).
+* **C (hardware):** a second PCIe 8-pin input in parallel with the first
+  (two cables from the PSU, 25 A), an input-stage change.
+* **D:** lower the output ILIM where 5 A is not needed (e.g. 3.5 A on
+  DUT5-7, 6 A only on the K325T): saves 4.4 A of worst case.
+
+### Control and status
+
+* **DUT5-7** (unchanged selection): the shield's CTRL5-7 drive the 12 V or
+  the 5 V output of their channel through **JP5-JP7** (1x3 header + shunt;
+  1-2 = 12 V, 2-3 = 5 V, no shunt = both off, fail-safe). The 5 V chain's
+  control net EN5Vn (20 k pull-down, by the selector) switches both its
+  input eFuse and its buck, so a channel set to 12 V has its buck
+  unpowered. Move a shunt only with the channel off. Shunts are loose
+  parts (C100114), fitted at box assembly.
+* **K325T outlet J64**: U11 **P1.5** -> 1 k -> K5V_EN (20 k pull-down: off
+  while P1.5 is an input, i.e. after every expander reset); **P1.6** =
+  ~FLTK (both K eFuses, 10 k pull-up); **P1.7** = K5V_PG (OUT5VK through
+  10 k / 20 k: 3.4 V at 5.1 V, high above ~3.5 V, 4.0 V at the OVLO).
+* **On:** VIN5Vx ramps (~2 V/ms); the buck starts at ~4.2 V input and
+  soft-starts in 1.8 ms; PG releases, the output eFuse ramps OUT5Vx at
+  1.0 V/ms; the green LED by the connector lights.
+* **Off:** the control net goes low: the buck stops at once and pulls PG
+  low, which opens the output eFuse within microseconds; the input eFuse
+  opens and the buck's input decays. Only the LED and 1 uF remain on the
+  output side.
+* **Faults:** both eFuses' /FLT wire-OR onto /FLTn (channels 5-7: the
+  10 k pull-up in the 12 V cell; only one output of a channel can be
+  enabled, so /FLTn means "channel n faulted" either way) or ~FLTK. Both
+  are auto-retry parts: a short pulses /FLT roughly every 110 ms; the host
+  should switch the channel off after a few retries. A buck that never
+  reaches regulation shows as "on but not live": for the K325T P1.5 high
+  with P1.7 low; for DUT5-7 no direct readback beyond EN5Vn (P1.2-1.4).
+* **Back-feed:** the TPS25970A has one FET, so a DUT powered from elsewhere
+  (e.g. USB) can back-feed B5Vx through its body diode while the output is
+  off. That only charges the buck's output caps and dividers; harmless
+  (see the open questions).
 
 ### TCA9535 U11 (0x24): pins and register-level use
 
 | Pin | Dir | Signal | Meaning |
 |---|---|---|---|
-| P0.0-P0.7 | in | /FLT0-7 | DUT0-7 eFuse fault, low = fault (5-7: 12 V or 5 V output of the channel) |
+| P0.0-P0.7 | in | /FLT0-7 | DUT0-7 fault, low = fault (5-7: the 12 V eFuse or either 5 V chain eFuse) |
 | P1.0 | in | /FLT_AON | always-on eFuse fault |
-| P1.1 | in | 5V_PRESENT | Molex +5 V present after F4 |
+| **P1.1** | in | **/VALID1** | **low = banana input selected** (full 12 V budget); high = PCIe or Molex (round 16; was 5V_PRESENT) |
 | P1.2-P1.4 | in | EN5V5-7 | channel 5-7 on and set to 5 V |
-| **P1.5** | **out** | 6V_CTRL -> 6V_EN | **6 V outlet on** (1 = on) |
-| **P1.6** | in | ~FLT6V | 6 V input or outlet eFuse fault, low = fault |
-| **P1.7** | in | 6V_PG | outlet live (OUT6V above ~4.6 V) |
+| **P1.5** | **out** | K5V_CTRL -> K5V_EN | **K325T outlet on** (1 = on) |
+| **P1.6** | in | ~FLTK | K325T input or output eFuse fault, low = fault |
+| **P1.7** | in | K5V_PG | K325T outlet live (OUT5VK above ~3.5 V) |
 
 Registers (command byte, then data; 7-bit address 0x24): 00h/01h Input Port
 0/1 (read), 02h/03h Output Port 0/1 (default FFh), 04h/05h Polarity
@@ -604,53 +552,79 @@ Inversion (default 00h), 06h/07h Configuration (1 = input, default FFh).
   never written.
 * **Outlet on:** 03h <- FFh. **Off:** 03h <- DFh (only bit 5 matters).
 * **Status:** read 00h (bit n = /FLTn) and 01h: bit 0 /FLT_AON, bit 1
-  5V_PRESENT, bits 2-4 EN5V5-7, bit 5 the P1.5 pin as driven, bit 6
-  /FLT6V, bit 7 6V_PG. Healthy and on: 01h bits 7..5 = 1 1 1. Commanded on
-  with bit 7 low for more than ~50 ms, or bit 6 low: fault.
+  /VALID1 (0 = banana), bits 2-4 EN5V5-7, bit 5 the P1.5 pin as driven,
+  bit 6 /FLTK, bit 7 K5V_PG. Healthy and on: 01h bits 7..5 = 1 1 1.
+  Commanded on with bit 7 low for more than ~50 ms, or bit 6 low: fault.
 * **/INT:** any input change pulls /INT (J5 pin 5, shared with the fan
-  controllers and TMP75) low until the input ports are read. With U11 now
-  fitted, every /FLT edge interrupts; read 00h and 01h in the /INT handler.
-* **Keep-alive:** a TCA9535 power-on reset (master switch cycled, VBUS brown-out)
-  silently turns the outlet off (config back to FFh). Reading 07h in the
-  fan keep-alive loop (every ~2 s) and re-initialising on FFh restores the
-  host's intended state.
+  controllers and TMP75) low until the input ports are read; read 00h and
+  01h in the /INT handler. A change of the selected input (bit 1) also
+  interrupts: re-check the 5 V budget then.
+* **Keep-alive:** a TCA9535 power-on reset (master switch cycled, VBUS
+  brown-out) silently turns the outlet off (config back to FFh). Reading 07h
+  in the fan keep-alive loop (every ~2 s) and re-initialising on FFh
+  restores the host's intended state.
 
 Host control needs a supervisor change: the shield's I2C master today only
 runs the shield expanders. To be done with the fan control (follow-up).
 
 ### Layout
 
-* **J70** on the rear edge between J63 and H5 (x 210.6-221.8), right-angle,
-  so the plug enters from the rear like the 12 V leads. Silk "DUT 6V ONLY
-  (K325T)" under it, "6V" by the LED, "J70: 1-2 GND, 3-4 +6V" below the buck.
-* **U71** sits on the VBUS pour right of the always-on cell (x 133-144,
-  y 25-37); VIN6 leaves on a B.Cu strip (y 24.4-27.4, under H2's row, then
-  down x 171.5-174) to the buck. The strip cuts the B.Cu GND plane like the
-  +5V strip does: stitch GND around it when routing.
-* **Buck** at x 171-209, y 40-58 (where the fan block was; the fans moved
-  20 mm forward to y 60-131): VIN6 pour and input caps on the left, U73, a
-  GND pour round U73 and the SW node, L70, then the +6V pour with the output
-  caps and **U72** at the right end (x 211-229). OUT6V runs up an F.Cu strip
-  (x 223-229.5) past the 5 V OVLO parts to J70; clamp, LED and PG divider
-  sit on that strip. Route the SW node short and keep FB away from it
-  (TPS565201 layout section 10).
-* The case reads only the outline, holes, J10-J17 and J50-J54, none of
-  which moved: `hardware/mega-kvm-case` rebuilt with "Conflicts / problems:
-  none" (outputs not committed: only file order changed).
+* **Four columns** in the rear-right corner, 14.4 mm wide at 14.7 mm pitch
+  (x 170-228.3, y 1-62.7): DUT5, DUT6, DUT7, K325T from the left. Rear to
+  front in each: the JST VH header on the edge (pin 1 at x 172.4 / 187.1 /
+  201.8 / 216.5, y 7.5; J64 clears H5), the OUT5Vx pour with clamp, LED
+  and output cap, the output eFuse (OUT north, IN south), the B5Vx pour
+  with the eFuse passives, 4 x 22 uF and the inductor's north pad, a small
+  SW5Vx pour from the inductor's south pad to the buck's SW pin, the buck
+  (rotated 180: SW north, VIN west, FB/MODE/PG east, its FB divider and
+  MODE resistor beside it) and the VIN5Vx pour with the input caps.
+  Route the SW node short, keep FB away from it, GND vias under PGND
+  (TPS5683x layout section).
+* **Input eFuses U65-U68** on the main VBUS pour (x 111-135, y 43-51),
+  each OUT into a small F.Cu VIN5Vx island, then a **B.Cu strip** per chain
+  (2 mm, y 52.6-62.4, ~3 A each) to its column, with vias at both ends.
+  The strips cut the B.Cu GND plane: stitch GND around them when routing.
+* The fan block moved 4 mm forward (rows at y 64 + 17 k, 17 mm pitch); the
+  always-on pour reaches it down a corridor at x 146-169.3. The U11 address
+  straps R5/R7/R8 moved to y 71 (off the input eFuse islands).
+* The board outline, the mounting holes and the connectors the case reads
+  (J10-J17, J50-J54) did not move; `hardware/mega-kvm-case` rebuilt: rack
+  "Conflicts / problems: none" (outputs not committed: only PNG/file order
+  changed).
 
-### 6 V outlet: open questions
+### 5 V DUT outputs: open questions
 
-1. **Rear lead hole:** the case has 8 DUT power lead holes (more if the 5 V
-   leads stay plugged in, see the 5 V open question 4). The K325T lead needs
-   one more (`ITEMS['dut_power']` in the case config; case agent).
-2. **6.0 V at the buck or at the jack?** At 4 A the outlet eFuse and the
-   lead drop ~0.15-0.3 V. 6.0 V at the buck (now) or ~6.1 V (R722 27.4 k)?
-3. **Cable:** 2 contacts per pole at 20 AWG (43030-0001) is ample for 4 A
-   (2 A per contact); 18 AWG would need 43030-0038-class crimps. Lead length
-   and the K325T's plug (5.5/2.1 or 5.5/2.5) to confirm.
-4. **0.1 % feedback resistors:** LCSC numbers still to pick (0603 thin film,
-   e.g. Yageo RT0603BRD07 27K / 3K92). 1 % parts would give +-2.7 % worst
-   case.
+Defaults taken in round 16 (veto-able): TPS56837 (8 A) rather than the
+TPS56637 (6 A); a TPS259470A input eFuse per buck; output ILIM 6.03 A;
+5.10 V set point; OVLO 5.90 V; output eFuse EN from the buck's PG; U11 P1.1
+= /VALID1; J64 (VH) replaces J70; fan rows moved 4 mm.
+
+1. **Input budget** (see the table): all four 5 V outputs at 5 A plus the
+   always-on group exceed the Molex input by 3.2 A and the PCIe spec by
+   0.7 A. Rec: **A** (host budget from P1.1 /VALID1) now, plus B for heavy
+   racks. Alt: C (second PCIe input, hardware) or D (lower ILIMs on
+   DUT5-7). Reply "5V budget: A" / "C" / "D".
+2. **Set point 5.10 V** (offsets ~0.1-0.15 V of eFuse and lead drop at
+   5 A). Rec: keep. Alt: 4.99 V (R_FBT 73.2 k). Reply "5V: 5.1" / "5.0".
+3. **Reverse current:** the TPS25970A blocks no reverse current; a DUT
+   powered from elsewhere back-feeds the buck output through it while off
+   (harmless). Rec: accept. Alt: TPS259470A as the output eFuse (true
+   reverse blocking, but 5.5 A max ILIM, i.e. ~5 A outputs with no margin).
+4. **Shunt default at assembly:** 1-2 (12 V) on JP5-JP7. Rec: yes.
+5. **Rear lead holes:** the case has 8 DUT holes plus one extra (the K325T
+   lead), enough for one lead per channel. Its label still says "6V"
+   (`ITEMS['dut_power']['extra'] = ['6V']` in `hardware/mega-kvm-case/config.py`).
+   Rec: case agent renames it to `['K325T']` (or `['5V']`); three more holes
+   only if both leads of channels 5-7 stay plugged in.
+6. **Heat:** ~7 W in the corner at 4 x 5 A. Rec: measure on the bench with
+   the fans running; no change now.
+7. **Large DUT input capacitance:** D-CAP3 is specified up to 10 x 22 uF;
+   a DUT's bulk electrolytic sits behind the eFuse and 0.5 m of lead
+   (decoupling it). Rec: check the K325T's start-up and load steps on the
+   bench.
+8. **Inductor stock:** jlcsearch shows no stock figure for FXL1040-3R3-M
+   (C167229) or MWSA1004S-3R3MT (C408483). Rec: confirm at order time;
+   both share the footprint.
 
 ## Fans, I2C and temperature (issue 0052)
 
@@ -728,7 +702,7 @@ I2C addresses on the shield bus (7-bit):
 | Address | Device | Where |
 |---|---|---|
 | 0x20, 0x22 | TCA6424A expanders | shield |
-| 0x24 | TCA9535 U11 (fitted since 0055 round 15; 6 V outlet control, faults) | power main board; pins and registers in "6 V outlet" |
+| 0x24 | TCA9535 U11 (fitted since 0055 round 15; K325T outlet control, faults, selected input) | power main board; pins and registers in "5 V DUT outputs" |
 | 0x25, 0x26 | expanders | front panel |
 | 0x27 / 0x3F | PCF8574(A) LCD backpack | front panel |
 | 0x48 | TMP75, input FETs (between FETs and eFuses) | power board |
@@ -920,20 +894,18 @@ paths.
     TVS/divider chains, the input FET columns (y 81-103), the LTC4417 and
     soft start (x 64-92), the LED logic and master-switch passives (x 80-110).
   * Middle (y 24-80): VBUS pour, bulk caps, 3.3 V LDO, CTRL J3 / STATUS J4 /
-    I2C J5 headers, the TCA9535 expander, U71 (6 V buck input eFuse).
+    I2C J5 headers, the TCA9535 expander, the four 5 V buck input eFuses
+    U65-U68 (round 16, x 111-135, y 43-51).
   * Rear edge (y 0-24): DUT0-7 screw terminals, MIMAS0/1 Mini-Fit, GS105
-    barrel jack, then (0055) the three 5 V outputs J61-J63 (JST VH, x
-    171-210) with their eFuses below them (y 15-36), then (round 15) the
-    6 V outlet J70 (Micro-Fit 2x2, x 211-222).
-  * Right 60 mm, y 40-58 (round 15): the 6 V buck U73/L70 and the outlet
-    eFuse U72.
-  * Right 60 mm (x 170-230, y 60-131; moved 39 mm forward for the 5 V
-    outputs in 0055 and another 20 mm for the 6 V buck in round 15): the
-    fan block (8 headers); fan controllers and mux at x 139-167, y 35-53.
-  * 5 V path (0055): J53 pin 4 -> F4 (x 77-98, y 115-122) on a B.Cu strip;
-    TVS, caps, LED, sense divider right of F4; the +5V bus on a B.Cu strip
-    (y 112.5-121, then up x 161.5-169 past H2) to the 5 V eFuse row. The
-    strips cut the B.Cu GND plane; stitch GND around them when routing.
+    barrel jack, then (0055 round 16) the four 5 V outputs J61-J64 (JST VH,
+    x 170-223).
+  * Right 60 mm, y 1-62.7 (round 16): the four 5 V buck columns (output
+    eFuse, buck, inductor, caps per column); the input eFuses feed them over
+    four B.Cu strips (y 52.6-62.4), which cut the B.Cu GND plane: stitch GND
+    around them when routing.
+  * Right 60 mm (x 170-230, y 64-130; moved forward for the 5 V outputs in
+    0055 and rounds 15-16): the fan block (8 headers, 17 mm row pitch); fan
+    controllers and mux at x 139-167, y 35-53.
 * The DUT and always-on leads leave from the rear edge. The front edge
   should sit a few cm behind the front panel, with clear space above it for
   the PCIe/Molex plugs (vertical, ~35 mm with the cable bend) and the banana
@@ -983,8 +955,8 @@ sourcing, stocked fallback designed); soft start added; 5 A limits kept
 2-pin.
 
 Still open:
-0. (0055) See "5 V DUT outputs: open questions" and "6 V outlet: open
-   questions".
+0. (0055) See "5 V DUT outputs: open questions" (round 16: input budget,
+   set point, reverse current, case label, heat).
 1. Shield 12 V input: the shield must fit the Mini-Fit Jr 2-pin mating
    header (owner says it matches; record the part on the shield BOM).
 2. Gate slew values RS/CS (R513/R523/R533, C511-C513 here; C12/C22/C32 on
@@ -1004,8 +976,9 @@ Still open:
 ## Not yet done
 
 * Routing (only placement and polygons). The TI RPW0010A land pattern and the Molex
-  8981 footprint were drawn from datasheet text and catalogue dimensions:
-  **check both against the drawings before fab**.
+  8981 footprint were drawn from datasheet text and catalogue dimensions, the
+  RPA0010A (TPS56837, round 16) from TI's example board layout:
+  **check all three against the drawings before fab**.
 * Fallback (LM74700) input stage: legacy schematic only; it would have to be
   ported into the one board if the LTC4417 cannot be sourced.
 * The CPL CSVs in `out/` come from unrouted boards: for review and costing

@@ -178,3 +178,51 @@ Lead interpretation (defaults, veto-able):
 * Connector: the K325T outlet moves to the same JST VH 2-pin as J61-J63 ("5V ONLY"), so every 5 V lead is the same.
 * Budget: 4 x 25 W = 100 W, about 9.3 A at 12 V on top of the DUT 12 V outputs. The input fuses and the LTC4417 path
   limit the sum, so check it against each input, especially the Molex 10 A input.
+
+### 2026-12-08 Progress: four 5 V buck outputs designed (agent, feature/power-5v-bucks)
+
+Generator `hardware/mega-kvm-power/tools/five_volt.py` (one `chain()` block
+used four times; `six_volt.py` removed) + `gen_main.py`, `input_stage.py`,
+`parts.py`, `placement.py`, `gen_footprints.py` (new RPA0010A land
+pattern), `lib/` (TPS56837 and TPS25970 symbols). Details, budget and
+thermal in `docs/hardware/power-board.md`, "5 V DUT outputs (issue 0055,
+owner round 16)".
+
+* **Chain per output** (J61-J63 = DUT5-7 via JP5-7 / CTRL5-7, J64 = K325T
+  via U11 P1.5): VBUS -> **TPS259470A** input eFuse (5 A, 14.8 V OVLO) ->
+  **TPS56837RPAR** buck (C22428366, 9,527 in stock, $2.49; 4.5-28 V, 8 A,
+  500 kHz, valley limit 6.0 A min) with **FXL1040-3R3-M** (C167229; stock
+  not shown by jlcsearch, Sunlord MWSA1004S-3R3MT C408483 as second source),
+  5.10 V -> **TPS25970ARPWR** output eFuse (C5219036, 2,986, $0.97; same
+  RPW package/pinout as the TPS259470; ILIM 6.03 A = 953 R, OVLO 5.90 V,
+  EN from the buck's PG) -> JST VH 2-pin (C160315, 167k).
+* **Ratings per output:** 5 A continuous, limit 5.5-6.4 A (below the
+  buck's 6.9 A minimum, so the eFuse trips and reports), 1.0 V/ms inrush,
+  ~5.0 V at the header at 5 A; ~1.75 W lost per chain (~93.5 %), 2.27 A
+  from VBUS at 12 V (2.6 A at 10.5 V); buck ~+32-40 K.
+* **Removed:** Molex pin 4 path (F4, SMBJ5.0A D600, C600/C601, 5V_PRESENT
+  divider R601/R602, D601 + R603, +5V strips); J53 pin 4 now NC. 6 V outlet
+  (U71-U73, L70, J70 Micro-Fit, D730, D740/D741). **U11 P1.1 now reads
+  /VALID1** (banana selected) for host power budgeting.
+* **Input budget (does not fit, reported):** 4 x 5 V at 5 A = 9.1 A at 12 V;
+  with the always-on group 13.2 A. Banana: fits (~6.8 A left for 12 V DUTs).
+  PCIe: 0.7 A over the 150 W spec (within the 15 A fuse). **Molex: 3.2 A
+  over**; with every output at full load on Molex, F3 (10 A) or the PSU's
+  OCP eventually opens and every output, the always-on group included,
+  goes off. Options in power-board.md: A host budget from P1.1 (rec.),
+  B banana for full racks, C second PCIe input, D lower ILIMs on DUT5-7.
+* **Board:** four 14.4 mm columns in the rear-right corner (x 170-228,
+  y 1-63), input eFuses on the VBUS pour with B.Cu strips to the columns;
+  fan rows moved 4 mm forward (y 64 + 17 k). Outline, holes, J10-J17,
+  J50-J54 unchanged; J61-J63 moved 1.6-2.2 mm left, J64 at x 216.5 (where
+  J70 was). Case rebuilt: rack "Conflicts / problems: none".
+* **Results:** ERC 0, DRC 0 (unconnected only), schematic parity clean;
+  BOM, CPL, PDF, renders regenerated.
+
+Defaults taken (veto-able): TPS56837 over TPS56637; input eFuse per buck;
+ILIM 6.03 A; 5.10 V; OVLO 5.90 V; output EN from PG; P1.1 = /VALID1; J64
+VH replaces J70; fan rows moved. Open (power-board.md "5 V DUT outputs:
+open questions"): input budget option, 5.1 vs 5.0 V, no reverse blocking on
+the TPS25970A, shunt default, case label `extra: ['6V']` -> `['K325T']`
+(case agent), corner heat (~7 W), large DUT input capacitance, inductor
+stock.
