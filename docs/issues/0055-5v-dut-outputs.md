@@ -264,3 +264,14 @@ Lead defaults for the implementation (veto-able): the 12 V channels are on the c
 uses CTRL0-3 and forwards CTRL4-7 shifted to the next board's CTRL0-3); the 5 V outlets are switched by each half's
 TCA9535 over I2C (as the K325T outlet is in round 16), with PG/FLT readback. An ID jumper sets the I2C addresses.
 Work goes to branch `feature/power-halves` (from `feature/power-5v-bucks`).
+
+### 2026-12-09 owner: every output switched over I2C (round 17 change)
+
+Owner: "I think actually all loads get switched via I2C io expander. That simplifies the wiring loom from Arduino
+(or FPGA board) to the chain of power boards."
+
+So the CTRL lines and the 11-pin control header (J3) go: each half's I2C expander switches all six outputs (4 x 12 V,
+2 x 5 V), default off at power-up, with PG/FLT readback. The chain between halves (and from the controller: shield,
+Arduino or another board) is I2C (+ /INT, GND, and the logic supply/PRESENT as the agent works out). The ID jumper
+gives each half distinct addresses. The shield's PWR_CTL0-7 (expander A P2.0-7) are no longer needed for the power
+board; follow-up for the shield pin plan. Agent on feature/power-halves told.
