@@ -34,7 +34,7 @@ from parts import (BUCK5, C10U50, C120P, C22U25, EFUSE_A, EFUSE_HI, FP_C1206, L_
 
 CHANNELS = (5, 6, 7)
 TAGS = ('5', '6', '7', 'K')          # chain index 0..3 (legacy one-board design, round 16)
-HALF_TAGS = ('A', 'B')               # half-board (round 17): outlets 5VA, 5VB, both on the TCA9535
+HALF_TAGS = ('A', 'B')               # half-board (round 17): outlets 5VA, 5VB, both on the TCA9539
 FP_VH2 = 'Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical'
 
 RILM_IN = '665'      # input eFuse ILIM 3334 / 665 = 5.0 A (TPS25947 eq. 5)
@@ -83,8 +83,8 @@ def nets(i, half=False):
                 flt=('~{FLT%s}' % t) if i < 3 else '~{FLTK}', ctrl='K5V_CTRL', pg='K5V_PG', tag=t)
 
 
-# half-board: TCA9535 U11 pins of each chain (control out, /FLT in, PG in)
-HALF_PINS = {0: ('P0.4', 'P1.4', 'P1.6'), 1: ('P0.5', 'P1.5', 'P1.7')}
+# half-board: TCA9539 U11 pins of each chain (control out, /FLT in, PG in)
+HALF_PINS = {0: ('IO0.4', 'IO1.4', 'IO1.6'), 1: ('IO0.5', 'IO1.5', 'IO1.7')}
 
 
 def chain(S, P, i, bx, by, half=False):
@@ -93,7 +93,7 @@ def chain(S, P, i, bx, by, half=False):
     t = N['tag']
     i2c = is_i2c(i, half)
     if half:
-        title = '5V%s 5V ONLY (TCA9535 U11 %s on, %s /FLT, %s output live)' % ((t,) + HALF_PINS[i])
+        title = '5V%s 5V ONLY (TCA9539 U11 %s on, %s /FLT, %s output live)' % ((t,) + HALF_PINS[i])
     elif i < 3:
         title = 'DUT%s 5V ONLY (shares CTRL%s with the 12 V output via JP%s)' % (t, t, t)
     else:
@@ -182,7 +182,7 @@ def chain(S, P, i, bx, by, half=False):
     if i2c:
         P(r('10k'), R['rkpt'], bx + g(102), by + g(5), {'1': N['out'], '2': N['pg']})
         P(r('20k'), R['rkpb'], bx + g(102), by + g(11), {'1': N['pg'], '2': 'GND'},
-          fields={'Note': '3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on %s; -> U11 %s'
+          fields={'Note': '3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on %s; -> U11 %s'
                           % (N['out'], HALF_PINS[i][2] if half else 'P1.7')})
     lab = ('5V%s 5V ONLY' % t) if half else ('DUT%s 5V ONLY' % t) if i < 3 else 'K325T 5V ONLY'
     S.place('Connector_Generic:Conn_01x02', R['j'], lab, bx + g(108), by + g(9),
@@ -202,7 +202,7 @@ def chain(S, P, i, bx, by, half=False):
 
 
 def build_half(S, P, ox, oy):
-    """Half-board (round 17): two fixed 5 V outlets, both switched by the TCA9535 U11."""
+    """Half-board (round 17): two fixed 5 V outlets, both switched by the TCA9539 U11."""
     for i in range(2):
         chain(S, P, i, ox + i * g(116), oy, half=True)
     S.text('5 V outlets (issue 0055 round 17): fixed 5 V, JST VH, each its own 12 V -> 5 V buck; no channel switches voltage.\n'

@@ -69,7 +69,7 @@
 "R610,R650","47k","Resistor_SMD:R_0603_1608Metric","C25819","","2",""
 "U1,U2,U3,U4,U9,U65,U66","TPS259470ARPWR","mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm","C3662799","TI TPS259470ARPWR","7",""
 "U10","L78L33ACUTR","Package_TO_SOT_SMD:SOT-89-3","TBD (78L33 SOT-89, 30 V in)","ST L78L33ACUTR","1",""
-"U11","TCA9535PWR","Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm","C130204","TI TCA9535PWR 16-bit I2C I/O expander, 5 V tolerant I/O","1",""
+"U11","TCA9539PWR","Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm","C131972","TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, 5 V tolerant I/O; second source NXP PCA9539PW (C129516)","1",""
 "U12","TCA9548APWR","Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm","C130026","TI TCA9548APWR 8-ch I2C switch, TSSOP-24","1",""
 "U13","TMP75AIDR","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","C30389","TI TMP75AIDR (LM75 pinout, 0x48-0x4F), SOIC-8","1",""
 "U14,U15","EMC2302-1-AIZL-TR","mega-kvm-power:MSOP-10_3x3mm_P0.5mm_Pad0.28","C626969","Microchip EMC2302-1-AIZL-TR, 2-ch 26 kHz PWM fan controller, SMBus 0x2E, MSOP-10 (no pad)","2",""

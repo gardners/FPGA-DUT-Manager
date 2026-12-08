@@ -3673,17 +3673,9 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Interface_Expansion:TCA9535PWR"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
+		(symbol "Interface_Expansion:PCA9539xPW"
 			(property "Reference" "U"
-				(at -11.43 24.13 0)
+				(at -8.89 24.13 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3692,8 +3684,8 @@
 					)
 				)
 			)
-			(property "Value" "TCA9535PWR"
-				(at 0 0 0)
+			(property "Value" "PCA9539xPW"
+				(at 6.35 24.13 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3703,7 +3695,7 @@
 				)
 			)
 			(property "Footprint" "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
-				(at 26.67 -25.4 0)
+				(at 24.13 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -3713,18 +3705,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tca9535.pdf"
-				(at -12.7 22.86 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "16-bit I/O expander, I2C and SMBus interface, interrupts, w/o pull-ups, TSSOP-24 package"
+			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCA9539_PCA9539R.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3735,7 +3716,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "ti parallel port"
+			(property "Description" "16-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, TSSOP-24"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3746,7 +3727,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "TSSOP*4.4x7.8mm*P0.65mm*"
+			(property "ki_keywords" "NXP IO-expander PCA9539PW PCA9539RPW"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3757,10 +3738,26 @@
 					)
 				)
 			)
-			(symbol "TCA9535PWR_0_1"
+			(property "ki_fp_filters" "TSSOP*4.4x7.8mm?P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "PCA9539xPW_0_1"
 				(rectangle
-					(start -12.7 22.86)
-					(end 12.7 -22.86)
+					(start -10.16 22.86)
+					(end 10.16 -22.86)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -3770,10 +3767,10 @@
 					)
 				)
 			)
-			(symbol "TCA9535PWR_1_1"
+			(symbol "PCA9539xPW_1_1"
 				(pin open_collector line
-					(at -17.78 15.24 0)
-					(length 5.08)
+					(at -12.7 2.54 0)
+					(length 2.54)
 					(name "~{INT}"
 						(effects
 							(font
@@ -3790,8 +3787,8 @@
 					)
 				)
 				(pin input line
-					(at -17.78 -17.78 0)
-					(length 5.08)
+					(at -12.7 -20.32 0)
+					(length 2.54)
 					(name "A1"
 						(effects
 							(font
@@ -3808,9 +3805,9 @@
 					)
 				)
 				(pin input line
-					(at -17.78 -15.24 0)
-					(length 5.08)
-					(name "A2"
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "~{RESET}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3826,9 +3823,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 20.32 180)
-					(length 5.08)
-					(name "P00"
+					(at 12.7 20.32 180)
+					(length 2.54)
+					(name "IO0_0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3844,9 +3841,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 17.78 180)
-					(length 5.08)
-					(name "P01"
+					(at 12.7 17.78 180)
+					(length 2.54)
+					(name "IO0_1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3862,9 +3859,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 15.24 180)
-					(length 5.08)
-					(name "P02"
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "IO0_2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3880,9 +3877,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 12.7 180)
-					(length 5.08)
-					(name "P03"
+					(at 12.7 12.7 180)
+					(length 2.54)
+					(name "IO0_3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3898,9 +3895,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 10.16 180)
-					(length 5.08)
-					(name "P04"
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "IO0_4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3916,9 +3913,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 7.62 180)
-					(length 5.08)
-					(name "P05"
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "IO0_5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3934,9 +3931,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 5.08 180)
-					(length 5.08)
-					(name "P06"
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "IO0_6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3952,9 +3949,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 2.54 180)
-					(length 5.08)
-					(name "P07"
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "IO0_7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3970,9 +3967,9 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -27.94 90)
-					(length 5.08)
-					(name "GND"
+					(at 0 -25.4 90)
+					(length 2.54)
+					(name "V_{SS}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3988,9 +3985,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -2.54 180)
-					(length 5.08)
-					(name "P10"
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "IO1_0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4006,9 +4003,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -5.08 180)
-					(length 5.08)
-					(name "P11"
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "IO1_1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4024,9 +4021,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -7.62 180)
-					(length 5.08)
-					(name "P12"
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "IO1_2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4042,9 +4039,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -10.16 180)
-					(length 5.08)
-					(name "P13"
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name "IO1_3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4060,9 +4057,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -12.7 180)
-					(length 5.08)
-					(name "P14"
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name "IO1_4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4078,9 +4075,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -15.24 180)
-					(length 5.08)
-					(name "P15"
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name "IO1_5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4096,9 +4093,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -17.78 180)
-					(length 5.08)
-					(name "P16"
+					(at 12.7 -17.78 180)
+					(length 2.54)
+					(name "IO1_6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4114,9 +4111,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 17.78 -20.32 180)
-					(length 5.08)
-					(name "P17"
+					(at 12.7 -20.32 180)
+					(length 2.54)
+					(name "IO1_7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4132,8 +4129,8 @@
 					)
 				)
 				(pin input line
-					(at -17.78 -20.32 0)
-					(length 5.08)
+					(at -12.7 -17.78 0)
+					(length 2.54)
 					(name "A0"
 						(effects
 							(font
@@ -4150,8 +4147,8 @@
 					)
 				)
 				(pin input line
-					(at -17.78 17.78 0)
-					(length 5.08)
+					(at -12.7 20.32 0)
+					(length 2.54)
 					(name "SCL"
 						(effects
 							(font
@@ -4168,8 +4165,8 @@
 					)
 				)
 				(pin bidirectional line
-					(at -17.78 20.32 0)
-					(length 5.08)
+					(at -12.7 17.78 0)
+					(length 2.54)
 					(name "SDA"
 						(effects
 							(font
@@ -4186,9 +4183,9 @@
 					)
 				)
 				(pin power_in line
-					(at 0 27.94 270)
-					(length 5.08)
-					(name "VCC"
+					(at 0 25.4 270)
+					(length 2.54)
+					(name "V_{DD}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7472,7 +7469,7 @@
 		)
 		(uuid "e74a4557-d868-51d1-b8c3-15c5ab5ef2c1")
 	)
-	(text "U1: CH0 fixed 12 V, 5 A (U11 P0.0 on, P1.0 /FLT)"
+	(text "U1: CH0 fixed 12 V, 5 A (U11 IO0.0 on, IO1.0 /FLT)"
 		(exclude_from_sim no)
 		(at 13.97 16.51 0)
 		(effects
@@ -7778,7 +7775,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9535 U11 (push-pull output once configured)"
+		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
 			(at 20.32 60.96 0)
 			(effects
 				(font
@@ -9009,7 +9006,7 @@
 		)
 		(uuid "41bdb424-2e9b-5115-83d8-31c905196b42")
 	)
-	(text "U2: CH1 fixed 12 V, 5 A (U11 P0.1 on, P1.1 /FLT)"
+	(text "U2: CH1 fixed 12 V, 5 A (U11 IO0.1 on, IO1.1 /FLT)"
 		(exclude_from_sim no)
 		(at 110.49 16.51 0)
 		(effects
@@ -9315,7 +9312,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9535 U11 (push-pull output once configured)"
+		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
 			(at 116.84 60.96 0)
 			(effects
 				(font
@@ -10546,7 +10543,7 @@
 		)
 		(uuid "e5e59b89-a52b-57ab-9126-9ec30e64cb0b")
 	)
-	(text "U3: CH2 fixed 12 V, 5 A (U11 P0.2 on, P1.2 /FLT)"
+	(text "U3: CH2 fixed 12 V, 5 A (U11 IO0.2 on, IO1.2 /FLT)"
 		(exclude_from_sim no)
 		(at 207.01 16.51 0)
 		(effects
@@ -10852,7 +10849,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9535 U11 (push-pull output once configured)"
+		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
 			(at 213.36 60.96 0)
 			(effects
 				(font
@@ -12083,7 +12080,7 @@
 		)
 		(uuid "62c0f862-9494-561a-940a-84747b9b00d4")
 	)
-	(text "U4: CH3 fixed 12 V, 5 A (U11 P0.3 on, P1.3 /FLT)"
+	(text "U4: CH3 fixed 12 V, 5 A (U11 IO0.3 on, IO1.3 /FLT)"
 		(exclude_from_sim no)
 		(at 303.53 16.51 0)
 		(effects
@@ -12389,7 +12386,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9535 U11 (push-pull output once configured)"
+		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
 			(at 309.88 60.96 0)
 			(effects
 				(font
@@ -22840,7 +22837,7 @@
 		)
 		(uuid "8a851273-2c55-5b08-9e29-142559552ff3")
 	)
-	(text "TCA9535 U11 (0x24 + ID): switches all 6 outputs; I2C IN/OUT chain; TCA4307 isolation; ID; status"
+	(text "TCA9539 U11 (0x74 + ID): switches all 6 outputs; I2C IN/OUT chain; TCA4307 isolation; ID; status"
 		(exclude_from_sim no)
 		(at 303.53 82.55 0)
 		(effects
@@ -22849,244 +22846,244 @@
 			)
 			(justify left top)
 		)
-		(uuid "a3435950-47df-5fae-95fd-cac2ead4931b")
+		(uuid "d8656633-010f-5e28-b7f3-22cdc4a8adb3")
 	)
 	(no_connect
-		(at 309.88 101.6)
-		(uuid "ec8ed22f-7248-5a85-bdc3-858db4442188")
+		(at 314.96 114.3)
+		(uuid "82c8579c-2266-55e4-91f1-38f6003126a7")
 	)
 	(label "ID1"
-		(at 309.88 134.62 180)
+		(at 314.96 137.16 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "c7c4913b-b22b-5adb-8ef4-ad6a4bd970f5")
+		(uuid "71393340-24f0-5032-b88a-05641becbe50")
 	)
-	(label "EXA2"
-		(at 309.88 132.08 180)
+	(label "EXRST"
+		(at 314.96 119.38 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a3948658-3cb6-5019-b549-230ae739447a")
+		(uuid "1d39bc32-2708-5212-9ca0-d8862898bea6")
 	)
 	(label "CH0_CTRL"
-		(at 345.44 96.52 0)
+		(at 340.36 96.52 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "4b9c98ac-b037-5de7-8eb8-fc9eee10cb7e")
+		(uuid "80616050-00a6-58e7-9c83-a209717d98a1")
 	)
 	(label "CH1_CTRL"
-		(at 345.44 99.06 0)
+		(at 340.36 99.06 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "484402e1-2670-53e7-a3d4-e4f69da0fea4")
+		(uuid "e48d7bb1-a4b3-579f-83a1-0454703ecbf2")
 	)
 	(label "CH2_CTRL"
-		(at 345.44 101.6 0)
+		(at 340.36 101.6 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "8889dcbb-db4e-5594-8839-a2ef1add6141")
+		(uuid "879c7baa-d963-5af5-b5b9-80e700131e1f")
 	)
 	(label "CH3_CTRL"
-		(at 345.44 104.14 0)
+		(at 340.36 104.14 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "c6310041-cc93-52e9-947d-d59b9a093739")
+		(uuid "82b21f86-790c-5bf8-9eca-f69169042eef")
 	)
 	(label "5VA_CTRL"
-		(at 345.44 106.68 0)
+		(at 340.36 106.68 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "fe7ef44f-814d-5532-af60-050abb49b231")
+		(uuid "f063aab3-4690-5c19-9b4a-d0baf47cb0dc")
 	)
 	(label "5VB_CTRL"
-		(at 345.44 109.22 0)
+		(at 340.36 109.22 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "f53167b9-d12e-5134-9056-74cdd3b31de9")
+		(uuid "204f8001-d917-5322-9bff-9fb26a8f3c18")
 	)
 	(label "~{VALID1}"
-		(at 345.44 111.76 0)
+		(at 340.36 111.76 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "1598a890-c501-5008-a7db-39f66ba1be8f")
+		(uuid "505c99a6-656c-5ff0-a22f-16802b51bb2a")
 	)
 	(label "~{FLT_AON}"
-		(at 345.44 114.3 0)
+		(at 340.36 114.3 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "fa7fb328-f5bf-576e-8938-1cd7a597bded")
+		(uuid "bae82b7e-7832-5642-bb93-96f71660ed73")
 	)
 	(label "GND"
-		(at 327.66 144.78 270)
+		(at 327.66 142.24 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "e4e8be51-1e2a-5707-a4fc-963844cb28c8")
+		(uuid "38f13254-04f0-5625-b9db-8bde791b4b78")
 	)
 	(label "~{FLT0}"
-		(at 345.44 119.38 0)
+		(at 340.36 119.38 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "1c3b11e3-6094-54ce-9778-f493c327538d")
+		(uuid "f8cdac69-b002-523d-b685-41da68359a37")
 	)
 	(label "~{FLT1}"
-		(at 345.44 121.92 0)
+		(at 340.36 121.92 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "8e47cd93-bec3-5133-b5b3-aa5cc1fedafa")
+		(uuid "698f59ac-ef8e-5290-86ae-8daf0171ba35")
 	)
 	(label "~{FLT2}"
-		(at 345.44 124.46 0)
+		(at 340.36 124.46 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "2a687865-15cb-564a-9cb8-d6783a98a81b")
+		(uuid "c47f582d-6e8b-5066-af96-3c19bddc8272")
 	)
 	(label "~{FLT3}"
-		(at 345.44 127 0)
+		(at 340.36 127 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "bd575bb7-8f3a-560a-a603-4e33f08af0c3")
+		(uuid "f6005b75-7083-5c92-aad9-d0629402503a")
 	)
 	(label "~{FLT5VA}"
-		(at 345.44 129.54 0)
+		(at 340.36 129.54 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "70acb60c-a9c4-5a93-a1c2-68253ac3670f")
+		(uuid "d713615a-5c84-5809-80a3-6d29fa56bf80")
 	)
 	(label "~{FLT5VB}"
-		(at 345.44 132.08 0)
+		(at 340.36 132.08 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "8bd6bdf4-41e2-5918-ae3b-d64e4b7c1cf0")
+		(uuid "bc9a7fcb-0c5c-5d8f-8e31-b87263763256")
 	)
 	(label "5VA_PG"
-		(at 345.44 134.62 0)
+		(at 340.36 134.62 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "55cfc6dc-4b74-5c8f-8fba-1fd14864654e")
+		(uuid "ed4f0d56-82f7-594d-adc4-6f2338303bfb")
 	)
 	(label "5VB_PG"
-		(at 345.44 137.16 0)
+		(at 340.36 137.16 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "9a8c0cc4-32e7-5d7b-bf7e-bac3da69f949")
+		(uuid "45eb05cb-7a4c-5f70-9257-25d31f187280")
 	)
 	(label "ID0"
-		(at 309.88 137.16 180)
+		(at 314.96 134.62 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "5544c658-b061-5e5b-b2cc-46087f3c5ee1")
+		(uuid "e2b647d6-4c66-5d59-9e50-fd1fd28632c3")
 	)
 	(label "LSCL"
-		(at 309.88 99.06 180)
+		(at 314.96 96.52 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "60bf6af5-de68-5b3e-878c-7981d2189bcb")
+		(uuid "99580ff3-9025-560b-a5f6-a26fa0aeb11a")
 	)
 	(label "LSDA"
-		(at 309.88 96.52 180)
+		(at 314.96 99.06 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "d67a1f4f-aa89-57ae-a8d7-0f9c3389f669")
+		(uuid "e4c69f25-d93d-53ac-8e24-211c0c81db51")
 	)
 	(label "+3V3"
-		(at 327.66 88.9 90)
+		(at 327.66 91.44 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "cebe6790-bd0c-56b4-98ff-ed96cf095691")
+		(uuid "f9e2b9ab-506e-5817-a992-05941befb8c3")
 	)
 	(symbol
-		(lib_id "Interface_Expansion:TCA9535PWR")
+		(lib_id "Interface_Expansion:PCA9539xPW")
 		(at 327.66 116.84 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -23095,15 +23092,15 @@
 		(dnp no)
 		(uuid "dc9339e2-dd07-5a75-bdfc-c50d449308b0")
 		(property "Reference" "U11"
-			(at 327.66 82.55 0)
+			(at 327.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "TCA9535PWR"
-			(at 327.66 85.09 0)
+		(property "Value" "TCA9539PWR"
+			(at 327.66 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23137,7 +23134,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C130204"
+		(property "LCSC" "C131972"
 			(at 327.66 116.84 0)
 			(effects
 				(font
@@ -23146,7 +23143,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI TCA9535PWR 16-bit I2C I/O expander, 5 V tolerant I/O"
+		(property "MPN" "TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, 5 V tolerant I/O; second source NXP PCA9539PW (C129516)"
 			(at 327.66 116.84 0)
 			(effects
 				(font
@@ -23155,7 +23152,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "0x24 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
+		(property "Note" "0x74 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
 			(at 327.66 116.84 0)
 			(effects
 				(font
@@ -23362,7 +23359,7 @@
 		)
 		(uuid "60f7a3ee-653b-5881-9b97-d0f733aba9db")
 	)
-	(label "EXA2"
+	(label "EXRST"
 		(at 353.06 110.49 270)
 		(effects
 			(font
@@ -23370,7 +23367,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "173de6ef-3b3d-55c7-9e16-f628638576ce")
+		(uuid "e593a42a-9910-5cf9-94ac-09c16c58ea19")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -23444,7 +23441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "A2 high: 0x24-0x27"
+		(property "Note" "/RESET pull-up (power-on reset only; all pins inputs = every output off)"
 			(at 353.06 106.68 0)
 			(effects
 				(font
@@ -35107,7 +35104,7 @@
 		)
 		(uuid "ec210cf5-9bc1-5efe-9dc8-f77e236fefc9")
 	)
-	(text "J61: 12 V -> 5.1 V, 5 A: 5VA 5V ONLY (TCA9535 U11 P0.4 on, P1.4 /FLT, P1.6 output live)"
+	(text "J61: 12 V -> 5.1 V, 5 A: 5VA 5V ONLY (TCA9539 U11 IO0.4 on, IO1.4 /FLT, IO1.6 output live)"
 		(exclude_from_sim no)
 		(at 13.97 229.87 0)
 		(effects
@@ -35868,7 +35865,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from U11 P0.4 (push-pull once the host configures it as an output)"
+		(property "Note" "from U11 IO0.4 (push-pull once the host configures it as an output)"
 			(at 50.8 251.46 0)
 			(effects
 				(font
@@ -36100,7 +36097,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.4"
+		(property "Note" "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.4"
 			(at 58.42 251.46 0)
 			(effects
 				(font
@@ -39777,7 +39774,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VA; -> U11 P1.6"
+		(property "Note" "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VA; -> U11 IO1.6"
 			(at 271.78 256.54 0)
 			(effects
 				(font
@@ -39938,7 +39935,7 @@
 		)
 		(uuid "48cdf80c-8bdd-53db-bc30-4ce5e8d7030e")
 	)
-	(text "J62: 12 V -> 5.1 V, 5 A: 5VB 5V ONLY (TCA9535 U11 P0.5 on, P1.5 /FLT, P1.7 output live)"
+	(text "J62: 12 V -> 5.1 V, 5 A: 5VB 5V ONLY (TCA9539 U11 IO0.5 on, IO1.5 /FLT, IO1.7 output live)"
 		(exclude_from_sim no)
 		(at 308.61 229.87 0)
 		(effects
@@ -40699,7 +40696,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from U11 P0.5 (push-pull once the host configures it as an output)"
+		(property "Note" "from U11 IO0.5 (push-pull once the host configures it as an output)"
 			(at 345.44 251.46 0)
 			(effects
 				(font
@@ -40931,7 +40928,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.5"
+		(property "Note" "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.5"
 			(at 353.06 251.46 0)
 			(effects
 				(font
@@ -44608,7 +44605,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VB; -> U11 P1.7"
+		(property "Note" "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VB; -> U11 IO1.7"
 			(at 566.42 256.54 0)
 			(effects
 				(font

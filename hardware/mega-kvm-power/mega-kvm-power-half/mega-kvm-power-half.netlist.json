@@ -2510,7 +2510,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Note": "from TCA9539 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2588,7 +2588,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Note": "from TCA9539 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2666,7 +2666,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Note": "from TCA9539 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2760,7 +2760,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Note": "from TCA9539 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4007,7 +4007,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from U11 P0.4 (push-pull once the host configures it as an output)",
+   "Note": "from U11 IO0.4 (push-pull once the host configures it as an output)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4023,7 +4023,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.4",
+   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.4",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4054,7 +4054,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C4184",
-   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VA; -> U11 P1.6",
+   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VA; -> U11 IO1.6",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4243,7 +4243,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from U11 P0.5 (push-pull once the host configures it as an output)",
+   "Note": "from U11 IO0.5 (push-pull once the host configures it as an output)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4259,7 +4259,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.5",
+   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.5",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4290,7 +4290,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C4184",
-   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VB; -> U11 P1.7",
+   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VB; -> U11 IO1.7",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4306,14 +4306,14 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "A2 high: 0x24-0x27",
+   "Note": "/RESET pull-up (power-on reset only; all pins inputs = every output off)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
    "1": "+3V3",
-   "2": "EXA2"
+   "2": "EXRST"
   },
   "uuid": "1ff2e73b-895b-50e3-a2ad-a1051465ec4d",
   "value": "10k"
@@ -4392,9 +4392,9 @@
  "U11": {
   "dnp": false,
   "fields": {
-   "LCSC": "C130204",
-   "MPN": "TI TCA9535PWR 16-bit I2C I/O expander, 5 V tolerant I/O",
-   "Note": "0x24 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
+   "LCSC": "C131972",
+   "MPN": "TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, 5 V tolerant I/O; second source NXP PCA9539PW (C129516)",
+   "Note": "0x74 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
   },
   "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
   "in_bom": true,
@@ -4416,7 +4416,7 @@
    "22": "LSCL",
    "23": "LSDA",
    "24": "+3V3",
-   "3": "EXA2",
+   "3": "EXRST",
    "4": "CH0_CTRL",
    "5": "CH1_CTRL",
    "6": "CH2_CTRL",
@@ -4425,7 +4425,7 @@
    "9": "5VB_CTRL"
   },
   "uuid": "dc9339e2-dd07-5a75-bdfc-c50d449308b0",
-  "value": "TCA9535PWR"
+  "value": "TCA9539PWR"
  },
  "U12": {
   "dnp": false,

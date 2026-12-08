@@ -12,7 +12,7 @@ Each half is self-contained, with no power link to the other half:
 * the always-on group: its own eFuse, 1 Mimas outlet, the GS105 barrel jack
   (fitted on both halves, one used), 4 PWM fan headers (2 x EMC2302 behind
   the half's TCA9548A), a TMP75;
-* every output is switched by the half's TCA9535 over I2C (owner change
+* every output is switched by the half's TCA9539 over I2C (owner change
   2026-12-09): no CTRL lines, no control header; nothing can change an
   output's voltage.  All EN lines have pull-downs: off at power-up, while the
   expander is in reset/unpowered and while its pins are inputs;
@@ -20,7 +20,7 @@ Each half is self-contained, with no power link to the other half:
   boards daisy-chain with identical cables; no /INT, no supply on the chain
   (owner 2026-12-09: the host polls).  A TCA4307 isolates the local devices
   and the chain pull-ups come from the half's own 3.3 V through a Schottky,
-  so an unpowered half neither clamps nor back-feeds the bus; a 2-bit ID (JP3/JP4) sets the addresses: TCA9535 0x24 + ID,
+  so an unpowered half neither clamps nor back-feeds the bus; a 2-bit ID (JP3/JP4) sets the addresses: TCA9539 0x74 + ID,
   TCA9548A 0x70 + ID, TMP75 0x48 + ID.
 """
 import os
@@ -42,8 +42,11 @@ S = Schematic(NAME, 'MEGA-KVM power half-board (2 per KVM): 4 x 12 V, 2 x 5 V, a
 TCA4307 = dict(lib='mega-kvm-power:TCA4307', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA4307DGKR',
                fields={'LCSC': 'C880333', 'MPN': 'TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance '
                                                 'SDA/SCL, stuck-bus recovery, MSOP-8'})
-EXPANDER = dict(lib='Interface_Expansion:TCA9535PWR', fp='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm', value='TCA9535PWR',
-                fields={'LCSC': 'C130204', 'MPN': 'TI TCA9535PWR 16-bit I2C I/O expander, 5 V tolerant I/O'})
+# TCA9539 (not TCA9535): addresses 0x74-0x77, clear of the shield (0x20/0x22) and the front panel
+# (TCA9535s 0x25/0x26, LCD backpack 0x27/0x3F) on a shared bus; PCA9539 pinout (pin 3 = /RESET, no A2).
+EXPANDER = dict(lib='Interface_Expansion:PCA9539xPW', fp='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm', value='TCA9539PWR',
+                fields={'LCSC': 'C131972', 'MPN': 'TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, '
+                                                  '5 V tolerant I/O; second source NXP PCA9539PW (C129516)'})
 
 
 def P(part, ref, x, y, nets, value=None, dnp=False, nc=(), fp=None, fields=None, rot=0):
@@ -78,7 +81,7 @@ def efuse_cell(i, bx, by, part, en, out, flt, term):
     step = 7.62
     if en[0] is not None:            # expander-controlled: series R + 20k pull-down
         P(r('1k'), 'R%d' % (base + 0), x, y, {'1': en[0], '2': en[1]},
-          fields={'Note': 'from TCA9535 U11 (push-pull output once configured)'})
+          fields={'Note': 'from TCA9539 U11 (push-pull output once configured)'})
         P(r('20k'), 'R%d' % (base + 1), x + step, y, {'1': en[1], '2': 'GND'},
           fields={'Note': 'off while U11 is unpowered, in reset or its pin is an input (power-on default)'})
     else:                            # always-on: UVLO divider from VBUS (~9.4 V rising)
@@ -102,7 +105,7 @@ FP_TERM = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.0
 for n in range(4):
     bx, by = 12.7 + n * 96.52, 15.24
     efuse_cell(n, bx, by, EFUSE_A, ('CH%d_CTRL' % n, 'EN%d' % n), 'OUT%d' % n, '~{FLT%d}' % n,
-               'CH%d fixed 12 V, 5 A (U11 P0.%d on, P1.%d /FLT)' % (n, n, n))
+               'CH%d fixed 12 V, 5 A (U11 IO0.%d on, IO1.%d /FLT)' % (n, n, n))
     conn(2, 'J%d' % (10 + n), bx + 76.2, by + 22.86, {'1': 'OUT%d' % n, '2': 'GND'},
          'CH%d 12V' % n, FP_TERM,
          fields={'MPN': '2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); '
@@ -214,26 +217,27 @@ P(c('100n'), 'C6', bx + 50.8, by + 43.18, {'1': 'OVLO', '2': 'GND'})
 S.text('VBUS 12 V of THIS half only (no link to the other half). Sum of limits\n'
        '4 x 5 A + 5 A + 2 x 5 A exceeds the PCIe/Molex inputs: see the per-half budget.', bx + 2.54, by + 53.34, 1.27)
 
-# ---------------------------------------------------------------- TCA9535 + chain I2C + ID + status
+# ---------------------------------------------------------------- TCA9539 + chain I2C + ID + status
 bx, by = 302.26, 81.28
 S.box(bx, by, bx + 104.14, by + 130.56,
-      'TCA9535 U11 (0x24 + ID): switches all 6 outputs; I2C IN/OUT chain; TCA4307 isolation; ID; status')
+      'TCA9539 U11 (0x74 + ID): switches all 6 outputs; I2C IN/OUT chain; TCA4307 isolation; ID; status')
 ex, ey = bx + 25.4, by + 35.56
-nets = {'VCC': '+3V3', 'GND': 'GND', 'SDA': 'LSDA', 'SCL': 'LSCL', '~{INT}': None,
-        'A0': 'ID0', 'A1': 'ID1', 'A2': 'EXA2'}
+nets = {'SDA': 'LSDA', 'SCL': 'LSCL', '~{INT}': None, 'V_{DD}': '+3V3', 'V_{SS}': 'GND',
+        'A0': 'ID0', 'A1': 'ID1', '~{RESET}': 'EXRST'}
 for k in range(4):
-    nets['P0%d' % k] = 'CH%d_CTRL' % k            # outputs: 12 V channels on
-    nets['P1%d' % k] = '~{FLT%d}' % k             # inputs: 12 V channel faults
-nets.update({'P04': '5VA_CTRL', 'P05': '5VB_CTRL',  # outputs: 5 V outlets on
-             'P06': '~{VALID1}', 'P07': '~{FLT_AON}',
-             'P14': '~{FLT5VA}', 'P15': '~{FLT5VB}', 'P16': '5VA_PG', 'P17': '5VB_PG'})
+    nets['IO0_%d' % k] = 'CH%d_CTRL' % k          # outputs: 12 V channels on
+    nets['IO1_%d' % k] = '~{FLT%d}' % k           # inputs: 12 V channel faults
+nets.update({'IO0_4': '5VA_CTRL', 'IO0_5': '5VB_CTRL',  # outputs: 5 V outlets on
+             'IO0_6': '~{VALID1}', 'IO0_7': '~{FLT_AON}',
+             'IO1_4': '~{FLT5VA}', 'IO1_5': '~{FLT5VB}', 'IO1_6': '5VA_PG', 'IO1_7': '5VB_PG'})
 S.place(EXPANDER['lib'], 'U11', EXPANDER['value'], ex, ey, nets, footprint=EXPANDER['fp'],
         fields=dict(EXPANDER['fields'],
-                    Note='0x24 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), '
+                    Note='0x74 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), '
                          'P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): '
                          'P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG'))
 P(c('100n'), 'C7', bx + 50.8, by + 10.16, {'1': '+3V3', '2': 'GND'})
-P(r('10k'), 'R7', bx + 50.8, by + 25.4, {'1': '+3V3', '2': 'EXA2'}, fields={'Note': 'A2 high: 0x24-0x27'})
+P(r('10k'), 'R7', bx + 50.8, by + 25.4, {'1': '+3V3', '2': 'EXRST'},
+  fields={'Note': '/RESET pull-up (power-on reset only; all pins inputs = every output off)'})
 # ID straps: open = 0, shunt fitted = 1 (2-bit, up to 4 halves)
 for b in range(2):
     P(r('10k'), 'R%d' % (13 + b), bx + 58.42 + b * 7.62, by + 25.4, {'1': 'ID%d' % b, '2': 'GND'},
