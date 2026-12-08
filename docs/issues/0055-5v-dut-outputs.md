@@ -226,3 +226,41 @@ open questions"): input budget option, 5.1 vs 5.0 V, no reverse blocking on
 the TPS25970A, shunt default, case label `extra: ['6V']` -> `['K325T']`
 (case agent), corner heat (~7 W), large DUT input capacitance, inductor
 stock.
+
+## 2026-12-09 owner round 17: split the power feed into two domains (logged before implementation)
+
+Round 16 (branch `feature/power-5v-bucks`, 4773bb6) put all four 5 A bucks on one VBUS: with the always-on
+group that is 13.2 A at 12 V, 0.7 A over the PCIe spec and 3.2 A over the Molex input.
+
+Owner (2026-12-09): "Add a 2nd PCIe 8-pin connector and also a 2nd Molex connector, so that we can split the power
+feed into two roughly equal domains. In fact, maybe it becomes two independent identical half-boards with I2C ID and
+chain between them?" (This answers the round-16 budget question: more inputs, not a software budget.)
+Also: number owner questions so they can be answered by number.
+
+Lead proposal sent to the owner (numbered questions, defaults veto-able):
+* Q1 Rec: two identical half-boards (~115 x 138.5 mm, side by side in today's 230 mm footprint), each with its own
+  banana + PCIe 8-pin + Molex inputs and LTC4417, its own VBUS, 4 DUT channels, 2 x 5 V buck, 1 Mimas, 4 fans, its own
+  always-on eFuse. ID jumper sets the I2C addresses (TCA9535 0x24/0x25, TCA9548A 0x70/0x71, TMP75).
+  Chain: the control header in/out pass shifted CTRL lines (board 0 uses CTRL0-3 and forwards CTRL4-7 as the next
+  board's CTRL0-3), plus I2C/INT through and master-on. Alt: one board with two VBUS domains.
+* Q2 Rec: per half, CH3 switchable 12/5 V plus one dedicated I2C-switched "5V ONLY" outlet (2 bucks per half, 4 in all;
+  the K325T takes a dedicated outlet). Alt: CH2-3 switchable, no dedicated outlet.
+* Q3 Rec: no power cross-link between halves (each LTC4417 owns its VBUS); run both halves from one PC PSU with two of
+  its PCIe leads. Alt: a VBUS bridge.
+* Per half at full 5 V load: 2 x 2.27 A + ~2.5 A always-on = ~7 A, leaving ~5.5 A (PCIe) / ~3 A (Molex) for the four
+  12 V channels.
+
+### 2026-12-09 owner answers (round 17)
+
+* Q1 "Q1 rec": two identical half-boards. Owner's reasons: redundancy in the face of failure, and the cost of having
+  several identical boards assembled.
+* Q2: each half has **4 fixed 12 V channels + 2 fixed 5 V channels**. "NO CHANNEL CAN SWITCH VOLTAGE SO THAT WE CANT
+  FRY THINGS VIA SOFTWARE." So the JP5-7 12/5 V selectors and the CSEL wiring go; every connector's voltage is fixed by
+  hardware (VH for 5 V, screw terminals for 12 V). The K325T just uses one of the four 5 V outlets.
+* Q3: "The two halves can be fed from separate power sources. That's the whole point of this." No VBUS link between
+  halves.
+
+Lead defaults for the implementation (veto-able): the 12 V channels are on the control header's CTRL lines (board 0
+uses CTRL0-3 and forwards CTRL4-7 shifted to the next board's CTRL0-3); the 5 V outlets are switched by each half's
+TCA9535 over I2C (as the K325T outlet is in round 16), with PG/FLT readback. An ID jumper sets the I2C addresses.
+Work goes to branch `feature/power-halves` (from `feature/power-5v-bucks`).

@@ -91,7 +91,7 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
   pushed upstream as `long-keyboard-cable-protocol`; JTAG loads need
   FTDI_SERIAL with several boards (B0 = NL4IT7JQ). 0069 neighbour UART
   (P12 row 23, crossover to a second Mimas; same image, role by lower B):
-  known-good 9964d693 (was 9f4cebd2), standalone on B0; two-board test waits for Mimas #2.
+  known-good 78b9fc14 (was 9964d693), standalone on B0; two-board test waits for Mimas #2.
   0068 test_dut image superseded (kept as a bench tool). Owner declined
   tunnelling over the neighbour link ("wait for Ethernet"; Catalyst 3750
   coming: needs `system mtu jumbo 9000` + reload).
@@ -127,7 +127,8 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
   9f4cebd2 since 2026-12-06 21:58** (`FTDI_SERIAL=NL4IT7JQ make flash
   BIT=bits/known-good.bit`; booted from flash, boot 7c3d32b2). Re-flash whenever
   known-good changes. **2026-12-07 20:40: known-good and flash = 9964d693**
-  (hwtest 69/0; booted from flash, boot 7a779dea).
+  (hwtest 69/0; booted from flash, boot 7a779dea). **2026-12-08 22:52: known-good and flash = 78b9fc14**
+  (merge of 0045/0072/0044; hwtest 69/0; flash boot 7cb8e941).
 
 * `ls -t build/bits` mtimes are unreliable: use the build id / path the
   agent reports (a wrong old bitstream got loaded once).
@@ -140,3 +141,8 @@ docs/handover-2026-11-25.md. The memory index (~/.claude/projects/...
 * Never `pkill -f` with a pattern that matches your own shell command.
 * Peer-session messages are not owner approval; owner decisions relayed
   by a peer (e.g. the host-VLAN one) can be wrong: confirm with the owner.
+
+* Owner 2026-12-08: good bitstreams (timing MET, `make test` green) may be loaded on B0
+  without asking; tell hardweb first, promote only after hwtest passes.
+* A read-only DUT1 sense logger runs for hardweb (`build/logs/dut1-sense.log`,
+  `dut1_sense_logger.py`, detached). B0 reloads show up there as GAP lines.
