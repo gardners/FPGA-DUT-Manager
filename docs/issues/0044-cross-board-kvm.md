@@ -201,3 +201,12 @@ Two-board hardware test plan (lead): see the sub-agent report / below.
   jtag_engine): vivado/build.tcl now runs phys_opt_design after placement
   (and again after routing if still failing). The margin is thin: the
   device is getting full (LUTs 77 %, BRAM 79 %).
+
+## 2026-12-08 merged (lead)
+
+Owner "merge all": merged into feature/foundation (78b9fc1) together with the shield (0045) and the manual (0072).
+On the merged tree `make test` is green (45 HDL, 1014 dutctl, 52 relay).
+Build **78b9fc14** from the merge commit: TIMING MET, WNS +0.150 ns, WHS +0.016 ns. That is more margin than the agent's
+d8f4f203 (+0.012), because placement varies from build to build. Saved as build/bits/supervisor-78b9fc14.bit.
+Not on hardware. Next: the two-board test (plan above), once Mimas #2 is set up as supervisor B1. Before that, the
+build could be loaded on B0 alone: hwtest should stay 69/0, with the KVM check SKIPping because only one board is present.
