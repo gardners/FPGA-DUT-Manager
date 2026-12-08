@@ -284,3 +284,13 @@ Lead decisions:
   I2C pins high-impedance and 5.5 V tolerant when unpowered, so an unused 5V IN (no Arduino) and an unpowered half
   both stay off the bus. The B side's ~0.5 V buffered low is well below the ATmega's 0.3 x 5 V input low. Only one
   5V IN in a chain may be used (one controller).
+
+### 2026-12-09 owner: JLC assembles; SMD except where THT makes sense mechanically
+
+Owner: "ok, make it all SMD except where THT makes sense mechanically, and we get JLC to assemble. I'm not going to SMD
+something like this without practice and a decent oven, neither of which is on my radar soon."
+
+So: the MCP23017 goes back to SMD (MCP23017-E/SO, SOIC-28W, C47023; the DIP-28 socket is dropped, reversing the
+earlier THT preference). Connectors, fuse holders, banana sockets, fan headers and the ID jumper headers stay THT
+(mechanical). Every fitted part gets a real LCSC number (no "TBD") and the BOM/CPL are made JLC-assembly ready,
+THT parts included where JLC can fit them.
