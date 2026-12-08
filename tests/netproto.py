@@ -35,6 +35,11 @@ K_HOST_VLAN = 0x0046  # host VLAN ID u16 (0..4094, default 0 = untagged), issue 
 HOST_VLAN_DEFAULT = 0
 # VLAN subnet base IPv4 (/24, last octet must be 0; default 10.231.50.0), issue 0063.
 # The board's VLAN identity = base + 16 + DIP[7:4] on the key 0x0043 VLAN.
+K_KVM = 0x0048      # cross-board KVM: 1 on (default), 0 off (issue 0044, ADR 0015)
+K_KBD_TARGET, K_VID_TARGET = 0x0030, 0x0031
+TGT_MACHINE = 0x80  # keys 0x0030/0x0031: 0x80 + machine number (any board)
+SEL_REMOTE = 0xE    # heartbeat byte 43 nibble: a machine on another board
+CAP_KVM = 1 << 9
 K_VLAN_BASE = 0x0047
 VLAN_BASE_DEFAULT = bytes([10, 231, 50, 0])
 
@@ -56,6 +61,8 @@ PHYS_TYPES = {0: "none", 1: "MK-I", 2: "MK-II", 3: "type3"}
 CON_SHOWN = {0: "editable", 1: "no-video", 2: "select", 3: "passthrough", 4: "relayed"}
 CON_PASSTHROUGH = 3
 CON_RELAYED = 4   # full-resolution relayed picture of the video target (issue 0060)
+CON_REMOTE = 5    # a remote machine's live stream (issue 0044)
+CON_SHOWN[CON_REMOTE] = "remote"
 # heartbeat byte 108 video_flags (ADR 0005 s8; b3/b4 issue 0040)
 VF_CLOCK, VF_LOCKED, VF_CAPTURE, VF_HDMI, VF_ISLANDS = 0x01, 0x02, 0x04, 0x08, 0x10
 PORT_MGMT, PORT_HB, PORT_KBD, PORT_UART, PORT_JTAG = 6500, 6501, 6502, 6503, 6507
@@ -229,6 +236,8 @@ def decode_heartbeat(b):
         f.update(zip(VIDENT_FIELDS, struct.unpack(">4sHH", b[192:200])))
     if len(b) >= 228:  # neighbour block (ADR 0005 section 3f), bytes 208..235 of the datagram
         f.update(zip(NB_FIELDS, struct.unpack(NB_HB_FMT, b[200:228])))
+    if len(b) >= 256:  # KVM block (ADR 0005 section 3g), bytes 236..263 of the datagram
+        f.update(zip(KVM_FIELDS, struct.unpack(KVM_HB_FMT, b[228:256])))
     return f
 
 
@@ -266,6 +275,17 @@ NB_HB_FMT = ">BBBBQI6H"
 NBF_BUILD, NBF_PRESENT, NBF_CLASH, NBF_LOOPBACK, NBF_HEARD_US, NBF_VALID, NBF_MISMATCH = \
     0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40
 NB_ROLES = {0: "standalone", 1: "primary", 2: "secondary"}
+# KVM block (bytes 236..263, issue 0044, ADR 0015): selection, known remote
+# machines, epoch, keyboard/stream counters (u16, wrapping), lock phase/trim
+KVM_FIELDS = ("kvm_flags", "kvm_kbd_machine", "kvm_vid_machine", "kvm_remote", "kvm_known", "kvm_epoch",
+              "kvm_tx_ctrl", "kvm_rx_ctrl", "kvm_rx_stale", "kvm_kbd_timeouts", "kvm_lines", "kvm_missing",
+              "kvm_late", "kvm_resyncs", "kvm_phase", "kvm_trim")
+KVM_HB_FMT = ">BBBBI9Hbb"
+# kvm_flags bits (heartbeat byte 236)
+KVF_BUILD, KVF_ENABLED, KVF_KBD_REMOTE, KVF_VID_REMOTE, KVF_KBD_REACH, KVF_VID_REACH, KVF_LOCKED, \
+    KVF_STREAMING = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80
+# kvm_remote bits (heartbeat byte 239)
+KVR_DUT0, KVR_DUT1, KVR_STREAM_DUT1, KVR_STATUS, KVR_POWERED, KVR_CLASH = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
 NB_STANDALONE, NB_PRIMARY, NB_SECONDARY = 0, 1, 2
 
 
@@ -468,6 +488,9 @@ def encode_heartbeat(dut, f):
     if "nb_flags" in f:  # neighbour block (needs the VLAN identity) -> 228-byte payload
         assert len(b) == 200
         b += struct.pack(NB_HB_FMT, *(f[k] for k in NB_FIELDS))
+    if "kvm_flags" in f:  # KVM block (needs the neighbour block) -> 256-byte payload
+        assert len(b) == 228
+        b += struct.pack(KVM_HB_FMT, *(f[k] for k in KVM_FIELDS))
     return custom(T_HEARTBEAT, dut, b)
 
 
@@ -685,6 +708,79 @@ def thumb_box(pixel, x0, y0, s, w, h):
 
 
 # ------------------------------------------- self-test (make test-sw)
+# ------------------------------------------- cross-board KVM (ADR 0005 s11, ADR 0015, issue 0044)
+KVM_ANNOUNCE, KVM_CTRL, KVM_RASTER, KVM_STATUS = 4, 5, 6, 7
+KCF_KBD, KCF_VIDEO = 0x01, 0x02                       # KVM_CTRL flags (b0 = b1 = 0: release)
+KSF_POWERED, KSF_KBD, KSF_STREAM, KSF_VIDEO = 0x01, 0x02, 0x04, 0x08   # KVM_STATUS flags
+KVM_ANN_FMT = ">BBHBBBBI4x"                           # 16 bytes
+KVM_CTRL_FMT = ">BBHBBH10sBxH"                        # 22 bytes
+KVM_STATUS_FMT = ">BBHBBH12sH"                        # 22 bytes
+KVM_RASTER_PRE = ">BBHBBxx"                           # 8 bytes, then raster bytes 8..51
+KVM_ANNOUNCE_MS, KVM_KNOWN_MS, KVM_CTRL_MS, KVM_TIMEOUT_MS, KVM_STATUS_MS = 500, 1500, 1, 100, 50
+
+
+def key_bitmap(pressed_keys):
+    """80-bit key bitmap bytes (KBD_SET order) from key numbers."""
+    bits = 0
+    for k in pressed_keys:
+        bits |= 1 << k
+    return bits.to_bytes(10, "little")
+
+
+def kvm_announce(src, dip, flags, m0, m1, build_id, vlan=VLAN_DEFAULT):
+    body = struct.pack(KVM_ANN_FMT, TH_VERSION, KVM_ANNOUNCE, MAGIC, dip, flags, m0, m1, build_id)
+    return vlan_tag(eth(BCAST_MAC, src, ETH_THUMB, body), vlan)
+
+
+def kvm_ctrl_body(machine, flags, epoch, keys=(), dip=0, seq=0):
+    return struct.pack(KVM_CTRL_FMT, TH_VERSION, KVM_CTRL, MAGIC, machine, flags, epoch & 0xFFFF,
+                       key_bitmap(keys), dip, seq & 0xFFFF)
+
+
+def kvm_ctrl(dst, src, machine, flags, epoch, keys=(), dip=0, seq=0, vlan=VLAN_DEFAULT):
+    return vlan_tag(eth(dst, src, ETH_THUMB, kvm_ctrl_body(machine, flags, epoch, keys, dip, seq)), vlan)
+
+
+def kvm_status(dst, src, machine, flags, epoch, leds=bytes(12), seq=0, vlan=VLAN_DEFAULT):
+    body = struct.pack(KVM_STATUS_FMT, TH_VERSION, KVM_STATUS, MAGIC, machine, flags, epoch & 0xFFFF,
+                       bytes(leds), seq & 0xFFFF)
+    return vlan_tag(eth(dst, src, ETH_THUMB, body), vlan)
+
+
+def kvm_raster(dst, src, machine, epoch, frame, line, h_total, v_total, pixels, hs_start=0, hs_end=0,
+               flags=0, v_active=0, uart_rx_seq=0, uart_hist=b"", vlan=VLAN_DEFAULT):
+    """One KVM_RASTER line frame (no FCS): 8-byte prefix + raster datagram
+    bytes 8.. (ADR 0005 s8; RAW888 always)."""
+    r = encode_raster(0, frame, line, h_total, v_total, pixels, hs_start, hs_end, flags, uart_rx_seq,
+                      uart_hist, rle=False, v_active=v_active)[HDR_LEN:]
+    body = struct.pack(KVM_RASTER_PRE, TH_VERSION, KVM_RASTER, MAGIC, machine, epoch & 0xFF) + r
+    return vlan_tag(eth(dst, src, ETH_THUMB, body), vlan)
+
+
+def decode_kvm(body):
+    """body: Ethernet payload after the 14-byte header (tag removed)."""
+    if len(body) < 8 or body[0] != TH_VERSION or struct.unpack(">H", body[2:4])[0] != MAGIC:
+        raise ValueError("not a KVM frame")
+    sub = body[1]
+    f = {"sub": sub}
+    if sub == KVM_ANNOUNCE:
+        (_, _, _, f["dip"], f["flags"], f["m0"], f["m1"], f["build_id"]) = struct.unpack(KVM_ANN_FMT, body[:16])
+    elif sub == KVM_CTRL:
+        (_, _, _, f["machine"], f["flags"], f["epoch"], kb, f["dip"], f["seq"]) = \
+            struct.unpack(KVM_CTRL_FMT, body[:22])
+        bits = int.from_bytes(kb, "little")
+        f["keys"] = [k for k in range(80) if bits >> k & 1]
+    elif sub == KVM_STATUS:
+        (_, _, _, f["machine"], f["flags"], f["epoch"], f["leds"], f["seq"]) = \
+            struct.unpack(KVM_STATUS_FMT, body[:22])
+    elif sub == KVM_RASTER:
+        (_, _, _, f["machine"], f["epoch8"]) = struct.unpack(KVM_RASTER_PRE, body[:8])
+        f.update(decode_raster(body[8:]))
+    else:
+        raise ValueError("unknown KVM subtype %d" % sub)
+    return f
+
+
 def selftest():
     """Byte-exact checks of the thumbnail relay extensions (issue 0060;
     hardweb docs/hwvs_implementation.md section 7). Returns 0 when passing."""
@@ -800,6 +896,38 @@ def selftest():
     t = vlan_tag(eth(BCAST_MAC, BCAST_MAC, 0x0800, bytes(46)), 1650)
     if t[12:16] != bytes([0x81, 0x00, 0x06, 0x72]) or vlan_untag(t)[0] != 1650:
         errors.append("host VLAN tag %s" % t[12:16].hex())
+    # cross-board KVM (issue 0044, ADR 0005 section 11)
+    want("KVM_CTRL example", kvm_ctrl_body(5, KCF_KBD, 7, [10], 0x10, 1),
+         "01 05 4D 36 05 01 00 07 00 04 00 00 00 00 00 00 00 00 10 00 00 01")
+    a = kvm_announce(src, 0x10, 0x0B, 0, 3, 0xC0DE0001)
+    vid, u = vlan_untag(a)
+    d = decode_kvm(u[14:])
+    if vid != VLAN_DEFAULT or u[:6] != BCAST_MAC or len(u) != 30 or \
+            (d["dip"], d["flags"], d["m0"], d["m1"], d["build_id"]) != (0x10, 0x0B, 0, 3, 0xC0DE0001):
+        errors.append("KVM announce %r" % d)
+    st = kvm_status(src, src, 3, KSF_POWERED | KSF_KBD, 0xFFFE, bytes(range(12)), 9)
+    d = decode_kvm(vlan_untag(st)[1][14:])
+    if (d["machine"], d["flags"], d["epoch"], d["leds"], d["seq"]) != (3, 3, 0xFFFE, bytes(range(12)), 9):
+        errors.append("KVM status %r" % d)
+    px = bytes((i * 7) & 255 for i in range(3 * 720))
+    r = kvm_raster(src, src, 3, 0x1234, 77, 5, 858, 525, px, 736, 798, 0x40, 480)
+    vid, u = vlan_untag(r)
+    d = decode_kvm(u[14:])
+    if len(with_fcs(r)) != 2234 or u[14:22] != bytes.fromhex("01064d3603340000") or \
+            (d["frame"], d["line"], d["h_total"], d["active_count"], d["hs_start"], d["pixels"]) != \
+            (77, 5, 858, 720, 736, px):
+        errors.append("KVM raster layout")
+    # heartbeat KVM block (issue 0044): offsets 236..263
+    kv = dict(kvm_flags=KVF_BUILD | KVF_ENABLED | KVF_KBD_REMOTE, kvm_kbd_machine=5, kvm_vid_machine=0xFF,
+              kvm_remote=KVR_STATUS, kvm_known=0x80000020, kvm_epoch=0x0102, kvm_tx_ctrl=3, kvm_rx_ctrl=4,
+              kvm_rx_stale=5, kvm_kbd_timeouts=6, kvm_lines=7, kvm_missing=8, kvm_late=9, kvm_resyncs=10,
+              kvm_phase=-2, kvm_trim=45)
+    p = encode_heartbeat(0, dict(hb, **rl, **rx, **nb, **vi, **nbf, **kv))
+    if len(p) != 264 or p[236:244] != bytes([0x07, 5, 0xFF, 0x08, 0x80, 0, 0, 0x20]) or \
+            p[244:248] != bytes([1, 2, 0, 3]) or p[262:264] != bytes([0xFE, 45]):
+        errors.append("KVM block layout %s" % p[236:].hex(" "))
+    elif any(decode_heartbeat(p[8:])[k] != v for k, v in kv.items()):
+        errors.append("KVM block round trip")
     for e in errors:
         print("ERROR:", e)
     print("netproto selftest", "FAILED" if errors else "PASSED")

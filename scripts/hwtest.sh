@@ -13,6 +13,10 @@
 # defaults (hdl/src/net/net_pkg.vhd default_cfg, net_rx bcfg_r) and end there.
 # mac / ip / dhcp / dest-ip / dest-mac / identity are never written.
 # Needs: no root; ping; arping is used when it has CAP_NET_RAW.
+# Several supervisors on the segment: HWTEST_DNA=<16 hex digits> picks the
+# board under test (heartbeat dna); the others only take part in the
+# cross-board KVM check (issue 0044), which SKIPs when no other board is
+# announced.
 set -uo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 D=$repo/sw/dutctl/build/dutctl
@@ -75,7 +79,10 @@ trap 'echo "interrupted"; exit 1' INT TERM
 
 # ---------------------------------------------------------------- heartbeats
 # listen S [N] -> key=value heartbeat lines in $tmp/hb
-listen() { timeout $(( ${1%.*} + 3 )) "$D" listen --kv -t "$1" ${2:+-n $2} >"$tmp/hb" 2>/dev/null; }
+listen() {
+	timeout $(( ${1%.*} + 3 )) "$D" listen --kv -t "$1" ${2:+-n $2} >"$tmp/hb.all" 2>/dev/null
+	if [[ -n ${HWTEST_DNA:-} ]]; then grep " dna=${HWTEST_DNA,,} " "$tmp/hb.all" >"$tmp/hb"; else cp "$tmp/hb.all" "$tmp/hb"; fi
+}
 # last heartbeat line of endpoint DUT (0/1) from $tmp/hb
 last_hb() { awk -v d="$1" '{ for (i = 1; i <= NF; i++) if ($i == "dut=" d) l = $0 } END { print l }' "$tmp/hb"; }
 declare -A ip=() hb=()
@@ -475,6 +482,53 @@ if ((caps & 16)) && ((!quick)); then
 	mgmt "${ip[$d]}" 0x0004 ffffffffffff >/dev/null
 else
 	report SKIP "raster capture" "$( ((quick)) && echo --quick || echo 'capability b4 (hdmi capture) not set')"
+fi
+
+# ------------------------------------------------- cross-board KVM (0044)
+# Needs a second supervisor on the inter-board VLAN. Selects the first
+# machine another board announced as this board's video target (key 0x0031
+# = 0x80 + m) for a few seconds: the heartbeat must show it reachable and
+# HDMI OUT locked to its stream (when the remote machine has video), then
+# restores the video target. The keyboard target is never touched.
+fresh "${eps[0]}" && l=$REPLY
+caps=$(field "$l" caps)
+if ! ((caps >> 9 & 1)) || ! (($(field "$l" has_kvm))); then
+	report SKIP "kvm" "cross-board KVM not in this bitstream (capability b9)"
+else
+	kf=$(field "$l" kvm_flags) known=$((16#$(field "$l" kvm_known)))
+	report INFO "kvm" "flags $kf kbd m$(field "$l" kvm_kbd_machine) video m$(field "$l" kvm_vid_machine) known $(printf %08x $known) epoch $(field "$l" kvm_epoch) ctrl tx $(field "$l" kvm_tx_ctrl) rx $(field "$l" kvm_rx_ctrl) stale $(field "$l" kvm_rx_stale) timeouts $(field "$l" kvm_kbd_timeouts)"
+	if ! ((kf & 2)); then
+		report SKIP "kvm remote video" "key 0x0048 (kvm) is 0 on this board"
+	elif ((known == 0)); then
+		report SKIP "kvm remote video" "only one board: no other supervisor announced on VLAN $(field "$l" vlan)"
+	elif ((quick)); then
+		report SKIP "kvm remote video" "--quick"
+	else
+		m=0; while ! ((known >> m & 1)); do ((m++)); done
+		sel=$(field "$l" selected) vm=$(field "$l" kvm_vid_machine)
+		if (((sel >> 4) == 14)); then orig=$(printf %02x $((0x80 | vm))); else orig=$(printf %02x $((sel >> 4))); fi
+		want_restore "${ip[${eps[0]}]}" 0x0031 "$orig"
+		mgmt "${ip[${eps[0]}]}" 0x0031 "$(printf %02x $((0x80 | m)))" >/dev/null
+		sleep 3
+		fresh "${eps[0]}" && l=$REPLY
+		kf=$(field "$l" kvm_flags) l0=$(field "$l" kvm_lines) mi0=$(field "$l" kvm_missing) la0=$(field "$l" kvm_late) rs0=$(field "$l" kvm_resyncs)
+		sleep 2
+		fresh "${eps[0]}" && l=$REPLY
+		kf=$(field "$l" kvm_flags)
+		dl=$((($(field "$l" kvm_lines) - l0) & 0xFFFF)) dm=$((($(field "$l" kvm_missing) - mi0) & 0xFFFF))
+		dla=$((($(field "$l" kvm_late) - la0) & 0xFFFF)) drs=$((($(field "$l" kvm_resyncs) - rs0) & 0xFFFF))
+		desc="machine m$m: flags $kf, in 2 s lines $dl missing $dm late $dla resyncs $drs, phase $((8 * $(field "$l" kvm_phase))) px trim $(field "$l" kvm_trim) px/frame, shown $(field "$l" console_screen)"
+		if ! ((kf & 0x28)); then
+			report FAIL "kvm remote video" "$desc: not selected/reachable (b3, b5)"
+		elif ((dl == 0)); then
+			report WARN "kvm remote video" "$desc: no stream lines (remote machine without HDMI video?)"
+		elif ((kf & 0x40)) && ((drs == 0)) && ((dm + dla <= dl / 1000)); then
+			report PASS "kvm remote video" "$desc"
+		else
+			report FAIL "kvm remote video" "$desc (want locked, no re-sync, < 0.1 % lines missing/late)"
+		fi
+		mgmt "${ip[${eps[0]}]}" 0x0031 "$orig" >/dev/null
+	fi
 fi
 
 # --------------------------------------------------------------- summary

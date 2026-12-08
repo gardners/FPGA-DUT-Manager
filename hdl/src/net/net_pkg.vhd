@@ -63,6 +63,8 @@ package net_pkg is
     -- VLAN subnet base (key 0x0047, issue 0063): /24, last octet 0; the
     -- board's VLAN identity is base + 16 + DIP[7:4] on the key 0x0043 VLAN
     vlan_base  : ip_t;
+    -- cross-board KVM (key 0x0048, issue 0044): 1 on (default)
+    kvm_en     : std_logic;
   end record;
 
   -- a pending reply addressed to a requester
@@ -161,6 +163,24 @@ package net_pkg is
     peer_dna => (others => '0'), peer_build => (others => '0'), peer_seq => (others => '0'),
     others => (others => '0'));
 
+  -- cross-board KVM (issue 0044, ADR 0015; heartbeat KVM block, ADR 0005
+  -- section 3g). Counters wrap.
+  type kvm_status_t is record
+    flags    : std_logic_vector(7 downto 0);     -- byte 236
+    kbd_m    : std_logic_vector(7 downto 0);     -- keyboard target machine, 0xFF none
+    vid_m    : std_logic_vector(7 downto 0);     -- video target machine, 0xFF none
+    remote   : std_logic_vector(7 downto 0);     -- byte 239
+    known    : std_logic_vector(31 downto 0);    -- remote machines announced
+    epoch    : unsigned(15 downto 0);
+    tx_ctrl, rx_ctrl, rx_stale, timeouts : unsigned(15 downto 0);
+    lines, missing, late, resyncs : unsigned(15 downto 0);
+    phase    : std_logic_vector(7 downto 0);     -- signed, 8-pixel units
+    trim     : std_logic_vector(7 downto 0);     -- signed, pixels per frame
+  end record;
+  constant KVM_STATUS_NONE : kvm_status_t := (
+    flags => x"00", kbd_m => x"FF", vid_m => x"FF", remote => x"00", known => (others => '0'),
+    phase => x"00", trim => x"00", others => (others => '0'));
+
   -- per-DUT live status for heartbeats
   type dut_status_t is record
     target_flags  : std_logic_vector(7 downto 0);
@@ -220,6 +240,8 @@ package net_pkg is
     vlan_hits   : unsigned(15 downto 0);
     -- neighbour link (issue 0069), heartbeat neighbour block
     nb          : nb_status_t;
+    -- cross-board KVM (issue 0044), heartbeat KVM block
+    kvm         : kvm_status_t;
   end record;
 
   -- UART snapshot counters (latched by uart_bridge on snap_ack)

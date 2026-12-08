@@ -2,6 +2,7 @@
 #include "dutproto.h"
 
 #include <math.h>
+#include <stdio.h>
 #include <string.h>
 #include <strings.h>
 
@@ -260,6 +261,32 @@ int dp_decode_heartbeat(const uint8_t *p, size_t len, dp_heartbeat_t *hb)
     hb->nb_rx_frames = hb->nb_crc_errs = hb->nb_uart_errs = hb->nb_fmt_errs = 0;
     hb->nb_tx_frames = hb->nb_peer_seq = 0;
   }
+  hb->has_kvm = len >= 256;
+  if (hb->has_kvm) {
+    hb->kvm_flags = p[228];
+    hb->kvm_kbd_machine = p[229];
+    hb->kvm_vid_machine = p[230];
+    hb->kvm_remote = p[231];
+    hb->kvm_known = dp_get32(p + 232);
+    hb->kvm_epoch = dp_get16(p + 236);
+    hb->kvm_tx_ctrl = dp_get16(p + 238);
+    hb->kvm_rx_ctrl = dp_get16(p + 240);
+    hb->kvm_rx_stale = dp_get16(p + 242);
+    hb->kvm_kbd_timeouts = dp_get16(p + 244);
+    hb->kvm_lines = dp_get16(p + 246);
+    hb->kvm_missing = dp_get16(p + 248);
+    hb->kvm_late = dp_get16(p + 250);
+    hb->kvm_resyncs = dp_get16(p + 252);
+    hb->kvm_phase = (int8_t)p[254];
+    hb->kvm_trim = (int8_t)p[255];
+  } else {
+    hb->kvm_flags = hb->kvm_remote = 0;
+    hb->kvm_kbd_machine = hb->kvm_vid_machine = 0xFF;
+    hb->kvm_known = 0;
+    hb->kvm_epoch = hb->kvm_tx_ctrl = hb->kvm_rx_ctrl = hb->kvm_rx_stale = 0;
+    hb->kvm_kbd_timeouts = hb->kvm_lines = hb->kvm_missing = hb->kvm_late = hb->kvm_resyncs = 0;
+    hb->kvm_phase = hb->kvm_trim = 0;
+  }
   return 0;
 }
 
@@ -495,4 +522,64 @@ int dp_thumb_lines(const dp_thumb_t *t, uint8_t *out, size_t cap)
     }
   }
   return i == t->payload_bytes ? (int)t->nlines : -1;
+}
+
+static void kvm_target(char **p, char **end, const char *what, unsigned m, int remote, int reach)
+{
+  if (m == 0xFF)
+    *p += snprintf(*p, (size_t)(*end - *p), "%s none", what);
+  else
+    *p += snprintf(*p, (size_t)(*end - *p), "%s m%u%s", what, m,
+                   remote ? (reach ? " (remote)" : " (remote, UNREACHABLE)") : "");
+  if (*p > *end)
+    *p = *end;
+}
+
+void dp_kvm_summary(const dp_heartbeat_t *hb, char *out, size_t n)
+{
+  char *p = out, *end = out + n;
+  if (!n)
+    return;
+  out[0] = 0;
+  if (!hb->has_kvm)
+    return;
+  if (!(hb->kvm_flags & DP_KVF_ENABLED)) {
+    snprintf(out, n, "off");
+    return;
+  }
+  kvm_target(&p, &end, "kbd", hb->kvm_kbd_machine, hb->kvm_flags & DP_KVF_KBD_REMOTE,
+             hb->kvm_flags & DP_KVF_KBD_REACH);
+  kvm_target(&p, &end, " video", hb->kvm_vid_machine, hb->kvm_flags & DP_KVF_VID_REMOTE,
+             hb->kvm_flags & DP_KVF_VID_REACH);
+#define ADD(...)                                                                                             \
+  do {                                                                                                       \
+    if (p < end)                                                                                             \
+      p += snprintf(p, (size_t)(end - p), __VA_ARGS__);                                                      \
+    if (p > end)                                                                                             \
+      p = end;                                                                                               \
+  } while (0)
+  if (hb->kvm_flags & DP_KVF_VID_REMOTE)
+    ADD(" %s lines %u missing %u late %u resyncs %u phase %d px trim %d px/frame",
+        (hb->kvm_flags & DP_KVF_LOCKED) ? "LOCKED" : "no-lock", hb->kvm_lines, hb->kvm_missing, hb->kvm_late,
+        hb->kvm_resyncs, 8 * hb->kvm_phase, hb->kvm_trim);
+  if (hb->kvm_remote & DP_KVR_STATUS)
+    ADD(" status%s", (hb->kvm_remote & DP_KVR_POWERED) ? " powered" : " unpowered");
+  ADD(" known");
+  if (!hb->kvm_known)
+    ADD(" -");
+  for (int m = 0, first = 1; m < 32; m++)
+    if (hb->kvm_known >> m & 1) {
+      ADD("%sm%d", first ? " " : ",", m);
+      first = 0;
+    }
+  if (hb->kvm_remote & (DP_KVR_DUT0 | DP_KVR_DUT1))
+    ADD(" driven-by-remote%s%s", (hb->kvm_remote & DP_KVR_DUT0) ? " DUT0" : "",
+        (hb->kvm_remote & DP_KVR_DUT1) ? " DUT1" : "");
+  if (hb->kvm_flags & DP_KVF_STREAMING)
+    ADD(" streaming DUT%u", (hb->kvm_remote & DP_KVR_STREAM_DUT1) ? 1 : 0);
+  if (hb->kvm_remote & DP_KVR_CLASH)
+    ADD(" MACHINE-CLASH");
+  ADD(" ctrl tx %u rx %u stale %u timeouts %u", hb->kvm_tx_ctrl, hb->kvm_rx_ctrl, hb->kvm_rx_stale,
+      hb->kvm_kbd_timeouts);
+#undef ADD
 }

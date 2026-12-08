@@ -11,6 +11,7 @@ use work.net_pkg.all;
 use work.raster_pkg.all;
 use work.mem_pkg.all;
 use work.thumb_pkg.all;
+use work.kvm_pkg.all;
 
 entity supervisor_core is
   generic (
@@ -25,7 +26,15 @@ entity supervisor_core is
     -- neighbour link (issue 0069): HELLO period and presence timeout in
     -- tick_1ms units (shortened in simulation)
     NB_HELLO_MS      : positive := 100;
-    NB_LOST_MS       : positive := 350
+    NB_LOST_MS       : positive := 350;
+    -- cross-board KVM (issue 0044, ADR 0015): announce period, table age
+    -- tick (known for 15 ticks), remote keyboard/stream timeout, status
+    -- period, video lock averaging (shortened in simulation)
+    KVM_ANNOUNCE_MS  : positive := 500;
+    KVM_AGE_MS       : positive := 100;
+    KVM_TIMEOUT_MS   : positive := 100;
+    KVM_STATUS_MS    : positive := 50;
+    KVM_AVG_LOG2     : natural  := 6
   );
   port (
     clk_sys   : in  std_logic;
@@ -145,7 +154,14 @@ entity supervisor_core is
     -- the design (nb_status.primary: hook for issue 0044)
     nb_txd      : out std_logic;
     nb_rxd      : in  std_logic := '1';
-    nb_status   : out nb_status_t
+    nb_status   : out nb_status_t;
+    -- cross-board KVM (issue 0044, ADR 0015): HDMI OUT following a remote
+    -- machine's stream, in the console pixel clock domain (clk_pix); show
+    -- it instead of the console while kvm_on; kvm_vic = its AVI VIC
+    clk_pix     : in  std_logic := '0';
+    kvm_r, kvm_g, kvm_b : out std_logic_vector(7 downto 0);
+    kvm_de, kvm_hs, kvm_vs, kvm_on : out std_logic;
+    kvm_vic     : out std_logic_vector(6 downto 0)
   );
 end entity;
 
@@ -350,6 +366,46 @@ architecture rtl of supervisor_core is
   signal dhcp_tx : dhcp_tx_arr_t;
   signal ids_prev : unsigned(9 downto 0) := (others => '1');
   signal id_restart : std_logic := '0';
+  -- cross-board KVM (issue 0044, ADR 0015)
+  signal sk_m, sv_m : unsigned(4 downto 0) := (others => '0');   -- remote machine selected
+  signal epoch : unsigned(15 downto 0) := (others => '0');
+  signal sel_prev : std_logic_vector(17 downto 0) := (others => '0');
+  signal kvm_en : std_logic;
+  signal kn : std_logic_vector(31 downto 0);
+  signal k_kreach, k_vreach, k_clash, rs_fresh, rs_pw : std_logic;
+  signal rs_leds : std_logic_vector(95 downto 0);
+  signal rk_act : std_logic_vector(1 downto 0);
+  signal rk_keys0, rk_keys1 : std_logic_vector(79 downto 0);
+  signal st_on, st_dut : std_logic;
+  signal st_mac : std_logic_vector(47 downto 0);
+  signal st_ep8 : std_logic_vector(7 downto 0);
+  signal st_m : unsigned(4 downto 0);
+  signal kt_valid, kt_taken : std_logic;
+  signal kt_dst : std_logic_vector(47 downto 0);
+  signal kt_body : std_logic_vector(175 downto 0);
+  signal sm_stb : std_logic;
+  signal sm_sub : std_logic_vector(7 downto 0);
+  signal sm_src : std_logic_vector(47 downto 0);
+  signal sm_body : kvm_body_t;
+  signal lw_we, lc_stb, ls_stb : std_logic;
+  signal lw_addr : unsigned(12 downto 0);
+  signal lw_data : std_logic_vector(23 downto 0);
+  signal lcr : kvm_line_t;
+  signal kv_want, kv_on : std_logic := '0';
+  signal kv_phase, kv_trim : std_logic_vector(7 downto 0);
+  signal kv_lines, kv_stale, kv_miss, kv_late, kv_rs : unsigned(15 downto 0);
+  signal k_tx, k_rx, k_stale, k_to : unsigned(15 downto 0);
+  signal pk_stb_chg : std_logic := '0';
+  signal pk_dleds : std_logic_vector(95 downto 0);
+  signal pk_conn  : std_logic;
+  signal st_rast : std_logic := '0';      -- the raster capture streams to a master
+  signal vid_dec : std_logic_vector(1 downto 0) := "00";
+  signal bt_scan : integer range 0 to 32 := 0;   -- front-panel button machine scan
+  signal bt_dir  : std_logic := '0';
+  signal bt_cand : unsigned(4 downto 0) := (others => '0');
+  signal avail   : std_logic_vector(31 downto 0);
+  signal kbdrem, vidrem : std_logic;
+  signal cur_m   : unsigned(4 downto 0);
   -- host VLAN change (issue 0062): DHCP starts over on the new VLAN 1..2
   -- ms after the change, once the MGMT ack has gone out with the old address
   signal hv_prev    : unsigned(11 downto 0) := (others => '0');
@@ -529,6 +585,9 @@ begin
       th_valid => tp_valid, th_pkt => tp, th_taken => tp_taken, th_raddr => tp_raddr,
       th_rdata => tp_rdata, treq_valid => tq_valid, treq_scale => tq_sc, treq_div => tq_dv,
       treq_flags => tq_fl, treq_target => tq_tg, treq_taken => tq_taken,
+      kvm_valid => kt_valid, kvm_dst => kt_dst, kvm_body => kt_body, kvm_taken => kt_taken,
+      rast_relay => st_rast, rast_rmac => st_mac,
+      rast_rpre => "000" & std_logic_vector(st_m) & st_ep8 & x"0000",
       mac_start => mac_start, mac_base => mac_base, mac_len => mac_len, mac_vid => mac_vid,
       mac_busy => mac_busy, mem_we => txm_we, mem_addr => txm_wa,
       mem_data => txm_wd, frames_sent => frames_sent);
@@ -545,6 +604,7 @@ begin
     signal jcode : unsigned(2 downto 0);
     signal tdo_d : std_logic_vector(7 downto 0);
     signal hd    : std_logic_vector(7 downto 0);
+    signal pkeys : std_logic_vector(79 downto 0);
   begin
     sv : entity work.sync_bit port map (clk_sys, vio_sense(i), vio_s(i));
     sk : entity work.sync_bit port map (clk_sys, kb3v3_sense(i), kb_s(i));
@@ -650,11 +710,16 @@ begin
 
     -- status for heartbeat (phase 1: UDP always owns the keyboard)
     dstat(i).target_flags  <= "000" & phold(i) & '1' & out_en(i) & vio_s(i) & kb_s(i);
-    route(i) <= pk_present when sel_kbd = i else '0';
+    -- a remote master's keyboard (issue 0044) is this DUT's physical
+    -- keyboard while it drives it; else the master's own when selected
+    route(i) <= '1' when rk_act(i) = '1' else
+                pk_present when sel_kbd = i else '0';
+    pkeys <= rk_keys0 when rk_act(i) = '1' and i = 0 else
+             rk_keys1 when rk_act(i) = '1' else pk_keys;
     arb : entity work.kbd_arbiter
       port map (clk => clk_sys, udp_strobe => kbd_strobe(i), udp_keys => kbd_udp(i),
                 phys_route => route(i),
-                phys_keys => pk_keys, policy => cfg(i).kbd_policy,
+                phys_keys => pkeys, policy => cfg(i).kbd_policy,
                 override => cfg(i).kbd_override, effective => kbd_eff(i),
                 udp_stored => open, owner_phys => kbd_owner(i));
     dstat(i).kbd_owner     <= "0000000" & kbd_owner(i);
@@ -686,7 +751,8 @@ begin
   -- keyboard host, b4 hdmi capture (0023)
   -- b7 thumbnails (issues 0035/0038)
   -- b8 physical keyboard CPLD JTAG (ADR 0014)
-  bstat.caps        <= x"0000019F";
+  -- b9 cross-board KVM (issue 0044)
+  bstat.caps        <= x"0000039F";
   bstat.selected    <= std_logic_vector(sel_vid) & std_logic_vector(sel_kbd);
   bstat.kbd_phys    <= pk_keys;
   bstat.phys_change <= pk_change;
@@ -814,13 +880,24 @@ begin
   -- Lines are captured for the video target when it is one of this board's
   -- DUTs, capture is enabled for it (key 0x0040) and it has an address; they
   -- go out as that DUT's raster packets (ADR 0005 s8, issue 0023).
-  cap_dut <= to_integer(sel_vid(0 downto 0));
+  -- Cross-board KVM (issue 0044): while a master wants this board's
+  -- machine and the HDMI IN carries it, the lines go to that master as
+  -- KVM_RASTER frames instead (host capture paused).
+  cap_dut <= 1 when st_rast = '1' and st_dut = '1' else
+             0 when st_rast = '1' else to_integer(sel_vid(0 downto 0));
   process (clk_sys)   -- registered (timing: feeds net_tx's frame selection)
   begin
     if rising_edge(clk_sys) then
+      if st_on = '1' and kvm_en = '1' and vid_dec(to_integer(unsigned'("" & st_dut))) = '1' then
+        st_rast <= '1';
+      else
+        st_rast <= '0';
+      end if;
       -- never to a broadcast/multicast telemetry destination: ~570 Mb/s of
       -- raster would flood the whole segment (issue 0023 hardware note)
-      if sel_vid < 2 and sel_own = '1' and bcfg.capture_en(cap_dut) = '1' and ep_enable(cap_dut) = '1' and
+      if st_rast = '1' then
+        cap_on <= '1';
+      elsif sel_vid < 2 and sel_own = '1' and bcfg.capture_en(cap_dut) = '1' and ep_enable(cap_dut) = '1' and
          ip_eff(cap_dut) /= x"00000000" and cfg(cap_dut).dest_ip /= x"FFFFFFFF" and
          cfg(cap_dut).dest_mac(40) = '0' then
         cap_on <= '1';
@@ -860,6 +937,7 @@ begin
         sel_own <= '0';
       end if;
       vid_sel <= vid_b1 and sel_own;
+      vid_dec <= own and (vid_b1 & vid_b1);      -- HDMI IN decoded for DUT i (issue 0044)
       case bcfg.hdmi_own is
         when "00" =>
           if sel_vid < 2 and vid_b1 = '1' then tc_en <= '1'; else tc_en <= '0'; end if;
@@ -993,13 +1071,18 @@ begin
   ---------------------------------------------------------------- physical keyboard
   -- power LED colour = machine number k = 2 * DUT-ID nibble + half (P12 0,
   -- P13 1); gentle red pulse when the selected DUT is not powered (owner)
-  pk_machine <= unsigned((id0(3 downto 0) & '0') + 0) when sel_kbd(0) = '0' else
+  -- a remote keyboard target (issue 0044): its machine number, and LEDs /
+  -- powered from its board's KVM_STATUS
+  pk_machine <= sk_m when sel_kbd = SEL_REMOTE else
+                unsigned((id0(3 downto 0) & '0') + 0) when sel_kbd(0) = '0' else
                 unsigned((id1(3 downto 0) & '1') + 0);
+  pk_dleds <= rs_leds when sel_kbd = SEL_REMOTE else dut_leds(to_integer(sel_kbd(0 downto 0)));
+  pk_conn  <= (rs_pw and rs_fresh) when sel_kbd = SEL_REMOTE else powered(to_integer(sel_kbd(0 downto 0)));
   pkl : entity work.kbd_led_status
-    port map (clk => clk_sys, dut_leds => dut_leds(to_integer(sel_kbd(0 downto 0))),
-              connected => powered(to_integer(sel_kbd(0 downto 0))),
+    port map (clk => clk_sys, dut_leds => pk_dleds,
+              connected => pk_conn,
               machine => pk_machine, selecting => hk_sel, leds => pk_leds);
-  pk_leds_o <= dut_leds(to_integer(sel_kbd(0 downto 0))) when bcfg.pk_led_mode = x"01" else
+  pk_leds_o <= pk_dleds when bcfg.pk_led_mode = x"01" else
                bcfg.pk_led_host when bcfg.pk_led_mode = x"02" else
                pk_leds;
   pkh : entity work.kbd_phys_host
@@ -1022,10 +1105,11 @@ begin
               selecting => hk_sel, choose => hk_cho, k => hk_k, cancel => hk_can);
   m0 <= unsigned(id0(3 downto 0) & '0');
   m1 <= unsigned(id1(3 downto 0) & '1');
-  vid_machine    <= m1 when sel_vid(0) = '1' else m0;
-  vid_machine_ok <= '1' when sel_vid < 2 else '0';
+  vid_machine    <= sv_m when sel_vid = SEL_REMOTE else m1 when sel_vid(0) = '1' else m0;
+  vid_machine_ok <= '1' when sel_vid < 2 or (sel_vid = SEL_REMOTE and kv_on = '1') else '0';
+  -- select screen slots: this board's machines and the known remote ones
   g_slots : for k in 0 to 9 generate
-    slots(k) <= '1' when m0 = k or m1 = k else '0';
+    slots(k) <= '1' when m0 = k or m1 = k or kn(k) = '1' else '0';
   end generate;
   con_slots <= slots;
   -- console screen: forced by management, else select while choosing,
@@ -1056,65 +1140,162 @@ begin
     end if;
   end process;
   pt_request <= pt_req_r;
-  bstat.con_shown <= CON_SHOWN_PASSTHROUGH when pt_active = '1' else
+  bstat.con_shown <= CON_SHOWN_REMOTE when kv_on = '1' else
+                     CON_SHOWN_PASSTHROUGH when pt_active = '1' else
                      CON_SHOWN_RELAYED when full_fresh = '1' else
                      "000000" & std_logic_vector(scr);
 
-  -- selection: management writes or front-panel buttons (last writer wins);
-  -- phase 1 has no chain, so targets are this board's two DUTs (0, 1).
+  -- selection: management writes, the hotkey or front-panel buttons (last
+  -- writer wins). sel_kbd / sel_vid: 0/1 this board's DUTs, SEL_REMOTE
+  -- (0xE) a machine on another board (sk_m / sv_m, issue 0044, ADR 0015).
   -- Expedited heartbeat on every physical bitmap change (brief section 13).
+  avail <= kn or std_logic_vector(shift_left(to_unsigned(1, 32), to_integer(m0)))
+              or std_logic_vector(shift_left(to_unsigned(1, 32), to_integer(m1)));
+  cur_m <= sk_m when sel_kbd = SEL_REMOTE else m1 when sel_kbd = 1 else m0;
   process (clk_sys)
+    -- select machine mm for the keyboard (kb) and/or video (vd)
+    procedure pick(mm : unsigned(4 downto 0); kb, vd : boolean) is
+    begin
+      if mm = m0 then
+        if kb then sel_kbd <= (others => '0'); end if;
+        if vd then sel_vid <= (others => '0'); end if;
+      elsif mm = m1 then
+        if kb then sel_kbd <= to_unsigned(1, 4); end if;
+        if vd then sel_vid <= to_unsigned(1, 4); end if;
+      else
+        if kb then sel_kbd <= SEL_REMOTE; sk_m <= mm; end if;
+        if vd then sel_vid <= SEL_REMOTE; sv_m <= mm; end if;
+      end if;
+    end procedure;
   begin
     if rising_edge(clk_sys) then
       hb_exp <= '0';
+      pk_stb_chg <= '0';
       blink  <= blink + 1;
       if pk_stb = '1' then
         pk_prev <= pk_keys;
         if pk_keys /= pk_prev then
           pk_change <= pk_change + 1;
           hb_exp    <= '1';
+          pk_stb_chg <= '1';
         end if;
       end if;
       bcfg_kt <= bcfg.kbd_target;
       bcfg_vt <= bcfg.vid_target;
+      -- management: 0/1 this board's DUTs (as before), 0x80 + m machine m
       if bcfg.kbd_target /= bcfg_kt then
-        sel_kbd <= unsigned(bcfg.kbd_target(3 downto 0));
-        if bcfg.coupled = '1' then sel_vid <= unsigned(bcfg.kbd_target(3 downto 0)); end if;
-      end if;
-      if bcfg.vid_target /= bcfg_vt then
-        sel_vid <= unsigned(bcfg.vid_target(3 downto 0));
-      end if;
-      -- hotkey choice: keyboard + video to the chosen machine if it is here
-      if hk_cho = '1' then
-        if hk_k = m0 then
-          sel_kbd <= (others => '0'); sel_vid <= (others => '0');
-        elsif hk_k = m1 then
-          sel_kbd <= to_unsigned(1, 4); sel_vid <= to_unsigned(1, 4);
+        if bcfg.kbd_target(TGT_MACHINE) = '1' then
+          pick(unsigned(bcfg.kbd_target(4 downto 0)), true, bcfg.coupled = '1');
+        else
+          sel_kbd <= unsigned(bcfg.kbd_target(3 downto 0));
+          if bcfg.coupled = '1' then sel_vid <= unsigned(bcfg.kbd_target(3 downto 0)); end if;
         end if;
       end if;
-      -- buttons: sample every ~8 ms (debounce), act on press
+      if bcfg.vid_target /= bcfg_vt then
+        if bcfg.vid_target(TGT_MACHINE) = '1' then
+          pick(unsigned(bcfg.vid_target(4 downto 0)), false, true);
+        else
+          sel_vid <= unsigned(bcfg.vid_target(3 downto 0));
+        end if;
+      end if;
+      -- hotkey choice: keyboard + video to the chosen machine if it is
+      -- here or known on another board
+      if hk_cho = '1' then
+        if hk_k = m0 or hk_k = m1 or kn(to_integer(hk_k)) = '1' then
+          pick(resize(hk_k, 5), true, true);
+        end if;
+      end if;
+      -- buttons: sample every ~8 ms (debounce), act on press: next /
+      -- previous available machine in machine-number order (this board's
+      -- and the known remote ones), found by a scan of one candidate per
+      -- clock
       deb <= deb + 1;
       if deb = 0 then
         btn_s1 <= buttons;
         btn_s2 <= btn_s1;
         btn_prev <= btn_s2;
         if btn_s2(1) = '1' and btn_prev(1) = '0' then
-          -- next (wraps within this board's two targets until the chain exists)
-          if sel_kbd < 1 then
-            sel_kbd <= sel_kbd + 1; sel_vid <= sel_kbd + 1;
-          else
-            sel_kbd <= (others => '0'); sel_vid <= (others => '0');
-          end if;
+          bt_dir <= '1'; bt_cand <= cur_m + 1; bt_scan <= 31;
         elsif btn_s2(0) = '1' and btn_prev(0) = '0' then
-          if sel_kbd > 0 then
-            sel_kbd <= sel_kbd - 1; sel_vid <= sel_kbd - 1;
-          else
-            sel_kbd <= to_unsigned(1, 4); sel_vid <= to_unsigned(1, 4);
-          end if;
+          bt_dir <= '0'; bt_cand <= cur_m - 1; bt_scan <= 31;
         end if;
+      elsif bt_scan /= 0 then
+        if avail(to_integer(bt_cand)) = '1' then
+          pick(bt_cand, true, true);
+          bt_scan <= 0;
+        else
+          bt_scan <= bt_scan - 1;
+          if bt_dir = '1' then bt_cand <= bt_cand + 1; else bt_cand <= bt_cand - 1; end if;
+        end if;
+      end if;
+      -- selection epoch: +1 per keyboard/video target change (issue 0044)
+      sel_prev <= std_logic_vector(sel_kbd) & std_logic_vector(sk_m) & std_logic_vector(sel_vid) &
+                  std_logic_vector(sv_m);
+      if sel_prev /= std_logic_vector(sel_kbd) & std_logic_vector(sk_m) & std_logic_vector(sel_vid) &
+                     std_logic_vector(sv_m) then
+        epoch <= epoch + 1;
       end if;
     end if;
   end process;
+
+  ---------------------------------------------------------------- cross-board KVM
+  -- Issue 0044, ADR 0015: discovery (ANNOUNCE), keyboard snapshots and LED
+  -- status (kvm_ctrl), received frames at line rate (kvm_rx_tap), HDMI OUT
+  -- following a remote machine's stream through an 8-line FIFO
+  -- (kvm_video_out, console pixel clock).
+  kvm_en  <= bcfg.kvm_en;
+  kv_want <= '1' when sel_vid = SEL_REMOTE and kvm_en = '1' else '0';
+  krx : entity work.kvm_rx_tap
+    port map (clk => clk_rx, rx_dv => rx_dv, rxd => rxd, mac0 => cfg(0).mac, mac1 => cfg(1).mac,
+              vlan => bcfg.vlan, enable => kvm_en, want_on => kv_want, want_m => sv_m,
+              want_ep => std_logic_vector(epoch(7 downto 0)),
+              lw_we => lw_we, lw_addr => lw_addr, lw_data => lw_data, ls_stb => ls_stb,
+              lc_stb => lc_stb, lc => lcr, sclk => clk_sys, sm_stb => sm_stb, sm_sub => sm_sub, sm_src => sm_src, sm_body => sm_body,
+              c_lines => kv_lines, c_stale => kv_stale);
+  kct : entity work.kvm_ctrl
+    generic map (ANNOUNCE_MS => KVM_ANNOUNCE_MS, AGE_MS => KVM_AGE_MS, TIMEOUT_MS => KVM_TIMEOUT_MS,
+                 STATUS_MS => KVM_STATUS_MS, FRESH_MS => 2 * KVM_TIMEOUT_MS)
+    port map (clk => clk_sys, tick_1ms => tick_1ms, enable => kvm_en, dip => dip, build_id => BUILD_ID,
+              m0 => m0, m1 => m1, powered => powered, vid_dec => vid_dec,
+              dut_leds0 => dut_leds(0), dut_leds1 => dut_leds(1),
+              kbd_remote => kbdrem, kbd_m => sk_m, vid_remote => vidrem, vid_m => sv_m,
+              epoch => epoch, keys => pk_keys, keys_valid => pk_present, keys_stb => pk_stb_chg,
+              sm_stb => sm_stb, sm_sub => sm_sub, sm_src => sm_src, sm_body => sm_body,
+              known => kn, kbd_reach => k_kreach, vid_reach => k_vreach, clash => k_clash,
+              rs_fresh => rs_fresh, rs_powered => rs_pw, rs_leds => rs_leds,
+              rk_act => rk_act, rk_keys0 => rk_keys0, rk_keys1 => rk_keys1,
+              st_on => st_on, st_dut => st_dut, st_mac => st_mac, st_ep8 => st_ep8, st_m => st_m,
+              tx_valid => kt_valid, tx_dst => kt_dst, tx_body => kt_body, tx_taken => kt_taken,
+              c_tx_ctrl => k_tx, c_rx_ctrl => k_rx, c_stale => k_stale, c_timeouts => k_to);
+  kvo : entity work.kvm_video_out
+    generic map (AVG_LOG2 => KVM_AVG_LOG2)
+    port map (clk_rx => clk_rx, lw_we => lw_we, lw_addr => lw_addr, lw_data => lw_data,
+              ls_stb => ls_stb, lc_stb => lc_stb, lc => lcr, clk_pix => clk_pix, want => kv_want,
+              r => kvm_r, g => kvm_g, b => kvm_b, de => kvm_de, hs => kvm_hs, vs => kvm_vs,
+              lock_on => kvm_on, vic => kvm_vic,
+              sclk => clk_sys, s_on => kv_on, c_missing => kv_miss, c_late => kv_late,
+              c_resyncs => kv_rs, phase => kv_phase, trim => kv_trim);
+  kbdrem <= '1' when sel_kbd = SEL_REMOTE else '0';
+  vidrem <= '1' when sel_vid = SEL_REMOTE else '0';
+  bstat.kvm.flags  <= st_rast & kv_on & k_vreach & k_kreach & vidrem & kbdrem & kvm_en & '1';
+  bstat.kvm.kbd_m  <= "000" & std_logic_vector(cur_m) when sel_kbd < 2 or sel_kbd = SEL_REMOTE else x"FF";
+  bstat.kvm.vid_m  <= "000" & std_logic_vector(sv_m) when sel_vid = SEL_REMOTE else
+                      "000" & std_logic_vector(m0) when sel_vid = 0 else
+                      "000" & std_logic_vector(m1) when sel_vid = 1 else x"FF";
+  bstat.kvm.remote <= "00" & k_clash & (rs_fresh and rs_pw and kbdrem) & (rs_fresh and kbdrem) &
+                      (st_dut and st_rast) & rk_act;
+  bstat.kvm.known  <= kn;
+  bstat.kvm.epoch  <= epoch;
+  bstat.kvm.tx_ctrl  <= k_tx;
+  bstat.kvm.rx_ctrl  <= k_rx;
+  bstat.kvm.rx_stale <= k_stale;
+  bstat.kvm.timeouts <= k_to;
+  bstat.kvm.lines    <= kv_lines;
+  bstat.kvm.missing  <= kv_miss;
+  bstat.kvm.late     <= kv_late;
+  bstat.kvm.resyncs  <= kv_rs;
+  bstat.kvm.phase    <= kv_phase;
+  bstat.kvm.trim     <= kv_trim;
 
   -- front panel: LED0 heartbeat-ish activity, LED1/2 DUT powered, LED7 rx
   -- green LEDs: selected target one-hot; steady when keyboard and video

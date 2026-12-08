@@ -167,6 +167,12 @@ architecture rtl of mimas_a7_top is
   signal vx, vy : unsigned(10 downto 0);
   signal v_de, v_hs, v_vs, v_fs, t_de, t_hs, t_vs, t_force : std_logic;
   signal t_r, t_g, t_b : std_logic_vector(7 downto 0);
+  -- cross-board KVM (issue 0044): HDMI OUT following a remote stream
+  signal k_r, k_g, k_b : std_logic_vector(7 downto 0);
+  signal k_de, k_hs, k_vs, k_on : std_logic;
+  signal k_vic : std_logic_vector(6 downto 0);
+  signal c_r, c_g, c_b : std_logic_vector(7 downto 0);
+  signal c_de, c_hs, c_vs : std_logic;
   signal text_we : std_logic;
   signal text_addr : unsigned(14 downto 0);
   signal text_data : std_logic_vector(7 downto 0);
@@ -306,7 +312,10 @@ begin
       vid_machine => vid_machine, vid_machine_ok => vid_machine_ok,
       full_on => fv_core_on, full_buf => fv_buf, full_width => fv_w, full_height => fv_h,
       full_shown => fv_shown, full_frame => fv_frame,
-      nb_txd => nb_uart_tx, nb_rxd => nb_uart_rx, nb_status => open);
+      nb_txd => nb_uart_tx, nb_rxd => nb_uart_rx, nb_status => open,
+      -- cross-board KVM (issue 0044): a remote machine's stream, console clock
+      clk_pix => clk_pix, kvm_r => k_r, kvm_g => k_g, kvm_b => k_b, kvm_de => k_de,
+      kvm_hs => k_hs, kvm_vs => k_vs, kvm_on => k_on, kvm_vic => k_vic);
 
   ---------------------------------------------------------------- DDR3
   -- Nothing waits on DDR3: until calibration the subsystem holds ready='0'
@@ -454,12 +463,21 @@ begin
     end if;
   end process;
   -- pt_sel only changes while the TX is in reset (video_pt_ctrl)
-  o_r  <= p_rgb(23 downto 16) when pt_sel = '1' else t_r;
-  o_g  <= p_rgb(15 downto 8)  when pt_sel = '1' else t_g;
-  o_b  <= p_rgb(7 downto 0)   when pt_sel = '1' else t_b;
-  o_de <= p_de when pt_sel = '1' else t_de;
-  o_hs <= p_hs when pt_sel = '1' else t_hs;
-  o_vs <= p_vs when pt_sel = '1' else t_vs;
+  -- console clock: the console screens, or a remote machine's stream with
+  -- its own timing while kvm_video_out is locked (issue 0044); both are
+  -- registered in clk_pix, k_on too
+  c_r  <= k_r  when k_on = '1' else t_r;
+  c_g  <= k_g  when k_on = '1' else t_g;
+  c_b  <= k_b  when k_on = '1' else t_b;
+  c_de <= k_de when k_on = '1' else t_de;
+  c_hs <= k_hs when k_on = '1' else t_hs;
+  c_vs <= k_vs when k_on = '1' else t_vs;
+  o_r  <= p_rgb(23 downto 16) when pt_sel = '1' else c_r;
+  o_g  <= p_rgb(15 downto 8)  when pt_sel = '1' else c_g;
+  o_b  <= p_rgb(7 downto 0)   when pt_sel = '1' else c_b;
+  o_de <= p_de when pt_sel = '1' else c_de;
+  o_hs <= p_hs when pt_sel = '1' else c_hs;
+  o_vs <= p_vs when pt_sel = '1' else c_vs;
   vtim : entity work.video_timing
     port map (clk => clk_pix, x => vx, y => vy, de => v_de, hs => v_hs, vs => v_vs, frame_start => v_fs);
   -- Live-thumbnail select screen (issue 0036): the mosaic reader is DDR3
@@ -535,7 +553,8 @@ begin
   -- of the measured HDMI IN geometry (720x480 -> 3, 720x576 -> 18, both
   -- 16:9 like the console; anything else 0 = no VIC). Quasi-static clk_sys
   -- values; the framer samples them per frame (async clock groups).
-  tx_vic <= std_logic_vector(to_unsigned(CON_VIC, 7)) when pt_sel = '0' else
+  tx_vic <= k_vic when pt_sel = '0' and k_on = '1' else
+            std_logic_vector(to_unsigned(CON_VIC, 7)) when pt_sel = '0' else
             "0000011" when vin_ha = 720 and vin_va = 480 else
             "0010010" when vin_ha = 720 and vin_va = 576 else
             "0000000";

@@ -64,6 +64,14 @@ def vectors():
                 nb_peer_dna=0x01FEDCBA98765432, nb_peer_build=0xC0DE0069, nb_rx_frames=0x0102,
                 nb_crc_errs=3, nb_uart_errs=4, nb_fmt_errs=0xFFFE, nb_tx_frames=0x0506, nb_peer_seq=0x0101)
     v.append(("heartbeat_nb", P.encode_heartbeat(0, hbnb)))      # neighbour block (issue 0069)
+    hbk = dict(hbnb, kvm_flags=P.KVF_BUILD | P.KVF_ENABLED | P.KVF_KBD_REMOTE | P.KVF_KBD_REACH | P.KVF_LOCKED,
+               kvm_kbd_machine=5, kvm_vid_machine=0xFF, kvm_remote=P.KVR_DUT1 | P.KVR_STATUS,
+               kvm_known=0x80000021, kvm_epoch=0xBEEF, kvm_tx_ctrl=0x0102, kvm_rx_ctrl=3, kvm_rx_stale=4,
+               kvm_kbd_timeouts=5, kvm_lines=0xFFFF, kvm_missing=6, kvm_late=7, kvm_resyncs=8,
+               kvm_phase=-3, kvm_trim=-45)
+    v.append(("heartbeat_kvm", P.encode_heartbeat(1, hbk)))      # KVM block (issue 0044)
+    v.append(("mgmt_kbd_target_m5", P.mgmt_set(0, 0x0044, P.K_KBD_TARGET, bytes([P.TGT_MACHINE | 5]))))
+    v.append(("mgmt_kvm", P.mgmt_set(0, 0x0048, P.K_KVM, b"\x01")))
     v.append(("mgmt_vlan_base", P.mgmt_set(0, 0x0063, P.K_VLAN_BASE, P.VLAN_BASE_DEFAULT)))
     v.append(("mgmt_relay_view", P.mgmt_set(0, 0x0045, P.K_RELAY_VIEW, b"\x00")))
     v.append(("mgmt_pwr_ctl", P.mgmt_set(1, 0x0BAD, P.K_PWR_CTL, b"\xa5")))
