@@ -422,3 +422,13 @@ Lead decisions:
   chain pull-ups on every half. ERC 0, DRC 0 (unrouted), 298 parts.
 * Open: 1 TCA4307 per half (rec) vs MCP23017 behind a mux channel without a
   buffer (alt).
+
+* Owner (same day): "So is it possible to have dual I2C headers, one for 5V arduino and one for 3.3V? For arduino it
+  would go in to that one on the first board, then chain via 3.3V out to 3.3V in I2C on the 2nd board."
+  Lead: yes. Each half gets three I2C headers: **3V3 IN** and **3V3 OUT** (the plain 3.3 V chain, PH 3-pin) and
+  **5V IN** (for a 5 V Arduino: GND, +5V from the Arduino, SDA, SCL; a different PH pin count so it can't be swapped
+  with the 3.3 V ones). Behind 5V IN, a TCA9517A powered on its B side (VCCB) by the Arduino's 5 V and on its A side
+  (VCCA, no static offset) by the half's 3.3 V; the A side joins the 3.3 V chain bus. Datasheet: any supply order,
+  I2C pins high-impedance and 5.5 V tolerant when unpowered, so an unused 5V IN (no Arduino) and an unpowered half
+  both stay off the bus. The B side's ~0.5 V buffered low is well below the ATmega's 0.3 x 5 V input low. Only one
+  5V IN in a chain may be used (one controller).
