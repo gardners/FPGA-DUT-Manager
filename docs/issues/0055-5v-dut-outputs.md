@@ -201,3 +201,18 @@ Lead proposal sent to the owner (numbered questions, defaults veto-able):
   its PCIe leads. Alt: a VBUS bridge.
 * Per half at full 5 V load: 2 x 2.27 A + ~2.5 A always-on = ~7 A, leaving ~5.5 A (PCIe) / ~3 A (Molex) for the four
   12 V channels.
+
+### 2026-12-09 owner answers (round 17)
+
+* Q1 "Q1 rec": two identical half-boards. Owner's reasons: redundancy in the face of failure, and the cost of having
+  several identical boards assembled.
+* Q2: each half has **4 fixed 12 V channels + 2 fixed 5 V channels**. "NO CHANNEL CAN SWITCH VOLTAGE SO THAT WE CANT
+  FRY THINGS VIA SOFTWARE." So the JP5-7 12/5 V selectors and the CSEL wiring go; every connector's voltage is fixed by
+  hardware (VH for 5 V, screw terminals for 12 V). The K325T just uses one of the four 5 V outlets.
+* Q3: "The two halves can be fed from separate power sources. That's the whole point of this." No VBUS link between
+  halves.
+
+Lead defaults for the implementation (veto-able): the 12 V channels are on the control header's CTRL lines (board 0
+uses CTRL0-3 and forwards CTRL4-7 shifted to the next board's CTRL0-3); the 5 V outlets are switched by each half's
+TCA9535 over I2C (as the K325T outlet is in round 16), with PG/FLT readback. An ID jumper sets the I2C addresses.
+Work goes to branch `feature/power-halves` (from `feature/power-5v-bucks`).
