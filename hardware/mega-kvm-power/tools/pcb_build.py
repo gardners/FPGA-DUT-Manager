@@ -113,7 +113,7 @@ def build(which):
                 fp.GetField(k).SetVisible(False)
         small = re.match(r'(Resistor_SMD:|Capacitor_SMD:|LED_SMD:|Diode_SMD:|Package_TO_SOT_SMD:|Jumper:|mega-kvm-power:MSOP)',
                          p['footprint'])
-        if small:   # dense passives: reference on the fab layer, not silk
+        if small or ref in cfg.get('fab_refs', ()):   # dense passives (or listed): reference on the fab layer
             ref_t = fp.Reference()
             ref_t.SetLayer(pcbnew.F_Fab)
         board.Add(fp)

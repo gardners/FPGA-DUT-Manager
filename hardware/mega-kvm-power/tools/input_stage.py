@@ -25,7 +25,8 @@ FETS = {1: (['Q501', 'Q502', 'Q512'], ['Q503', 'Q504', 'Q513']),
 FET_DNP = ('Q512', 'Q513')
 
 
-def build(S, P, ox, oy):
+def build(S, P, ox, oy, link=False):
+    """link=True (half-board, 0055 round 17): add the MASTER LINK connector J55 (see master_link())."""
     for n, label, fuse in INPUTS:
         bx, by = ox, oy + (n - 1) * 58.42
         S.box(bx, by, bx + 193.04, by + 53.34, 'Input V%d: %s, fuse %s, priority %d' % (n, label, fuse, n))
@@ -123,18 +124,43 @@ def build(S, P, ox, oy):
             {'1': 'SW_SUP', '2': 'EN_SW', '3': 'GND'},
             footprint='Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical',
             fields={'Note': '1 SUPPLY (rocker +), 2 LOAD (rocker switched, lamp +), 3 GND (lamp -)',
-                    'MPN': 'JST B3B-XH-A', 'LCSC': 'C144395 (verify)'})
+                    'MPN': 'JST B3B-XH-A', 'LCSC': 'C144394'})
     S.place('Jumper:SolderJumper_2_Open', 'JP2', 'SW bypass', bx + 119.38, by + 66.04,
             {'A': 'SW_SUP', 'B': 'EN_SW'}, footprint='Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm')
     P(r('100k'), 'R503', bx + 147.32, by + 50.8, {'1': 'EN_SW', '2': 'EN'})
     P(r('33k'), 'R504', bx + 154.94, by + 50.8, {'1': 'EN', '2': 'GND'},
       fields={'Note': 'EN = 12 V * 33/133 = 3 V on, pulled low when open'})
     P(c('100n'), 'C506', bx + 162.56, by + 50.8, {'1': 'EN', '2': 'GND'})
+    if link:
+        master_link(S, P, bx, by)
     P(r('100k'), 'R505', bx + 172.72, by + 50.8, {'1': 'VIN_OR', '2': '~{SHDN}'})
     P(r('33k'), 'R506', bx + 180.34, by + 50.8, {'1': '~{SHDN}', '2': 'GND'})
     P(c('1u', '50V'), 'C507', bx + 187.96, by + 50.8, {'1': 'VIN_OR', '2': 'GND'})
 
-    # ---------------------------------------------------------------- input-selected LEDs
+    # ---------------------------------------------------------------- input-selected LEDs  (see below)
+    leds(S, P, ox, oy)
+
+
+def master_link(S, P, bx, by):
+    """Master-on link between half-boards (0055 round 17).  M_LINK is a signal, not a power
+    path: each half drives it from its own switched rocker line (EN_SW) through a Schottky
+    and 10 k, and every half's EN also follows it through 100 k.  One rocker on any half
+    (link cable fitted) turns every linked half on; a half without a rocker and without the
+    link stays off.  Shorted link cable: 1.2 mA per half."""
+    P(BAT54WS, 'D513', bx + 129.54, by + 76.2, {'A': 'EN_SW', 'K': 'MLK_D'}, rot=180,
+      fields={'Note': 'drives the link only from this half\'s rocker; blocks the other half\'s 12 V'})
+    P(r('10k'), 'R544', bx + 142.24, by + 76.2, {'1': 'MLK_D', '2': 'M_LINK'},
+      fields={'Note': 'limits a shorted link cable to ~1.2 mA'})
+    P(r('100k'), 'R545', bx + 152.4, by + 76.2, {'1': 'M_LINK', '2': 'EN'},
+      fields={'Note': 'link -> EN: 2.1-2.7 V on (EN threshold ~1 V), M_LINK pulled low via R504 when idle'})
+    S.place('Connector_Generic:Conn_01x02', 'J55', 'MASTER LINK', bx + 167.64, by + 78.74,
+            {'1': 'M_LINK', '2': 'GND'},
+            footprint='Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical',
+            fields={'Note': '1 M_LINK, 2 GND: 2-wire XH cable to the other half\'s J55 (optional)',
+                    'MPN': 'JST B2B-XH-A', 'LCSC': 'C158012'})
+
+
+def leds(S, P, ox, oy):
     bx, by = ox, oy + 292.1
     S.box(bx, by, bx + 193.04, by + 81.28, 'Input-selected LEDs (front edge), 3.3 V from the board LDO')
     for k in range(3):

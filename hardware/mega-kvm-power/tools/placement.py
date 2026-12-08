@@ -248,6 +248,13 @@ BOARDS = {
     },
 }
 
+# ------------------------------------------------------------------ half-board (0055 owner round 17)
+# The current design: two identical 115 x 138.5 mm halves (tools/placement_half.py).
+# 'main' above is the round-16 one board, kept buildable as a legacy reference.
+import placement_half  # noqa: E402
+
+BOARDS['half'] = placement_half.build(MAIN)
+
 # ------------------------------------------------------------------ input board
 # 126 x 64 mm (v0.3), standing vertically behind the 3RU KVM front panel (issue
 # 0051 round 10). The old 197 x 34 mm strip was sized for a 1RU rear panel;

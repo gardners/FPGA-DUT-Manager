@@ -1,4 +1,5 @@
-"""5 V DUT outputs of the power board (issue 0055; owner round 16, 2026-12-08).
+"""5 V DUT outputs of the power board (issue 0055; owner round 16, 2026-12-08;
+round 17, 2026-12-09: the half-board uses two chains, both I2C-switched, `half=True`).
 
 Four 5 V outputs, each with its own 12 V -> 5 V buck, so each can deliver
 5 A and all of them work from every input (banana, PCIe, Molex):
@@ -32,7 +33,8 @@ One chain per output (the generic block `chain()` below, used four times):
 from parts import (BUCK5, C10U50, C120P, C22U25, EFUSE_A, EFUSE_HI, FP_C1206, L_BUCK5, LED_G, SS34, c, r)
 
 CHANNELS = (5, 6, 7)
-TAGS = ('5', '6', '7', 'K')          # chain index 0..3
+TAGS = ('5', '6', '7', 'K')          # chain index 0..3 (legacy one-board design, round 16)
+HALF_TAGS = ('A', 'B')               # half-board (round 17): outlets 5VA, 5VB, both on the TCA9535
 FP_VH2 = 'Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical'
 
 RILM_IN = '665'      # input eFuse ILIM 3334 / 665 = 5.0 A (TPS25947 eq. 5)
@@ -56,27 +58,46 @@ ROLES_C = ['cdv_i', 'cit_i', 'cin_vbus', 'cin1', 'cin2', 'cin3', 'cin_hf', 'cbst
 ROLES_D = ['dclamp', 'dled']
 
 
-def refs(i):
-    """References of chain i (0..3 = DUT5, DUT6, DUT7, K325T): role -> reference."""
+def is_i2c(i, half=False):
+    """Chain switched by the TCA9535 (K325T outlet in round 16, every chain on the half-board)."""
+    return half or i == 3
+
+
+def refs(i, half=False):
+    """References of chain i (legacy 0..3 = DUT5, DUT6, DUT7, K325T; half 0..1 = 5VA, 5VB): role -> reference."""
     base = 600 + 40 * i
     d = dict(uo='U%d' % (61 + i), ui='U%d' % (65 + i), ub='U%d' % (71 + i), l='L%d' % (61 + i), j='J%d' % (61 + i))
-    for prefix, roles in (('R', ROLES_R + (ROLES_R_K if i == 3 else [])), ('C', ROLES_C), ('D', ROLES_D)):
+    for prefix, roles in (('R', ROLES_R + (ROLES_R_K if is_i2c(i, half) else [])), ('C', ROLES_C), ('D', ROLES_D)):
         for k, role in enumerate(roles):
             d[role] = '%s%d' % (prefix, base + 1 + k)
     return d
 
 
-def nets(i):
+def nets(i, half=False):
+    if half:
+        t = HALF_TAGS[i]
+        return dict(en='EN5V' + t, vin='VIN5V' + t, b='B5V' + t, out='OUT5V' + t, flt='~{FLT5V%s}' % t,
+                    ctrl='5V%s_CTRL' % t, pg='5V%s_PG' % t, tag=t)
     t = TAGS[i]
     return dict(en=('EN5V%s' % t) if i < 3 else 'K5V_EN', vin='VIN5V' + t, b='B5V' + t, out='OUT5V' + t,
-                flt=('~{FLT%s}' % t) if i < 3 else '~{FLTK}')
+                flt=('~{FLT%s}' % t) if i < 3 else '~{FLTK}', ctrl='K5V_CTRL', pg='K5V_PG', tag=t)
 
 
-def chain(S, P, i, bx, by):
+# half-board: TCA9535 U11 pins of each chain (control out, /FLT in, PG in)
+HALF_PINS = {0: ('P0.4', 'P1.4', 'P1.6'), 1: ('P0.5', 'P1.5', 'P1.7')}
+
+
+def chain(S, P, i, bx, by, half=False):
     """One 12 V -> 5 V, 5 A output: input eFuse, buck, output eFuse, connector."""
-    t, R, N = TAGS[i], refs(i), nets(i)
-    title = ('DUT%s 5V ONLY (shares CTRL%s with the 12 V output via JP%s)' % (t, t, t)) if i < 3 else \
-        'K325T 5V ONLY (TCA9535 U11 P1.5 on, P1.6 /FLT, P1.7 output live)'
+    R, N = refs(i, half), nets(i, half)
+    t = N['tag']
+    i2c = is_i2c(i, half)
+    if half:
+        title = '5V%s 5V ONLY (TCA9535 U11 %s on, %s /FLT, %s output live)' % ((t,) + HALF_PINS[i])
+    elif i < 3:
+        title = 'DUT%s 5V ONLY (shares CTRL%s with the 12 V output via JP%s)' % (t, t, t)
+    else:
+        title = 'K325T 5V ONLY (TCA9535 U11 P1.5 on, P1.6 /FLT, P1.7 output live)'
     S.box(bx, by, bx + g(112), by + g(30), '%s: 12 V -> 5.1 V, 5 A: %s' % (R['j'], title))
 
     # ---------------------------------------------------------------- input eFuse
@@ -91,16 +112,18 @@ def chain(S, P, i, bx, by):
       fields={'Note': '~2 V/ms (TPS25947: 2000 pF / C)'})
     P(c(CITIMER, '50V'), R['cit_i'], x + g(6), y, {'1': 'ITI5V' + t, '2': 'GND'})
     P(c('1u', '50V', FP_C1206), R['cin_vbus'], x + g(9), y, {'1': 'VBUS', '2': 'GND'})
-    if i < 3:
+    if not i2c:
         P(r('20k'), R['ren'], x + g(12), y, {'1': N['en'], '2': 'GND'},
           fields={'Note': 'EN pull-down: off when JP%s is not on 2-3, no shunt, or the shield is off' % t})
     else:
-        P(r('1k'), R['rctl'], x + g(12), y - g(12), {'1': 'K5V_CTRL', '2': N['en']},
-          fields={'Note': 'from U11 P1.5 (push-pull once the host configures it as an output)'})
+        P(r('1k'), R['rctl'], x + g(12), y - g(12), {'1': N['ctrl'], '2': N['en']},
+          fields={'Note': 'from U11 %s (push-pull once the host configures it as an output)'
+                          % (HALF_PINS[i][0] if half else 'P1.5')})
         P(r('20k'), R['ren'], x + g(12), y, {'1': N['en'], '2': 'GND'},
-          fields={'Note': 'outlet off while U11 P1.5 is an input (power-on default), U11 reset or unpowered'})
+          fields={'Note': 'outlet off while the U11 pin is an input (power-on default), U11 reset or unpowered'})
         P(r('10k'), R['rflt'], x + g(15), y - g(12), {'1': '+3V3', '2': N['flt']},
-          fields={'Note': '/FLT of both K325T eFuses (open drain, wire-OR) -> U11 P1.6'})
+          fields={'Note': '/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 %s'
+                          % (HALF_PINS[i][1] if half else 'P1.6')})
 
     # ---------------------------------------------------------------- buck
     bux, buy = bx + g(40), by + g(9)
@@ -156,18 +179,19 @@ def chain(S, P, i, bx, by):
     P(r('1k'), R['rled'], bx + g(97), by + g(5), {'1': N['out'], '2': led},
       fields={'Note': '3 mA: output-live LED, also bleeds an unloaded output'})
     P(LED_G, R['dled'], bx + g(97), by + g(11), {'A': led, 'K': 'GND'}, rot=90)
-    if i == 3:
-        P(r('10k'), R['rkpt'], bx + g(102), by + g(5), {'1': N['out'], '2': 'K5V_PG'})
-        P(r('20k'), R['rkpb'], bx + g(102), by + g(11), {'1': 'K5V_PG', '2': 'GND'},
-          fields={'Note': '3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VK; -> U11 P1.7'})
-    lab = ('DUT%s 5V ONLY' % t) if i < 3 else 'K325T 5V ONLY'
+    if i2c:
+        P(r('10k'), R['rkpt'], bx + g(102), by + g(5), {'1': N['out'], '2': N['pg']})
+        P(r('20k'), R['rkpb'], bx + g(102), by + g(11), {'1': N['pg'], '2': 'GND'},
+          fields={'Note': '3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on %s; -> U11 %s'
+                          % (N['out'], HALF_PINS[i][2] if half else 'P1.7')})
+    lab = ('5V%s 5V ONLY' % t) if half else ('DUT%s 5V ONLY' % t) if i < 3 else 'K325T 5V ONLY'
     S.place('Connector_Generic:Conn_01x02', R['j'], lab, bx + g(108), by + g(9),
             {'1': N['out'], '2': 'GND'}, footprint=FP_VH2,
             fields={'MPN': 'JST B2P-VH(LF)(SN) 2-pin 3.96 mm vertical, 10 A, friction lock, polarised; '
                            'mates VHR-2N (C595405) + SVH-21T-P1.1 (C160349); pin 1 = +5 V, pin 2 = GND',
                     'LCSC': 'C160315', 'Assembly': 'THT',
                     'Note': 'every 5 V output uses VH: not a screw terminal (12 V) or Mini-Fit Jr (Mimas)'})
-    if i < 3:
+    if not i2c:
         n = CHANNELS[i]
         S.place('Connector_Generic:Conn_01x03', 'JP%d' % n, 'CH%d 12V|5V' % n, bx + g(4), by + g(27),
                 {'1': 'EN%d' % n, '2': 'CSEL%d' % n, '3': N['en']},
@@ -175,6 +199,17 @@ def chain(S, P, i, bx, by):
                 fields={'MPN': '2.54 mm 1x3 pin header + 2.54 mm shunt (jumper cap)',
                         'LCSC': 'C2932698 (1x3 2.54 mm header); shunt C100114 fitted at box assembly',
                         'Note': 'shunt 1-2 = DUT%d 12 V, 2-3 = DUT%d 5 V, none = both off' % (n, n)})
+
+
+def build_half(S, P, ox, oy):
+    """Half-board (round 17): two fixed 5 V outlets, both switched by the TCA9535 U11."""
+    for i in range(2):
+        chain(S, P, i, ox + i * g(116), oy, half=True)
+    S.text('5 V outlets (issue 0055 round 17): fixed 5 V, JST VH, each its own 12 V -> 5 V buck; no channel switches voltage.\n'
+           'Off: control net low -> input eFuse open (buck unpowered), buck EN low, PG low -> output eFuse open.\n'
+           'On: VIN5V ramps (~2 V/ms), buck soft-starts (1.8 ms), PG high -> output eFuse ramps OUT at 1 V/ms.\n'
+           'Host: set the U11 output bits to 0 FIRST, then the configuration (see power-board.md "Two half-boards").',
+           ox, oy + g(33), 1.27)
 
 
 def build(S, P, ox, oy):

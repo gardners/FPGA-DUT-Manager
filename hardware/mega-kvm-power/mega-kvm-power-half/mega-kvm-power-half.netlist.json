@@ -1,0 +1,4901 @@
+{
+ "C1": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (470uF 25V 10x10 SMD)",
+   "Value2": "470uF 25V low-ESR"
+  },
+  "footprint": "Capacitor_SMD:CP_Elec_10x10",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "931e71b7-31d7-56ed-b455-ebed560d8851",
+  "value": "470u 25V"
+ },
+ "C100": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVDT0",
+   "2": "GND"
+  },
+  "uuid": "4c74e4ab-bc7e-58e1-a7e0-5f4df5bcdd24",
+  "value": "2n2"
+ },
+ "C101": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITMR0",
+   "2": "GND"
+  },
+  "uuid": "a5778ed7-c442-5346-8010-6bc74e6bbee3",
+  "value": "4n7"
+ },
+ "C102": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "92a0997b-79d0-53f2-9f39-589d655cbe8f",
+  "value": "1u"
+ },
+ "C103": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT0",
+   "2": "GND"
+  },
+  "uuid": "dc5943c6-157f-5b6f-8d92-943fe66eb795",
+  "value": "1u"
+ },
+ "C110": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVDT1",
+   "2": "GND"
+  },
+  "uuid": "b8d43240-d0ec-5b95-b1ba-672a64515748",
+  "value": "2n2"
+ },
+ "C111": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITMR1",
+   "2": "GND"
+  },
+  "uuid": "67d980e4-1a6b-5b3e-889c-550b62c5894d",
+  "value": "4n7"
+ },
+ "C112": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "434122b9-bb63-56db-b277-f51261fe6027",
+  "value": "1u"
+ },
+ "C113": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT1",
+   "2": "GND"
+  },
+  "uuid": "65f0e68c-016e-52b6-92e3-3b92f86efb65",
+  "value": "1u"
+ },
+ "C120": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVDT2",
+   "2": "GND"
+  },
+  "uuid": "2ead3a5e-9d06-5531-a7ac-3fa077eceed8",
+  "value": "2n2"
+ },
+ "C121": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITMR2",
+   "2": "GND"
+  },
+  "uuid": "f9613807-3fed-5d0e-9e11-6c986b6218a5",
+  "value": "4n7"
+ },
+ "C122": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "e0239695-2e10-5b87-9bae-e8090cb784be",
+  "value": "1u"
+ },
+ "C123": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT2",
+   "2": "GND"
+  },
+  "uuid": "129f3acd-cd07-5797-bbc0-9e8a73b3af42",
+  "value": "1u"
+ },
+ "C130": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVDT3",
+   "2": "GND"
+  },
+  "uuid": "c0a2aeba-e7c9-5635-8ca4-ccfb867f2f33",
+  "value": "2n2"
+ },
+ "C131": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITMR3",
+   "2": "GND"
+  },
+  "uuid": "96a173bc-eb3f-5ac7-ae9f-692cf09fe18b",
+  "value": "4n7"
+ },
+ "C132": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "00eb2e0c-68f3-5f06-9f39-6cd71151c126",
+  "value": "1u"
+ },
+ "C133": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT3",
+   "2": "GND"
+  },
+  "uuid": "6ccb126b-2ed1-5604-99e6-db2384c49dbd",
+  "value": "1u"
+ },
+ "C180": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVDT8",
+   "2": "GND"
+  },
+  "uuid": "7bcd69e5-db3b-5c10-b6d0-9b03cdff2a22",
+  "value": "2n2"
+ },
+ "C181": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITMR8",
+   "2": "GND"
+  },
+  "uuid": "ebb04b7b-1ef8-5091-8b9c-e2800dbf24c5",
+  "value": "4n7"
+ },
+ "C182": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "ad171225-1bdb-5849-b045-7fe350400d4b",
+  "value": "1u"
+ },
+ "C183": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "GND"
+  },
+  "uuid": "e69f5482-5a42-5cf6-a109-a31eff997628",
+  "value": "1u"
+ },
+ "C2": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (470uF 25V 10x10 SMD)",
+   "Value2": "470uF 25V low-ESR"
+  },
+  "footprint": "Capacitor_SMD:CP_Elec_10x10",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "325adc82-25cb-51dd-b203-8efea479e37a",
+  "value": "470u 25V"
+ },
+ "C3": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 25V)",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "99a23670-a70b-5d80-995b-045b4c6abb40",
+  "value": "10u"
+ },
+ "C4": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "7e8830da-9499-5663-8ef7-0b71d474f9da",
+  "value": "1u"
+ },
+ "C400": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "994e1dfc-e13d-511f-ab7a-fb9d52dbf7fa",
+  "value": "100n"
+ },
+ "C401": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "068c2129-424d-51a0-9619-bd085b159c44",
+  "value": "100n"
+ },
+ "C402": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "d309beea-3490-5510-bc9a-84b31488c6b8",
+  "value": "100n"
+ },
+ "C405": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "f88d6364-f64a-568a-8873-1feceed85bad",
+  "value": "100n"
+ },
+ "C408": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "295793a0-764a-5ac0-952b-98243e91c334",
+  "value": "100n"
+ },
+ "C5": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 16V)",
+   "Voltage": "16V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "97073bfe-5c77-54e6-bffe-cc313efc1835",
+  "value": "1u"
+ },
+ "C501": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "V1",
+   "2": "GND"
+  },
+  "uuid": "7bda05e0-bbcf-5d00-bc5d-b036c0926dca",
+  "value": "1u"
+ },
+ "C502": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "V2",
+   "2": "GND"
+  },
+  "uuid": "b6b5f2a8-27f9-56a6-bf31-bd98cee98b0c",
+  "value": "1u"
+ },
+ "C503": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "V3",
+   "2": "GND"
+  },
+  "uuid": "1cb5ae16-9cbb-5974-9f0d-52e5177a0532",
+  "value": "1u"
+ },
+ "C504": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 25V)",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "16b461d6-d5ce-5820-9f9e-4b8517c1853e",
+  "value": "10u"
+ },
+ "C505": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 25V)",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "49b31b92-fa42-5070-b417-e94ff6bbb846",
+  "value": "10u"
+ },
+ "C506": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN",
+   "2": "GND"
+  },
+  "uuid": "ef1de7b0-8b27-540c-b679-baa97af38b9f",
+  "value": "100n"
+ },
+ "C507": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN_OR",
+   "2": "GND"
+  },
+  "uuid": "54d40dd3-8e8d-5bf2-b868-90ce825dbbe3",
+  "value": "1u"
+ },
+ "C511": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CS: gate-to-VOUT slew cap, >= 10 x Crss(max) of the output FETs; 0.79*RS*CS adds to switchover droop (eq. 14); value TBD on bench",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GT1",
+   "2": "VBUS"
+  },
+  "uuid": "e8a68795-3746-5e55-96b3-22fb0ad4e583",
+  "value": "22n"
+ },
+ "C512": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CS: gate-to-VOUT slew cap, >= 10 x Crss(max) of the output FETs; 0.79*RS*CS adds to switchover droop (eq. 14); value TBD on bench",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GT2",
+   "2": "VBUS"
+  },
+  "uuid": "5d28493d-023c-5f63-ade1-73e0fe6c711e",
+  "value": "22n"
+ },
+ "C513": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CS: gate-to-VOUT slew cap, >= 10 x Crss(max) of the output FETs; 0.79*RS*CS adds to switchover droop (eq. 14); value TBD on bench",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GT3",
+   "2": "VBUS"
+  },
+  "uuid": "33ec84f0-b93e-5a47-b40f-6b476c3dbeab",
+  "value": "22n"
+ },
+ "C514": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CVS: VS1 bypass, >= 10 x CS (datasheet)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "GND"
+  },
+  "uuid": "f0499cf0-9e05-5b84-8f37-82e9b43adf7b",
+  "value": "1u"
+ },
+ "C515": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CVS: VS2 bypass, >= 10 x CS (datasheet)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VS2",
+   "2": "GND"
+  },
+  "uuid": "8d495ac1-1e1e-5329-a82b-811ffa68a1ce",
+  "value": "1u"
+ },
+ "C516": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CVS: VS3 bypass, >= 10 x CS (datasheet)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VS3",
+   "2": "GND"
+  },
+  "uuid": "ab896994-e439-56e6-9698-a663e5a3b439",
+  "value": "1u"
+ },
+ "C517": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "CF (datasheet Fig. 10)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VOUT_F",
+   "2": "GND"
+  },
+  "uuid": "ffc1dba0-44f0-5c2e-bc1c-46e806a0706b",
+  "value": "10n"
+ },
+ "C6": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OVLO",
+   "2": "GND"
+  },
+  "uuid": "37034672-afb7-56b6-95d5-3b4239562b8d",
+  "value": "100n"
+ },
+ "C601": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "~2 V/ms (TPS25947: 2000 pF / C)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVI5VA",
+   "2": "GND"
+  },
+  "uuid": "056258cc-de9d-56ff-a0fe-5f4f1250abc3",
+  "value": "1n"
+ },
+ "C602": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITI5VA",
+   "2": "GND"
+  },
+  "uuid": "7c2a1c9c-d39f-5a8d-b3e5-6c10b320d75e",
+  "value": "4n7"
+ },
+ "C603": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "7f309520-7225-547d-a3df-3eddbc5a79c7",
+  "value": "1u"
+ },
+ "C604": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VA",
+   "2": "GND"
+  },
+  "uuid": "45433cc9-278d-55c3-aad7-dec0180f4a73",
+  "value": "10u"
+ },
+ "C605": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VA",
+   "2": "GND"
+  },
+  "uuid": "51afec6f-aa0d-5595-87bb-d8f3531d61cd",
+  "value": "10u"
+ },
+ "C606": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206",
+   "Note": "3 x 10 uF: input ripple ~2.5 A rms at 5 A out",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VA",
+   "2": "GND"
+  },
+  "uuid": "5cf51367-ab3d-5a15-8c79-9e67ab979d26",
+  "value": "10u"
+ },
+ "C607": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VA",
+   "2": "GND"
+  },
+  "uuid": "5523fba9-be06-5541-83de-5d81f6bffb87",
+  "value": "100n"
+ },
+ "C608": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Note": "BOOT - SW",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "BST5VA",
+   "2": "SW5VA"
+  },
+  "uuid": "1f51022a-2e6d-53d6-8c04-3c6e468d4c1a",
+  "value": "100n"
+ },
+ "C609": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C1643",
+   "MPN": "0603CG121J500NT 120 pF 50 V C0G",
+   "Note": "feed-forward, 100-200 pF for 5 V (TPS5683x table 7-2)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "FB5VA"
+  },
+  "uuid": "d2c540e4-d865-5409-9482-faa2ac7b559a",
+  "value": "120p"
+ },
+ "C610": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "GND"
+  },
+  "uuid": "b01437c8-6ad3-55ac-93cc-9a6b7d61c0a5",
+  "value": "22u"
+ },
+ "C611": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "GND"
+  },
+  "uuid": "52a94b4f-b605-5371-8578-8177f033621b",
+  "value": "22u"
+ },
+ "C612": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "GND"
+  },
+  "uuid": "5a3ccc70-2d24-579e-9b1e-32189578c1bb",
+  "value": "22u"
+ },
+ "C613": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Note": "4 x 22 uF 1206: ~40 uF effective at 5 V (TI: 2 x 22 uF 1210 typical)",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "GND"
+  },
+  "uuid": "17f86d16-64b7-5b16-b9fd-a06926fa9c9e",
+  "value": "22u"
+ },
+ "C614": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "1.0 V/ms",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVO5VA",
+   "2": "GND"
+  },
+  "uuid": "aaf8d02f-5989-5471-adeb-757221d41610",
+  "value": "3n3"
+ },
+ "C615": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITO5VA",
+   "2": "GND"
+  },
+  "uuid": "8f903ebf-edf5-5e38-9559-244ceb7460a6",
+  "value": "4n7"
+ },
+ "C616": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OVO5VA",
+   "2": "GND"
+  },
+  "uuid": "80b7b4fa-eb21-5e74-82e0-b8d4fc6af9cd",
+  "value": "100n"
+ },
+ "C617": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VA",
+   "2": "GND"
+  },
+  "uuid": "accc1874-c62a-54c9-91a1-9b52f6925b0f",
+  "value": "1u"
+ },
+ "C641": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "~2 V/ms (TPS25947: 2000 pF / C)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVI5VB",
+   "2": "GND"
+  },
+  "uuid": "cd19462d-8928-5905-a15d-6d126ab3f570",
+  "value": "1n"
+ },
+ "C642": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITI5VB",
+   "2": "GND"
+  },
+  "uuid": "91557f56-8f14-50cb-a7ed-2dffa8714b71",
+  "value": "4n7"
+ },
+ "C643": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "uuid": "45548b52-5760-500c-b632-f4d018299cea",
+  "value": "1u"
+ },
+ "C644": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VB",
+   "2": "GND"
+  },
+  "uuid": "f3a3e0fb-d6e2-53b2-aec6-39c9132e659c",
+  "value": "10u"
+ },
+ "C645": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VB",
+   "2": "GND"
+  },
+  "uuid": "daaba56b-22d7-530c-a0bc-882a60b7258d",
+  "value": "10u"
+ },
+ "C646": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206",
+   "Note": "3 x 10 uF: input ripple ~2.5 A rms at 5 A out",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VB",
+   "2": "GND"
+  },
+  "uuid": "a65f879c-ce50-5d74-9869-127dcf962496",
+  "value": "10u"
+ },
+ "C647": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN5VB",
+   "2": "GND"
+  },
+  "uuid": "bd66ad7e-cd41-5430-8cc2-b461f70c25e0",
+  "value": "100n"
+ },
+ "C648": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Note": "BOOT - SW",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "BST5VB",
+   "2": "SW5VB"
+  },
+  "uuid": "b29781af-f48f-5a03-a401-6435083ddcbf",
+  "value": "100n"
+ },
+ "C649": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C1643",
+   "MPN": "0603CG121J500NT 120 pF 50 V C0G",
+   "Note": "feed-forward, 100-200 pF for 5 V (TPS5683x table 7-2)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "FB5VB"
+  },
+  "uuid": "a914d3d5-11f3-523b-a8b1-5301c3ebe690",
+  "value": "120p"
+ },
+ "C650": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "GND"
+  },
+  "uuid": "2942dc38-fcb5-5904-b808-423f400a7b7d",
+  "value": "22u"
+ },
+ "C651": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "GND"
+  },
+  "uuid": "1bd73a89-a49e-5081-8286-f8108b85b67c",
+  "value": "22u"
+ },
+ "C652": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "GND"
+  },
+  "uuid": "c70090bd-6361-597d-92dd-e7cbab165906",
+  "value": "22u"
+ },
+ "C653": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C12891",
+   "MPN": "Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206",
+   "Note": "4 x 22 uF 1206: ~40 uF effective at 5 V (TI: 2 x 22 uF 1210 typical)",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "GND"
+  },
+  "uuid": "02041c96-7f2c-5106-bc16-bd7cbdbe960e",
+  "value": "22u"
+ },
+ "C654": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Note": "1.0 V/ms",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "DVO5VB",
+   "2": "GND"
+  },
+  "uuid": "6ca7f8ac-c61f-569c-9fe7-c78ba8f66852",
+  "value": "3n3"
+ },
+ "C655": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ITO5VB",
+   "2": "GND"
+  },
+  "uuid": "b4802957-4e5c-5c87-88d7-146d4b2742b6",
+  "value": "4n7"
+ },
+ "C656": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OVO5VB",
+   "2": "GND"
+  },
+  "uuid": "0ca02cde-ba27-56c1-b1fd-b3a38b87186e",
+  "value": "100n"
+ },
+ "C657": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (X7R 50V)",
+   "Voltage": "50V"
+  },
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VB",
+   "2": "GND"
+  },
+  "uuid": "5e8948cd-6266-59c6-b2f7-44ccb5965231",
+  "value": "1u"
+ },
+ "C7": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "83e56603-60b8-5845-b618-b6ab5d4d934b",
+  "value": "100n"
+ },
+ "D1": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LEDVB"
+  },
+  "uuid": "6a79ed6e-634f-57e5-b487-f8c7ba292367",
+  "value": "green"
+ },
+ "D100": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI 8.3 layout)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT0",
+   "2": "GND"
+  },
+  "uuid": "93bf883f-4479-5326-bcea-f98e4dabae61",
+  "value": "SS34"
+ },
+ "D101": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED0"
+  },
+  "uuid": "8c1ba075-3d23-501e-ad8f-7239b0e3389b",
+  "value": "green"
+ },
+ "D110": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI 8.3 layout)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT1",
+   "2": "GND"
+  },
+  "uuid": "695d1dfe-1508-54ad-8c59-26e7f9b91307",
+  "value": "SS34"
+ },
+ "D111": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED1"
+  },
+  "uuid": "9321bf33-737e-5022-9b80-677f94df9680",
+  "value": "green"
+ },
+ "D120": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI 8.3 layout)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT2",
+   "2": "GND"
+  },
+  "uuid": "480664b1-9e47-5aaa-84d5-c5b9753ed016",
+  "value": "SS34"
+ },
+ "D121": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED2"
+  },
+  "uuid": "d81e4644-be8c-5b4b-9809-f565549cb128",
+  "value": "green"
+ },
+ "D130": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI 8.3 layout)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT3",
+   "2": "GND"
+  },
+  "uuid": "50a06755-b689-5d73-a0cf-d55e977b957b",
+  "value": "SS34"
+ },
+ "D131": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED3"
+  },
+  "uuid": "ef0817a8-6f63-59de-8d83-2baa88e777e8",
+  "value": "green"
+ },
+ "D14": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "chain pull-up supply: blocks back-feeding when this half is off; bus high ~3.0 V"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "VPU",
+   "2": "+3V3"
+  },
+  "uuid": "de0dd8b8-e89a-5b0e-b306-14a4120e2dcf",
+  "value": "BAT54WS"
+ },
+ "D180": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI 8.3 layout)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "GND"
+  },
+  "uuid": "288c5cd6-82eb-5ea5-afb0-8642d6c15c4d",
+  "value": "SS34"
+ },
+ "D181": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED8"
+  },
+  "uuid": "bb6a4e67-0b66-5943-86eb-edaf47489cc7",
+  "value": "green"
+ },
+ "D501": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C2834490",
+   "MPN": "MDD SMCJ15A 1500 W, Vrwm 15 V, Vc 24.4 V"
+  },
+  "footprint": "Diode_SMD:D_SMC",
+  "in_bom": true,
+  "pads": {
+   "1": "V1",
+   "2": "GND"
+  },
+  "uuid": "92aaa830-71bd-5238-af43-eafd142f6ec4",
+  "value": "SMCJ15A"
+ },
+ "D502": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C2834490",
+   "MPN": "MDD SMCJ15A 1500 W, Vrwm 15 V, Vc 24.4 V"
+  },
+  "footprint": "Diode_SMD:D_SMC",
+  "in_bom": true,
+  "pads": {
+   "1": "V2",
+   "2": "GND"
+  },
+  "uuid": "f888c09b-2956-502e-9584-da3afc550abb",
+  "value": "SMCJ15A"
+ },
+ "D503": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C2834490",
+   "MPN": "MDD SMCJ15A 1500 W, Vrwm 15 V, Vc 24.4 V"
+  },
+  "footprint": "Diode_SMD:D_SMC",
+  "in_bom": true,
+  "pads": {
+   "1": "V3",
+   "2": "GND"
+  },
+  "uuid": "112d7ff6-33d9-5971-a0ae-72c4bc675e45",
+  "value": "SMCJ15A"
+ },
+ "D504": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8598",
+   "MPN": "B5819W 40 V 1 A SOD-123",
+   "Note": "diode-OR: master-switch supply that exists before VBUS"
+  },
+  "footprint": "Diode_SMD:D_SOD-123",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN_OR",
+   "2": "V1"
+  },
+  "uuid": "dbfa36dc-84d9-5d44-b731-6c2529f98b48",
+  "value": "B5819W"
+ },
+ "D505": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8598",
+   "MPN": "B5819W 40 V 1 A SOD-123",
+   "Note": "diode-OR: master-switch supply that exists before VBUS"
+  },
+  "footprint": "Diode_SMD:D_SOD-123",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN_OR",
+   "2": "V2"
+  },
+  "uuid": "e35d8447-0963-5980-bc26-be078a45f442",
+  "value": "B5819W"
+ },
+ "D506": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8598",
+   "MPN": "B5819W 40 V 1 A SOD-123",
+   "Note": "diode-OR: master-switch supply that exists before VBUS"
+  },
+  "footprint": "Diode_SMD:D_SOD-123",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN_OR",
+   "2": "V3"
+  },
+  "uuid": "804a016b-5df6-50b4-9bbe-98f7e14ef253",
+  "value": "B5819W"
+ },
+ "D507": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)",
+   "Note": "IN1 banana selected"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "~{VALID1}",
+   "2": "LA1"
+  },
+  "uuid": "defcd9d1-f729-5aa3-9ca6-a4f3ab9717d6",
+  "value": "green"
+ },
+ "D508": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)",
+   "Note": "IN2 PCIe selected"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "LK2",
+   "2": "LA2"
+  },
+  "uuid": "0e86ba44-5ef7-5c70-8570-d1be880bc343",
+  "value": "green"
+ },
+ "D509": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)",
+   "Note": "IN3 Molex selected"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "LK3",
+   "2": "LA3"
+  },
+  "uuid": "fdd6693d-5836-5e36-b0a9-99891b77e42e",
+  "value": "green"
+ },
+ "D510": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "DS: fast turn-off path around RS (datasheet Fig. 8)"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "GT1",
+   "2": "G1"
+  },
+  "uuid": "e05cb2f8-d0ab-5793-b312-e382114bbd82",
+  "value": "BAT54WS"
+ },
+ "D511": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "DS: fast turn-off path around RS (datasheet Fig. 8)"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "GT2",
+   "2": "G2"
+  },
+  "uuid": "86c94c66-4554-58bf-aab5-8fbe4ca2a1d7",
+  "value": "BAT54WS"
+ },
+ "D512": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "DS: fast turn-off path around RS (datasheet Fig. 8)"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "GT3",
+   "2": "G3"
+  },
+  "uuid": "35f3f387-5f4a-5ddd-8f38-7a240fc2d500",
+  "value": "BAT54WS"
+ },
+ "D513": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "drives the link only from this half's rocker; blocks the other half's 12 V"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "MLK_D",
+   "2": "EN_SW"
+  },
+  "uuid": "ecb1cd8e-46c9-5d67-81f7-5dc73bca7b32",
+  "value": "BAT54WS"
+ },
+ "D601": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI layout guidance)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VA",
+   "2": "GND"
+  },
+  "uuid": "e1471034-72d7-560c-920b-65e315c3f54f",
+  "value": "SS34"
+ },
+ "D602": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED5VA"
+  },
+  "uuid": "0dac8bfd-f626-514f-9118-3e2fe27b9255",
+  "value": "green"
+ },
+ "D641": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8678",
+   "MPN": "SS34 40 V 3 A SMA",
+   "Note": "negative-spike clamp on OUT (TI layout guidance)"
+  },
+  "footprint": "Diode_SMD:D_SMA",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VB",
+   "2": "GND"
+  },
+  "uuid": "472ec738-cc87-5459-9257-5d0f045d413d",
+  "value": "SS34"
+ },
+ "D642": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (0603 green, JLC basic)"
+  },
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "LED5VB"
+  },
+  "uuid": "7c4d03fa-f751-5486-89c1-dc76445d6e23",
+  "value": "green"
+ },
+ "F1": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "TBD",
+   "MPN": "Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse 25A ATO"
+  },
+  "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+  "in_bom": true,
+  "pads": {
+   "1": "IN1_RAW",
+   "2": "V1"
+  },
+  "uuid": "321b58e9-d1ee-5cca-a5dc-c026109db1f1",
+  "value": "25A ATO"
+ },
+ "F2": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "TBD",
+   "MPN": "Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse 15A ATO"
+  },
+  "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+  "in_bom": true,
+  "pads": {
+   "1": "IN2_RAW",
+   "2": "V2"
+  },
+  "uuid": "9cb3760a-5832-5afd-93c5-4478f2c21a0e",
+  "value": "15A ATO"
+ },
+ "F3": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "TBD",
+   "MPN": "Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse 10A ATO"
+  },
+  "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+  "in_bom": true,
+  "pads": {
+   "1": "IN3_RAW",
+   "2": "V3"
+  },
+  "uuid": "ff9a42ac-ff22-56a0-b467-208341161d2f",
+  "value": "10A ATO"
+ },
+ "H1": {
+  "dnp": false,
+  "fields": {},
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "in_bom": false,
+  "pads": {},
+  "uuid": "2e94b465-d306-514c-8e3b-a47bca7c741f",
+  "value": "M3"
+ },
+ "H2": {
+  "dnp": false,
+  "fields": {},
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "in_bom": false,
+  "pads": {},
+  "uuid": "0b789fcb-c1c7-53bb-b27b-64c759d7d274",
+  "value": "M3"
+ },
+ "H3": {
+  "dnp": false,
+  "fields": {},
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "in_bom": false,
+  "pads": {},
+  "uuid": "cab2a6e2-5af1-56a0-b567-0333c169cf5e",
+  "value": "M3"
+ },
+ "H4": {
+  "dnp": false,
+  "fields": {},
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "in_bom": false,
+  "pads": {},
+  "uuid": "b8fd7918-8130-5590-82f0-32d33d63ec7a",
+  "value": "M3"
+ },
+ "H5": {
+  "dnp": false,
+  "fields": {},
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "in_bom": false,
+  "pads": {},
+  "uuid": "78f882f0-d929-53e2-abb9-66894d7d9368",
+  "value": "M3"
+ },
+ "J10": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
+  },
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT0",
+   "2": "GND"
+  },
+  "uuid": "02a37b2d-b5dc-50f7-818a-a35e4be1a5d9",
+  "value": "CH0 12V"
+ },
+ "J11": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
+  },
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT1",
+   "2": "GND"
+  },
+  "uuid": "f9dcdafd-1624-5d9e-a542-c5072a351869",
+  "value": "CH1 12V"
+ },
+ "J12": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
+  },
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT2",
+   "2": "GND"
+  },
+  "uuid": "38665040-29b8-5fb2-a086-14b85c53a8af",
+  "value": "CH2 12V"
+ },
+ "J13": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
+  },
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT3",
+   "2": "GND"
+  },
+  "uuid": "1057e579-69d3-526d-b762-02653c05e49d",
+  "value": "CH3 12V"
+ },
+ "J20": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD",
+   "MPN": "Molex 39-28-1023 (5566-02A) Mini-Fit Jr 2-pin vertical, 9 A",
+   "Note": "to the shield power input -> Mimas header VIN (issue 0045)"
+  },
+  "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "GND"
+  },
+  "uuid": "f8de8085-55bf-5129-9f43-e6425ff59732",
+  "value": "MIMAS 12V"
+ },
+ "J22": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD",
+   "MPN": "CUI PJ-102AH 2.1 mm, 2.5 A",
+   "Note": "fitted on both halves, one used: male-male 5.5/2.1 lead to the Netgear GS105"
+  },
+  "footprint": "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "GND",
+   "3": "GND"
+  },
+  "uuid": "c773d4b5-aeee-576a-93ca-d6494c6c0635",
+  "value": "GS105 12V"
+ },
+ "J30": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C240840",
+   "MPN": "Molex 47053-1000 4-pin PWM fan header",
+   "Note": "1 GND, 2 +12 V, 3 TACH, 4 PWM (Intel 4-wire); 3-pin fans run at full speed"
+  },
+  "footprint": "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "FANPWR0",
+   "3": "FTACH0",
+   "4": "FPWM0"
+  },
+  "uuid": "fa300849-6f44-576e-bc53-876a149f4d2b",
+  "value": "FAN0"
+ },
+ "J31": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C240840",
+   "MPN": "Molex 47053-1000 4-pin PWM fan header",
+   "Note": "1 GND, 2 +12 V, 3 TACH, 4 PWM (Intel 4-wire); 3-pin fans run at full speed"
+  },
+  "footprint": "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "FANPWR1",
+   "3": "FTACH1",
+   "4": "FPWM1"
+  },
+  "uuid": "f21b8753-ab4b-54f9-91d2-5ce9eb713494",
+  "value": "FAN1"
+ },
+ "J32": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C240840",
+   "MPN": "Molex 47053-1000 4-pin PWM fan header",
+   "Note": "1 GND, 2 +12 V, 3 TACH, 4 PWM (Intel 4-wire); 3-pin fans run at full speed"
+  },
+  "footprint": "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "FANPWR2",
+   "3": "FTACH2",
+   "4": "FPWM2"
+  },
+  "uuid": "b36a5206-4e9c-54de-ac26-955794b11190",
+  "value": "FAN2"
+ },
+ "J33": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C240840",
+   "MPN": "Molex 47053-1000 4-pin PWM fan header",
+   "Note": "1 GND, 2 +12 V, 3 TACH, 4 PWM (Intel 4-wire); 3-pin fans run at full speed"
+  },
+  "footprint": "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "FANPWR3",
+   "3": "FTACH3",
+   "4": "FPWM3"
+  },
+  "uuid": "a80f6c36-ff3d-5c15-a065-71a2eb04bcb3",
+  "value": "FAN3"
+ },
+ "J4": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (2.54 mm 1x8 header)",
+   "Note": "1 GND, 2-5 /FLT0-3, 6 /FLT_AON, 7 /FLT5VA, 8 /FLT5VB (open drain, 10k to the local 3V3); optional: the same faults are on U11 over I2C"
+  },
+  "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "~{FLT0}",
+   "3": "~{FLT1}",
+   "4": "~{FLT2}",
+   "5": "~{FLT3}",
+   "6": "~{FLT_AON}",
+   "7": "~{FLT5VA}",
+   "8": "~{FLT5VB}"
+  },
+  "uuid": "15216d8b-4bbf-5a60-8e65-a2fe754ffad9",
+  "value": "STATUS 1x8"
+ },
+ "J5": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C131339",
+   "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
+   "Note": "1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
+  },
+  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "SDA",
+   "3": "SCL"
+  },
+  "uuid": "907c6065-6ac9-5f34-a852-7a993da314a3",
+  "value": "I2C IN"
+ },
+ "J50": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "C7437321",
+   "MPN": "4 mm PCB-mount banana socket, red, 24 A (e.g. 24.243.1, THT; CHECK the footprint against the chosen part)"
+  },
+  "footprint": "Connector:Banana_Jack_1Pin",
+  "in_bom": true,
+  "pads": {
+   "1": "IN1_RAW"
+  },
+  "uuid": "6039cddc-73ea-56db-96b9-6ad781f253ab",
+  "value": "BANANA +12V (red)"
+ },
+ "J51": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "C7437322",
+   "MPN": "4 mm PCB-mount banana socket, black, 24 A (e.g. 24.243.2, THT; CHECK the footprint against the chosen part)"
+  },
+  "footprint": "Connector:Banana_Jack_1Pin",
+  "in_bom": true,
+  "pads": {
+   "1": "GND"
+  },
+  "uuid": "3d9329bf-1525-5f64-b209-0ba37e4dd22a",
+  "value": "BANANA GND (black)"
+ },
+ "J52": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "TBD (JLC-stocked Mini-Fit 2x4 vertical)",
+   "MPN": "Molex Mini-Fit Jr 8-pin vertical header with PCIe keying (45558-series or 39-28-1083 + check keying); pins 1-3 +12 V, 4-8 GND (sense pins grounded)"
+  },
+  "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "IN2_RAW",
+   "2": "IN2_RAW",
+   "3": "IN2_RAW",
+   "4": "GND",
+   "5": "GND",
+   "6": "GND",
+   "7": "GND",
+   "8": "GND"
+  },
+  "uuid": "e1abb032-74bc-531d-99d6-6358782e0a92",
+  "value": "PCIe 8-pin"
+ },
+ "J53": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "TBD",
+   "MPN": "Molex 8981 4-pin male PCB header, vertical (e.g. 15-24-4048); 1 +12 V, 2-3 GND, 4 +5 V not used (0055 round 16: the 5 V outputs have their own bucks)"
+  },
+  "footprint": "mega-kvm-power:Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "IN3_RAW",
+   "2": "GND",
+   "3": "GND",
+   "4": "unconnected-(J53-Pin_4-Pad4)"
+  },
+  "uuid": "64a25e7c-e829-56ea-afc0-23646b314700",
+  "value": "Molex 4-pin"
+ },
+ "J54": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C144394",
+   "MPN": "JST B3B-XH-A",
+   "Note": "1 SUPPLY (rocker +), 2 LOAD (rocker switched, lamp +), 3 GND (lamp -)"
+  },
+  "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "SW_SUP",
+   "2": "EN_SW",
+   "3": "GND"
+  },
+  "uuid": "1003d482-3d42-55c4-9e88-7c43dbe2b46e",
+  "value": "MASTER SW"
+ },
+ "J55": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C158012",
+   "MPN": "JST B2B-XH-A",
+   "Note": "1 M_LINK, 2 GND: 2-wire XH cable to the other half's J55 (optional)"
+  },
+  "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "M_LINK",
+   "2": "GND"
+  },
+  "uuid": "dce80169-3b5d-5d0c-94bf-c9fe41c9325f",
+  "value": "MASTER LINK"
+ },
+ "J6": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C131339",
+   "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
+   "Note": "1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
+  },
+  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "SDA",
+   "3": "SCL"
+  },
+  "uuid": "c25329f0-6d79-51d8-a05f-8765945f47c7",
+  "value": "I2C OUT"
+ },
+ "J61": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "C160315",
+   "MPN": "JST B2P-VH(LF)(SN) 2-pin 3.96 mm vertical, 10 A, friction lock, polarised; mates VHR-2N (C595405) + SVH-21T-P1.1 (C160349); pin 1 = +5 V, pin 2 = GND",
+   "Note": "every 5 V output uses VH: not a screw terminal (12 V) or Mini-Fit Jr (Mimas)"
+  },
+  "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VA",
+   "2": "GND"
+  },
+  "uuid": "d9316c09-88cc-5312-8f28-b58c5200b69e",
+  "value": "5VA 5V ONLY"
+ },
+ "J62": {
+  "dnp": false,
+  "fields": {
+   "Assembly": "THT",
+   "LCSC": "C160315",
+   "MPN": "JST B2P-VH(LF)(SN) 2-pin 3.96 mm vertical, 10 A, friction lock, polarised; mates VHR-2N (C595405) + SVH-21T-P1.1 (C160349); pin 1 = +5 V, pin 2 = GND",
+   "Note": "every 5 V output uses VH: not a screw terminal (12 V) or Mini-Fit Jr (Mimas)"
+  },
+  "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VB",
+   "2": "GND"
+  },
+  "uuid": "ee4ac42a-e1d1-51d0-ad40-8b966d0fbeb9",
+  "value": "5VB 5V ONLY"
+ },
+ "JP2": {
+  "dnp": false,
+  "fields": {},
+  "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+  "in_bom": false,
+  "pads": {
+   "1": "SW_SUP",
+   "2": "EN_SW"
+  },
+  "uuid": "de5018dd-f8a2-57c6-8432-587b3feddd9b",
+  "value": "SW bypass"
+ },
+ "JP3": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C49257 (1x2 header); shunt C100114, fitted at box assembly",
+   "MPN": "2.54 mm 1x2 pin header + shunt (jumper cap) for ID0",
+   "Note": "shunt = ID0 is 1. Half 0: no shunts; half 1: JP3 only"
+  },
+  "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "ID0",
+   "2": "+3V3"
+  },
+  "uuid": "ef920573-195c-5d64-a02a-cc5369b04063",
+  "value": "ID0"
+ },
+ "JP4": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C49257 (1x2 header); shunt C100114, fitted at box assembly",
+   "MPN": "2.54 mm 1x2 pin header + shunt (jumper cap) for ID1",
+   "Note": "shunt = ID1 is 1. Half 0: no shunts; half 1: JP3 only"
+  },
+  "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "in_bom": true,
+  "pads": {
+   "1": "ID1",
+   "2": "+3V3"
+  },
+  "uuid": "0e8aa333-6860-5ba8-921a-4567cddc0d16",
+  "value": "ID1"
+ },
+ "L61": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C167229",
+   "MPN": "Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, 11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)"
+  },
+  "footprint": "Inductor_SMD:L_Changjiang_FXL1040",
+  "in_bom": true,
+  "pads": {
+   "1": "SW5VA",
+   "2": "B5VA"
+  },
+  "uuid": "60a4f841-cfd8-5abb-93b2-36ceabf8ea39",
+  "value": "3.3u"
+ },
+ "L62": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C167229",
+   "MPN": "Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, 11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)"
+  },
+  "footprint": "Inductor_SMD:L_Changjiang_FXL1040",
+  "in_bom": true,
+  "pads": {
+   "1": "SW5VB",
+   "2": "B5VB"
+  },
+  "uuid": "5b0cb4de-1466-5c19-88fa-4fd7d4fa4d81",
+  "value": "3.3u"
+ },
+ "Q30": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545",
+   "Note": "PWM inverter: EMC2302 PWM polarity must be set to inverted (reg 2Ah)"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG0",
+   "2": "GND",
+   "3": "FPWM0"
+  },
+  "uuid": "57512d20-100c-545f-94a7-c23bba7aecfc",
+  "value": "2N7002"
+ },
+ "Q31": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545",
+   "Note": "PWM inverter: EMC2302 PWM polarity must be set to inverted (reg 2Ah)"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG1",
+   "2": "GND",
+   "3": "FPWM1"
+  },
+  "uuid": "cf25224c-6c55-5238-aef2-07c70d7b924f",
+  "value": "2N7002"
+ },
+ "Q32": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545",
+   "Note": "PWM inverter: EMC2302 PWM polarity must be set to inverted (reg 2Ah)"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG2",
+   "2": "GND",
+   "3": "FPWM2"
+  },
+  "uuid": "fe79945c-53d1-520c-ba9e-73c3f2175d05",
+  "value": "2N7002"
+ },
+ "Q33": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545",
+   "Note": "PWM inverter: EMC2302 PWM polarity must be set to inverted (reg 2Ah)"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG3",
+   "2": "GND",
+   "3": "FPWM3"
+  },
+  "uuid": "f8c4d682-5ee8-548e-a13c-5661f2fc642d",
+  "value": "2N7002"
+ },
+ "Q501": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "VS1",
+   "3": "VS1",
+   "4": "GT1",
+   "5": "V1"
+  },
+  "uuid": "46f8c0e3-d1bc-5d20-8928-db5cdd27add0",
+  "value": "BSC030P03NS3G"
+ },
+ "Q502": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "VS1",
+   "3": "VS1",
+   "4": "GT1",
+   "5": "V1"
+  },
+  "uuid": "aee86b6e-b50e-5dbf-9da6-c8ecd1935b33",
+  "value": "BSC030P03NS3G"
+ },
+ "Q503": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "VS1",
+   "3": "VS1",
+   "4": "GT1",
+   "5": "VBUS"
+  },
+  "uuid": "7b7f6a5e-7ae0-5c89-a29a-c89de2dde75d",
+  "value": "BSC030P03NS3G"
+ },
+ "Q504": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "VS1",
+   "3": "VS1",
+   "4": "GT1",
+   "5": "VBUS"
+  },
+  "uuid": "bf7e9380-3704-567b-968f-7923fc24c9e9",
+  "value": "BSC030P03NS3G"
+ },
+ "Q505": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS2",
+   "2": "VS2",
+   "3": "VS2",
+   "4": "GT2",
+   "5": "V2"
+  },
+  "uuid": "02fa982a-3bc2-59a4-ae20-493b2c5cc8b2",
+  "value": "BSC030P03NS3G"
+ },
+ "Q506": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS2",
+   "2": "VS2",
+   "3": "VS2",
+   "4": "GT2",
+   "5": "VBUS"
+  },
+  "uuid": "5460d206-b674-5267-a9c2-d61c42d2cb50",
+  "value": "BSC030P03NS3G"
+ },
+ "Q507": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS3",
+   "2": "VS3",
+   "3": "VS3",
+   "4": "GT3",
+   "5": "V3"
+  },
+  "uuid": "68d97764-f04c-5f66-b911-52562637378a",
+  "value": "BSC030P03NS3G"
+ },
+ "Q508": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS3",
+   "2": "VS3",
+   "3": "VS3",
+   "4": "GT3",
+   "5": "VBUS"
+  },
+  "uuid": "12e8f791-4c67-5ac5-92d8-ef30c3596dc6",
+  "value": "BSC030P03NS3G"
+ },
+ "Q509": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "~{VALID1}",
+   "2": "~{VALID2}",
+   "3": "LK2"
+  },
+  "uuid": "7a10392b-b92a-548a-9fec-aef1835d00e9",
+  "value": "2N7002"
+ },
+ "Q510": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "~{VALID1}",
+   "2": "LK3B",
+   "3": "LK3"
+  },
+  "uuid": "f6176212-17db-5368-902f-b56df0e7b378",
+  "value": "2N7002"
+ },
+ "Q511": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C8545"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "in_bom": true,
+  "pads": {
+   "1": "~{VALID2}",
+   "2": "~{VALID3}",
+   "3": "LK3B"
+  },
+  "uuid": "46831e07-01d3-5b17-af89-e8dd44d6c214",
+  "value": "2N7002"
+ },
+ "Q512": {
+  "dnp": true,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm",
+   "Note": "optional third pair, fit if the bench shows it is needed"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "VS1",
+   "3": "VS1",
+   "4": "GT1",
+   "5": "V1"
+  },
+  "uuid": "e2fc0b7c-b4a2-5e50-b187-4ad5704928ed",
+  "value": "BSC030P03NS3G"
+ },
+ "Q513": {
+  "dnp": true,
+  "fields": {
+   "LCSC": "C152375",
+   "MPN": "Infineon BSC030P03NS3G -30 V 3 mOhm",
+   "Note": "optional third pair, fit if the bench shows it is needed"
+  },
+  "footprint": "Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm",
+  "in_bom": true,
+  "pads": {
+   "1": "VS1",
+   "2": "VS1",
+   "3": "VS1",
+   "4": "GT1",
+   "5": "VBUS"
+  },
+  "uuid": "0dc7218a-0574-5e46-b7e5-969b86caa197",
+  "value": "BSC030P03NS3G"
+ },
+ "R1": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "LEDVB"
+  },
+  "uuid": "b6a85c6e-fd17-5f03-9409-6527f021de4e",
+  "value": "4k7"
+ },
+ "R100": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "CH0_CTRL",
+   "2": "EN0"
+  },
+  "uuid": "c9ec7202-3643-5ebf-bf48-42f60e9fa2e4",
+  "value": "1k"
+ },
+ "R101": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "off while U11 is unpowered, in reset or its pin is an input (power-on default)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN0",
+   "2": "GND"
+  },
+  "uuid": "7fe83c78-0ad5-5c7c-a601-50a49ba2b6f7",
+  "value": "20k"
+ },
+ "R102": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILM0",
+   "2": "GND"
+  },
+  "uuid": "cf3ae223-1945-51f6-bb1a-c2c4d1713765",
+  "value": "665"
+ },
+ "R103": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT0}"
+  },
+  "uuid": "b62ab188-ef51-5ebf-b95f-8ea23a6c7758",
+  "value": "10k"
+ },
+ "R104": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT0",
+   "2": "LED0"
+  },
+  "uuid": "e4e32da1-0fd1-5827-a570-1c5729d7cd02",
+  "value": "4k7"
+ },
+ "R110": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "CH1_CTRL",
+   "2": "EN1"
+  },
+  "uuid": "fa032341-76bc-5d40-a69b-9b5d74c49430",
+  "value": "1k"
+ },
+ "R111": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "off while U11 is unpowered, in reset or its pin is an input (power-on default)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN1",
+   "2": "GND"
+  },
+  "uuid": "72817f14-36cb-582b-a7f3-8801c7cd5d72",
+  "value": "20k"
+ },
+ "R112": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILM1",
+   "2": "GND"
+  },
+  "uuid": "12d9a38b-1e26-58b7-99a5-23e95498bad3",
+  "value": "665"
+ },
+ "R113": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT1}"
+  },
+  "uuid": "422d28b2-7c66-5055-8a34-f8b195cb67b8",
+  "value": "10k"
+ },
+ "R114": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT1",
+   "2": "LED1"
+  },
+  "uuid": "70196848-6639-5aac-8728-f94cd016676d",
+  "value": "4k7"
+ },
+ "R120": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "CH2_CTRL",
+   "2": "EN2"
+  },
+  "uuid": "10a63bd5-8a50-5c5e-9511-1661fe2c8588",
+  "value": "1k"
+ },
+ "R121": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "off while U11 is unpowered, in reset or its pin is an input (power-on default)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN2",
+   "2": "GND"
+  },
+  "uuid": "fa64205d-cb0b-58b5-a63f-e36d3eb40a0d",
+  "value": "20k"
+ },
+ "R122": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILM2",
+   "2": "GND"
+  },
+  "uuid": "91422277-813b-5a2e-912b-b41eee78cc02",
+  "value": "665"
+ },
+ "R123": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT2}"
+  },
+  "uuid": "a6072d40-3946-59b3-881f-7b5d375300e8",
+  "value": "10k"
+ },
+ "R124": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT2",
+   "2": "LED2"
+  },
+  "uuid": "91a6d854-bc5c-55db-94b4-88b5e64ebaec",
+  "value": "4k7"
+ },
+ "R13": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "ID0 = 0 without the shunt",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ID0",
+   "2": "GND"
+  },
+  "uuid": "bb19f03d-b646-52eb-bec0-dbd8c11860b2",
+  "value": "10k"
+ },
+ "R130": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "from TCA9535 U11 (push-pull output once configured)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "CH3_CTRL",
+   "2": "EN3"
+  },
+  "uuid": "14a93bab-8018-5f9e-88f0-5a94b69d93dc",
+  "value": "1k"
+ },
+ "R131": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "off while U11 is unpowered, in reset or its pin is an input (power-on default)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN3",
+   "2": "GND"
+  },
+  "uuid": "3b1db6ec-0b0d-55c0-9e58-b3f2990a0cc9",
+  "value": "20k"
+ },
+ "R132": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILM3",
+   "2": "GND"
+  },
+  "uuid": "0726c917-1f23-5876-bd0b-2c15a8bd8d94",
+  "value": "665"
+ },
+ "R133": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT3}"
+  },
+  "uuid": "a8527ce7-c991-50ee-8e76-bbcd96ae151f",
+  "value": "10k"
+ },
+ "R134": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT3",
+   "2": "LED3"
+  },
+  "uuid": "5b5a83dd-c23e-5292-93de-a9e91d7755ac",
+  "value": "4k7"
+ },
+ "R14": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "ID1 = 0 without the shunt",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ID1",
+   "2": "GND"
+  },
+  "uuid": "33085f62-0780-5a59-9d05-552c875d8a1b",
+  "value": "10k"
+ },
+ "R15": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Note": "local SDA pull-up",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "LSDA"
+  },
+  "uuid": "b55a4fcd-ef97-589c-b1f7-b6319d605e06",
+  "value": "4k7"
+ },
+ "R16": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Note": "local SCL pull-up",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "LSCL"
+  },
+  "uuid": "b1a5f90c-2b7b-5902-a205-5524601c9951",
+  "value": "4k7"
+ },
+ "R180": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "EN_AON"
+  },
+  "uuid": "4bfec3bc-a711-5858-b3e3-9e989e580cc9",
+  "value": "100k"
+ },
+ "R181": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN_AON",
+   "2": "GND"
+  },
+  "uuid": "71ad8ea9-4b2b-5cc9-a46b-1d905e81f47e",
+  "value": "14k7"
+ },
+ "R182": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILM8",
+   "2": "GND"
+  },
+  "uuid": "6d781daa-36fe-5bb9-ab55-6f1dee059bb7",
+  "value": "665"
+ },
+ "R183": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT_AON}"
+  },
+  "uuid": "f32a0c1f-d43d-5a54-a2d4-ac0c490eaa4c",
+  "value": "10k"
+ },
+ "R184": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "LED8"
+  },
+  "uuid": "67e2a7b3-e0d1-5782-a0e7-dd00510b92b3",
+  "value": "4k7"
+ },
+ "R2": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "OVLO 14.8 V shared by the 7 VBUS eFuses (4 x 12 V, always-on, 2 x 5 V buck input U65/U66)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "OVLO"
+  },
+  "uuid": "8276a38b-94f4-50cf-80f9-2e2ef90d8a38",
+  "value": "113k"
+ },
+ "R3": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OVLO",
+   "2": "GND"
+  },
+  "uuid": "01cd2957-59e5-527b-9cb3-56311f1db882",
+  "value": "10k"
+ },
+ "R300": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "BSP452 IN tied on (input current <= 100 uA, IN may go to Vbb)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "FANIN0"
+  },
+  "uuid": "56dbf066-f733-51a0-b80f-3ffd521ce691",
+  "value": "10k"
+ },
+ "R301": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "gate pull-down: FET off (fan full speed) unless the EMC2302 drives push-pull high",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG0",
+   "2": "GND"
+  },
+  "uuid": "060affae-bfc1-533a-bf48-50577a87a1a2",
+  "value": "100k"
+ },
+ "R302": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Note": "PWM pull-up for fans without an internal one",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FPWM0"
+  },
+  "uuid": "292345b5-3d30-5c7c-a855-04a60dfa57e2",
+  "value": "4k7"
+ },
+ "R303": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "tach pull-up (open-collector tach); to 3V3 so the EMC2302 never sees > 3.6 V",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FTACH0"
+  },
+  "uuid": "809ec5f3-e909-50b9-9f1c-a42bff422122",
+  "value": "10k"
+ },
+ "R304": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "series protection on the long tach lead",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FTACH0",
+   "2": "TACH0"
+  },
+  "uuid": "5a326ec4-1a42-5f3b-a96a-9662cbeb46f3",
+  "value": "1k"
+ },
+ "R310": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "BSP452 IN tied on (input current <= 100 uA, IN may go to Vbb)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "FANIN1"
+  },
+  "uuid": "bc0d4bd6-634d-5817-9a2b-8fb425b73520",
+  "value": "10k"
+ },
+ "R311": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "gate pull-down: FET off (fan full speed) unless the EMC2302 drives push-pull high",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG1",
+   "2": "GND"
+  },
+  "uuid": "b608a816-1b3f-52d7-bbfd-ceefafea8c51",
+  "value": "100k"
+ },
+ "R312": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Note": "PWM pull-up for fans without an internal one",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FPWM1"
+  },
+  "uuid": "2bb7426d-d1e2-578e-a825-490d697dc780",
+  "value": "4k7"
+ },
+ "R313": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "tach pull-up (open-collector tach); to 3V3 so the EMC2302 never sees > 3.6 V",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FTACH1"
+  },
+  "uuid": "be423c9d-5f00-5122-9c14-83af10288341",
+  "value": "10k"
+ },
+ "R314": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "series protection on the long tach lead",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FTACH1",
+   "2": "TACH1"
+  },
+  "uuid": "0683ca6e-fba5-5e5f-b84e-b894910849fe",
+  "value": "1k"
+ },
+ "R320": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "BSP452 IN tied on (input current <= 100 uA, IN may go to Vbb)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "FANIN2"
+  },
+  "uuid": "6742a7ab-d3ef-5514-8f4d-e8c4e90686e3",
+  "value": "10k"
+ },
+ "R321": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "gate pull-down: FET off (fan full speed) unless the EMC2302 drives push-pull high",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG2",
+   "2": "GND"
+  },
+  "uuid": "6835ee8d-755e-5f65-9d12-f50cd8886084",
+  "value": "100k"
+ },
+ "R322": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Note": "PWM pull-up for fans without an internal one",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FPWM2"
+  },
+  "uuid": "4c2349be-1d34-53bf-960c-f43a32f8f0a2",
+  "value": "4k7"
+ },
+ "R323": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "tach pull-up (open-collector tach); to 3V3 so the EMC2302 never sees > 3.6 V",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FTACH2"
+  },
+  "uuid": "cf37e0f3-372c-5ee7-a33a-a278b7772a29",
+  "value": "10k"
+ },
+ "R324": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "series protection on the long tach lead",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FTACH2",
+   "2": "TACH2"
+  },
+  "uuid": "7e469763-400b-57ed-9ed9-08c971eaed23",
+  "value": "1k"
+ },
+ "R330": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "BSP452 IN tied on (input current <= 100 uA, IN may go to Vbb)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "AON12",
+   "2": "FANIN3"
+  },
+  "uuid": "95efcedc-2782-59dd-8a6a-99ae4029d33c",
+  "value": "10k"
+ },
+ "R331": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "gate pull-down: FET off (fan full speed) unless the EMC2302 drives push-pull high",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "PWMG3",
+   "2": "GND"
+  },
+  "uuid": "64bcbdc7-b30f-5fff-8e27-e1c6041c3406",
+  "value": "100k"
+ },
+ "R332": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Note": "PWM pull-up for fans without an internal one",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FPWM3"
+  },
+  "uuid": "6d164b11-5756-5215-93fe-97ac2ec56e09",
+  "value": "4k7"
+ },
+ "R333": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "tach pull-up (open-collector tach); to 3V3 so the EMC2302 never sees > 3.6 V",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FTACH3"
+  },
+  "uuid": "c6541bf2-abda-5685-b625-5d13202fad8e",
+  "value": "10k"
+ },
+ "R334": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "series protection on the long tach lead",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FTACH3",
+   "2": "TACH3"
+  },
+  "uuid": "20c07a4d-5d6a-5e7b-b532-e52d0a320e73",
+  "value": "1k"
+ },
+ "R400": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "MUXRST"
+  },
+  "uuid": "d2914876-8f41-542d-914b-b2d2e961789f",
+  "value": "10k"
+ },
+ "R401": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FSDA0"
+  },
+  "uuid": "973da7d5-3607-58da-849a-5fb8830c9d00",
+  "value": "4k7"
+ },
+ "R402": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FSCL0"
+  },
+  "uuid": "a159676e-4fac-596d-9dfa-b511531e56b2",
+  "value": "4k7"
+ },
+ "R403": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FSDA1"
+  },
+  "uuid": "c642d19f-df4a-56a2-9612-72682b33bbde",
+  "value": "4k7"
+ },
+ "R404": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23162",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "FSCL1"
+  },
+  "uuid": "6239c5f4-1b63-5d26-b9c5-6bdd971c8e0a",
+  "value": "4k7"
+ },
+ "R410": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "CLK unused (internal clock); pulled down, not tied, as it can be set to an output",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FCLK0",
+   "2": "GND"
+  },
+  "uuid": "5c1a623d-a06b-5554-96e7-1833b5c72487",
+  "value": "10k"
+ },
+ "R411": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "CLK unused (internal clock); pulled down, not tied, as it can be set to an output",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FCLK1",
+   "2": "GND"
+  },
+  "uuid": "8b47a228-b7bf-57ff-b765-f645dc01f9a5",
+  "value": "10k"
+ },
+ "R501": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21189",
+   "Note": "HYS must not float: 0R = internal 30 mV OV/UV hysteresis; a resistor RHYS instead sets 63 mV/RHYS (50-500 nA, datasheet eq. 1-3)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "HYS",
+   "2": "GND"
+  },
+  "uuid": "3ae8a6ba-b64c-53a7-aed8-5cd75b263794",
+  "value": "0R"
+ },
+ "R502": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "limits lamp/short current on the front-panel cable",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_1206_3216Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN_OR",
+   "2": "SW_SUP"
+  },
+  "uuid": "ddd8007a-fdf1-53b8-9fb6-32ddb309f076",
+  "value": "47R"
+ },
+ "R503": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN_SW",
+   "2": "EN"
+  },
+  "uuid": "af0e3257-71c4-59a8-9740-ebf068c769cc",
+  "value": "100k"
+ },
+ "R504": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "EN = 12 V * 33/133 = 3 V on, pulled low when open",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN",
+   "2": "GND"
+  },
+  "uuid": "a6e98fa8-6149-52ea-8b25-20012a853bd5",
+  "value": "33k"
+ },
+ "R505": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIN_OR",
+   "2": "~{SHDN}"
+  },
+  "uuid": "01154b52-9f7a-5325-93f0-aba323884b8c",
+  "value": "100k"
+ },
+ "R506": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "~{SHDN}",
+   "2": "GND"
+  },
+  "uuid": "9047cdf9-1172-52fc-ae3e-cb10e19d3159",
+  "value": "33k"
+ },
+ "R507": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{VALID1}"
+  },
+  "uuid": "e4c871e1-4cac-5035-9087-69ff096cfe22",
+  "value": "100k"
+ },
+ "R508": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{VALID2}"
+  },
+  "uuid": "6f6b8410-bbcc-579c-94cf-676c0e833e3a",
+  "value": "100k"
+ },
+ "R509": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{VALID3}"
+  },
+  "uuid": "ab877135-3ae2-5e78-9c95-e018ca071985",
+  "value": "100k"
+ },
+ "R510": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "V1",
+   "2": "UV1"
+  },
+  "uuid": "af551720-bbb7-5145-acce-0335a2dc9069",
+  "value": "1M27"
+ },
+ "R511": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "UV1",
+   "2": "OV1"
+  },
+  "uuid": "940aa3a7-7dcd-5cdc-9379-e31a28e4550f",
+  "value": "33k2"
+ },
+ "R512": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OV1",
+   "2": "GND"
+  },
+  "uuid": "f2efb2bf-98ad-510b-ae43-07bf087d59ba",
+  "value": "100k"
+ },
+ "R513": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "RS: gate slew resistor (datasheet Fig. 8 / eq. 16); bench-tune with CS",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "G1",
+   "2": "GT1"
+  },
+  "uuid": "056da39d-efe2-5f30-b15c-ac88bbf96ff9",
+  "value": "1k"
+ },
+ "R520": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "V2",
+   "2": "UV2"
+  },
+  "uuid": "a8dda16e-0411-5667-aabd-c0b5c2b984a1",
+  "value": "1M27"
+ },
+ "R521": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "UV2",
+   "2": "OV2"
+  },
+  "uuid": "d802261f-1f9f-5f0f-8774-9cfb2b1e0cfb",
+  "value": "33k2"
+ },
+ "R522": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OV2",
+   "2": "GND"
+  },
+  "uuid": "7b10b334-49c4-5390-8f69-14fbcd03554b",
+  "value": "100k"
+ },
+ "R523": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "RS: gate slew resistor (datasheet Fig. 8 / eq. 16); bench-tune with CS",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "G2",
+   "2": "GT2"
+  },
+  "uuid": "3ea7cdea-3a35-5644-ad7b-d400ce1ddd2d",
+  "value": "1k"
+ },
+ "R530": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "V3",
+   "2": "UV3"
+  },
+  "uuid": "84421cec-c52a-5931-9bfe-425ac4fe9163",
+  "value": "1M27"
+ },
+ "R531": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "UV3",
+   "2": "OV3"
+  },
+  "uuid": "119f14b6-e888-5a16-8268-81d638782c71",
+  "value": "33k2"
+ },
+ "R532": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OV3",
+   "2": "GND"
+  },
+  "uuid": "854b0afe-d69b-5530-ac0b-0aa114605f78",
+  "value": "100k"
+ },
+ "R533": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "RS: gate slew resistor (datasheet Fig. 8 / eq. 16); bench-tune with CS",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "G3",
+   "2": "GT3"
+  },
+  "uuid": "789f9a8b-e230-56a5-b352-2961d068b2bf",
+  "value": "1k"
+ },
+ "R540": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "LA1"
+  },
+  "uuid": "5659f380-012f-5dab-ab4e-02be0e8750f1",
+  "value": "1k"
+ },
+ "R541": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "LA2"
+  },
+  "uuid": "8e495bd0-9617-573f-a655-c49ce49b8d7c",
+  "value": "1k"
+ },
+ "R542": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "LA3"
+  },
+  "uuid": "5a19956c-9ed7-5152-aa55-666b63feb682",
+  "value": "1k"
+ },
+ "R543": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C22775",
+   "Note": "RF: VOUT sense/supply filter, rides through input/output shorts (datasheet Fig. 10)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VBUS",
+   "2": "VOUT_F"
+  },
+  "uuid": "5d6a66fa-e588-50b6-a9bf-90170a387a8c",
+  "value": "100R"
+ },
+ "R544": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "limits a shorted link cable to ~1.2 mA",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "MLK_D",
+   "2": "M_LINK"
+  },
+  "uuid": "c91c883b-00fb-5924-a15f-dbd7ad1c1aca",
+  "value": "10k"
+ },
+ "R545": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "link -> EN: 2.1-2.7 V on (EN threshold ~1 V), M_LINK pulled low via R504 when idle",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "M_LINK",
+   "2": "EN"
+  },
+  "uuid": "1e17216e-49f0-5b40-acae-20767cfb016a",
+  "value": "100k"
+ },
+ "R601": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILI5VA",
+   "2": "GND"
+  },
+  "uuid": "bf215168-e692-5b26-9c7d-aa520f6f6502",
+  "value": "665"
+ },
+ "R602": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "outlet off while the U11 pin is an input (power-on default), U11 reset or unpowered",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN5VA",
+   "2": "GND"
+  },
+  "uuid": "599f27d5-174a-58e1-a1f6-75c04cfd0d6f",
+  "value": "20k"
+ },
+ "R603": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "MODE 10.0 k: 500 kHz, ILIM-1 (valley 6.0 / 7.2 / 8.5 A min/typ/max), TPS5683x table 6-1",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "MD5VA",
+   "2": "GND"
+  },
+  "uuid": "967afd59-5b94-59e5-a382-927b19854396",
+  "value": "10k"
+ },
+ "R604": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23242",
+   "Note": "VOUT = 0.6 V x (1 + 75k / 10k) = 5.10 V (FB +-1.5 % over temperature)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "FB5VA"
+  },
+  "uuid": "a2f8542a-57bb-5c87-b384-023026652360",
+  "value": "75k"
+ },
+ "R605": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FB5VA",
+   "2": "GND"
+  },
+  "uuid": "3c86322c-dd8f-550c-a3da-40f9b5fcae1d",
+  "value": "10k"
+ },
+ "R606": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C2933268",
+   "Note": "ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILO5VA",
+   "2": "GND"
+  },
+  "uuid": "50bff379-c080-54dc-abd6-4287c1969284",
+  "value": "953"
+ },
+ "R607": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "OVO5VA"
+  },
+  "uuid": "070e7eb1-fcd6-5f92-af0c-d88d1e706f39",
+  "value": "392k"
+ },
+ "R608": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OVO5VA",
+   "2": "GND"
+  },
+  "uuid": "032fdb36-3ebf-5ad0-9b98-0cfa334bc241",
+  "value": "100k"
+ },
+ "R609": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "buck PG pull-up and output eFuse EN divider: EN = 1.63 V at 5.1 V; UVLO 3.7 V",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VA",
+   "2": "PG5VA"
+  },
+  "uuid": "c3812361-9a11-599c-8a6b-81a3f4e62bd0",
+  "value": "100k"
+ },
+ "R610": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25819",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "PG5VA",
+   "2": "GND"
+  },
+  "uuid": "e8115d8f-0ad9-58d6-85d1-2dcf2619a26b",
+  "value": "47k"
+ },
+ "R611": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "3 mA: output-live LED, also bleeds an unloaded output",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VA",
+   "2": "LED5VA"
+  },
+  "uuid": "78a87c11-9911-5300-b0b8-58256b13389c",
+  "value": "1k"
+ },
+ "R612": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "from U11 P0.4 (push-pull once the host configures it as an output)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "5VA_CTRL",
+   "2": "EN5VA"
+  },
+  "uuid": "8b5109d9-3d0c-5870-a692-fa30990467b8",
+  "value": "1k"
+ },
+ "R613": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.4",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT5VA}"
+  },
+  "uuid": "5f5f4244-f566-5b16-9f2f-11baeddef66f",
+  "value": "10k"
+ },
+ "R614": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VA",
+   "2": "5VA_PG"
+  },
+  "uuid": "ddafcf16-a0b4-5f99-89f1-a4c0b4207712",
+  "value": "10k"
+ },
+ "R615": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VA; -> U11 P1.6",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "5VA_PG",
+   "2": "GND"
+  },
+  "uuid": "af8b1480-77d5-528d-a6c9-5e2b6780df3a",
+  "value": "20k"
+ },
+ "R641": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "ILIM 5.0 A (3334/R)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILI5VB",
+   "2": "GND"
+  },
+  "uuid": "9556ba9d-ffb2-5855-b87d-89b2a60619c9",
+  "value": "665"
+ },
+ "R642": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "outlet off while the U11 pin is an input (power-on default), U11 reset or unpowered",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EN5VB",
+   "2": "GND"
+  },
+  "uuid": "86786a28-87b1-5500-a8fe-11760aeb4dcf",
+  "value": "20k"
+ },
+ "R643": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "MODE 10.0 k: 500 kHz, ILIM-1 (valley 6.0 / 7.2 / 8.5 A min/typ/max), TPS5683x table 6-1",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "MD5VB",
+   "2": "GND"
+  },
+  "uuid": "aa0d6e95-2f1d-54df-a35f-9a3cb79b8d63",
+  "value": "10k"
+ },
+ "R644": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C23242",
+   "Note": "VOUT = 0.6 V x (1 + 75k / 10k) = 5.10 V (FB +-1.5 % over temperature)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "FB5VB"
+  },
+  "uuid": "4dda021f-4c90-5744-b62f-2f7d1407c950",
+  "value": "75k"
+ },
+ "R645": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "FB5VB",
+   "2": "GND"
+  },
+  "uuid": "fc7e89a7-1edd-564d-822f-6c4a3ea6751e",
+  "value": "10k"
+ },
+ "R646": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C2933268",
+   "Note": "ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ILO5VB",
+   "2": "GND"
+  },
+  "uuid": "644a07c9-01b8-5a91-9c67-21a2c08f756f",
+  "value": "953"
+ },
+ "R647": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "OVO5VB"
+  },
+  "uuid": "cdd04189-1b47-58f4-b084-db7644ed61c6",
+  "value": "392k"
+ },
+ "R648": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OVO5VB",
+   "2": "GND"
+  },
+  "uuid": "b5bb9520-f74f-56a1-81ac-0945fe82e5cf",
+  "value": "100k"
+ },
+ "R649": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25803",
+   "Note": "buck PG pull-up and output eFuse EN divider: EN = 1.63 V at 5.1 V; UVLO 3.7 V",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "B5VB",
+   "2": "PG5VB"
+  },
+  "uuid": "6212a7d5-7156-5110-a02d-25e953624006",
+  "value": "100k"
+ },
+ "R650": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25819",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "PG5VB",
+   "2": "GND"
+  },
+  "uuid": "13fb8b0f-2eae-5f1e-a4fb-f4e92994e285",
+  "value": "47k"
+ },
+ "R651": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "3 mA: output-live LED, also bleeds an unloaded output",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VB",
+   "2": "LED5VB"
+  },
+  "uuid": "1cb771d1-a4be-54a7-93c6-dcd657f59671",
+  "value": "1k"
+ },
+ "R652": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "from U11 P0.5 (push-pull once the host configures it as an output)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "5VB_CTRL",
+   "2": "EN5VB"
+  },
+  "uuid": "7131471a-4cb4-54ff-a2c7-2f669f1fc696",
+  "value": "1k"
+ },
+ "R653": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.5",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "~{FLT5VB}"
+  },
+  "uuid": "f739751d-91b4-5fa4-b663-b1894c8f8268",
+  "value": "10k"
+ },
+ "R654": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "OUT5VB",
+   "2": "5VB_PG"
+  },
+  "uuid": "161bfec9-117c-5df3-8241-ef6bc8add812",
+  "value": "10k"
+ },
+ "R655": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C4184",
+   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on OUT5VB; -> U11 P1.7",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "5VB_PG",
+   "2": "GND"
+  },
+  "uuid": "0ece6395-0985-5064-9869-9c6e46b0cd3f",
+  "value": "20k"
+ },
+ "R7": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "A2 high: 0x24-0x27",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "EXA2"
+  },
+  "uuid": "1ff2e73b-895b-50e3-a2ad-a1051465ec4d",
+  "value": "10k"
+ },
+ "R8": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "chain pull-up (each powered half adds 10 k; 2 halves = 5 k)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VPU",
+   "2": "SDA"
+  },
+  "uuid": "a1dae0a1-c1f0-5b5a-89d1-52811657b0ef",
+  "value": "10k"
+ },
+ "R9": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "chain pull-up (each powered half adds 10 k; 2 halves = 5 k)",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VPU",
+   "2": "SCL"
+  },
+  "uuid": "7e244ee6-a5a8-566e-b647-bf35cf23103b",
+  "value": "10k"
+ },
+ "U1": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN0",
+   "10": "ITMR0",
+   "2": "OVLO",
+   "3": "unconnected-(U1-AUXOFF-Pad3)",
+   "4": "~{FLT0}",
+   "5": "VBUS",
+   "6": "OUT0",
+   "7": "DVDT0",
+   "8": "GND",
+   "9": "ILM0"
+  },
+  "uuid": "0e06ff4f-d459-5b16-8c58-b1d1a20069cc",
+  "value": "TPS259470ARPWR"
+ },
+ "U10": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "TBD (78L33 SOT-89, 30 V in)",
+   "MPN": "ST L78L33ACUTR"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-89-3",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND",
+   "3": "VBUS"
+  },
+  "uuid": "fbdf106e-7d30-5224-95ee-5e27e685bca0",
+  "value": "L78L33ACUTR"
+ },
+ "U11": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C130204",
+   "MPN": "TI TCA9535PWR 16-bit I2C I/O expander, 5 V tolerant I/O",
+   "Note": "0x24 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
+  },
+  "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+  "in_bom": true,
+  "pads": {
+   "1": "unconnected-(U11-~{INT}-Pad1)",
+   "10": "~{VALID1}",
+   "11": "~{FLT_AON}",
+   "12": "GND",
+   "13": "~{FLT0}",
+   "14": "~{FLT1}",
+   "15": "~{FLT2}",
+   "16": "~{FLT3}",
+   "17": "~{FLT5VA}",
+   "18": "~{FLT5VB}",
+   "19": "5VA_PG",
+   "2": "ID1",
+   "20": "5VB_PG",
+   "21": "ID0",
+   "22": "LSCL",
+   "23": "LSDA",
+   "24": "+3V3",
+   "3": "EXA2",
+   "4": "CH0_CTRL",
+   "5": "CH1_CTRL",
+   "6": "CH2_CTRL",
+   "7": "CH3_CTRL",
+   "8": "5VA_CTRL",
+   "9": "5VB_CTRL"
+  },
+  "uuid": "dc9339e2-dd07-5a75-bdfc-c50d449308b0",
+  "value": "TCA9535PWR"
+ },
+ "U12": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C130026",
+   "MPN": "TI TCA9548APWR 8-ch I2C switch, TSSOP-24",
+   "Note": "0x70 + ID; channel m (0-1) = fan controller U14+m"
+  },
+  "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+  "in_bom": true,
+  "pads": {
+   "1": "ID0",
+   "10": "unconnected-(U12-SD3-Pad10)",
+   "11": "unconnected-(U12-SC3-Pad11)",
+   "12": "GND",
+   "13": "unconnected-(U12-SD4-Pad13)",
+   "14": "unconnected-(U12-SC4-Pad14)",
+   "15": "unconnected-(U12-SD5-Pad15)",
+   "16": "unconnected-(U12-SC5-Pad16)",
+   "17": "unconnected-(U12-SD6-Pad17)",
+   "18": "unconnected-(U12-SC6-Pad18)",
+   "19": "unconnected-(U12-SD7-Pad19)",
+   "2": "ID1",
+   "20": "unconnected-(U12-SC7-Pad20)",
+   "21": "GND",
+   "22": "LSCL",
+   "23": "LSDA",
+   "24": "+3V3",
+   "3": "MUXRST",
+   "4": "FSDA0",
+   "5": "FSCL0",
+   "6": "FSDA1",
+   "7": "FSCL1",
+   "8": "unconnected-(U12-SD2-Pad8)",
+   "9": "unconnected-(U12-SC2-Pad9)"
+  },
+  "uuid": "c2d72f7e-a2a2-5df9-839b-23a887ecd54b",
+  "value": "TCA9548APWR"
+ },
+ "U13": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C30389",
+   "MPN": "TI TMP75AIDR (LM75 pinout, 0x48-0x4F), SOIC-8",
+   "Note": "0x48 + ID: on the input FET copper (hottest parts); O.S. not used (no /INT on the chain: the host polls)"
+  },
+  "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "in_bom": true,
+  "pads": {
+   "1": "LSDA",
+   "2": "LSCL",
+   "3": "unconnected-(U13-O.S.-Pad3)",
+   "4": "GND",
+   "5": "GND",
+   "6": "ID1",
+   "7": "ID0",
+   "8": "+3V3"
+  },
+  "uuid": "6a4bbed8-9763-54af-8d23-0b9646b9eaed",
+  "value": "TMP75AIDR"
+ },
+ "U14": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C626969",
+   "MPN": "Microchip EMC2302-1-AIZL-TR, 2-ch 26 kHz PWM fan controller, SMBus 0x2E, MSOP-10 (no pad)",
+   "Note": "behind mux channel 0; fans 0 and 1"
+  },
+  "footprint": "mega-kvm-power:MSOP-10_3x3mm_P0.5mm_Pad0.28",
+  "in_bom": true,
+  "pads": {
+   "1": "FSDA0",
+   "10": "unconnected-(U14-~{ALERT}-Pad10)",
+   "2": "FSCL0",
+   "3": "+3V3",
+   "4": "GND",
+   "5": "PWMG0",
+   "6": "TACH0",
+   "7": "PWMG1",
+   "8": "TACH1",
+   "9": "FCLK0"
+  },
+  "uuid": "0023af07-7194-54aa-aaa6-d6e3da278095",
+  "value": "EMC2302-1-AIZL-TR"
+ },
+ "U15": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C626969",
+   "MPN": "Microchip EMC2302-1-AIZL-TR, 2-ch 26 kHz PWM fan controller, SMBus 0x2E, MSOP-10 (no pad)",
+   "Note": "behind mux channel 1; fans 2 and 3"
+  },
+  "footprint": "mega-kvm-power:MSOP-10_3x3mm_P0.5mm_Pad0.28",
+  "in_bom": true,
+  "pads": {
+   "1": "FSDA1",
+   "10": "unconnected-(U15-~{ALERT}-Pad10)",
+   "2": "FSCL1",
+   "3": "+3V3",
+   "4": "GND",
+   "5": "PWMG2",
+   "6": "TACH2",
+   "7": "PWMG3",
+   "8": "TACH3",
+   "9": "FCLK1"
+  },
+  "uuid": "e8bdd00b-7c2d-5a05-a4bf-ebff1beace3c",
+  "value": "EMC2302-1-AIZL-TR"
+ },
+ "U18": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C880333",
+   "MPN": "TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance SDA/SCL, stuck-bus recovery, MSOP-8",
+   "Note": "local devices join the chain bus only while this half is powered"
+  },
+  "footprint": "Package_SO:MSOP-8_3x3mm_P0.65mm",
+  "in_bom": true,
+  "pads": {
+   "1": "+3V3",
+   "2": "LSCL",
+   "3": "SCL",
+   "4": "GND",
+   "5": "unconnected-(U18-READY-Pad5)",
+   "6": "SDA",
+   "7": "LSDA",
+   "8": "+3V3"
+  },
+  "uuid": "8ab7dc49-43b6-5e99-8957-946c4e537659",
+  "value": "TCA4307DGKR"
+ },
+ "U2": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN1",
+   "10": "ITMR1",
+   "2": "OVLO",
+   "3": "unconnected-(U2-AUXOFF-Pad3)",
+   "4": "~{FLT1}",
+   "5": "VBUS",
+   "6": "OUT1",
+   "7": "DVDT1",
+   "8": "GND",
+   "9": "ILM1"
+  },
+  "uuid": "18d40d39-8fe0-573f-b29f-3db7556d23eb",
+  "value": "TPS259470ARPWR"
+ },
+ "U3": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN2",
+   "10": "ITMR2",
+   "2": "OVLO",
+   "3": "unconnected-(U3-AUXOFF-Pad3)",
+   "4": "~{FLT2}",
+   "5": "VBUS",
+   "6": "OUT2",
+   "7": "DVDT2",
+   "8": "GND",
+   "9": "ILM2"
+  },
+  "uuid": "1a30e95c-0cbb-5f99-b1a9-65b08996cf41",
+  "value": "TPS259470ARPWR"
+ },
+ "U30": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C58074",
+   "MPN": "Infineon BSP452 smart high-side switch, 160 mOhm, current limit 0.7-2.4 A, thermal auto-restart, SOT-223"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-223",
+  "in_bom": true,
+  "pads": {
+   "1": "FANPWR0",
+   "2": "GND",
+   "3": "FANIN0",
+   "4": "AON12"
+  },
+  "uuid": "3acdbf49-7071-58c6-a064-b67be98f65af",
+  "value": "BSP452"
+ },
+ "U31": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C58074",
+   "MPN": "Infineon BSP452 smart high-side switch, 160 mOhm, current limit 0.7-2.4 A, thermal auto-restart, SOT-223"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-223",
+  "in_bom": true,
+  "pads": {
+   "1": "FANPWR1",
+   "2": "GND",
+   "3": "FANIN1",
+   "4": "AON12"
+  },
+  "uuid": "7492920c-cbdb-5307-ba2f-76c14c4f4349",
+  "value": "BSP452"
+ },
+ "U32": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C58074",
+   "MPN": "Infineon BSP452 smart high-side switch, 160 mOhm, current limit 0.7-2.4 A, thermal auto-restart, SOT-223"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-223",
+  "in_bom": true,
+  "pads": {
+   "1": "FANPWR2",
+   "2": "GND",
+   "3": "FANIN2",
+   "4": "AON12"
+  },
+  "uuid": "f41ae181-a7e2-5f64-8b87-e570f0fccbac",
+  "value": "BSP452"
+ },
+ "U33": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C58074",
+   "MPN": "Infineon BSP452 smart high-side switch, 160 mOhm, current limit 0.7-2.4 A, thermal auto-restart, SOT-223"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-223",
+  "in_bom": true,
+  "pads": {
+   "1": "FANPWR3",
+   "2": "GND",
+   "3": "FANIN3",
+   "4": "AON12"
+  },
+  "uuid": "ba07664c-6735-5214-82da-267eabb40db6",
+  "value": "BSP452"
+ },
+ "U4": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN3",
+   "10": "ITMR3",
+   "2": "OVLO",
+   "3": "unconnected-(U4-AUXOFF-Pad3)",
+   "4": "~{FLT3}",
+   "5": "VBUS",
+   "6": "OUT3",
+   "7": "DVDT3",
+   "8": "GND",
+   "9": "ILM3"
+  },
+  "uuid": "ea23b353-3b78-5cb0-8857-5dc6016ce40c",
+  "value": "TPS259470ARPWR"
+ },
+ "U50": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C688500 (low stock: order via JLC global sourcing / parts pre-order; SSOP-24, no exposed pad)",
+   "MPN": "ADI LTC4417CGN#PBF"
+  },
+  "footprint": "Package_SO:SSOP-24_3.9x8.7mm_P0.635mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN",
+   "10": "~{VALID1}",
+   "11": "~{VALID2}",
+   "12": "~{VALID3}",
+   "13": "GND",
+   "14": "unconnected-(U50-CAS-Pad14)",
+   "15": "VOUT_F",
+   "16": "G3",
+   "17": "VS3",
+   "18": "G2",
+   "19": "VS2",
+   "2": "~{SHDN}",
+   "20": "G1",
+   "21": "VS1",
+   "22": "V3",
+   "23": "V2",
+   "24": "V1",
+   "3": "HYS",
+   "4": "UV1",
+   "5": "OV1",
+   "6": "UV2",
+   "7": "OV2",
+   "8": "UV3",
+   "9": "OV3"
+  },
+  "uuid": "797a05c5-b469-53be-a53b-9e8beb5a08ff",
+  "value": "LTC4417CGN"
+ },
+ "U61": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C5219036",
+   "MPN": "TI TPS25970ARPWR 2.7-23 V 7 A 9.8 mOhm eFuse, adjustable OVLO, FLT, auto-retry (same RPW package and pinout as the TPS259470)",
+   "Note": "closes only on buck power good; OVLO 5.9 V opens within 1.2 us (shorted buck high-side FET)"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "PG5VA",
+   "10": "ITO5VA",
+   "2": "OVO5VA",
+   "3": "unconnected-(U61-DNC-Pad3)",
+   "4": "~{FLT5VA}",
+   "5": "B5VA",
+   "6": "OUT5VA",
+   "7": "DVO5VA",
+   "8": "GND",
+   "9": "ILO5VA"
+  },
+  "uuid": "2ff46515-2df1-5b7b-9397-5e9b88d8b2be",
+  "value": "TPS25970ARPWR"
+ },
+ "U62": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C5219036",
+   "MPN": "TI TPS25970ARPWR 2.7-23 V 7 A 9.8 mOhm eFuse, adjustable OVLO, FLT, auto-retry (same RPW package and pinout as the TPS259470)",
+   "Note": "closes only on buck power good; OVLO 5.9 V opens within 1.2 us (shorted buck high-side FET)"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "PG5VB",
+   "10": "ITO5VB",
+   "2": "OVO5VB",
+   "3": "unconnected-(U62-DNC-Pad3)",
+   "4": "~{FLT5VB}",
+   "5": "B5VB",
+   "6": "OUT5VB",
+   "7": "DVO5VB",
+   "8": "GND",
+   "9": "ILO5VB"
+  },
+  "uuid": "c56c1c21-fb6f-5a43-978c-cd70f536073b",
+  "value": "TPS25970ARPWR"
+ },
+ "U65": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR",
+   "Note": "buck input eFuse: isolates a failed buck from VBUS; off = buck unpowered"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN5VA",
+   "10": "ITI5VA",
+   "2": "OVLO",
+   "3": "unconnected-(U65-AUXOFF-Pad3)",
+   "4": "~{FLT5VA}",
+   "5": "VBUS",
+   "6": "VIN5VA",
+   "7": "DVI5VA",
+   "8": "GND",
+   "9": "ILI5VA"
+  },
+  "uuid": "1d871912-7e68-5d98-bba8-f6cdab45f69d",
+  "value": "TPS259470ARPWR"
+ },
+ "U66": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR",
+   "Note": "buck input eFuse: isolates a failed buck from VBUS; off = buck unpowered"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN5VB",
+   "10": "ITI5VB",
+   "2": "OVLO",
+   "3": "unconnected-(U66-AUXOFF-Pad3)",
+   "4": "~{FLT5VB}",
+   "5": "VBUS",
+   "6": "VIN5VB",
+   "7": "DVI5VB",
+   "8": "GND",
+   "9": "ILI5VB"
+  },
+  "uuid": "a1aa1ea4-9b3a-5a8b-b10a-212b6995d9c8",
+  "value": "TPS259470ARPWR"
+ },
+ "U71": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C22428366",
+   "MPN": "TI TPS56837RPAR 4.5-28 V 8 A sync buck, D-CAP3, Eco-mode, VQFN-HR-10 3x3 (no exposed pad); pin-compatible TPS56637 / TPS56A37",
+   "Note": "EN from the control net: on/off together with the input eFuse; SS open = 1.8 ms soft start"
+  },
+  "footprint": "mega-kvm-power:Texas_RPA0010A_VQFN-HR-10_3x3mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN5VA",
+   "10": "MD5VA",
+   "2": "FB5VA",
+   "3": "GND",
+   "4": "PG5VA",
+   "5": "unconnected-(U71-SS-Pad5)",
+   "6": "SW5VA",
+   "7": "BST5VA",
+   "8": "VIN5VA",
+   "9": "GND"
+  },
+  "uuid": "f7f3ffd1-8600-55ff-b790-e4b88f99896f",
+  "value": "TPS56837RPAR"
+ },
+ "U72": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C22428366",
+   "MPN": "TI TPS56837RPAR 4.5-28 V 8 A sync buck, D-CAP3, Eco-mode, VQFN-HR-10 3x3 (no exposed pad); pin-compatible TPS56637 / TPS56A37",
+   "Note": "EN from the control net: on/off together with the input eFuse; SS open = 1.8 ms soft start"
+  },
+  "footprint": "mega-kvm-power:Texas_RPA0010A_VQFN-HR-10_3x3mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN5VB",
+   "10": "MD5VB",
+   "2": "FB5VB",
+   "3": "GND",
+   "4": "PG5VB",
+   "5": "unconnected-(U72-SS-Pad5)",
+   "6": "SW5VB",
+   "7": "BST5VB",
+   "8": "VIN5VB",
+   "9": "GND"
+  },
+  "uuid": "e25b2211-5ffe-506e-8e0d-c6f942594e8b",
+  "value": "TPS56837RPAR"
+ },
+ "U9": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C3662799",
+   "MPN": "TI TPS259470ARPWR"
+  },
+  "footprint": "mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "in_bom": true,
+  "pads": {
+   "1": "EN_AON",
+   "10": "ITMR8",
+   "2": "OVLO",
+   "3": "unconnected-(U9-AUXOFF-Pad3)",
+   "4": "~{FLT_AON}",
+   "5": "VBUS",
+   "6": "AON12",
+   "7": "DVDT8",
+   "8": "GND",
+   "9": "ILM8"
+  },
+  "uuid": "1496208e-ae2c-5442-a11d-8bd80dc1e90b",
+  "value": "TPS259470ARPWR"
+ }
+}
