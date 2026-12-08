@@ -246,7 +246,7 @@ for b in range(2):
             {'1': 'ID%d' % b, '2': '+3V3'},
             footprint='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
             fields={'MPN': '2.54 mm 1x2 pin header + shunt (jumper cap) for ID%d' % b,
-                    'LCSC': 'C49257 (1x2 header); shunt C100114, fitted at box assembly',
+                    'LCSC': 'C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly',
                     'Note': 'shunt = ID%d is 1. Half 0: no shunts; half 1: JP3 only' % b})
 # TCA4307: chain bus (IN side) <-> local devices (OUT side). The chain is SDA, SCL, GND only (owner
 # 2026-12-09): no /INT (the host polls U11), no supply. Each half pulls the chain up from its own 3.3 V

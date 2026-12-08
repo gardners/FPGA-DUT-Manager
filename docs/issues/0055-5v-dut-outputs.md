@@ -275,3 +275,43 @@ So the CTRL lines and the 11-pin control header (J3) go: each half's I2C expande
 Arduino or another board) is I2C (+ /INT, GND, and the logic supply/PRESENT as the agent works out). The ID jumper
 gives each half distinct addresses. The shield's PWR_CTL0-7 (expander A P2.0-7) are no longer needed for the power
 board; follow-up for the shield pin plan. Agent on feature/power-halves told.
+
+### 2026-12-09 Progress: two identical half-boards designed (agent, feature/power-halves)
+
+Generator `tools/gen_half.py` + `tools/placement_half.py` (board
+`mega-kvm-power-half`, 115 x 138.5 mm); `five_volt.py` gained `half=True`,
+`input_stage.py` a master link (`link=True`); `build_all.sh` builds the half
+by default, the round-16 one board with `LEGACY=1` (the case still reads it).
+Details: `docs/hardware/power-board.md` "Two half-boards (round 17)".
+
+* **Per half:** own banana/PCIe/Molex inputs + LTC4417 + VBUS (no power link),
+  4 fixed 12 V channels CH0-3 (screw terminals), 2 fixed 5 V outlets 5VA/5VB
+  (JST VH, own buck + eFuses, 5 A), always-on eFuse with 1 Mimas outlet, the
+  GS105 jack, 4 fans (2 x EMC2302 behind a TCA9548A), TMP75. JP5-7/CSEL gone:
+  no output can change voltage. Every output has an output-fed live LED by its
+  connector (CH0-3 D101-D131, 5VA/B D602/D642, always-on D181).
+* **All outputs switched over I2C** (owner change, same day): U11 **TCA9539**
+  (0x74 + ID; not the TCA9535, whose 0x24-0x27 range collides with the front
+  panel's 0x25/0x26/0x27) drives the six enables, reads /FLT x 7, both 5 V PG
+  and /VALID1. Every EN has a 1 k + 20 k pull-down: off at power-up, in reset,
+  unpowered or while the pins are inputs. CTRL lines, J3, PRESENT gone.
+* **Chain = I2C + GND only** (owner refinement): J5 IN / J6 OUT, JST PH 3-pin
+  (GND, SDA, SCL), wired 1:1; no /INT, no supply. Each half pulls up from its
+  own 3.3 V through a Schottky; a TCA4307 (C880333) isolates the local
+  devices, so an unpowered half neither clamps nor back-feeds the bus. 3.3 V
+  bus: a 5 V Arduino needs a level shifter at its end.
+* **ID** JP3/JP4 (2 bits, up to 4 halves): TCA9539 0x74-0x77, TCA9548A
+  0x70-0x73, TMP75 0x48-0x4B, EMC2302 0x2E behind each switch.
+* **Master:** J54 rocker per half + optional J55 MASTER LINK (signal only:
+  one rocker switches both linked halves).
+* **Budget per half:** always-on ~2-2.5 A + 2 x 5 V full 4.54 A = ~7 A at
+  12 V; left for the four 12 V channels: PCIe ~5.5 A, Molex ~3 A, banana
+  ~13 A.
+* **Results:** ERC 0, DRC 0 (unrouted, parity clean), 302 parts; BOM, CPL,
+  PDF, renders in `hardware/mega-kvm-power/out/`.
+
+Open questions (numbered, rec + alt, in power-board.md "Round 17: open
+questions"): 1 one rocker + link vs rocker per half; 2 level shifter at a
+5 V controller vs on each half; 3 TCA9539 vs TCA9535; 4 STATUS header
+unfitted; 5 fan assignment spread over both halves. Case and shield changes
+listed in power-board.md "Changes needed elsewhere" (not done here).

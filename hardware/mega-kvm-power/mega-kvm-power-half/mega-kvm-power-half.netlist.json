@@ -2141,7 +2141,7 @@
  "JP3": {
   "dnp": false,
   "fields": {
-   "LCSC": "C49257 (1x2 header); shunt C100114, fitted at box assembly",
+   "LCSC": "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly",
    "MPN": "2.54 mm 1x2 pin header + shunt (jumper cap) for ID0",
    "Note": "shunt = ID0 is 1. Half 0: no shunts; half 1: JP3 only"
   },
@@ -2157,7 +2157,7 @@
  "JP4": {
   "dnp": false,
   "fields": {
-   "LCSC": "C49257 (1x2 header); shunt C100114, fitted at box assembly",
+   "LCSC": "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly",
    "MPN": "2.54 mm 1x2 pin header + shunt (jumper cap) for ID1",
    "Note": "shunt = ID1 is 1. Half 0: no shunts; half 1: JP3 only"
   },

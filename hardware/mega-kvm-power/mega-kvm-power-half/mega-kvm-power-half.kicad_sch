@@ -23664,7 +23664,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C49257 (1x2 header); shunt C100114, fitted at box assembly"
+		(property "LCSC" "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly"
 			(at 363.22 91.44 0)
 			(effects
 				(font
@@ -23896,7 +23896,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C49257 (1x2 header); shunt C100114, fitted at box assembly"
+		(property "LCSC" "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly"
 			(at 373.38 91.44 0)
 			(effects
 				(font
