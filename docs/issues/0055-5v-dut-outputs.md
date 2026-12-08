@@ -275,6 +275,10 @@ So the CTRL lines and the 11-pin control header (J3) go: each half's I2C expande
 Arduino or another board) is I2C (+ /INT, GND, and the logic supply/PRESENT as the agent works out). The ID jumper
 gives each half distinct addresses. The shield's PWR_CTL0-7 (expander A P2.0-7) are no longer needed for the power
 board; follow-up for the shield pin plan. Agent on feature/power-halves told.
+* Owner refinement (same day): the chain is **I2C + GND only, no interrupt**; the host polls /FLT and PG. Each
+  output has an LED by its connector, driven from the output, lit while it is live (round 16 already had them:
+  4.7 k LED + bleed on each 12 V output, green LED on each 5 V output; the agent keeps them on every output).
+  Each half powers its own I2C logic and pull-ups; an unpowered half must not hold the bus low.
 
 ### 2026-12-09 Progress: two identical half-boards designed (agent, feature/power-halves)
 
