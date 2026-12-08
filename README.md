@@ -9,7 +9,7 @@ bench would have: JTAG, serial console, keyboard, video, status and power.
 The aim is remote, independent control of real hardware for development,
 interactive use and automated regression testing, with as little FPGA
 logic, extra hardware and cabling as possible. Policy lives in host
-software; the FPGA stays a lean UDP frame processor (no soft CPU, no DDR3,
+software; the FPGA stays a lean UDP frame processor (no soft CPU, DDR3 only for thumbnails,
 no retransmission logic).
 
 ## What it is meant to do
@@ -42,47 +42,53 @@ The full requirements are in [`docs/design-brief-v0.5.md`](docs/design-brief-v0.
 decisions are in [`docs/adrs/`](docs/adrs/0000-index.md), open work in
 [`docs/issues/`](docs/issues/).
 
-## Progress (2026-11-25)
+## Progress (2026-12-07)
 
-**Working on hardware** (Vivado bitstreams; known-good images in `bits/`,
-`scripts/hwtest.sh` smoke test 63/0):
+Known-good bitstream **9964d693** (`bits/known-good.bit`, also in the bench
+supervisor's SPI flash), `scripts/hwtest.sh` **69/0**. The **MEGA KVM
+manual** (user guide + bring-up) is built by `make manual`; see
+[`docs/README.md`](docs/README.md) for all documentation.
 
-* Gigabit Ethernet with a self-calibrating RGMII RX phase, ARP, ICMP,
+**Working on hardware:**
+
+* Gigabit Ethernet with a self-calibrating RGMII RX phase; a link that
+  comes up at 10/100 is dropped and renegotiated (0070); ARP, ICMP,
   per-DUT DHCP; DUT IDs `0x0n` / `0x1m` from the DIP switches; device DNA.
-* Heartbeats with link, video and DDR3 blocks; every management key
-  (accepts valid, rejects invalid values with the right status).
-* HDMI console at 720x480p60 with three screens (editable / no video /
-  select), written over UDP (`dutctl text --screen`). HDMI OUT sends HDMI
-  with AVI and SPD InfoFrames ("MEGA65 / MEGA KVM Mnn").
-* **HDMI IN**: 27 MHz input (Digilent dvi2rgb, made HDMI-aware so guard
-  bands and data islands such as audio never reach the picture), our own
-  EDID, live passthrough to HDMI OUT, and raster capture: `dutctl video`
-  reassembles complete, pixel-exact frames (verified on an HDMI loopback,
-  jumbo frames). `dutctl -S` saves a PNG screenshot (issue 0042), checked
-  with a real source (a HewnWeb board) on HDMI IN.
-* **DDR3** (256 MiB, Xilinx MIG): calibrates and passes its start-up
-  self-test. It is used only as a thumbnail store; nothing else depends on
-  it.
-* **Live thumbnails**: every video source keeps a 320x200 (or 160x100)
-  copy in DDR3. Boards exchange them as raw Ethernet frames on request
-  (RAW888/RLE24), and the KVM select screen shows them as a 2x2 or 4x3
-  mosaic with the selection digit in each corner. A machine with no
-  video shows colour bars, an empty slot a frown.
-* Physical MK-I keyboard: KVM hotkey (both SHIFTs 1 s + MEGA, or a quick
-  LSHIFT/MEGA train, then 1-9, 0) and power-LED status colours.
-* Seven-segment status; SPI flash programming (`make flash`).
-* **Relay controller** (Arduino Uno, `make relay-flash`): `dutctl relay
-  /dev/ttyACM0 POWER 0 1 ON`, `STATUS`, `CYCLE`, `ALL OFF`; relays switch
-  on the bench (ADR 0009).
+* Heartbeats (236 bytes: link, video, DDR3, shield, relay, network and
+  neighbour blocks) and every management key.
+* **JTAG/XVC** to a DUT (QMTECH K325T on DUT1: bitstream loads in ~1.5 s,
+  0 errors in 40 M BYPASS bits after the power-sense deglitch, 0071);
+  requests split per MTU (0059); `dutctl jtag-speed`, per-DUT
+  configuration and USB JTAG adaptor discovery (0053/0054). Idle JTAG
+  parked low, outputs gated by the deglitched power sense, UART TX driven
+  low when the DUT is known off (0056/0067).
+* **UART bridge** (the K325T console), **relay controller** with
+  out-policy hooks in `dutctl relay`.
+* Physical keyboard: MK-I and the new **type 3** long-cable protocol (CPLD
+  firmware upstream in MEGA65/mega65-keyboard-cpld `master`, flashed over
+  the supervisor's keyboard JTAG, 0046); KVM hotkey (both triggers),
+  power-LED status colours.
+* HDMI console (three screens, InfoFrames), HDMI IN capture with EDID and
+  passthrough, raster capture and `dutctl screenshot`, DDR3 thumbnail
+  store and the 2x2 / 4x3 select-screen mosaic.
+* **Relayed video** from a board without HDMI capture (the HewnWeb K325T
+  as a HWVS source on VLAN 1650): live full-screen view at ~60 pictures/s
+  (0060/0061); fixed VLAN identity per board 10.231.50.(16+B) (0063);
+  optional host VLAN (0062).
+* Neighbour UART link and role detection, one board (0069); bench settings
+  re-applied after every reload by `dutctl keeper` (0066).
 
-**Implemented, waiting for hardware to test:** JTAG/XVC and UART to a
-powered MEGA65, MK-I keyboard emulation towards DUTs, MK-II keyboard host,
-passthrough and EDID with a real HDMI source, the thumbnail relay between
-two boards, the monitor showing the SPD name.
+**Implemented, waiting for hardware:** JTAG/UART/keyboard emulation with a
+powered MEGA65 as DUT, MK-II keyboard host, thumbnails and the neighbour
+link between two Mimas supervisors (second Mimas to come), shield I2C and
+power control (no shield yet).
 
-**Not started:** supervisor chain link (0011), audio, status screen (0017),
-reading the monitor's EDID (0037 part 2), GenLock (0039, future), DUT
-adapter board (0008), 100 Mb/s Ethernet (0018, low priority).
+**In progress / designed, not built:** keyboard and video for machines on
+another board over Ethernet (0044); shield for four DUTs per Mimas (0045,
+0049), power board (0047), front panel (0050), rack case (0048/0051).
+
+**Not started:** audio, FPGA status screen (0017), reading the monitor's
+EDID (0037 part 2), GenLock (0039), 100 Mb/s Ethernet (0018).
 
 ## Quick start
 
@@ -96,6 +102,7 @@ sw/dutctl/build/dutctl listen -t 5
 sw/dutctl/build/dutctl text <ip> "Hello"
 sw/dutctl/build/dutctl -S 2              # screenshot of machine 1 (console digit 2)
 make relay-flash PORT=/dev/ttyACM0   # relay controller (arduino-cli)
+make manual               # build/manuals/mega-kvm-manual.pdf (XeLaTeX)
 ```
 
 ### `dutctl` commands
@@ -107,6 +114,7 @@ for its options.
 |---|---|
 | `listen [-t S] [--kv]` | decode heartbeats |
 | `set IP NAME VALUE`, `mgmt IP KEY [HEX]` | management keys (named / raw) |
+| `apply`, `keeper` | send / keep re-applying the `[board DNA]` bench settings from duts.conf (issue 0066) |
 | `kbd IP [KEY ...]` | hold MEGA65 keys on a DUT |
 | `uart IP` | interactive UART bridge |
 | `jtag-idcode IP [DUT]\|NAME`, `xvc IP [DUT]\|NAME` | JTAG over UDP, XVC server for Vivado / openFPGALoader; a configured USB-JTAG DUT prints (or `--exec`s) the openFPGALoader command. Shifts are split into requests that fit one unfragmented packet: global `--mtu N` / `$DUTCTL_MTU` (default 1500 = 5792 bits per request; >= 2028 = 7904, the supervisor maximum; issue 0059) |
@@ -210,7 +218,7 @@ kept available but Vivado is the default.
 | `firmware/relay-controller/` | Arduino Uno sketch for the 8-channel relay board (`make relay-fw`, `make relay-flash`) |
 | `tests/netproto.py` | reference encoder/decoder for the wire protocol |
 | `vivado/`, `scripts/` | Vivado build script, toolchain and board helper scripts |
-| `docs/` | design brief, ADRs, issues |
+| `docs/` | design brief, ADRs, issues, the manual (`docs/manuals/`); index in `docs/README.md` |
 | `bits/` | index of hardware-verified bitstreams |
 
 ## Licence

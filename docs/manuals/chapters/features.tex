@@ -1,0 +1,381 @@
+\chapter{Features and \texttt{dutctl}}
+\label{ch:features}
+
+\cmd{dutctl} is the host's tool for everything the supervisor does: one C
+program with \dutctlcommands{} subcommands. Run it without arguments for the
+list, and any subcommand without arguments for its options; the complete
+usage text is in Appendix~\ref{app:dutctl}. This chapter goes through the
+features one at a time.
+
+\section{Common options and the configuration file}
+\label{sec:conf}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[\texttt{IP}] most commands take the IP address of one endpoint
+  (one DUT). The JTAG commands also accept \texttt{IP DUT} (endpoint index)
+  or a DUT \emph{name} from the configuration file.
+\item[\texttt{--conf FILE}] the configuration file; default
+  \texttt{\$DUTCTL\_CONF}, else \file{~/.config/dutctl/duts.conf}.
+\item[\texttt{--mtu N}] the path MTU to the supervisors (default
+  \texttt{\$DUTCTL\_MTU}, else 1500), used to split JTAG shifts.
+\end{description}
+
+The configuration file has one \texttt{[name]} section per DUT and one
+\texttt{[board DNA]} section per supervisor (\S\ref{sec:keeper}).
+\cmd{dutctl duts} lists what it finds; \cmd{dutctl duts --help} gives the
+format. The writer edits the file in place, so comments survive.
+
+\begin{shell}[]
+[m65-r6]
+ip = 192.168.1.50        # supervisor endpoint (on-board "octopus" JTAG)
+dut = 0                  # endpoint index (optional)
+jtag = octopus           # or usb
+tck_half = 12            # from dutctl jtag-speed --save
+kbd_tck_half = 20        # keyboard CPLD, jtag-speed --kbd --save
+relay = /dev/ttyACM0 3   # power path: relay controller tty and channel
+
+[nexys]
+jtag = usb               # a DUT with its own USB JTAG adaptor
+usb_vid = 0403
+usb_pid = 6010
+usb_serial = 251633000123
+ftdi_channel = 0
+tty = /dev/ttyUSB5
+
+[board 00124c296998c854]
+set = hdmi-owner 1       # bench settings, re-applied after a reload
+\end{shell}
+
+\section{Heartbeats and discovery}
+
+Every endpoint sends a heartbeat every 20\,ms (\texttt{hb-period-ms}) to
+its \emph{telemetry destination}: by default the broadcast address, UDP port
+6501. Heartbeats, UART snapshots and raster lines all go to that destination;
+point them at one host with \texttt{dest-ip} and \texttt{dest-mac} to keep
+them off the rest of the network. A heartbeat is sent at once when a key on
+the physical keyboard changes, so a script can follow typing closely.
+
+\begin{shell}[]
+dutctl listen                   # decode until Ctrl-C
+dutctl listen -t 5 --kv         # key=value lines for scripts
+\end{shell}
+
+Every heartbeat is a complete snapshot: \texttt{boot} changes when the FPGA
+is reloaded, \texttt{build} is the bitstream's git hash, and the counters
+only grow, so a script detects a reload or a lost packet by itself.
+\S\ref{sec:firstcontact} explains a decoded line; Appendix~\ref{app:heartbeat}
+lists every field.
+
+\section{Management keys}
+\label{sec:mgmt}
+
+Configuration is a set of \emph{keys}, each holding a whole value (never a
+toggle). \cmd{dutctl set} takes a key by name and value; \cmd{dutctl mgmt}
+sends any key as raw hex. The supervisor answers each request with an
+acknowledgement: status 0 ok, 1 bad key, 2 bad length, 3 bad value, 4
+duplicate (a repeated command id, acknowledged but not applied again).
+
+\begin{shell}[]
+dutctl set 203.28.176.86 console-screen 3     # force the select screen
+dutctl set 203.28.176.86 console-screen 0     # back to auto
+dutctl mgmt 203.28.176.86 0x0035 00           # the same as raw hex
+dutctl set                                    # list the names
+\end{shell}
+
+\begin{warning}
+Keys are volatile: a reload returns them to their defaults
+(\S\ref{sec:keeper}). Keys marked ``board-wide'' in Appendix~\ref{app:keys}
+act on the whole supervisor, whichever endpoint you send them to.
+\end{warning}
+
+\input{generated/set-names}
+
+\section{Serial console (UART)}
+\label{sec:uart}
+
+\begin{shell}[]
+dutctl uart 203.28.176.87                 # interactive; Ctrl-] quits
+dutctl uart 203.28.176.87 --baud 2000000  # set the baud rate first (default 2 Mbaud)
+dutctl uart IP --from-start               # also print the history kept in the FPGA
+dutctl uart IP --clear                    # clear that history first
+sleep 60 | dutctl uart IP > log.txt       # log for a minute (stdin EOF ends it)
+\end{shell}
+
+The supervisor keeps the last 512 received bytes and sends a snapshot of
+them, with absolute byte counters, every millisecond (\texttt{uart-period-us})
+and at once after new bytes when \texttt{uart-fast} is on. \cmd{dutctl}
+stitches the snapshots together, so a lost packet loses nothing; if the gap
+is too long it prints \texttt{[dutctl: N RX bytes lost]}. Bytes you type are
+sent with their absolute offset and accepted all-or-nothing, so a retry can
+never send a byte twice. The framing is 8N1; the baud rate is set as an NCO
+increment (\texttt{round(baud $\times$ 2\textsuperscript{32} / 125\,MHz)}),
+so almost any rate works.
+
+\begin{implemented}
+Proven with the K325T on DUT1, which the HewnWeb session uses as its
+console every day.
+\end{implemented}
+
+\section{JTAG and XVC}
+\label{sec:jtag}
+
+Each DUT has its own JTAG shift engine in the supervisor. The host sends
+bounded, sequenced shift requests over UDP (port 6507); \cmd{dutctl xvc}
+turns that into a standard Xilinx Virtual Cable (XVC 1.0) TCP server, so any
+XVC client can use it.
+
+\begin{shell}[]
+dutctl jtag-idcode 203.28.176.87 1        # IDCODE of the chain on DUT1
+dutctl jtag-idcode k325t                  # by name from duts.conf
+dutctl xvc 203.28.176.87 1 --port 2542 &  # XVC server for DUT1
+openFPGALoader -c xvc-client --ip 127.0.0.1 --port 2542 --detect
+openFPGALoader -c xvc-client --ip 127.0.0.1 --port 2542 design.bit   # SRAM load
+\end{shell}
+
+In Vivado's Hardware Manager, add a virtual cable at
+\texttt{localhost:2542} (Tcl: \texttt{open\_hw\_target -xvc\_url
+localhost:2542}).
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Speed] TCK = 125\,MHz\,/\,(2 $\times$ \emph{half}); the default half
+  period is 6 (10.4\,MHz) to a DUT and 32 (about 2\,MHz) to the keyboard
+  CPLD. \texttt{--half N} overrides it; \texttt{tck\_half} in
+  \file{duts.conf} sets it per DUT, and XVC's \texttt{settck} can only
+  slow it down from there.
+\item[Packet size] One request holds at most 7904 bits and must fit one
+  unfragmented packet: 5792 bits at MTU 1500, the full 7904 from MTU 2028.
+  \cmd{dutctl} splits longer shifts without adding TCK edges
+  (\texttt{--mtu}).
+\item[Powered DUTs only] With the DUT unpowered (or \texttt{out-policy} 2)
+  the engine refuses with ``aborted-unpowered'' and clocks nothing.
+\item[Safety] Every request carries a sequence number; a repeat returns the
+  cached result without clocking again, so a lost packet never shifts twice.
+  Use one JTAG client per DUT at a time.
+\end{description}
+
+\begin{implemented}
+Bitstream loads into the K325T over plain \cmd{dutctl xvc} in about 1.5\,s;
+a 40-million-bit BYPASS test with zero errors after the power-sense
+deglitch (build 9964d693).
+\end{implemented}
+
+\subsection{Finding the fastest safe TCK}
+
+\begin{shell}[]
+dutctl jtag-speed 203.28.176.87 1            # sweep, read-only
+dutctl jtag-speed k325t --save               # store the recommendation as tck_half
+dutctl jtag-speed 203.28.176.86 --kbd --save # the keyboard CPLD
+\end{shell}
+
+The sweep runs from half period 50 (1.25\,MHz) down to 2 (31.25\,MHz).
+Each step does 200 probes: TAP reset and IDCODE, then BYPASS with a random,
+an all-zero and an all-one pattern, checked after the chain length. It uses
+only IDCODE and BYPASS, so it is safe on a running DUT. The recommendation
+is half the fastest error-free frequency. \texttt{jtag-tdo-vote} (1 or 2)
+samples TDO by majority vote, for long or noisy cables.
+
+\subsection{DUTs with their own USB JTAG adaptor}
+
+A DUT can instead have its own USB JTAG adaptor (a TE0790, a Digilent or
+FTDI cable) on the host. \cmd{dutctl jtag-discover} lists those adaptors
+(the Mimas boards themselves are left out); \texttt{--scan} reads each
+chain with openFPGALoader; \texttt{--power-cycle --yes} switches each
+relay-powered DUT off in turn to see whose chain disappears, and writes the
+mapping into \file{duts.conf}. For a \texttt{jtag = usb} DUT the JTAG
+commands print (or, with \texttt{--exec}, run) the matching openFPGALoader
+and m65 command lines.
+
+\subsection{The keyboard's CPLD}
+\label{sec:kbdjtag}
+
+The physical keyboard's Lattice MachXO2 CPLD has its own JTAG engine on the
+master. Its pins are driven only while a keyboard is detected (and for ten
+seconds after the last keyboard JTAG transaction). The keyboard scan pauses
+during keyboard JTAG (\texttt{kbd-jtag-quiet} 1, the default), which
+removed a cross-talk error floor.
+
+\begin{shell}[]
+dutctl jtag-idcode 203.28.176.86 --kbd    # expect IDCODE 0x012ba043
+dutctl set 203.28.176.86 kbd-jtag 1       # keep JTAG on while the CPLD is flashed
+dutctl xvc 203.28.176.86 --kbd --port 2542 &
+openFPGALoader -c xvc-client --ip 127.0.0.1 --port 2542 --freq 1000000 \
+    -f impl1/megakey_impl1.jed
+kill %1
+dutctl set 203.28.176.86 kbd-jtag 0       # back to auto
+dutctl listen                             # the keyboard type shows again within ~2 s
+\end{shell}
+
+\begin{implemented}
+The owner's MK-I keyboard was flashed with the type 3 firmware this way
+(December 2026).
+\end{implemented}
+
+\section{Typing from a script}
+\label{sec:kbd}
+
+\begin{shell}[]
+dutctl kbd 203.28.176.86 RUNSTOP RESTORE      # hold RUN/STOP and RESTORE
+dutctl kbd 203.28.176.86 LSHIFT A             # SHIFT+A
+dutctl kbd 203.28.176.86                      # release everything
+\end{shell}
+
+Each call sends the complete set of keys held down (by name or matrix
+number, Appendix~\ref{app:reference}). The supervisor stores it whether the
+DUT is on or off, so you can hold a key through a cold power-on: set the
+keys, switch the DUT on, and the emulated keyboard presents them from the
+first scan. The rules for sharing the DUT with a person at the physical
+keyboard are in \S\ref{sec:ownership}.
+
+\section{Video}
+\label{sec:video}
+
+\subsection{Screenshots}
+
+\begin{shell}[]
+dutctl screenshot 2                 # machine 1 (console digit 2) -> mega65-screenshot-000000.png
+dutctl -S 203.28.176.86 -o boot.png # by endpoint, like m65 -S
+dutctl -S --screen select           # capture the select screen
+\end{shell}
+
+Only a board's current video target can be captured (the target is not
+changed). The command points that DUT's telemetry at this host, switches
+capture on, waits for one complete frame, and restores everything
+afterwards, also on errors and Ctrl-C. PNGs are uncompressed (about 1\,MB).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{screenshot-hewnweb-hdmi-in.png}
+\caption{\cmd{dutctl -S} of a HewnWeb board on HDMI IN.}
+\end{figure}
+
+\subsection{Raster capture}
+
+\begin{shell}[]
+dutctl video 203.28.176.86 --enable --frames 10 --out cap   # cap-000000.ppm ...
+dutctl video IP --frames 100 --require-complete            # exit 1 on any lost line
+\end{shell}
+
+With capture on (\texttt{capture} 1, off by default) the supervisor sends
+every line of the captured picture as one UDP packet (port 6504): raw RGB,
+or run-length encoded when that is smaller, with frame and line numbers.
+\cmd{dutctl video} reassembles complete, pixel-exact frames and marks
+incomplete ones, so a test can reject them. Each line also carries the
+latest UART bytes. A 720$\times$480p60 stream is about 500\,Mb/s: enable
+one capture per host link at a time, and use jumbo frames.
+
+\subsection{Thumbnails}
+
+\begin{shell}[]
+dutctl thumbs eno2.1650 --request --pictures 1   # every machine's thumbnail as thumb-mNN.ppm
+dutctl thumbs eth0 --force 203.28.176.86         # make one board stream to this interface
+\end{shell}
+
+Thumbnails are raw Ethernet frames (EtherType \texttt{0x88B5}), not IP, on
+the inter-board VLAN; \cmd{dutctl thumbs} needs \texttt{CAP\_NET\_RAW}.
+
+\subsection{Passthrough and EDID}
+
+When the selected machine's video arrives on the HDMI IN, the console shows
+it unchanged on HDMI OUT (\S\ref{sec:screens}). The HDMI IN presents an EDID
+named ``MEGA KVM'' that offers 720$\times$480p60 and 720$\times$576p50.
+
+\subsection{Relayed video from boards without HDMI capture}
+\label{sec:relayed}
+
+A DUT that is not cabled to an HDMI input can still be seen: a video
+\emph{source} on the inter-board VLAN streams its picture to the master on
+request. A local slot without HDMI (\texttt{hdmi-owner} 1--3) shows the
+source's thumbnail in its mosaic tile and, when selected, its full picture
+at full resolution, from a triple-buffered DDR3 frame buffer.
+\texttt{relay-view} 1 (default) shows lines as they arrive (a lost line
+keeps the previous picture's content, so the picture may tear); 0 shows only
+complete pictures. The source sends with machine number = the slot's
+machine number.
+
+\begin{implemented}
+The HewnWeb K325T on DUT1 (a HWVS video source) shown
+full-screen at about 60 pictures a second with no frames lost; hot key
+\key{2} selects it.
+\end{implemented}
+
+\section{The text console}
+\label{sec:text}
+
+\begin{shell}[]
+dutctl text 203.28.176.86 "Nightly test running" "Do not touch machine 3"
+dutctl text IP --fg 14 --bg 1 --force --file status.txt   # yellow on blue, forced
+dutctl text IP --screen 1 "Machine is powered off"         # edit the "no video" screen
+\end{shell}
+
+Each of the three text screens (editable, no video, select) is 80$\times$25
+characters with 16 colours from a loadable palette (VGA colours by default)
+and a CP437 font. \cmd{dutctl text} writes a whole screen over UDP port 6508
+(in chunks, or in one jumbo packet with \texttt{--jumbo}). \texttt{--force}
+makes the editable screen show even when video is present. There is no
+acknowledgement: refresh the screen if it matters.
+
+\section{Power}
+\label{sec:power}
+
+\begin{shell}[]
+dutctl relay /dev/ttyACM0 STATUS
+dutctl relay /dev/ttyACM0 POWER 3 ON
+dutctl relay /dev/ttyACM0 POWER 1 2 OFF
+dutctl relay /dev/ttyACM0 CYCLE 2 3000      # off for 3 s, then on
+dutctl relay /dev/ttyACM0 ALL OFF
+\end{shell}
+
+The relay controller speaks a line protocol at 115200 baud (generated table
+in Appendix~\ref{app:reference}). \cmd{dutctl relay} adds a safety step:
+before \texttt{POWER \dots\ OFF}, \texttt{ALL OFF} or \texttt{CYCLE} it sets
+\texttt{out-policy} 2 on every DUT that \file{duts.conf} maps to those
+channels (so the supervisor stops driving the DUT before it loses power),
+and half a second after \texttt{POWER \dots\ ON} it sets \texttt{out-policy}
+back to 0. \texttt{--raw} sends the relay command alone. Cycles have a
+minimum off time of 500\,ms; the controller can refuse to switch more
+relays on at once than its limit (\texttt{ERR LIMIT}).
+
+\begin{planned}
+With the shield and the power board, \cmd{dutctl set IP power-ctl MASK}
+switches the eight power-board outputs directly (bit $n$ = output $n$), and
+the supervisor switches DUT0/DUT1's outputs off itself before their power
+goes (the power-off hold). The FPGA side is implemented and simulated.
+\end{planned}
+
+\section{Network features}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Two endpoints, one PHY] Each DUT has its own MAC, IP, DHCP lease and
+  ARP/ping answers; ping replies are limited to 64 data bytes.
+\item[Receive calibration] The RGMII receive phase calibrates itself from
+  frame checksums (\texttt{rx phase / eye / hunts} in the heartbeat).
+\item[Gigabit only] A link that comes up at 10 or 100\,Mb/s is dropped for
+  two seconds and renegotiated (\texttt{eth} and \texttt{reneg}).
+\item[VLANs] Host traffic untagged or on \texttt{host-vlan}; board-to-board
+  traffic on \texttt{vlan} (1650) with a fixed identity
+  \texttt{10.231.50.(16+B)} (\S\ref{sec:addresses}).
+\item[No retransmission] Nothing is ever resent by the FPGA; every stream
+  carries sequence numbers and complete state instead.
+\end{description}
+
+\section{DDR3}
+
+The 256\,MiB DDR3 is used only for thumbnails and the relayed full-screen
+buffer; nothing else depends on it. It calibrates at start-up and runs a
+1\,MiB self-test; the heartbeat shows \texttt{ddr3 ok} or the error count,
+and which data lines failed.
+
+\section{Not yet available}
+
+\begin{planned}
+\begin{itemize}
+\item \textbf{Cross-board KVM} (\issue{0044}): keyboard and full-rate video
+  for machines on another supervisor, over Ethernet without a frame buffer.
+  In development.
+\item \textbf{Four DUTs per supervisor} with the shield (\issue{0049}):
+  protocol, machine numbering and the 4$\times$3 mosaic change together.
+\item \textbf{Audio} capture and passthrough; reading the monitor's EDID;
+  an FPGA-generated status screen; front-panel display modes (scan, PIP);
+  a host daemon that owns the relay controller.
+\end{itemize}
+\end{planned}

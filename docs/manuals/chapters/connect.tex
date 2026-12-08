@@ -1,0 +1,312 @@
+\chapter{Connecting everything}
+\label{ch:connect}
+
+On the bench every cable is a strip of male-to-female jumper wires (or
+crimped housings) pushed onto the Mimas headers. The layout was chosen so
+that each harness is made of \emph{straight} strips: no crossed wires except
+one single jumper per keyboard. This chapter gives every connection; its
+source is \file{docs/cabling/dut-cable.md} and ADR~0008 with its
+amendments. With the shield (\S\ref{sec:shield}) all of this becomes
+straight IDC ribbons.
+
+\section{Before you plug anything in}
+
+\begin{warning}
+\begin{itemize}
+\item \textbf{Rows 1--2 of both headers carry the raw 12\,V} from the DC
+  jack. Rows 34--39 are FPGA configuration pins. Never use a full-width
+  cable.
+\item \textbf{Rows 9, 15 and 21 are the Mimas 3.3\,V supply} on both
+  columns, directly beside the keyboard and JTAG blocks. A strip shifted by
+  one row puts a signal, or the MEGA65's own 3.3\,V, onto the Mimas supply.
+  The only wire that may touch a 3.3\,V row is the \emph{physical}
+  keyboard's pin 2 (row 15 A). A DUT keyboard's pin 2 goes to row 22 A,
+  \textbf{never} to row 21.
+\item \textbf{The JTAG strips skip a row on the MEGA65 side}: JB1 row 3
+  (pins 5/6, 3.3\,V and VIO) is not part of the strip. If the JB1 end is
+  pushed on one row out, TCK and TDO land on 3.3\,V.
+\item \textbf{The keyboard blocks run the opposite way to the JTAG block}:
+  JTAG goes \emph{up} the Mimas from its GND row 3; each keyboard block goes
+  \emph{down} from its GND row (14 or 20). Find the GND end of every strip
+  first.
+\item Before powering up, check with a meter: every strip's GND wire reads
+  0\,$\Omega$ to Mimas GND, and no MEGA65-side wire reads 0\,$\Omega$ to
+  Mimas 3.3\,V except the physical keyboard's pin 2.
+\item Power the supervisor first. Until the DUT adapter or the shield adds
+  series resistors, a DUT powered while the supervisor is off can
+  back-power the Mimas through its I/O clamp diodes.
+\end{itemize}
+\end{warning}
+
+\section{The Mimas headers}
+
+P12 and P13 are 2$\times$40 headers. A \emph{row} is one pin pair; row 1 is
+the end whose two pins carry VIN. Column A carries the P side of each FPGA
+pair, column B the N side. \textbf{DUT0 uses P12 and DUT1 uses P13, at
+identical positions}, so the two harnesses are interchangeable. The physical
+keyboard and the neighbour link exist on P12 only.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/header-map}
+\caption{Row map of P12 (and P13) in the bench build. Rows marked * are
+used on P12 only; on P13 they are free. Check rows 3, 8, 14, 20, 24, 27,
+30, 33 (GND) and 9, 15, 21 (3.3\,V) with a meter before plugging anything
+in.}
+\label{fig:headermap}
+\end{figure}
+
+\section{JTAG and UART to a MEGA65 (JB1)}
+\label{sec:jtag-wiring}
+
+Remove the TE0790 from the MEGA65's JB1 socket. Two strips of five wires,
+one per Mimas column, on rows 3--7; at the MEGA65 end they go onto JB1 rows
+1, 2, then \textbf{4, 5, 6} (row 3 skipped). Mimas column B carries the JB1
+odd pins (the pin-1 side), column A the even pins.
+
+\begin{center}\small
+\begin{tabular}{@{}c l c l c c@{}}
+\toprule
+\textbf{Row} & \textbf{Column B} & \textbf{JB1} & \textbf{Column A} & \textbf{JB1} & \textbf{Balls B, A: P12 / P13} \\ \midrule
+3 & GND & 1 & GND & 2 & --- \\
+4 & UART from DUT (in) & 3 & TCK (out) & 4 & J21, J20 / F20, F19 \\
+5 & UART to DUT (out) & 7 & TDO (in) & 8 & K22, K21 / D19, E19 \\
+6 & VIO sense (in, optional) & 9 (n.c.) & TDI (out) & 10 & G20, H20 / C20, D20 \\
+7 & spare & 11 (n.c.) & TMS (out) & 12 & H19, J19 / B22, C22 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The column-B wires of rows 6 and 7 land on JB1 pins that are not connected
+on the MEGA65 and can be left out. For VIO sensing, add one jumper from JB1
+pin 6 (VIO) to row 6 B through a 1--2.2\,k$\Omega$ series resistor. The
+resistor keeps the sense reliable against the FPGA's internal pull-down and
+limits current if only the MEGA65 is powered.
+
+\section{DUT keyboard (J5)}
+\label{sec:dutkbd-wiring}
+
+Unplug the MEGA65's keyboard ribbon from J5. Two strips of five wires on
+rows 20 down to 16, in J5 order, plus one single jumper for J5 pin 2 (the
+MEGA65's 3.3\,V), which goes to the \emph{sense} input on row 22 A.
+
+\begin{center}\small
+\begin{tabular}{@{}c l c l c@{}}
+\toprule
+\textbf{Row} & \textbf{Column B (J5 odd)} & \textbf{J5} & \textbf{Column A (J5 even)} & \textbf{J5} \\ \midrule
+22 & --- & & \textbf{3.3\,V sense in} (H17 / A15) & \textbf{2, own jumper} \\
+21 & \multicolumn{4}{l}{Mimas 3.3\,V row: nothing here} \\
+20 & GND & 1 & GND: leave empty (pin 2 moved) & --- \\
+19 & KB\_JTAGEN (unused pin) & 3 & KB\_TMS (unused pin) & 4 \\
+18 & KB\_TCK (unused pin) & 5 & KB\_TDI (unused pin) & 6 \\
+17 & KB\_TDO (unused pin) & 7 & KIO8 in, clock (N20 / A18) & 8 \\
+16 & KIO9 in, LED data (M22 / B18) & 9 & KIO10 out, key data (N22 / B17) & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+J5 pins 3--7 (the keyboard's own JTAG) land on FPGA pins the design never
+drives on the DUT ports, so wiring them is harmless.
+
+\section{Power sense and output gating}
+\label{sec:sense}
+
+The supervisor treats a DUT as \emph{powered} when either its VIO (JB1, if
+wired) or its keyboard 3.3\,V (J5 pin 2) is present. Until then every
+output towards that DUT --- TCK, TMS, TDI, UART TXD and KIO10 --- is off,
+so an unpowered DUT is never fed through its inputs. \textbf{Connect the
+keyboard harness too, or JTAG stays off.} The sense is deglitched: a drop
+shorter than 2\,ms does not switch the outputs off, and is counted in the
+heartbeat (\texttt{vio\_dips}).
+
+Between JTAG transactions TCK, TMS and TDI are parked low; a low output
+cannot back-feed a switched-off DUT. UART TXD idles high while the DUT is
+on, and is driven \emph{low} once the DUT is known to be off.
+
+The \texttt{out-policy} key overrides the sense: 1 forces UART TXD and
+KIO10 on (JTAG still follows the sense), 2 forces everything off, JTAG
+included. \cmd{dutctl relay \dots\ POWER N OFF} sets 2 for you before it
+cuts the power (\S\ref{sec:power}).
+
+\section{Physical keyboard (master only)}
+\label{sec:physkbd-wiring}
+
+The MEGA65 keyboard of the person at the bench plugs into P12 rows 14 down
+to 10. Its pin 2 is its 3.3\,V \emph{supply}, from the Mimas 3.3\,V row 15
+right beside the block.
+
+\begin{center}\small
+\begin{tabular}{@{}c l c l c@{}}
+\toprule
+\textbf{Row} & \textbf{Column B (odd)} & \textbf{Kbd} & \textbf{Column A (even)} & \textbf{Kbd} \\ \midrule
+15 & 3.3\,V & & \textbf{3.3\,V supply (VADJ)} & \textbf{2, own jumper} \\
+14 & GND & 1 & GND: leave empty & --- \\
+13 & KB\_JTAGEN (L21) & 3 & KB\_TMS (M21) & 4 \\
+12 & KB\_TCK (L20) & 5 & KB\_TDI (L19) & 6 \\
+11 & KB\_TDO in (K19) & 7 & KIO8 (K18) & 8 \\
+10 & KIO9 (H22) & 9 & KIO10 (J22) & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The keyboard type (MK-I, MK-II or type 3) is detected automatically. Rows
+13--11 carry the keyboard CPLD's JTAG, driven only while the keyboard JTAG
+target is in use (\S\ref{sec:kbdjtag}); they are tri-stated otherwise.
+
+\begin{tbc}
+The bench keyboard cable is about 0.75\,m long. The ``type 3'' keyboard
+protocol was designed for cables up to 3\,m, but a 3\,m cable has not been
+tried yet (\issue{0046}), and an MK-I keyboard on its original protocol is
+not expected to work that far.
+\end{tbc}
+
+\section{A QMTECH K325T (6-pin JTAG header)}
+\label{sec:k325t-wiring}
+
+Header pins 1--6 are 3V3, GND, TCK, TDO, TDI, TMS. Wire it to the DUT
+port's rows 3--7 like JB1 (DUT1 = P13 on the bench):
+
+\begin{center}\small
+\begin{tabular}{@{}c l l@{}}
+\toprule
+\textbf{K325T pin} & \textbf{Signal} & \textbf{Mimas row / column} \\ \midrule
+1 & 3V3 & \textbf{1\,k$\Omega$ in series} to row 6 B (VIO sense) \\
+2 & GND & row 3 (A or B) \\
+3 & TCK & row 4 A \\
+4 & TDO & row 5 A \\
+5 & TDI & row 6 A \\
+6 & TMS & row 7 A \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 3V3 wire is the only power sense this board has: without it the JTAG
+outputs stay off. Its UART comes from the daughter board (JP1-6 TX, JP1-4
+RX) to rows 4 B and 5 B (\file{docs/hardware/qmtech-k325t.md}).
+
+\section{HDMI}
+\label{sec:hdmi}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[HDMI IN] One DUT's HDMI output. The receiver accepts 27\,MHz modes
+  (720$\times$480p60 and 720$\times$576p50, as the MEGA65 produces), DVI or
+  HDMI; HDMI guard bands and data islands (audio, InfoFrames) are removed
+  from the picture. The input presents its own EDID, named ``MEGA KVM'',
+  offering 480p60 and 576p50.
+\item[HDMI OUT] The monitor. It always runs at 720$\times$480p60 and sends
+  HDMI with AVI and SPD InfoFrames; a monitor that shows the source name
+  displays ``MEGA65'' / ``MEGA KVM M\emph{nn}''.
+\end{description}
+
+The bench board has one HDMI input for two DUTs. Tell the supervisor which
+DUT is cabled to it with \texttt{hdmi-owner}:
+
+\begin{center}\small
+\begin{tabular}{@{}c P{0.75\linewidth}@{}}
+\toprule
+\textbf{hdmi-owner} & \textbf{Meaning} \\ \midrule
+0 (default) & the input belongs to whichever DUT is the video target (one cable moved by hand, or an HDMI switch) \\
+1 & DUT0 owns the input; DUT1 shows relayed video (\S\ref{sec:relayed}) \\
+2 & DUT1 owns the input; DUT0 shows relayed video \\
+3 & neither; both show relayed video \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{bench}
+\texttt{hdmi-owner 1}: the MEGA65 (DUT0) is on HDMI IN and the K325T
+(DUT1) sends its picture over VLAN 1650. The keeper re-applies it after
+every reload (\S\ref{sec:keeper}).
+\end{bench}
+
+\begin{planned}
+The shield adds three header HDMI inputs, one per DUT, so every DUT gets
+its own capture; \texttt{hdmi-owner} is then no longer needed. Reading the
+monitor's EDID on HDMI OUT and audio are not implemented.
+\end{planned}
+
+\section{Network}
+
+One Ethernet cable from each supervisor to a gigabit switch on the host's
+segment. The switch should pass jumbo frames (MTU 9000) and the VLAN
+1650 tag between supervisor ports if you have more than one board or a video
+source. Keep supervisors on an isolated lab network: heartbeats and
+management are unauthenticated UDP, and XVC gives full JTAG access. Ports
+are listed in Appendix~\ref{app:reference}.
+
+\section{Relay controller and DUT power}
+\label{sec:relay-wiring}
+
+An Arduino Uno drives a Jaycar XC4418 8-channel relay module (active-high
+inputs, 12\,V coils). Eight consecutive Arduino lines, D2--D9, drive relay
+inputs IN1--IN8 (channels 0--7). There is no run of eight usable pins on one
+Uno header, so it takes a 6-way and a 2-way strip:
+
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Uno R3 pin} & \textbf{Strip} & \textbf{XC4418} \\ \midrule
+D2 \dots\ D7 & 6-way (digital header D0--D7) & IN1 \dots\ IN6 (channels 0--5) \\
+D8, D9 & 2-way (digital header D8--D13) & IN7, IN8 (channels 6, 7) \\
+VIN, GND (power header) & 2-way & VCC, GND \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Feed \textbf{12\,V into the Uno's DC barrel} (for example from the PC
+  supply's 12\,V) and power the relay module from the Uno's VIN pin (about
+  11.3\,V). 5\,V into the barrel cannot pull in the 12\,V relays.
+\item Before connecting the IN lines, power the module at 12\,V with the Uno
+  disconnected and measure each IN pin to GND: it must be near 0\,V or
+  floating, never pulled towards 12\,V.
+\item D0/D1 (USB serial), D10 (optional ATX \texttt{PS\_ON\#} via a
+  transistor) and D13 (blinks while bootloading) are left free on purpose.
+  10\,k$\Omega$ pull-downs on the relay inputs keep the relays off while the
+  Arduino resets.
+\item Switch each DUT's \textbf{positive} 12\,V lead through a relay's
+  normally-open contact, with a fuse per DUT and a common ground. Keep the
+  ground connected while a DUT is switched off.
+\end{itemize}
+
+Tell \cmd{dutctl} which relay channel powers which DUT in
+\file{duts.conf} (\texttt{relay = /dev/ttyACM0 3}); then the relay commands
+switch that DUT's outputs off before its power (\S\ref{sec:power}).
+
+\begin{bench}
+Relay controller on \file{/dev/ttyACM0}; channel 5 = the K325T (DUT1),
+channel 4 = the supervisor B0 itself, channel 2 = the HewnWeb session's link
+Mimas. The owner switches DUTs off when they are not in use, so
+\texttt{vio=0} on DUT0 is normal.
+\end{bench}
+
+\section{Neighbour link (two supervisors)}
+
+Three jumpers, crossed, between the two boards' P12 row 23 (no shield yet):
+
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Board 1, P12} & \textbf{Board 2, P12} & \textbf{Signal} \\ \midrule
+row 23 A (G17, TX out) & row 23 B (G18, RX in) & 1 $\rightarrow$ 2 \\
+row 23 B (G18, RX in) & row 23 A (G17, TX out) & 2 $\rightarrow$ 1 \\
+row 24 A or B (GND) & row 24 A or B (GND) & ground \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Give the two boards different board numbers (DIP[7:4]); the heartbeat flags
+a clash. Wiring TX to the board's own RX shows as \emph{loopback}.
+
+\section{With the shield}
+
+\begin{planned}
+Each DUT gets a JTAG/UART box header with the MEGA65 JB1 pinout and a
+keyboard box header with the J5 pinout, so ordinary straight 12-way and
+10-way IDC cables run to the MEGA65: no remapping, no skipped rows. The
+three extra HDMI inputs are type-A sockets above the Mimas; the physical
+keyboard has a 2$\times$5 box header (J5 pinout, including its JTAG) that a
+short ribbon brings to the rear panel. 12\,V comes from the power board on a
+2-pin Mini-Fit Jr; the power board's outputs go to each DUT's own lead.
+Full pinouts: \file{docs/hardware/shield.md}.
+\end{planned}

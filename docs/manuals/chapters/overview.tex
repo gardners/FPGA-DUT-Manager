@@ -1,0 +1,191 @@
+\chapter{What the MEGA KVM is}
+\label{ch:overview}
+
+The MEGA KVM (the repository is called FPGA-DUT-Manager) turns a rack of
+MEGA65 computers --- and other FPGA boards, such as HewnWeb prototypes ---
+into a test farm that you can use from a Linux host on the network, or from
+one real MEGA65 keyboard and one monitor at the bench. Each machine in the
+farm is a \emph{device under test} (DUT). A \emph{supervisor} board sits
+between the network and up to two DUTs and gives the host everything a
+developer at the bench would have:
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[JTAG] Program and debug each DUT from Vivado, openFPGALoader or other
+  XVC clients. The FPGA runs a JTAG shift engine per DUT; \cmd{dutctl xvc}
+  on the host turns it into a standard Xilinx Virtual Cable server.
+\item[Serial console] The DUT's UART arrives as UDP snapshots that carry a
+  history, so nothing is lost when a packet is dropped or the host
+  reconnects; \cmd{dutctl uart} is an interactive terminal.
+\item[Keyboard] The supervisor pretends to be a MEGA65 keyboard towards each
+  DUT. A script can hold any combination of keys, even through a cold power
+  on; a real keyboard on the supervisor takes over the selected DUT as soon
+  as someone types.
+\item[Video] The DUT's HDMI output is captured: shown on the supervisor's
+  monitor (passthrough), sent to the host as pixel-exact frames
+  (\cmd{dutctl video}, \cmd{dutctl screenshot}), and kept as a live
+  thumbnail for the selection screen.
+\item[Status and power] Fifty times a second every DUT's endpoint
+  broadcasts a heartbeat: a complete snapshot of power sense, keyboard,
+  JTAG, UART, video and network state. Power to each DUT is switched by an
+  Arduino relay controller (later by our own power board).
+\item[Local console] A monitor on the supervisor shows a text console the
+  host can write to, the selected DUT's video, or the selection screen with
+  live thumbnails of every machine. The MEGA65 keyboard's hotkey picks the
+  machine.
+\end{description}
+
+The design keeps the FPGA lean: it is a UDP frame processor without a soft
+CPU, and it never retransmits. Every status packet is a complete snapshot, so
+a lost packet is simply replaced by the next one. Policy --- which DUT to
+power, what to type, when a test has passed --- lives in host software.
+
+\section{The parts of a MEGA KVM}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=kvmKeyword,thick,rounded corners=2pt,align=center,fill=white,minimum height=9mm,inner sep=3pt},
+  dut/.style={box,fill=kvmProven!60,minimum width=21mm},
+  sup/.style={box,fill=kvmCode,minimum width=40mm,minimum height=16mm},
+  plan/.style={box,dashed,fill=kvmPlanned!70},
+  link/.style={-{Latex[length=2mm]},thick},
+  bi/.style={{Latex[length=2mm]}-{Latex[length=2mm]},thick},
+  lbl/.style={font=\sffamily\scriptsize,fill=white,inner sep=1pt}]
+  \node[box,minimum width=44mm] (host) at (0,0) {Linux host\\\cmd{dutctl}, Vivado, openFPGALoader, tests};
+  \node[box,minimum width=30mm] (sw) at (0,-2.0) {Gigabit switch\\(jumbo frames)};
+  \node[box] (ard) at (6.2,0) {Arduino relay\\controller};
+  \node[box] (rel) at (6.2,-2.0) {8-channel relay\\board, 12\,V};
+  \node[sup] (s0) at (-3.2,-4.4) {\textbf{Supervisor B0}\\Mimas A7 (master)\\DUT0 / DUT1};
+  \node[sup] (s1) at (3.2,-4.4) {\textbf{Supervisor B1}\\Mimas A7\\DUT0 / DUT1};
+  \node[dut] (d0) at (-4.6,-7.2) {DUT\\machine 0};
+  \node[dut] (d1) at (-1.8,-7.2) {DUT\\machine 1};
+  \node[dut] (d2) at (1.8,-7.2) {DUT\\machine 2};
+  \node[dut] (d3) at (4.6,-7.2) {DUT\\machine 3};
+  \node[box] (kb) at (-8.0,-3.4) {MEGA65\\keyboard};
+  \node[box] (mon) at (-8.0,-5.6) {HDMI\\monitor};
+  \draw[bi] (host) -- node[lbl,right]{Ethernet} (sw);
+  \draw[link] (host) -- node[lbl,above]{USB serial} (ard);
+  \draw[link] (ard) -- (rel);
+  \draw[bi] (sw) -- node[lbl,pos=0.55,left=3pt]{UDP, raw frames} (s0);
+  \draw[bi] (sw) -- (s1);
+  \draw[bi,dashed] (s0) -- node[lbl,above]{neighbour UART} (s1);
+  \draw[bi] (s0.south) ++(-1.0,0) coordinate (j0) -- node[lbl,pos=0.5,right=2pt,align=left]{JTAG, UART,\\keyboard} (j0 |- d0.north);
+  \draw[bi] (s0) -- (d1);
+  \draw[bi] (s1) -- (d2);
+  \draw[bi] (s1) -- (d3);
+  \draw[link] ([xshift=-6mm]d0.north) -- node[lbl,left]{HDMI} ([xshift=-6mm]d0.north |- s0.south);
+  \draw[bi] (kb) -- node[lbl,above]{keyboard} (s0.165);
+  \draw[link] (s0.195) -- node[lbl,above,sloped,pos=0.45]{HDMI OUT} (mon);
+  \draw[link,kvmString] (rel.south) |- ++(0,-1.0) -| node[lbl,pos=0.25,above]{12\,V per DUT} (d3.north east);
+\end{tikzpicture}
+\caption{A two-supervisor MEGA KVM. Each supervisor serves two DUTs and talks
+to the host on its own; the master (B0) also has the keyboard and the
+monitor. The dashed neighbour link is optional and only carries hints.}
+\label{fig:system}
+\end{figure}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Supervisor] A Numato Mimas A7 FPGA board (pre-V4, Artix-7 XC7A50T)
+  running the supervisor bitstream. Every supervisor runs the same image;
+  its DIP switches give it its identity. One supervisor serves two DUTs
+  today; the planned shield raises that to four.
+\item[Master] The supervisor that has the physical MEGA65 keyboard and the
+  monitor. There is nothing special in its bitstream: any supervisor with a
+  keyboard attached acts as the master.
+\item[Host] A Linux machine on the same network segment. It receives the
+  heartbeats (by default they are broadcast), runs \cmd{dutctl}, the XVC
+  servers, test scripts and the relay controller.
+\item[Relay controller] An Arduino Uno driving a Jaycar XC4418 8-channel
+  relay board that switches 12\,V to each DUT. It is independent of the
+  supervisors, so a crashed supervisor never stops you power-cycling a DUT.
+\item[DUT] A MEGA65, or another FPGA board cabled the same way (on the
+  reference bench: a QMTECH XC7K325T board running HewnWeb).
+\end{description}
+
+\section{Machines, DUT IDs and endpoints}
+\label{sec:numbering}
+
+Three numbers identify a DUT, and you will meet all three:
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[DUT ID] Five bits, set by the supervisor's DIP switches (ADR~0011,
+  \issue{0026}). The DUT on the P12 header (DUT0) is \texttt{0x0n} with
+  $n$ = DIP[3:0]; the DUT on P13 (DUT1) is \texttt{0x1m} with $m$ =
+  DIP[7:4]. With all switches off a board serves DUT IDs \texttt{0x00} and
+  \texttt{0x10}. The ID follows the \emph{target}: move the cables and the
+  DIP setting to another supervisor and the DUT keeps its MAC address,
+  host name and DHCP reservation.
+\item[Endpoint] Each DUT has its own network identity on the supervisor:
+  MAC \texttt{02:4D:36:35:00:<ID>}, a DHCP host name \texttt{m65dut<id>}
+  (lower-case hex, e.g.\ \texttt{m65dut10}) and an IPv4 address. Every
+  \cmd{dutctl} command that takes \texttt{IP} talks to one endpoint.
+\item[Machine number] What a person at the keyboard uses:
+  $\text{machine} = 2 \times (\text{ID} \mathbin{\&} \texttt{0xF}) +
+  \text{half}$, half = 0 for DUT0 and 1 for DUT1. With all DIP switches off,
+  DUT0 is machine 0 and DUT1 is machine 1. The hotkey digits
+  \key{1}\dots\key{9}, \key{0} select machines 0--9, and each machine has a
+  colour (Table~\ref{tab:colours}).
+\end{description}
+
+\begin{tbc}
+For more than one supervisor the numbering only works out if each board
+uses the same value in both DIP nibbles: board $B$ set to DIP =
+\texttt{0x}$BB$ serves machines $2B$ and $2B+1$, and its board number for
+the neighbour link and the VLAN identity ($B$ = DIP[7:4]) agrees. That is
+the author's reading of ADR~0011 and \issue{0029}; it has not been stated as
+a rule (QUESTIONS.md, Q1).
+\end{tbc}
+
+\section{What works today}
+\label{sec:status}
+
+Table~\ref{tab:status} summarises the state at the time of writing; the
+chapters give the detail. ``Proven'' means checked on the bench hardware.
+
+\begin{longtable}{@{}P{0.36\linewidth} P{0.13\linewidth} P{\dimexpr0.51\linewidth-4\tabcolsep\relax}@{}}
+\caption{Feature status (\knowngooddate, known-good \texttt{\knowngoodid}).}\label{tab:status}\\
+\toprule \textbf{Feature} & \textbf{State} & \textbf{Notes} \\ \midrule \endfirsthead
+\toprule \textbf{Feature} & \textbf{State} & \textbf{Notes} \\ \midrule \endhead
+\bottomrule \endlastfoot
+Gigabit Ethernet, ARP, ping, DHCP per DUT, DIP-switch IDs & proven & self-calibrating RGMII receive phase; renegotiates when a link comes up at 10/100 \\
+Heartbeats and every management key & proven & \file{scripts/hwtest.sh} \knowngoodhwtest \\
+JTAG to a DUT over UDP, XVC server & proven & QMTECH K325T on DUT1: bitstream loads in about 1.5\,s \\
+JTAG to the keyboard's CPLD & proven & IDCODE \texttt{0x012ba043}; CPLD flashed over it \\
+UART bridge & proven & K325T on DUT1 (the HewnWeb session's console) \\
+JTAG/UART to a powered MEGA65 & to confirm & the bench MEGA65 has been off; see Q2 \\
+Physical MK-I keyboard, KVM hotkey, LED status & proven & both hotkey triggers confirmed by the owner \\
+Keyboard ``type 3'' (long-cable UART protocol) & proven & needs the new keyboard CPLD firmware; 3\,m cable not yet tried \\
+Physical MK-II keyboard & simulated & no MK-II on the bench \\
+MK-I keyboard emulation towards a DUT & simulated & checked against \texttt{mega65-core}'s own decoder \\
+HDMI console (three screens), text written by the host & proven & 720$\times$480p60, HDMI with InfoFrames \\
+HDMI IN capture, EDID, passthrough & proven & with a real DVI source (a HewnWeb board) \\
+Raster capture to the host, screenshots & proven & needs jumbo frames on the host NIC \\
+DDR3 thumbnail store, select-screen mosaic & proven & 2$\times$2 / 4$\times$3 mosaic \\
+Relayed video from a board without HDMI capture & proven & K325T HWVS source, live full-screen view \\
+Thumbnail relay between two Mimas supervisors & to test & second Mimas not yet on the bench \\
+Neighbour UART link and role detection & proven (one board) & two-board test pending \\
+Relay controller & proven & \cmd{dutctl relay} \\
+Bench settings re-applied after a reload & proven & \cmd{dutctl keeper} \\
+Keyboard and video for machines on another board & planned & \issue{0044}, in progress \\
+Shield (four DUTs per supervisor) & planned & schematics done, routing in progress \\
+Power board, front panel, rack case & planned & generated KiCad and laser-cut designs \\
+Audio, chain ribbon link, status screen & planned & not started \\
+\end{longtable}
+
+\section{Where things live}
+
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\textbf{Path} & \textbf{What} \\ \midrule
+\file{bits/} & index of hardware-verified bitstreams; \file{bits/known-good.bit} \\
+\file{sw/dutctl/} & the host command-line tool \\
+\file{firmware/relay-controller/} & Arduino sketch for the relay board \\
+\file{scripts/} & \file{hwtest.sh}, \file{hwcheck.sh}, udev rule, board discovery \\
+\file{docs/cabling/} & bench cable tables (the source for Chapter~\ref{ch:connect}) \\
+\file{docs/hardware/} & shield, power board, front panel, case designs \\
+\file{docs/adrs/} & decisions; ADR~0005 is the wire protocol \\
+\file{docs/issues/} & work items with dated progress notes \\
+\file{hardware/} & generated KiCad projects and laser-cut case \\
+\bottomrule
+\end{tabularx}

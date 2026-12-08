@@ -1,0 +1,35 @@
+% Colours and listing styles (adapted from hewnweb-script docs/manuals/syntax.tex;
+% see NOTICE). Light, print-oriented palette.
+\definecolor{kvmCode}{HTML}{F5F7F9}
+\definecolor{kvmKeyword}{HTML}{234E85}
+\definecolor{kvmString}{HTML}{8A3E38}
+\definecolor{kvmComment}{HTML}{526B54}
+\definecolor{kvmVariable}{HTML}{166A67}
+\definecolor{kvmProven}{HTML}{CCEBE6}
+\definecolor{kvmPlanned}{HTML}{FFF0B3}
+\definecolor{kvmWarn}{HTML}{F6CCCC}
+\definecolor{kvmSim}{HTML}{E4E4ED}
+% Shell sessions and configuration files.
+\lstdefinestyle{kvmshell}{basicstyle=\ttfamily\footnotesize,
+  commentstyle=\color{kvmComment}, morecomment=[l]{\#},
+  backgroundcolor=\color{kvmCode},showstringspaces=false,keepspaces=true,
+  columns=fullflexible,breaklines=true,breakatwhitespace=false,tabsize=4,
+  postbreak=\mbox{\textcolor{kvmComment}{$\hookrightarrow$}\space},
+  xleftmargin=0pt,frame=none,upquote=true}
+\lstdefinestyle{kvmoutput}{basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{kvmCode},showstringspaces=false,keepspaces=true,
+  columns=fullflexible,breaklines=true,breakatwhitespace=true,tabsize=4,
+  postbreak=\mbox{\textcolor{kvmComment}{$\hookrightarrow$}\space},
+  xleftmargin=0pt,frame=none,upquote=true}
+% Commands typed at a shell.
+\newtcblisting{shell}[1][]{listing only,breakable,colback=kvmCode,
+  colframe=kvmKeyword!40,boxrule=0.3pt,arc=1mm,left=2mm,right=2mm,
+  top=0.5mm,bottom=0.5mm,listing options={style=kvmshell},#1}
+% Program output (heartbeat lines and so on).
+\newtcblisting{outputbox}[1][]{listing only,breakable,colback=kvmCode,
+  colframe=kvmComment!50,boxrule=0.3pt,arc=1mm,left=2mm,right=2mm,
+  top=0.5mm,bottom=0.5mm,listing options={style=kvmoutput},#1}
+% Usage text copied from dutctl by scripts/gen_manual_tables.py.
+\newtcblisting{kvmusage}{listing only,breakable,colback=kvmCode,
+  colframe=kvmKeyword!25,boxrule=0.3pt,arc=1mm,left=2mm,right=2mm,
+  top=0.5mm,bottom=0.5mm,listing options={style=kvmoutput}}

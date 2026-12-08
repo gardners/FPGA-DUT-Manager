@@ -27,3 +27,29 @@ Plan (lead):
 * Architecture/protocol reference manual: later.
 * Questions for the owner are collected, not asked (owner asleep):
   rendezvous TODO.
+
+## 2026-12-07 progress (sub-agent, branch `feature/manual`)
+
+* `docs/manuals/`: `mega-kvm-manual.tex` + `chapters/` (how to read;
+  1 what it is; 2 hardware options; 3 bring-up; 4 cabling; 5 using it from
+  the MEGA65 keyboard; 6 features and dutctl; 7 troubleshooting;
+  appendices A management keys, B heartbeat fields, C dutctl reference,
+  D ports / key names / relay commands / known-good builds, E glossary).
+  60 A4 pages, XeLaTeX, no LaTeX errors or overfull boxes. Status boxes:
+  proven on hardware / simulated only / planned / to be confirmed /
+  warning / on the reference bench. TikZ: system diagram, P12/P13 row
+  map, hotkey states; images from docs/images.
+* Layout adapted from hewnweb-script docs/manuals (NOTICE keeps the
+  provenance); LGPL-2.1-or-later notice page and footer instead of the
+  NDA wording; fonts TeX Gyre Heros / DejaVu with fallbacks.
+* `scripts/gen_manual_tables.py` (run by `make manual`) writes
+  `docs/manuals/generated/` (git-ignored): keys and heartbeat fields and
+  ports from ADR 0005 (cross-checked against dutproto.h and netproto.py;
+  heartbeat offsets checked contiguous, 236 bytes), dutctl usage from
+  side-effect-free help invocations, key names from dutproto.c, relay
+  commands from ADR 0009, known-good history from bits/README.md.
+* `make manual` -> `build/manuals/mega-kvm-manual.pdf`.
+* Open questions (9) in `docs/manuals/QUESTIONS.md`, referenced from the
+  manual's "To be confirmed" boxes.
+* README Progress refreshed (2026-12-07, known-good 9964d693, hwtest
+  69/0); `docs/README.md` documentation index added.

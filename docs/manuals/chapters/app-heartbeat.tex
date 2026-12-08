@@ -1,0 +1,14 @@
+\chapter{Heartbeat fields}
+\label{app:heartbeat}
+
+Generated from sections 3, 3a--3f and 8 of ADR~0005. Offsets are bytes from
+the start of the UDP payload; bytes 0--7 are the common header (magic
+\texttt{0x4D36}, version 1, type \texttt{0x01}, length, DUT index, flags).
+A current heartbeat is \hbbytes{} bytes; decoders accept anything from 108
+bytes and use a block only when it is present, so older images still
+decode. The blocks after the base block are board-wide: the same in both
+endpoints' heartbeats. \cmd{dutctl listen --kv} prints the fields by name.
+
+{\small
+\input{generated/heartbeat-fields}
+}

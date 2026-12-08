@@ -1,0 +1,25 @@
+% MEGA KVM manual: user guide and bench bring-up guide in one book (issue 0072).
+% Build: `make manual` at the top level (regenerates generated/*.tex first).
+\input{common-header}
+\input{generated/known-good}
+\input{generated/dutctl-count}
+\input{generated/heartbeat-size}
+\begin{document}
+\kvmbookstart{User and Bring-up Manual}{What it is, how to build and cable it, and how to use it
+from the MEGA65 keyboard and from \texttt{dutctl} --- Draft 0.1}
+\input{chapters/reading}
+\kvmcontents
+\input{chapters/overview}
+\input{chapters/hardware}
+\input{chapters/bringup}
+\input{chapters/connect}
+\input{chapters/keyboard}
+\input{chapters/features}
+\input{chapters/trouble}
+\appendix
+\input{chapters/app-keys}
+\input{chapters/app-heartbeat}
+\input{chapters/app-dutctl}
+\input{chapters/app-reference}
+\input{chapters/app-glossary}
+\end{document}

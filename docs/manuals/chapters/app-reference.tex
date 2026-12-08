@@ -1,0 +1,42 @@
+\chapter{Reference tables}
+\label{app:reference}
+
+\section{Network ports}
+
+\begin{center}\small
+\input{generated/ports}
+\end{center}
+
+Thumbnail and relayed-video traffic between boards is raw Ethernet with
+EtherType \texttt{0x88B5} (VLAN 1650 by default), not IP. The neighbour link
+is a UART, not the network.
+
+\section{MEGA65 key names}
+
+Names and matrix numbers accepted by \cmd{dutctl kbd} (case does not
+matter). Keys 72--78 are the MK-I extra lines: CAPS LOCK state, the cursor
+keys UP and LEFT, RESTORE, and duplicates of DEL and RETURN, plus the CAPS
+key.
+
+\input{generated/kbd-keys}
+
+\section{Relay controller commands}
+
+Line protocol, 115200 8N1, \texttt{\textbackslash n} terminated, case
+insensitive; channels 0--7 = relay inputs IN1--IN8. Any command may be
+prefixed with \texttt{\#<id> } and the reply echoes it; a repeated id among
+the last four state-changing commands is answered from a cache without
+being executed again. Generated from ADR~0009.
+
+{\small
+\input{generated/relay-commands}
+}
+
+\section{Known-good bitstreams}
+
+The newest entries of \file{bits/README.md} (generated). Load one with
+\texttt{make jtagload BIT=bits/supervisor-<id>.bit}.
+
+{\small
+\input{generated/bits-history}
+}

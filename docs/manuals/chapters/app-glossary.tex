@@ -1,0 +1,49 @@
+\chapter{Glossary and further reading}
+\label{app:glossary}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Board number $B$] DIP[7:4] of a supervisor: decides the neighbour
+  link's primary/secondary role and the board's VLAN identity.
+\item[Board-wide key] A management key that acts on the whole supervisor,
+  whichever endpoint receives it.
+\item[DNA] The FPGA's factory-programmed 57-bit identity; it names a
+  supervisor board in \file{duts.conf} (\texttt{[board DNA]}).
+\item[DUT] Device under test: a MEGA65 or another FPGA board served by a
+  supervisor.
+\item[DUT ID] The 5-bit identity of a DUT slot from the DIP switches:
+  \texttt{0x0n} on P12, \texttt{0x1m} on P13.
+\item[Endpoint] One DUT's network identity on its supervisor (MAC, IP,
+  ports).
+\item[Heartbeat] The status snapshot each endpoint sends every 20\,ms.
+\item[HWVS] HewnWeb video source: a board that streams its picture to the
+  KVM over the inter-board VLAN instead of HDMI.
+\item[Known-good] The latest bitstream verified on hardware
+  (\file{bits/known-good.bit}); \texttt{main} is the commit it was built
+  from.
+\item[Machine number] $2 \times (\text{DUT ID} \mathbin{\&} 15) + \text{half}$:
+  what the hotkey digits and colours refer to.
+\item[Master] The supervisor with the physical keyboard and monitor.
+\item[Octopus JTAG] The supervisor's own JTAG engines and harness, as
+  opposed to a USB JTAG adaptor on the host.
+\item[Out-policy] Management key 0x0060: whether the supervisor drives a
+  DUT's inputs (auto from the power sense, forced on, forced off).
+\item[Passthrough] HDMI IN shown unchanged on HDMI OUT.
+\item[Shield] The planned board on top of a Mimas that gives four DUT
+  ports with straight cables.
+\item[Supervisor] A Mimas A7 running the MEGA KVM bitstream.
+\item[Type 3] The asynchronous keyboard protocol for long cables.
+\item[XVC] Xilinx Virtual Cable: JTAG over TCP, served by \cmd{dutctl xvc}.
+\end{description}
+
+\section*{Further reading}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[\file{docs/README.md}] index of all project documentation.
+\item[\file{docs/design-brief-v0.5.md}] the original requirements.
+\item[\file{docs/adrs/0005-wire-protocol-v1.md}] the wire protocol, byte
+  by byte.
+\item[\file{docs/cabling/dut-cable.md}] the bench cable tables.
+\item[\file{docs/hardware/}] shield, power board, front panel, case.
+\item[\file{docs/issues/}] every feature's history and open questions.
+\item[\file{docs/manuals/QUESTIONS.md}] open questions about this manual.
+\end{description}

@@ -1,0 +1,263 @@
+\chapter{Using it from the MEGA65 keyboard}
+\label{ch:keyboard}
+
+At the bench you need no host at all: a MEGA65 keyboard and an HDMI monitor
+on the master supervisor are enough to pick a machine, type on it and watch
+its screen. The supervisor's FPGA handles the hotkey, the selection screen
+and the keyboard routing itself.
+
+\begin{implemented}
+Hotkey (both triggers), select screen with live thumbnails, console
+screens, passthrough, power-LED status and the select-mode blink were all
+confirmed on the bench by the owner with an MK-I keyboard and, since
+December 2026, with the type 3 keyboard firmware.
+\end{implemented}
+
+\section{Machines and their colours}
+
+Every machine has a number (\S\ref{sec:numbering}), a digit key and a
+colour. The colour is used for the keyboard's power LED, for the digit
+boxes on the select screen and for the corner tag of each thumbnail.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}c c l c c l@{}}
+\toprule
+\textbf{Machine} & \textbf{Key} & \textbf{Colour} & \textbf{Machine} & \textbf{Key} & \textbf{Colour} \\ \midrule
+0 & \key{1} & \textcolor{red}{\rule{2mm}{2mm}} red & 7 & \key{8} & red, half brightness \\
+1 & \key{2} & \textcolor{orange}{\rule{2mm}{2mm}} orange & 8 & \key{9} & orange, half \\
+2 & \key{3} & \textcolor{yellow!80!black}{\rule{2mm}{2mm}} yellow & 9 & \key{0} & yellow, half \\
+3 & \key{4} & \textcolor{green!60!black}{\rule{2mm}{2mm}} green & 10 & --- & green, half \\
+4 & \key{5} & \textcolor{blue}{\rule{2mm}{2mm}} blue & 11 & --- & blue, half \\
+5 & \key{6} & \textcolor{violet}{\rule{2mm}{2mm}} purple & 12 & --- & purple, half \\
+6 & \key{7} & \fcolorbox{gray}{white}{\rule{0mm}{1.5mm}\hspace{1.5mm}} white & 13 & --- & white, half \\
+\bottomrule
+\end{tabular}
+\caption{Machine numbers, hotkey digits and colours. The digits follow the
+keyboard's order \key{1}\dots\key{9}, \key{0}: key \key{1} is machine 0.}
+\label{tab:colours}
+\end{table}
+
+\section{Choosing a machine: the KVM hotkey}
+\label{sec:hotkey}
+
+There are two ways to start a selection:
+
+\begin{enumerate}
+\item \textbf{Two-handed:} hold \key{LEFT SHIFT} and \key{RIGHT SHIFT}
+  together for at least one second, then tap \key{MEGA} (press and release).
+\item \textbf{One-handed:} quickly alternate \key{LEFT SHIFT} and
+  \key{MEGA}: more than ten presses, at least four of each, within two
+  seconds.
+\end{enumerate}
+
+The monitor switches to the select screen and the keyboard's power LED
+gives a double red blink (two quick blinks, a pause of about 0.8\,s,
+repeat), so you can see that the KVM is waiting for a choice even without a
+monitor. Now press a digit: \key{1} for machine 0 \dots\ \key{0} for
+machine 9. Keyboard and video both move to that machine.
+
+To leave without changing anything press \key{ESC}, or any key other than
+a digit, \key{MEGA} or \key{LEFT SHIFT}, or wait ten seconds.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  st/.style={draw=kvmKeyword,thick,rounded corners=3pt,fill=kvmCode,minimum width=30mm,minimum height=10mm,align=center},
+  ar/.style={-{Latex[length=2mm]},thick},
+  lb/.style={font=\sffamily\scriptsize,align=center,fill=white,inner sep=1pt}]
+  \node[st] (use) at (0,0) {Using machine $m$\\power LED: colour of $m$};
+  \node[st] (sel) at (7,0) {Selecting\\select screen,\\double red blink};
+  \node[st] (new) at (7,-3.2) {Using machine $k$};
+  \draw[ar] (use.15) -- node[lb,above]{SHIFT+SHIFT $\geq$1\,s, tap MEGA\\or LSHIFT/MEGA train} (sel.165);
+  \draw[ar] (sel.195) -- node[lb,below]{ESC, other key,\\10\,s timeout} (use.345);
+  \draw[ar] (sel) -- node[lb,right]{digit for machine $k$\\(on this board)} (new);
+\end{tikzpicture}
+\caption{The hotkey. Keys are not swallowed: the DUT also sees the SHIFTs,
+MEGA and the digit, which is why such a rarely used combination was
+chosen.}
+\label{fig:hotkey}
+\end{figure}
+
+\begin{tbc}
+Every key you press during the hotkey also reaches the DUT you are using
+(owner decision: no suppression). The digit therefore also types into the
+\emph{old} machine. Check whether this matters for your software (Q6).
+\end{tbc}
+
+\begin{planned}
+Only the two machines of the master's own board can be chosen today; a
+digit for a machine on another board leaves the selection unchanged.
+Keyboard and video for machines on other boards come with \issue{0044}
+(over Ethernet, no frame buffer), now in development.
+\end{planned}
+
+\section{The select screen}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{select-screen-live-thumbnail.png}
+\caption{The select screen, captured from HDMI OUT over a loopback cable
+(build 6c2c91fd). Machine 0 has no video (colour bars); machine 1's live
+thumbnail is the select screen itself, hence the recursion; the frowns are
+empty slots.}
+\label{fig:select}
+\end{figure}
+
+While you choose, HDMI OUT shows a mosaic of every machine the master knows
+about: 2$\times$2 tiles when it has seen up to four machines, 4$\times$3
+otherwise. Each tile carries the machine's digit in a box of its colour.
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Live picture] A 320$\times$200 (or 160$\times$100) thumbnail of the
+  machine's screen, refreshed at about 30 pictures a second. Thumbnails of
+  this board's machines come from its own capture; machines on other boards
+  and network video sources send theirs over the inter-board VLAN when the
+  select screen asks for them (twice a second).
+\item[Colour bars] The machine exists but has no video right now (switched
+  off, or no HDMI signal).
+\item[Frowning face] No machine in that slot.
+\end{description}
+
+\begin{implemented}
+The mosaic, colour bars and frowns, and thumbnails relayed from the K325T
+video source over VLAN 1650.
+\end{implemented}
+\begin{simulated}
+Thumbnails relayed between two Mimas supervisors: the protocol is the same
+as for the K325T source, but it waits for the second Mimas.
+\end{simulated}
+
+\section{What the monitor shows}
+\label{sec:screens}
+
+HDMI OUT always runs at 720$\times$480p60. With the console on
+\emph{auto} (the default) the supervisor picks the screen itself:
+
+\begin{longtable}{@{}P{0.22\linewidth} P{\dimexpr0.78\linewidth-2\tabcolsep\relax}@{}}
+\toprule \textbf{Screen} & \textbf{When (auto)} \\ \midrule \endhead
+\bottomrule \endlastfoot
+Select & while a hotkey selection is pending \\
+Passthrough & the selected machine is on this board, owns the HDMI IN and its video is present: you see the DUT's own picture, unscaled \\
+Relayed & the selected machine is on this board but has no local video (\texttt{hdmi-owner}); its picture arrives over the network and is shown full size (\S\ref{sec:relayed}) \\
+Editable & text the host has written (white on blue by default), when the host forces text \\
+No video & otherwise: ``No video source found'' on green \\
+\end{longtable}
+
+The host can force a screen with \cmd{dutctl set IP console-screen N}
+(1 editable, 2 no video, 3 select; 0 = auto) and writes the text of each
+screen with \cmd{dutctl text} (\S\ref{sec:text}). Forcing a screen also
+turns passthrough off. The heartbeat reports what is shown
+(\texttt{screen} in \cmd{dutctl listen}).
+
+\section{Keyboard routing and ownership}
+\label{sec:ownership}
+
+Each DUT always sees a complete keyboard: the supervisor emulates a MEGA65
+MK-I keyboard towards it. What that keyboard presents comes from one of two
+owners:
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[UDP] the bitmap a script last sent (\cmd{dutctl kbd}, \S\ref{sec:kbd});
+\item[Physical] the real keyboard on the master, for the selected machine only.
+\end{description}
+
+\begin{itemize}
+\item A real key \emph{press} on the selected machine takes ownership to
+  the physical keyboard, including the later releases.
+\item A UDP bitmap that \emph{differs} from the previous one gives
+  ownership back to the script. Repeating the same bitmap does not, so a
+  script that refreshes its state never fights you.
+\item Releasing keys alone does not change the owner.
+\item When you select another machine, the old one immediately presents
+  its last UDP bitmap again; no physical key stays stuck down on it.
+\item \texttt{kbd-policy} decides what happens to keys already held when a
+  machine is selected: 0 (default) waits for a fresh key press, 1 takes
+  over the held keys at once.
+\item \texttt{kbd-override} forces the owner (1 UDP, 2 physical) or all keys
+  up (3); 0 is normal operation.
+\end{itemize}
+
+Keyboard and video normally move together (\texttt{coupled} = 1). With
+\cmd{dutctl set IP coupled 0} the host can point the keyboard
+(\texttt{kbd-target}) and the video (\texttt{video-target}) at different
+machines; the green LEDs then show both (\S\ref{sec:frontpanel-mimas}).
+
+\begin{simulated}
+The MK-I emulation towards the DUT was checked in simulation against
+\texttt{mega65-core}'s own keyboard decoder; on hardware it waits for the
+bench MEGA65 (QUESTIONS.md, Q2).
+\end{simulated}
+
+\section{The keyboard's LEDs}
+
+In the default mode (\texttt{kbd-leds 0}) the power LED shows which machine
+you are connected to, in that machine's colour; it pulses gently red when
+the selected machine is not powered, and double-blinks red during a
+selection. The drive LEDs show the DUT's own drive LEDs. Two other modes
+exist: 1 passes the selected DUT's own LED signals through unchanged, and 2
+shows colours the host sets (\cmd{dutctl set IP kbd-led-rgb
+RRGGBB,RRGGBB,RRGGBB,RRGGBB}, LED0/1 = drive LED, LED2/3 = power LED).
+
+\section{Keyboard types}
+
+The supervisor detects the physical keyboard by itself:
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[MK-I] The original MEGA65 keyboard protocol (synchronous: the
+  supervisor clocks KIO8). Proven.
+\item[MK-II] The I2C keyboard. Implemented and simulated; no MK-II on the
+  bench yet.
+\item[Type 3] A new asynchronous 2\,Mb/s UART protocol for keyboard cables
+  up to 3\,m, in the keyboard CPLD firmware now on the
+  \texttt{master} branch of \texttt{MEGA65/mega65-keyboard-cpld}. The
+  firmware still speaks MK-I to a normal MEGA65; the supervisor tries type
+  3 first and falls back. Proven with the owner's keyboard; the 3\,m cable
+  test is outstanding.
+\end{description}
+
+The keyboard's own CPLD can be read and reflashed through the supervisor
+(\S\ref{sec:kbdjtag}).
+
+\section{The supervisor's own LEDs, buttons and display}
+\label{sec:frontpanel-mimas}
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Green LEDs] One LED per machine of this board, one-hot: steady for
+  the video target; when the keyboard target differs, its LED blinks.
+\item[Push buttons] Two of the four buttons step to the previous and the
+  next machine of this board (keyboard and video together).
+\item[Seven-segment display] See below.
+\end{description}
+
+\begin{tbc}
+Which of the Mimas's four push buttons are ``previous'' and ``next''
+(the design uses inputs \texttt{btn[0]} = previous and \texttt{btn[1]} =
+next, balls P20 and P19) is not recorded against the board's silk-screen
+labels: Q5 in QUESTIONS.md.
+\end{tbc}
+
+\subsection{Seven-segment display}
+\label{sec:sevenseg}
+
+\begin{center}\small
+\begin{tabular}{@{}l P{0.7\linewidth}@{}}
+\toprule
+\textbf{Shows} & \textbf{Meaning} \\ \midrule
+\texttt{0-10} & normal: the two DUT IDs, \texttt{n-1m} (here DIP = 0x00) \\
+\texttt{dHCP} (blinking) & at least one endpoint has no DHCP lease yet \\
+\texttt{\ 100} / \texttt{\ \ 10} & the Ethernet link came up at 100 or 10\,Mb/s; the board drops the link for two seconds and retries for gigabit \\
+\texttt{noLk} & no receive clock from the PHY: no link, or the PHY is held in reset for a renegotiation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Front panel}
+
+\begin{planned}
+The planned front panel (\S\ref{sec:frontpanel}) moves these controls to
+the case: a red (powered) and green (selected) LED per DUT for eight DUTs,
+PREV / NEXT / MODE buttons and a 16$\times$2 LCD. MODE is meant to switch
+between a fixed selection, scanning through the machines with video, and
+picture-in-picture.
+\end{planned}

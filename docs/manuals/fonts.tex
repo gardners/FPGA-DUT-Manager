@@ -1,0 +1,12 @@
+% Fonts for the MEGA KVM manual (layout provenance: see NOTICE).
+% Installed TeX fonts only; each choice falls back if the font is missing.
+\IfFontExistsTF{TeX Gyre Heros}
+  {\setmainfont{TeX Gyre Heros}\setsansfont{TeX Gyre Heros}}
+  {\setmainfont{Latin Modern Sans}\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{DejaVu Sans Mono}
+  {\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}
+  {\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}
+% Glyphs TeX Gyre Heros lacks (arrows, maths symbols in copied text).
+\IfFontExistsTF{DejaVu Sans}
+  {\newfontfamily\kvmsymbolfont{DejaVu Sans}[Scale=MatchLowercase]}
+  {\newfontfamily\kvmsymbolfont{Latin Modern Sans}}
