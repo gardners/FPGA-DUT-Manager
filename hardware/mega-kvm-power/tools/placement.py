@@ -40,7 +40,8 @@ MAIN.update({
     'J4': (122, 75, 90),
     'J5': (150, 70, 90), 'JP1': (163, 62),
     'U11': (140, 63), 'C7': (147, 58, 90),
-    'R5': (130, 55, 90), 'R7': (133, 55, 90), 'R8': (136, 55, 90),
+    # address straps / DNP pull-up (moved off the 5 V input eFuse islands, 0055 round 16)
+    'R5': (125, 71, 0), 'R7': (128.5, 71, 0), 'R8': (132, 71, 0),
     'R9': (150, 62, 90), 'R10': (153, 62, 90),
     'H1': (3.5, 40), 'H2': (166.5, 30), 'H3': (3.5, 76.5), 'H4': (166.5, 76.5),
     'H5': (226.5, 9), 'H6': (226.5, 67),
@@ -50,14 +51,14 @@ MAIN['R6'] = (133, 67, 90)
 
 # Fan block (issue 0052): the board grows from 170 to 230 mm; the new 60 mm on
 # the right holds 8 fan cells (2 columns x 4 rows) on the always-on pour.
-# Issue 0055: the block moved 39 mm towards the front (rows from y 40) so that
-# the three 5 V DUT outputs fit on the rear edge at x 160-204; round 15 moved
-# it 20 mm further (rows from y 60) for the 6 V buck at x 171-229, y 40-58.
+# Issue 0055: the block moved towards the front for the 5 V outputs on the rear
+# edge; round 16 (four 5 V buck columns at x 170-228, y 1-62.7) puts the rows
+# at y 64 + 17 k (cells are ~13 mm tall).
 # Cell: 4-pin header, BSP452 (tab = AON12) to its right, then a row with the
 # 2N7002 PWM inverter and the five resistors.
 FAN_CELLS = []
 for k in range(8):
-    ox, oy = 171 + 27 * (k // 4), 60 + 18.5 * (k % 4)
+    ox, oy = 171 + 27 * (k // 4), 64 + 17 * (k % 4)
     FAN_CELLS.append((ox, oy))
     base = 300 + 10 * k
     MAIN['J%d' % (30 + k)] = (ox + 3, oy + 4.5, 0)
@@ -123,70 +124,83 @@ MAIN.update({'C514': (11.5, 92, 90), 'C515': (47, 92, 90), 'C516': (60, 92, 90),
              # LTC4417 VOUT pin RC filter (datasheet Fig. 10) by U50
              'R543': (76, 89, 90), 'C517': (78, 86.2, 90)})
 
-# 5 V DUT outputs (issue 0055). Input: F4 continues the fuse row behind J53
-# (its pin 1 picks up J53 pin 4 on a B.Cu strip), TVS / caps / LED / sense
-# right of it, then the +5V bus on a B.Cu strip (y 112.5-121, then up x
-# 161.5-169, passing H2) to the 5 V eFuse row on the rear edge, x 170-213,
-# right of the GS105 jack. Cells at 15 mm pitch: JST VH connector on the edge,
-# eFuse below it.
-CELLS5 = {}
-MAIN.update({
-    'F4': (81, 117.5, 0), 'D600': (102.5, 117, 0), 'C600': (108.5, 117, 90),
-    'R603': (112, 117, 90), 'D601': (78.5, 124.2, 0), 'R601': (114.5, 117, 90), 'R602': (117, 117, 90),
-    'R604': (214.5, 28.5, 0), 'R605': (217.7, 28.5, 0), 'C602': (220.9, 28.5, 0), 'C601': (216, 33, 0),
-})
-for k, n in enumerate((5, 6, 7)):
-    cx = 171 + 15 * k
-    base = 610 + 10 * k
-    CELLS5[n] = cx
-    MAIN['J%d' % (61 + k)] = (cx + 3, 7.5, 0)
-    MAIN['U%d' % (61 + k)] = (cx + 2.5, 24, 90)
-    MAIN['D%d' % base] = (cx + 5, 17, 0)
-    MAIN['D%d' % (base + 1)] = (cx + 10.5, 21.5, 90)
-    MAIN['R%d' % (base + 4)] = (cx + 10.5, 17.5, 90)
-    for i, ref in enumerate(['R%d' % (base + 1), 'R%d' % (base + 2), 'C%d' % base, 'C%d' % (base + 1)]):
-        MAIN[ref] = (cx + 1 + (i % 3) * 3.2, 28.5 + (i // 3) * 2.2, 0)
-    MAIN['C%d' % (base + 2)] = (cx + 1.5, 34, 0)
-    MAIN['C%d' % (base + 3)] = (cx + 5, 20.6, 0)
-    # channel selector by the CTRL header J3: pin 1 (rear) = 12 V, pin 3 (front) = 5 V
-    MAIN['JP%d' % n] = (100 + 5 * k, 63, 0)
+# 5 V DUT outputs (issue 0055 owner round 16): four 12 V -> 5 V, 5 A chains.
+# Each output is a 14.4 mm wide column in the rear-right corner (x 170-228.3,
+# y 1-62.7; 14.7 mm pitch), DUT5, DUT6, DUT7, K325T from the left. Rear to
+# front: JST VH connector on the edge | OUT5Vx pour: clamp, LED, output cap |
+# output eFuse (OUT north, IN south) | B5Vx pour: eFuse passives, 4 x 22 uF,
+# inductor (north pad) | SW5Vx pour: inductor south pad, buck SW pin | buck
+# (rotated 180: SW north, VIN west, small-signal pins east) | VIN5Vx pour with
+# the input caps. The input eFuses sit on the main VBUS pour (x 111-135,
+# y 43-51), each with a small VIN5Vx F.Cu island, and feed their columns over
+# four B.Cu strips (y 52.6-62.4; they cut the B.Cu GND plane: stitch GND
+# around them when routing). The fan block moved forward (rows from y 64,
+# 17 mm pitch) to make room.
+import five_volt  # noqa: E402  (role -> reference map shared with the schematic)
 
-# Dedicated 6 V outlet (0055 owner round 15). U71 (buck input eFuse) sits on
-# the VBUS pour right of the always-on cell; its output VIN6 runs on a B.Cu
-# strip (y 24.4-27.4, then down x 171.5-174) to the buck at x 171-205,
-# y 40-58 (where the fan block was). +6V -> U72 at the right end; its output
-# OUT6V runs up an F.Cu strip at x 223-229.5 to J70 (Micro-Fit 2x2, right
-# angle) on the rear edge between J63 and H5. LED, clamp and PG divider sit
-# on the strip by the connector.
-MAIN.update({
-    # control, by U11
-    'R700': (130, 67, 90), 'R701': (127.5, 67, 90), 'R702': (125, 67, 90),
-    # U71 on the VBUS pour: OUT (VIN6) up, IN down
-    'U71': (138.5, 31, 90), 'C713': (137.5, 26.5, 0), 'C712': (142.2, 32.6, 0),
-    'R710': (135.3, 32.4, 90), 'C710': (135.3, 35.5, 90), 'C711': (133, 34, 90),
-    # buck
-    'C720': (183, 42, 0), 'C721': (183, 44.6, 0), 'C722': (183, 53.5, 0), 'C723': (182, 49.5, 90),
-    'U73': (185.5, 49.5, 0), 'C724': (189, 47.5, 90),
-    'R720': (187, 43.5, 90), 'R721': (189, 43.5, 90), 'R722': (187, 54.5, 90), 'R723': (189, 54.5, 90),
-    'L70': (198, 48, 0),
-    'C725': (208, 42.5, 0), 'C726': (208, 45.2, 0), 'C727': (208, 47.9, 0),
-    # U72 and its passives
-    'U72': (225.5, 41.5, 90), 'C733': (226, 45.5, 0), 'C734': (226, 37.2, 0),
-    'R730': (212, 44, 0), 'C730': (215.2, 44, 0), 'C731': (218.4, 44, 0),
-    'R731': (212, 46.5, 0), 'R732': (215.2, 46.5, 0), 'C732': (218.4, 46.5, 0),
-    'R733': (212, 49, 0), 'R734': (215.2, 49, 0), 'D730': (218.6, 49, 0),
-    # outlet on the rear edge, LED / clamp / PG on the OUT6V strip
-    'J70': (214.7, 9.5, 0), 'D740': (226.2, 20, 90),
-    'R740': (224.5, 26, 90), 'D741': (227.5, 26, 90), 'R741': (224.5, 30.5, 90), 'R742': (227.5, 30.5, 90),
-})
-ZONES6 = [
-    ('VIN6', 'F', [(134.5, 24.5), (143, 24.5), (143, 30.9), (134.5, 30.9)], 1),
-    ('VIN6', 'B', [(134.5, 24.4), (174, 24.4), (174, 42.6), (171.5, 42.6), (171.5, 27.4), (134.5, 27.4)], 1),
-    ('VIN6', 'F', [(171.2, 40.2), (182.8, 40.2), (182.8, 57.6), (171.2, 57.6)]),
-    ('GND', 'F', [(183.1, 40.2), (200.3, 40.2), (200.3, 57.6), (183.1, 57.6)]),
-    ('+6V', 'F', [(200.6, 40.2), (222.6, 40.2), (222.6, 41.6), (229.5, 41.6), (229.5, 57.6), (200.6, 57.6)]),
-    ('OUT6V', 'F', [(211, 11.3), (229.5, 11.3), (229.5, 41.4), (222.9, 41.4), (222.9, 14.2), (211, 14.2)]),
-]
+COL5 = [170 + 14.7 * i for i in range(4)]
+for k in range(3):     # channel selectors JP5-7 by the CTRL header J3: pin 1 (rear) = 12 V, pin 3 (front) = 5 V
+    MAIN['JP%d' % (5 + k)] = (100 + 5 * k, 63, 0)
+IN5 = [111 + 8 * i for i in range(4)]              # input eFuse x on the VBUS pour
+BAND5 = [52.6 + 2.6 * i for i in range(4)]         # B.Cu strip i: y BAND5[i] .. +2.0
+ZONES5, VIAS5 = [], []
+for i, cx in enumerate(COL5):
+    R = five_volt.refs(i)
+    t = five_volt.TAGS[i]
+    p = {
+        # OUT zone
+        R['j']: (cx + 2.4, 7.5, 0),
+        R['rled']: (cx + 11.6, 14.4, 0), R['dled']: (cx + 11.6, 16.2, 0),
+        R['dclamp']: (cx + 4.4, 15.6, 0), R['cout_o']: (cx + 10.3, 19.4, 0),
+        R['uo']: (cx + 3.0, 22.0, 90),
+        # B5V zone: output eFuse passives in two rows, output caps, inductor
+        R['rilm_o']: (cx + 1.6, 25.6, 0), R['cdv_o']: (cx + 4.8, 25.6, 0),
+        R['cit_o']: (cx + 8.0, 25.6, 0), R['cov']: (cx + 11.2, 25.6, 0),
+        R['rovt']: (cx + 1.6, 27.2, 0), R['rovb']: (cx + 4.8, 27.2, 0),
+        R['rpgt']: (cx + 8.0, 27.2, 0), R['rpgb']: (cx + 11.2, 27.2, 0),
+        R['l']: (cx + 6.6, 44.0, 90),
+        R['cff']: (cx + 13.2, 39.0, 90), R['cbst']: (cx + 13.2, 48.3, 90),
+        # buck and its small-signal parts, input caps
+        R['ub']: (cx + 6.6, 54.2, 180),
+        R['rfbt']: (cx + 10.6, 52.6, 0), R['rfbb']: (cx + 10.6, 54.2, 0), R['rmode']: (cx + 10.6, 55.8, 0),
+        R['cin1']: (cx + 1.4, 59.5, 90), R['cin2']: (cx + 4.0, 59.5, 90), R['cin3']: (cx + 6.6, 59.5, 90),
+        R['cin_hf']: (cx + 9.2, 59.5, 90),
+        # input eFuse on the VBUS pour (OUT south into its VIN5Vx island)
+        R['ui']: (IN5[i], 50.0, 270), R['cin_vbus']: (IN5[i], 43.4, 0),
+        R['rilm_i']: (IN5[i] - 1.6, 45.6, 0), R['cdv_i']: (IN5[i] + 1.6, 45.6, 0),
+        R['cit_i']: (IN5[i] - 1.6, 47.2, 0),
+    }
+    for k in range(4):
+        p[R['cout%d' % (k + 1)]] = (cx + 1.4 + 2.6 * k, 33.0, 90)
+    if i < 3:
+        p[R['ren']] = (100 + 5 * i, 71, 0)          # EN5Vn pull-down by its selector JPn
+    else:                                            # K325T control by U11 (where the 6 V control was)
+        p.update({R['rctl']: (130, 67, 90), R['ren']: (127.5, 67, 90), R['rflt']: (125, 67, 90),
+                  R['rkpt']: (cx + 1.6, 28.8, 0), R['rkpb']: (cx + 4.8, 28.8, 0)})
+    MAIN.update(p)
+    a, b = cx - 0.2, cx + 14.2
+    ZONES5 += [
+        ('OUT5V' + t, 'F', [(a, 1), (b, 1), (b, 21.9), (a, 21.9)]),
+        ('B5V' + t, 'F', [(a, 22.1), (b, 22.1), (b, 43.9), (a, 43.9)]),
+        ('SW5V' + t, 'F', [(cx + 4.3, 44.1), (cx + 8.9, 44.1), (cx + 8.9, 52.85), (cx + 4.3, 52.85)]),
+        ('VIN5V' + t, 'F', [(a, 51.6), (cx + 3.9, 51.6), (cx + 3.9, 53.25), (cx + 5.95, 53.25), (cx + 5.95, 56.5),
+                            (b, 56.5), (b, 62.7), (a, 62.7)]),
+    ]
+    # input eFuse island (F, over the VBUS pour) down to its strip; the B.Cu strip to the column
+    x0, y0 = IN5[i], BAND5[i]
+    isl = [(x0 - 3, 50.1), (x0 + 3, 50.1), (x0 + 3, y0 + 2.0), (x0 - 3, y0 + 2.0)]
+    if i == 3:      # keep clear of U11's pins (x >= 136)
+        isl = [(x0 - 3, 50.1), (x0 + 0.6, 50.1), (x0 + 0.6, y0 + 2.0), (x0 - 3, y0 + 2.0)]
+    ZONES5.append(('VIN5V' + t, 'F', isl, 1))
+    east = i >= 2                                    # strips 2-3 land on the east half of their VIN5V pour
+    xe = cx + 14.0 if east else cx + 3.8
+    ZONES5.append(('VIN5V' + t, 'B', [(x0 - 2.6, y0), (xe, y0), (xe, y0 + 2.0), (x0 - 2.6, y0 + 2.0)], 1))
+    ym = y0 + 1.0
+    for dy in (-0.5, 0.5):
+        for dx in (-1.6, 0.0) if i == 3 else (-1.2, 0.0, 1.2):
+            VIAS5.append(('VIN5V' + t, x0 + dx, ym + dy))
+        for dx in ((11.2, 12.4, 13.6) if east else (0.8, 2.0, 3.2)):
+            VIAS5.append(('VIN5V' + t, cx + dx, ym + dy))
 
 BOARDS = {
     'main': {
@@ -207,39 +221,28 @@ BOARDS = {
                          (26, 105.2), (34.5, 105.2)]),
             ('V3', 'F', [(49.5, 98), (62, 98), (62, 104.8), (76, 104.8), (76, 113.5), (51, 113.5),
                          (51, 105.2), (49.5, 105.2)]),
-            ('AON12', 'F', [(118.5, 1), (158, 1), (158, 38), (170, 38), (170, 58.5), (229, 58.5),
-                            (229, 131), (170, 131), (170, 61), (146, 61), (146, 23.9), (118.5, 23.9)]),
-            # 5 V (issue 0055): J53 pin 4 -> F4 pin 1 and F4 pin 2 -> eFuse row on B.Cu strips
-            # (they cut the B.Cu GND plane; stitch GND around them when routing),
-            # F.Cu pours at the TVS/caps and under the 5 V eFuse row
-            ('+5V_RAW', 'B', [(74.5, 115.5), (86, 115.5), (86, 121.5), (78.5, 121.5), (78.5, 133.5),
-                              (74.5, 133.5)], 1),
-            ('+5V', 'B', [(88.5, 112.5), (161.5, 112.5), (161.5, 34), (169, 34), (169, 121), (88.5, 121)], 1),
-            ('+5V', 'F', [(88.5, 112.5), (119, 112.5), (119, 123.3), (88.5, 123.3)]),
-            ('+5V', 'F', [(169.6, 24.1), (222.5, 24.1), (222.5, 37), (169.6, 37), (169.6, 35.9),
-                          (161.5, 35.9), (161.5, 34), (169.6, 34)]),
-        ] + [('OUT5V%d' % n, 'F', [(cx - 1.4, 1), (cx + 11.4, 1), (cx + 11.4, 23.9), (cx - 1.4, 23.9)])
-             for n, cx in CELLS5.items()] + ZONES6 + [('OUT%d' % n, 'F', [(8.6 + n * 13.5, 1), (21.4 + n * 13.5, 1),
-                                 (21.4 + n * 13.5, 23.9), (8.6 + n * 13.5, 23.9)]) for n in range(8)],
-        # VIN6 B.Cu strip <-> F.Cu pours at U71 and at the buck (0055 round 15)
-        'vias': [('VIN6', x, y) for x, y in ((141.0, 25.4), (142.3, 25.4), (142.3, 26.7),
-                                             (172.2, 40.9), (173.4, 40.9), (172.8, 42.1))],
+            # always-on: from U9 over the Mimas/GS105 connectors, down a corridor left of
+            # the 5 V columns (x 146-169.3) to the fan block (y 63.4-131.5)
+            ('AON12', 'F', [(118.5, 1), (158, 1), (158, 38), (169.3, 38), (169.3, 63.4), (229.5, 63.4),
+                            (229.5, 131.5), (169.3, 131.5), (169.3, 66.5), (146, 66.5), (146, 23.9),
+                            (118.5, 23.9)]),
+        ] + ZONES5 + [('OUT%d' % n, 'F', [(8.6 + n * 13.5, 1), (21.4 + n * 13.5, 1),
+                                         (21.4 + n * 13.5, 23.9), (8.6 + n * 13.5, 23.9)]) for n in range(8)],
+        # VIN5Vx B.Cu strips <-> F.Cu islands at the input eFuses and the columns' VIN5Vx pours (0055 round 16)
+        'vias': VIAS5,
         'texts': [('MEGA-KVM power v0.4 (one board)  2 oz Cu  VBUS 12 V 25 A', 50, 50, 'F', 1.5),
                   ('IN1 BANANA 25A', 17.5, 137.3, 'F', 0.8), ('IN2 PCIe 15A', 46, 137.3, 'F', 0.8),
-                  ('IN3 MOLEX 10A (+5V: F4)', 69, 137.3, 'F', 0.8), ('ROCKER', 88.5, 137.3, 'F', 0.8),
-                  ('5V', 75.3, 124.2, 'F', 0.8),
+                  ('IN3 MOLEX 10A', 69, 137.3, 'F', 0.8), ('ROCKER', 88.5, 137.3, 'F', 0.8),
                   ('JP5-7: 1-2 = 12V, 2-3 = 5V, none = off', 105, 57.8, 'F', 0.8),
                   ('12V', 96.4, 63, 'F', 0.8), ('5V', 96.4, 68.1, 'F', 0.8),
-                  ('5V ONLY (JST VH): channel set by JP5-7', 182, 39.0, 'F', 0.8),
+                  ('5V ONLY (JST VH), 5.1 V 5 A each: DUT5-7 via JP5-7, K325T via U11 P1.5', 199, 63.9, 'F', 0.8),
+                  ('5V BUCK INPUT EFUSES', 123, 40.2, 'F', 0.8),
                   ('DUT0', 10.5, 21, 'F', 1.0), ('DUT7', 105, 21, 'F', 1.0),
                   ('MIMAS / GS105 (always on)', 146, 19.5, 'F', 1.0),
                   ('CTRL: 1 GND 2 KEY 3-10 CH0-7 11 PRESENT', 104, 78.5, 'F', 0.8),
-                  ('FANS 1 GND 2 +12V 3 TACH 4 PWM', 186, 133.5, 'F', 0.8),
-                  # 6 V outlet (0055 round 15)
-                  ('DUT 6V ONLY (K325T)', 216.2, 15.7, 'F', 0.8), ('6V', 221.4, 26.0, 'F', 0.8),
-                  ('6V: U11 P1.5 on, P1.6 /FLT, P1.7 PG', 212, 38.9, 'F', 0.8),
-                  ('J70: 1-2 GND, 3-4 +6V', 215, 58.6, 'F', 0.8)]
-                 + [('DUT%d 5V ONLY' % n, cx + 5, 14.2, 'F', 0.9) for n, cx in CELLS5.items()]
+                  ('FANS 1 GND 2 +12V 3 TACH 4 PWM', 186, 133.5, 'F', 0.8)]
+                 + [(('DUT%s 5V ONLY' % five_volt.TAGS[i]) if i < 3 else 'K325T 5V ONLY', cx + 4.4, 13.3, 'F', 0.8)
+                    for i, cx in enumerate(COL5)]
                  + [('FAN%d %s' % (k, ['KVM', 'KVM', 'A', 'A', 'A', 'B', 'B', 'B'][k]),
                      FAN_CELLS[k][0] + 7.6, FAN_CELLS[k][1] + 9.4, 'F', 0.8) for k in range(8)],
     },

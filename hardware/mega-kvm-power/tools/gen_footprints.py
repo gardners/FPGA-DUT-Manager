@@ -5,6 +5,12 @@
   datasheet text: signal pads 0.6 x 0.25 mm on a 0.45 mm pitch at the
   outer edge (land width 2.4 mm), IN/OUT bars 0.30 x 1.75 mm.
   CHECK AGAINST THE TI DRAWING BEFORE FAB.
+* Texas_RPA0010A: TPS5683x / TPS56637 VQFN-HR-10 3x3 mm (issue 0055
+  round 16). Pads from the TI RPA0010A example board layout (SLVSGM3B
+  p.32, drawing 4224047/A): pins 1-4 0.6 x 0.25 at x -1.4, pitch 0.5;
+  pins 5/7/10 0.25 x 0.6; SW (6) 0.25 x 1.7; PGND (9) 0.4 x 2.1; VIN (8)
+  0.4 x 2.1 bar with three 0.56 mm fingers. CHECK AGAINST THE TI DRAWING
+  BEFORE FAB.
 * Molex 8981 4-pin peripheral power header (5.08 mm pitch, 1.57 mm pins),
   vertical, e.g. Molex 15-24-4048 / TE 1-350945-0 class. CHECK HOLE SIZES AND
   PEG POSITIONS AGAINST THE CHOSEN PART.
@@ -58,6 +64,28 @@ def rpw():
     return name, L
 
 
+def rpa():
+    name = 'Texas_RPA0010A_VQFN-HR-10_3x3mm'
+    L = head(name, 'TI RPA0010A VQFN-HR-10 3x3 mm (TPS56837/TPS56637/TPS56A37). Pads from TI example layout '
+                   '4224047/A; verify before fab.')
+    for i, y in enumerate((-0.75, -0.25, 0.25, 0.75)):   # 1 EN, 2 FB, 3 AGND, 4 PG
+        L.append(smd(str(i + 1), -1.4, y, 0.6, 0.25))
+    L.append(smd('5', -0.93, 1.4, 0.25, 0.6))     # SS
+    L.append(smd('6', 0.37, 0.85, 0.25, 1.7))     # SW
+    L.append(smd('7', 0.87, 1.4, 0.25, 0.6))      # BOOT
+    L.append(smd('8', 0.95, -0.65, 0.4, 2.1))     # VIN bar
+    for y in (-0.75, -0.25, 0.25):                # VIN fingers
+        L.append(smd('8', 1.40, y, 0.62, 0.25))
+    L.append(smd('9', -0.21, -0.65, 0.4, 2.1))    # PGND
+    L.append(smd('10', -0.93, -1.4, 0.25, 0.6))   # MODE
+    L.append(rect(-1.5, -1.5, 1.5, 1.5, 'F.Fab', 0.1))
+    L.append(rect(-1.95, -1.95, 1.95, 1.95, 'F.CrtYd'))
+    L.append(line(-1.6, -1.6, -1.2, -1.6, 'F.SilkS'))
+    L.append('\t(fp_circle (center -1.75 -1.15) (end -1.65 -1.15) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))')
+    L.append(')')
+    return name, L
+
+
 def molex8981():
     name = 'Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical'
     L = head(name, 'Molex 8981-series 4-pin peripheral (5.25in drive) power header, vertical, 5.08 mm pitch. 1=+12V 2=GND 3=GND 4=+5V. Verify against chosen part.', smd=False)
@@ -95,7 +123,7 @@ def msop10_narrow():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for fn in (rpw, molex8981, msop10_narrow):
+    for fn in (rpw, rpa, molex8981, msop10_narrow):
         name, lines = fn()
         with open(os.path.join(OUT, name + '.kicad_mod'), 'w') as f:
             f.write('\n'.join(lines) + '\n')

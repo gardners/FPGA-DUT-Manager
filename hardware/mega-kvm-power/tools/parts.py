@@ -11,7 +11,8 @@ FP_C1206 = 'Capacitor_SMD:C_1206_3216Metric'
 FP_LED = 'LED_SMD:LED_0603_1608Metric'
 
 # value -> LCSC (JLC basic unless noted)
-LCSC_R = {'0R': 'C21189', '100R': 'C22775', '10k': 'C25804', '100k': 'C25803', '4k7': 'C23162', '1k': 'C21190', '20k': 'C4184'}
+LCSC_R = {'0R': 'C21189', '100R': 'C22775', '10k': 'C25804', '100k': 'C25803', '4k7': 'C23162', '1k': 'C21190', '20k': 'C4184',
+          '75k': 'C23242', '47k': 'C25819', '953': 'C2933268'}
 LCSC_C = {'100n': 'C14663'}
 
 
@@ -29,6 +30,23 @@ EFUSE_L = dict(lib='mega-kvm-power:TPS259470', fp='mega-kvm-power:Texas_RPW0010A
                value='TPS259470LRPWR', fields={'LCSC': 'C3662793', 'MPN': 'TI TPS259470LRPWR'})
 EFUSE_A = dict(lib='mega-kvm-power:TPS259470', fp='mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm',
                value='TPS259470ARPWR', fields={'LCSC': 'C3662799', 'MPN': 'TI TPS259470ARPWR'})
+# 5 V outputs (issue 0055 owner round 16): output eFuse, buck, inductor. Looked up 2026-12-08 (jlcsearch).
+EFUSE_HI = dict(lib='mega-kvm-power:TPS25970', fp='mega-kvm-power:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm',
+                value='TPS25970ARPWR',
+                fields={'LCSC': 'C5219036', 'MPN': 'TI TPS25970ARPWR 2.7-23 V 7 A 9.8 mOhm eFuse, adjustable OVLO, '
+                                                   'FLT, auto-retry (same RPW package and pinout as the TPS259470)'})
+BUCK5 = dict(lib='mega-kvm-power:TPS56837', fp='mega-kvm-power:Texas_RPA0010A_VQFN-HR-10_3x3mm', value='TPS56837RPAR',
+             fields={'LCSC': 'C22428366', 'MPN': 'TI TPS56837RPAR 4.5-28 V 8 A sync buck, D-CAP3, Eco-mode, '
+                                                 'VQFN-HR-10 3x3 (no exposed pad); pin-compatible TPS56637 / TPS56A37'})
+L_BUCK5 = dict(lib='Device:L', fp='Inductor_SMD:L_Changjiang_FXL1040', value='3.3u',
+               fields={'LCSC': 'C167229', 'MPN': 'Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, '
+                                                 '11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)'})
+C10U50 = dict(lib='Device:C', fp=FP_C1206, value='10u',
+              fields={'LCSC': 'C13585', 'Voltage': '50V', 'MPN': 'Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206'})
+C22U25 = dict(lib='Device:C', fp=FP_C1206, value='22u',
+              fields={'LCSC': 'C12891', 'Voltage': '25V', 'MPN': 'Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206'})
+C120P = dict(lib='Device:C', fp=FP_C, value='120p',
+             fields={'LCSC': 'C1643', 'Voltage': '50V', 'MPN': '0603CG121J500NT 120 pF 50 V C0G'})
 LED_G = dict(lib='Device:LED', fp=FP_LED, value='green', fields={'LCSC': 'TBD (0603 green, JLC basic)'})
 LED_R = dict(lib='Device:LED', fp=FP_LED, value='red', fields={'LCSC': 'TBD (0603 red, JLC basic)'})
 SS34 = dict(lib='Device:D_Schottky', fp='Diode_SMD:D_SMA', value='SS34',
@@ -41,8 +59,6 @@ LDO = dict(lib='Regulator_Linear:L78L33_SOT89', fp='Package_TO_SOT_SMD:SOT-89-3'
            fields={'LCSC': 'TBD (78L33 SOT-89, 30 V in)', 'MPN': 'ST L78L33ACUTR'})
 TVS = dict(lib='mega-kvm-power:TVS_Uni', fp='Diode_SMD:D_SMC', value='SMCJ15A',
            fields={'LCSC': 'C2834490', 'MPN': 'MDD SMCJ15A 1500 W, Vrwm 15 V, Vc 24.4 V'})
-TVS5 = dict(lib='mega-kvm-power:TVS_Uni', fp='Diode_SMD:D_SMB', value='SMBJ5.0A',
-            fields={'LCSC': 'C2758500', 'MPN': 'SMBJ5.0A 600 W, Vrwm 5.0 V, Vbr 6.4 V min, Vc 9.2 V (issue 0055)'})
 PFET = dict(lib='mega-kvm-power:PMOS_TDSON8', fp='Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm',
             value='BSC030P03NS3G', fields={'LCSC': 'C152375', 'MPN': 'Infineon BSC030P03NS3G -30 V 3 mOhm'})
 NFET = dict(lib='Transistor_FET:2N7002', fp='Package_TO_SOT_SMD:SOT-23', value='2N7002',
