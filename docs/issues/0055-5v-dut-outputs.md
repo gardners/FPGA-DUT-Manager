@@ -257,3 +257,21 @@ Lead decisions (veto-able):
 * Q4: faults read over I2C only; the STATUS header J4 is removed.
 * Q5: each half drives 4 of the 8 fans (the boards stay identical); which fans plug into which half is cabling:
   spread each area across both halves.
+
+### 2026-12-09 owner answers on round 17b (logged before implementation)
+
+Owner: "Q1: SOmething that works at 3.3V, so we dont have level converters on the I2C bus. If you need a level
+shifting buffer on its outputs to the relay input things, then do that. Q2. We only need to make 1 - 5 of these, so
+low stock for DIP is fine. Q3: "Q3 rec". Q4: Q4 rec -- each half has to work alone."
+
+Lead decisions:
+* The chain is a plain **3.3 V I2C bus**: no level translator (TCA9517A removed); the controller must be 3.3 V
+  (3.3 V Arduino-class board or an FPGA board). Chain connector back to JST PH 3-pin GND/SDA/SCL (no VIO).
+* Because each half must work alone and the halves can be powered from separate sources, an unpowered half must
+  still not clamp or back-power the bus: the agent verifies in datasheets whether the bus-facing chips are
+  high-impedance when unpowered, and otherwise keeps a same-voltage (3.3 V to 3.3 V) isolation buffer plus
+  Schottky-isolated pull-ups (as in round 17a). That is isolation, not level conversion.
+* The expander outputs drive the eFuse EN pins at 3.3 V; EN thresholds are about 1.2 V, so no output buffer is
+  needed (agent confirms against the TPS259470/TPS25970 datasheets).
+* MCP23017 DIP-28 in a socket stays (1-5 boards, so low stock is fine). Q3: one OK line per 5 V outlet. Q4: 10 k
+  chain pull-ups on every half.
