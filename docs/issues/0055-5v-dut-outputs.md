@@ -399,3 +399,26 @@ Lead decisions:
   needed (agent confirms against the TPS259470/TPS25970 datasheets).
 * MCP23017 DIP-28 in a socket stays (1-5 boards, so low stock is fine). Q3: one OK line per 5 V outlet. Q4: 10 k
   chain pull-ups on every half.
+
+### 2026-12-09 Progress: round 17c applied (agent, feature/power-halves)
+
+* Chain = plain 3.3 V I2C: TCA9517A and VIO removed; J5/J6 JST PH 3-pin
+  GND/SDA/SCL (C131339), 1:1. 3.3 V controllers only; a 5 V Arduino needs its
+  own shifter at its end (documented, not on the board).
+* Datasheet check (quotes in power-board.md "Unpowered half"): **MCP23017
+  clamps** (DS20001952D abs max "-0.6V to (VDD + 0.6V)" on all pins, IIK for
+  VI > VDD); TCA9548A (SCPS207H: VI max 7 V, 5 V tolerant, hot insertion) and
+  TMP75 (SBOS288M: SDA/SCL abs max 6.5 V, not V+ + 0.3) do not. So each half
+  keeps a **TCA4307** (C880333; 3.3 V both sides; SCPS270B 7.3.5 high-Z below
+  UVLO) between the chain and its local devices, and the chain pull-ups (10 k
+  per half) are fed from the local 3.3 V through a BAT54WS. TI's common-node
+  caveat (8.2.1.2) concerns a controller that is itself behind a buffer; ours
+  sits on the shared node, one buffer per path (8.2.1.1 allows two).
+* EN drive: MCP23017 VOH >= VDD - 0.7 V -> EN >= 2.35 V worst case through
+  1 k / 20 k vs VUVLO(R) max 1.223 V (TPS25947) and VEN_ON max 1.26 V
+  (TPS56837); VOL 0.6 V -> EN <= 0.57 V vs falling minimum 1.0 V. No output
+  buffer needed.
+* Kept: MCP23017-E/SP in a DIP socket, one OK line per 5 V outlet, 10 k
+  chain pull-ups on every half. ERC 0, DRC 0 (unrouted), 298 parts.
+* Open: 1 TCA4307 per half (rec) vs MCP23017 behind a mux channel without a
+  buffer (alt).

@@ -360,3 +360,6 @@ issue 0055 progress note of 2026-12-09 and power-board.md "Two half-boards
 2026-12-09 (round 17b): rocker per half (no master link); every output on an MCP23017 (DIP socket, 0x20 + ID);
 chain JST PH 4-pin GND/VIO/SDA/SCL through a TCA9517A per half (any controller 1.8-5.5 V, unpowered half isolated);
 STATUS header removed; the shield no longer connects to the power board. ERC 0, DRC 0.
+
+2026-12-09 (round 17c): the chain is a plain 3.3 V I2C bus (JST PH 3-pin GND/SDA/SCL, 3.3 V controller only),
+with a TCA4307 per half because the MCP23017 clamps SDA/SCL to its VDD. ERC 0, DRC 0.
