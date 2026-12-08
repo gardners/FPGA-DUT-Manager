@@ -48,8 +48,8 @@ from `tools/five_volt.py` with `half=True`, the input stage from
 `tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
 rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
 which the case generator still reads until the case follows round 17.
-Results (2026-12-09, round 17c): **ERC 0, DRC 0** with schematic parity
-(unrouted: 499 unconnected pads, as in round 16), 298 parts.
+Results (2026-12-09, round 17d): **ERC 0, DRC 0** with schematic parity
+(unrouted: 499 unconnected pads, as in round 16), 304 parts.
 
 ### What changed and why
 
@@ -94,8 +94,9 @@ Results (2026-12-09, round 17c): **ERC 0, DRC 0** with schematic parity
 
 | Ref | Connector | Pins |
 |---|---|---|
-| J5 "I2C IN" (left edge) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
-| J6 "I2C OUT" (right edge) | same part | same pins, wired 1:1 to J5 (pass-through) |
+| J5 "3V3 IN" (left edge) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
+| J6 "3V3 OUT" (right edge) | same part | same pins, wired 1:1 to J5 (pass-through) |
+| J7 "5V IN" (left edge, above J5; round 17d) | JST PH 4-pin vertical, B4B-PH-K-S (C131334, 132k, $0.05) | 1 GND, 2 +5V (from the Arduino), 3 SDA, 4 SCL: for a 5 V Arduino, see "5V IN" below |
 
 * **Owner (round 17c): no level translator on the bus.** The chain is a
   plain **3.3 V** I2C bus and the controller must be a 3.3 V device (a
@@ -176,6 +177,50 @@ TCA4307DGKR (C880333, 9,513 in stock, $2.69), datasheet SCPS270B:
 * **Local (OUT side)**: 4.7 k to the local 3.3 V (R15/R16). The fan
   controllers behind the TCA9548A keep their own 4.7 k per channel.
 
+#### 5V IN: a 5 V Arduino on the 3.3 V chain (round 17d)
+
+Owner: "dual I2C headers, one for 5V arduino and one for 3.3V. For arduino
+it would go in to that one on the first board, then chain via 3.3V out to
+3.3V in I2C on the 2nd board." Each half has J7 "5V IN" (PH **4-pin**, so a
+3-pin 3.3 V cable cannot go in) and behind it a **TCA9517ADGKR** (U19,
+C201698, 15,156 in stock, $0.49), datasheet SCPS245E:
+
+* **Wiring**: B side (SDAB/SCLB, VCCB = the Arduino's +5V on J7 pin 2) to
+  the Arduino; A side (SDAA/SCLA, VCCA = the half's 3.3 V) on the **shared
+  3.3 V chain** (the J5/J6 side of the TCA4307, where a 3.3 V controller
+  would sit), so the Arduino is just another controller on the chain. EN
+  tied to VCCB (7.3.2: "an active-high enable (EN) input with an internal
+  pull-up to VCCB"). 10 k pull-ups to the Arduino's 5 V on SDAB/SCLB (R20/R21;
+  Wire's internal pull-ups are ~30-50 k).
+* **Who powers it**: 7.1 "VCCA is only used to provide the 0.3 x VCCA
+  reference to the A-side input comparators and for the power-good-detect
+  circuit. The TCA9517A logic and all I/Os are powered by the VCCB pin."
+  So the Arduino's 5 V supplies U19 (a few mA); the half's 3.3 V is only a
+  reference.
+* **Supply order and unpowered states**: 9 "VCCB and VCCA can be applied in
+  any sequence at power up ... keeps the output drivers turned off until
+  VCCB is above 2.5V and the VCCA is above 0.8V"; 7.1 "All inputs and I/Os
+  are over-voltage tolerant to 5.5V, even when the device is unpowered
+  (VCCB and/or VCCA = 0V)"; the revision history notes "Deleted VCCA < VCCB
+  from the Design Requirements list". So an unused 5V IN (no Arduino, VCCB
+  = 0) and a half whose 3.3 V is off (VCCA = 0) both leave the chain alone.
+* **Offsets and accelerators**: the B side has the ~0.5 V buffered low
+  (7.3.3); it faces the Arduino only (ATmega328P TWI VIL 0.3 x 5 V = 1.5 V,
+  so 0.5 V reads low). The A side "drives a hard low" with an input
+  threshold of 0.3 x VCCA = 1.0 V, and "the A-side can be connected directly
+  to any other buffer with static- or dynamic-offset voltage" (7.1); only
+  "the B-side cannot be connected to a device with rise time accelerators".
+  So the A side may share the chain with the TCA4307s' IN sides and their
+  accelerators. A target's low reaches the chain at its VOL + ~60 mV
+  (TCA4307), well under the A side's 1.0 V threshold.
+* **One controller per chain**: use either one 5V IN (on one half) or one
+  3.3 V controller on a 3V3 IN, never both, and never two 5V INs.
+* **Limitation**: the Arduino reaches the chain through the half it is
+  plugged into, so if that half is unpowered (VCCA = 0, U19 off) the Arduino
+  cannot reach the other halves either. Plug it into the half that is
+  normally powered (half 0); a 3.3 V controller on the plain chain has no
+  such dependency.
+
 #### MCP23017 outputs drive the enables directly (no output buffer)
 
 Each enable is MCP23017 GPIO -> 1 k -> EN node -> 20 k to GND:
@@ -197,7 +242,7 @@ Each enable is MCP23017 GPIO -> 1 k -> EN node -> 20 k to GND:
 
 ### Address map (2-bit ID; the chain is its own bus)
 
-ID jumpers: **JP3 = ID bit 0, JP4 = ID bit 1** (1x2 2.54 mm headers +
+ID jumpers: **JP3 = ID bit 0, JP4 = ID bit 1** (right of the MCP23017 socket, JP3 above JP4; silk "ID0 ID1"; 1x2 2.54 mm headers +
 shunts, fitted at box assembly; open = 0, shunt = 1; 10 k pull-downs
 R13/R14). Half 0 (left): no shunts. Half 1 (right): JP3 only. IDs 2-3 are
 free for more halves at no extra cost.
@@ -260,10 +305,11 @@ the LOCATE LED, GPB7 is unused (set it as an output, low).
 |---|---|
 | 3.3 V Arduino-class (Due, Zero, Nano 33, ESP32, RP2040/Pico) | GND, SDA, SCL straight to J5 of half 0 |
 | FPGA board (e.g. a Mimas A7 header pin pair on a 3.3 V bank) | GND, SDA, SCL to J5; open-drain I2C master in the FPGA (drive low or release) |
-| **5 V Arduino (Uno, Nano, Mega)** | **not directly**: fit a bidirectional 3.3 V / 5 V I2C level shifter (PCA9306 or BSS138 module) at the controller end, with the 3.3 V side to J5 and nothing pulled to 5 V on the chain. Not on our board |
+| **5 V Arduino (Uno, Nano, Mega)** | **J7 "5V IN" of half 0** (PH 4-pin): 1 GND, 2 the Arduino's 5 V pin, 3 SDA (A4 / pin 20), 4 SCL (A5 / pin 21). U19 translates; then half 0's J6 3V3 OUT chains to half 1's J5 3V3 IN as usual. Never also connect a 3.3 V controller |
 
-One cable from the controller to half 0's J5, one from half 0's J6 to
-half 1's J5 (more halves continue the chain). The controller may power up
+One cable from the controller to half 0's J5 (or, for a 5 V Arduino,
+half 0's J7), one from half 0's J6 to half 1's J5 (more halves continue the
+chain). Exactly one controller per chain. The controller may power up
 before or after the halves.
 
 ### Master switch per half
@@ -307,9 +353,9 @@ the fuses and eFuses remain the hard limit.
   holders F1-F3 21 mm behind the edge, then rocker J54 (x 83-94).
   Input-selected LEDs D507-D509 behind the connectors.
 * **Logic pocket** on the left (x 1-27, y 40-81): ID jumpers JP3/JP4,
-  TCA4307 U18 and D14, I2C IN J5 (pins at x 3.5, y 62.5-66.5), the MCP23017 socket
+  5V IN J7 (pins at x 3.5, y 46.5-52.5), 3V3 IN J5 (pins at x 3.5, y 59-63), TCA9517A U19, TCA4307 U18 and D14, the MCP23017 socket
   (x 11.4-22.2, y 41.4-77.7) and its passives, the LOCATE LED.
-  **Right edge**: I2C OUT J6 (pins at x 112.5, y 64.5-68.5).
+  **Right edge**: 3V3 OUT J6 (pins at x 112.5, y 64.5-68.5).
 * Middle: VBUS pour (bulk caps, LDO, the two buck input eFuses with B.Cu
   strips to the 5 V columns); the mux / fan-controller column (U12, U14,
   U15) at x 57-79; the always-on corridor (x 80-84) down to the 2 x 2 fan
@@ -324,8 +370,10 @@ the fuses and eFuses remain the hard limit.
 |---|---|---|---|
 | Microchip MCP23017-E/SP (SPDIP-28) + 28-pin 0.3 in DIP socket | U11 output/status expander | C647352 (SOIC-28 MCP23017-E/SO C47023 as same-chip fallback) | **97** ($3.17); SOIC 2,836 ($1.76). Socket: TBD (JLC-stocked 28-pin 0.3 in) |
 | TI TCA4307DGKR | U18 chain isolation buffer (3.3 V both sides) | C880333 | 9,513, $2.69 |
+| TI TCA9517ADGKR | U19 5V IN translator (round 17d) | C201698 | 15,156, $0.49 |
 | BAT54WS | D14 chain pull-up supply | C124205 | as round 13 |
-| JST B3B-PH-K-S | J5/J6 I2C IN/OUT | C131339 | 63.9k, $0.05 |
+| JST B3B-PH-K-S | J5/J6 3V3 IN/OUT | C131339 | 63.9k, $0.05 |
+| JST B4B-PH-K-S | J7 5V IN | C131334 | 132k, $0.05 |
 | 1x2 2.54 mm header + shunt | JP3/JP4 ID | C2902690 (any 1x2 header) + C100114 shunt | 948; shunts loose, fitted at box assembly |
 | 0603 blue LED + 1 k | D15/R17 LOCATE | TBD (JLC basic) | |
 
@@ -334,10 +382,10 @@ Also: J54's XH 3-pin is C144394 (B3B-XH-A, 48k; the note said C144395
 JP1 (3V3 to I2C), JP5-JP7, J21 (second Mimas), J34-J37 + U34-U37 (fans
 4-7), U16/U17 (EMC2302 2-3), U5-U8 (12 V eFuses 4-7), the third/fourth 5 V
 chains (U63/U64, U67/U68, U73/U74, J63/J64), the TCA9535, R4-R6, R10/R12,
-and the 5 V outlets' separate /FLT pull-ups. Per half 298 parts; two
+and the 5 V outlets' separate /FLT pull-ups. Per half 304 parts; two
 halves need 2 x the BOM (`out/mega-kvm-power-half-bom.csv` is per board).
-Evaluated and not used: TCA9517A (round 17b translator; removed in 17c,
-the owner wants no level conversion on the bus), PCA9306 (VREF1 <=
+Evaluated and not used: TCA9517A as the chain translator (round 17b;
+the chain stays plain 3.3 V, the TCA9517A now only serves 5V IN), PCA9306 (VREF1 <=
 VREF2 - 0.6 V: no fixed orientation serves 1.8-5.5 V controllers and
 isolates a dead half), TCA9539/TCA9535 (owner prefers THT; MCP23017 is
 1.8-5.5 V and THT-available).
@@ -391,9 +439,12 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
    from the open top as before; banana positions x 8 / 27.05 and
    123 / 142.05 from the left edge of the pair (if the panel-mount banana
    sockets go through the panel, the panel needs two pairs of holes).
-6. Cables: a PH 3-pin I2C cable from the controller to half 0's J5 and a
-   short one from half 0's J6 to half 1's J5; room for the controller
-   (a 3.3 V Arduino-class board or an FPGA board) near the halves.
+6. Cables and connectors: **three I2C headers per half**, all vertical on
+   the board, plugged from above: J7 "5V IN" (PH 4-pin) and J5 "3V3 IN"
+   (PH 3-pin) on the left edge, J6 "3V3 OUT" (PH 3-pin) on the right edge.
+   A cable from the controller (PH 4-pin to J7 for a 5 V Arduino, or PH
+   3-pin to J5 for a 3.3 V controller) and a short PH 3-pin from half 0's J6
+   to half 1's J5; room for the controller near the halves.
 
 **Shield** (`docs/hardware/shield-pinplan.md`, `hardware/mega-kvm-shield/`,
 shield agent): **no connection to the power board any more.**

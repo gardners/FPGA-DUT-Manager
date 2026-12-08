@@ -432,3 +432,22 @@ Lead decisions:
   I2C pins high-impedance and 5.5 V tolerant when unpowered, so an unused 5V IN (no Arduino) and an unpowered half
   both stay off the bus. The B side's ~0.5 V buffered low is well below the ATmega's 0.3 x 5 V input low. Only one
   5V IN in a chain may be used (one controller).
+
+### 2026-12-09 Progress: round 17d applied (agent, feature/power-halves)
+
+* Each half has three I2C headers: J7 **5V IN** (JST PH 4-pin: GND, +5V from
+  the Arduino, SDA, SCL; C131334), J5 **3V3 IN** and J6 **3V3 OUT** (PH 3-pin,
+  plain 3.3 V chain, 1:1). TCA4307 isolation kept.
+* Behind 5V IN: **TCA9517ADGKR** U19 (C201698). B side (VCCB = Arduino 5 V,
+  ~0.5 V buffered low) to the Arduino; A side (VCCA = local 3.3 V, reference
+  only, hard low) on the shared chain beside the TCA4307 IN sides; EN tied to
+  VCCB; 10 k pull-ups to the Arduino 5 V. Checked in SCPS245E: any supply
+  order (9); I/Os 5.5 V tolerant and drivers off while VCCB < 2.5 V or
+  VCCA < 0.8 V (7.1, 9), so an unused 5V IN or an unpowered half stays off
+  the bus; "the A-side can be connected directly to any other buffer", only
+  the B side must not see rise-time accelerators (7.1); "VCCA is only used to
+  provide the 0.3 x VCCA reference" (the Arduino powers U19).
+* One controller per chain (one 5V IN or one 3.3 V controller). Limitation:
+  the Arduino reaches the chain through the half it plugs into, so that half
+  (half 0) must be powered.
+* ERC 0, DRC 0 (unrouted), 304 parts. Case list: three I2C headers per half.

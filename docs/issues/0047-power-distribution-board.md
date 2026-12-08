@@ -363,3 +363,5 @@ STATUS header removed; the shield no longer connects to the power board. ERC 0, 
 
 2026-12-09 (round 17c): the chain is a plain 3.3 V I2C bus (JST PH 3-pin GND/SDA/SCL, 3.3 V controller only),
 with a TCA4307 per half because the MCP23017 clamps SDA/SCL to its VDD. ERC 0, DRC 0.
+
+2026-12-09 (round 17d): third I2C header per half, J7 "5V IN" (PH 4-pin) with a TCA9517A, so a 5 V Arduino joins the 3.3 V chain. ERC 0, DRC 0.
