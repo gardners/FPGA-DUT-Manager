@@ -178,3 +178,26 @@ Lead interpretation (defaults, veto-able):
 * Connector: the K325T outlet moves to the same JST VH 2-pin as J61-J63 ("5V ONLY"), so every 5 V lead is the same.
 * Budget: 4 x 25 W = 100 W, about 9.3 A at 12 V on top of the DUT 12 V outputs. The input fuses and the LTC4417 path
   limit the sum, so check it against each input, especially the Molex 10 A input.
+
+## 2026-12-09 owner round 17: split the power feed into two domains (logged before implementation)
+
+Round 16 (branch `feature/power-5v-bucks`, 4773bb6) put all four 5 A bucks on one VBUS: with the always-on
+group that is 13.2 A at 12 V, 0.7 A over the PCIe spec and 3.2 A over the Molex input.
+
+Owner (2026-12-09): "Add a 2nd PCIe 8-pin connector and also a 2nd Molex connector, so that we can split the power
+feed into two roughly equal domains. In fact, maybe it becomes two independent identical half-boards with I2C ID and
+chain between them?" (This answers the round-16 budget question: more inputs, not a software budget.)
+Also: number owner questions so they can be answered by number.
+
+Lead proposal sent to the owner (numbered questions, defaults veto-able):
+* Q1 Rec: two identical half-boards (~115 x 138.5 mm, side by side in today's 230 mm footprint), each with its own
+  banana + PCIe 8-pin + Molex inputs and LTC4417, its own VBUS, 4 DUT channels, 2 x 5 V buck, 1 Mimas, 4 fans, its own
+  always-on eFuse. ID jumper sets the I2C addresses (TCA9535 0x24/0x25, TCA9548A 0x70/0x71, TMP75).
+  Chain: the control header in/out pass shifted CTRL lines (board 0 uses CTRL0-3 and forwards CTRL4-7 as the next
+  board's CTRL0-3), plus I2C/INT through and master-on. Alt: one board with two VBUS domains.
+* Q2 Rec: per half, CH3 switchable 12/5 V plus one dedicated I2C-switched "5V ONLY" outlet (2 bucks per half, 4 in all;
+  the K325T takes a dedicated outlet). Alt: CH2-3 switchable, no dedicated outlet.
+* Q3 Rec: no power cross-link between halves (each LTC4417 owns its VBUS); run both halves from one PC PSU with two of
+  its PCIe leads. Alt: a VBUS bridge.
+* Per half at full 5 V load: 2 x 2.27 A + ~2.5 A always-on = ~7 A, leaving ~5.5 A (PCIe) / ~3 A (Molex) for the four
+  12 V channels.
