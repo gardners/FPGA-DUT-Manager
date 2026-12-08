@@ -210,3 +210,10 @@ Build **78b9fc14** from the merge commit: TIMING MET, WNS +0.150 ns, WHS +0.016 
 d8f4f203 (+0.012), because placement varies from build to build. Saved as build/bits/supervisor-78b9fc14.bit.
 Not on hardware. Next: the two-board test (plan above), once Mimas #2 is set up as supervisor B1. Before that, the
 build could be loaded on B0 alone: hwtest should stay 69/0, with the KVM check SKIPping because only one board is present.
+
+## 2026-12-08 22:52 on hardware, one board (lead)
+
+78b9fc14 on B0: hwcheck PASS, **hwtest 69/0**. The KVM INFO line shows flags 3 (enabled), kbd m1 video m1, no
+known remote machines, ctrl tx/rx 0. "kvm remote video" SKIPs because only one board is present.
+Promoted to known-good (main = 78b9fc1) and written to SPI flash (boot 7cb8e941).
+Two-board test: waits for Mimas #2 as B1.
