@@ -5,13 +5,15 @@ placement.BOARDS['half'].
 footprint. Origin rear-left, y grows towards the front (inputs on the front
 edge, as on the one board). Rear edge, left to right: CH0-3 screw terminals |
 Mimas Mini-Fit + GS105 jack (always-on) | 5VA / 5VB JST VH columns.
-Middle: VBUS pour (left) with the bulk caps, LDO and the two buck input
-eFuses; the I2C housekeeping column (x 57-79.5); the always-on corridor
-(x 79.8-83.6) down to the 2 x 2 fan block (x 59.6-110.3, y 63.4-97.6).
-Left-edge pocket (x 1-12, y 43.6-69): I2C IN J5, STATUS J4, ID jumpers
-JP3/JP4; right edge: I2C OUT J6 (y 67-77), so the OUT of the left half is
-next to the IN of the right half. Front strip: the round-12 input stage, with
-the LTC4417, LED logic and master/link connectors moved into x 62-110.
+Middle: the logic pocket on the left (x 1-27, y 40.4-80.9: I2C IN J5,
+TCA9517A U18, ID jumpers JP3/JP4, the MCP23017 U11 in a DIP-28 socket and
+its passives); the VBUS pour (x 27.6-56, and full width at y 24-40 and
+81-86) with the bulk caps, LDO and the two buck input eFuses; the fan/mux
+column (x 57-79.5); the always-on corridor (x 79.8-83.6) down to the 2 x 2
+fan block (x 59.6-110.3, y 63.4-97.6). Right edge: I2C OUT J6 at the same
+depth as J5, so the OUT of the left half is next to the IN of the right half.
+Front strip: the round-12 input stage, with the LTC4417, LED logic and the
+rocker connector moved into x 62-110 (round 17b: no master link).
 """
 import five_volt
 
@@ -39,25 +41,25 @@ def build(MAIN):
         H[ref] = (cx + (k % 3) * 3.2, 28.5 + (k // 3) * 2.2, 0)
     H.update({
         'J20': (59.5, 4.5, 90), 'J22': (76, 14.5, 180),
-        # VBUS bulk, 3.3 V, OVLO
-        'C1': (18.5, 47), 'C2': (32, 47), 'C3': (28, 56, 90),
-        'U10': (20, 58), 'C4': (16.5, 62.5), 'C5': (23.5, 62.5),
-        'R1': (28, 60.2), 'D1': (31, 60.2), 'R2': (34.5, 57), 'R3': (37.5, 57), 'C6': (40.5, 59),
+        # VBUS bulk, 3.3 V, OVLO (VBUS pour x 27.6-56)
+        'C2': (35, 47), 'C1': (35, 60), 'C3': (53.5, 63, 90),
+        'U10': (47, 63), 'C4': (45, 70), 'C5': (49, 70),
+        'R1': (29.5, 70), 'D1': (32.5, 70), 'R2': (35.5, 70), 'R3': (38.5, 70), 'C6': (41.5, 70),
         'C504': (47.5, 79.5, 0), 'C505': (49.5, 83.5, 90), 'C516': (56, 92, 90),
-        # left-edge pocket: I2C IN, STATUS, ID jumpers
-        'J5': (3.5, 47.5, 270), 'J4': (9.5, 46.5), 'JP3': (3.5, 57.5), 'JP4': (3.5, 65.3),
-        # right edge: I2C OUT
-        'J6': (112.5, 70, 270),
-        # housekeeping column (x 57-79.5, y 36-63)
-        'U11': (62, 41), 'U12': (73, 41),
-        'U14': (61.5, 51.5), 'U15': (61.5, 56), 'U18': (76, 57.5),
-        'C401': (67, 51.5, 90), 'C402': (67, 56, 90), 'R410': (69.5, 51.5, 90), 'R411': (69.5, 56, 90),
-        'R403': (72, 51.5, 90), 'R404': (74.5, 51.5, 90), 'C408': (72, 56, 90),
-        'R7': (58.5, 47, 90), 'R13': (61, 47, 90), 'R14': (63.5, 47, 90), 'R400': (66, 47, 90),
-        'C400': (68.5, 47, 90), 'C7': (71, 47, 90), 'R401': (73.5, 47, 90), 'R402': (76, 47, 90),
-        'R15': (58.5, 60.5, 90), 'R16': (61, 60.5, 90), 'R8': (63.5, 60.5, 90), 'R9': (66, 60.5, 90),
-        'D14': (75.3, 61.5, 0),
-        'H1': (3.5, 40), 'H2': (3.5, 76.5), 'H3': (111.7, 8), 'H4': (111.5, 135), 'H5': (111.5, 99.5),
+        # left logic pocket: I2C IN + repeater, ID jumpers, MCP23017 (DIP-28 socket) and its passives
+        'J5': (3.5, 62.5, 270), 'JP3': (3.5, 47), 'JP4': (3.5, 54.8),
+        'U18': (8.5, 55.5, 90), 'C408': (7.5, 61), 'C410': (7.5, 50.5), 'R8': (7.5, 47), 'R9': (7.5, 45),
+        'U11': (13, 43),
+        'C7': (24.8, 42.5), 'R7': (24.8, 44.5), 'C11': (24.8, 46.5), 'R13': (24.8, 48.5), 'R14': (24.8, 50.5),
+        'R17': (24.8, 52.5), 'D15': (24.8, 54.5), 'R15': (24.8, 56.5), 'R16': (24.8, 58.5),
+        # right edge: I2C OUT, same depth as J5
+        'J6': (112.5, 64.5, 270),
+        # fan controller / mux column (x 57-79.5, y 36-58)
+        'U12': (64, 41), 'C400': (70, 38.5, 90), 'R400': (72.5, 38.5, 90),
+        'R401': (70, 43, 90), 'R402': (72.5, 43, 90), 'R403': (75, 43, 90), 'R404': (77.5, 43, 90),
+        'U14': (62, 50), 'U15': (62, 55),
+        'C401': (67.5, 50, 90), 'C402': (67.5, 55, 90), 'R410': (70, 50, 90), 'R411': (70, 55, 90),
+        'H1': (3.5, 40), 'H2': (3.5, 77), 'H3': (111.7, 8), 'H4': (111.5, 135), 'H5': (111.5, 99.5),
     })
     fan_cells = []
     for k in range(4):
@@ -84,15 +86,14 @@ def build(MAIN):
         'U50': (86, 108, 0), 'R543': (80.5, 104, 90), 'R501': (80.5, 108, 90), 'C517': (80.5, 112, 90),
         'Q509': (94, 110), 'Q510': (99, 110), 'Q511': (104, 110),
         'R502': (84, 124.5, 0), 'R503': (88, 124.5, 90), 'R504': (90.5, 124.5, 90), 'C506': (93, 124.5, 90),
-        'R505': (95.5, 124.5, 90), 'R506': (98, 124.5, 90), 'C507': (100.5, 124.5, 90), 'D513': (104, 124.5, 90),
-        'R544': (88, 120.5, 90), 'R545': (90.5, 120.5, 90),
-        'J55': (97.5, 132), 'JP2': (105, 129.5),
+        'R505': (95.5, 124.5, 90), 'R506': (98, 124.5, 90), 'C507': (100.5, 124.5, 90),
+        'JP2': (98, 130),
     })
     for k, ref in enumerate(['R507', 'R508', 'R509', 'R540', 'R541', 'R542']):
         H[ref] = (93 + 2.5 * k, 104.5, 90)
 
     col5 = [84.5 + 14.7 * i for i in range(2)]
-    in5 = [44, 51]
+    in5 = [46.5, 53]
     band5 = [52.6, 55.2]
     zones5, vias5 = [], []
     for i, cx in enumerate(col5):
@@ -117,8 +118,7 @@ def build(MAIN):
             R['ui']: (in5[i], 50.0, 270), R['cin_vbus']: (in5[i], 43.4, 0),
             R['rilm_i']: (in5[i] - 1.6, 45.6, 0), R['cdv_i']: (in5[i] + 1.6, 45.6, 0),
             R['cit_i']: (in5[i] - 1.6, 47.2, 0), R['ren']: (in5[i] + 1.6, 47.2, 0),
-            R['rctl']: (68.5 + 2.5 * i, 60.5, 90),
-            R['rflt']: (78.5, 47 + 4.5 * i, 90),
+            R['rctl']: (73 + 2.5 * i, 50, 90),
         }
         for k in range(4):
             p[R['cout%d' % (k + 1)]] = (cx + 1.4 + 2.6 * k, 33.0, 90)
@@ -151,8 +151,8 @@ def build(MAIN):
         'place': H,
         'zones': [
             ('GND', 'B', [(0.5, 0.5), (114.5, 0.5), (114.5, 138), (0.5, 138)]),
-            ('VBUS', 'F', [(1, 24.1), (62.5, 24.1), (62.5, 27.3), (56, 27.3), (56, 85.6), (1, 85.6), (1, 69.4),
-                           (12.3, 69.4), (12.3, 43.6), (1, 43.6)]),
+            ('VBUS', 'F', [(1, 24.1), (62.5, 24.1), (62.5, 27.3), (56, 27.3), (56, 85.6), (1, 85.6), (1, 80.9),
+                           (27.4, 80.9), (27.4, 40.4), (1, 40.4)]),
             ('VS1', 'F', [(1, 86), (34, 86), (34, 97.6), (1, 97.6)]),
             ('VS2', 'F', [(34.5, 86), (49, 86), (49, 97.6), (34.5, 97.6)]),
             ('VS3', 'F', [(49.5, 86), (59.3, 86), (59.3, 97.6), (49.5, 97.6)]),
@@ -167,16 +167,14 @@ def build(MAIN):
         ] + zones5 + [('OUT%d' % n, 'F', [(2.1 + n * 13.5, 1), (14.9 + n * 13.5, 1),
                                          (14.9 + n * 13.5, 23.9), (2.1 + n * 13.5, 23.9)]) for n in range(4)],
         'vias': vias5,
-        'texts': [('MEGA-KVM power half v0.5  2 oz Cu', 30, 76, 'F', 1.2),
+        'texts': [('MEGA-KVM power half v0.5', 42, 76, 'F', 1.0),
                   ('IN1 BANANA 25A', 17.5, 137.3, 'F', 0.8), ('IN2 PCIe 15A', 46, 137.3, 'F', 0.8),
                   ('IN3 MOLEX 10A', 69, 137.3, 'F', 0.8), ('ROCKER', 88.5, 137.3, 'F', 0.8),
-                  ('LINK', 99, 137.3, 'F', 0.8),
-                  ('5V BUCK INPUT EFUSES', 47.5, 40.2, 'F', 0.8),
+                  ('5V BUCK INPUT EFUSES', 49.5, 40.2, 'F', 0.8),
                   ('CH0 12V', 8.5, 14.7, 'F', 0.8), ('CH3 12V', 49, 14.7, 'F', 0.8),
                   ('MIMAS (always on)', 62, 10.5, 'F', 0.8),
-                  ('I2C IN', 3.5, 42.6, 'F', 0.8), ('I2C 1 GND 2 SDA 3 SCL   ID: JP3 = bit 0, JP4 = bit 1', 22, 71, 'F', 0.8),
-                  ('I2C OUT', 112, 65.5, 'F', 0.8),
-                  ('STATUS', 9.5, 43, 'F', 0.8),
+                  ('I2C IN', 8.5, 69.5, 'F', 0.8), ('I2C 1 GND 2 VIO 3 SDA 4 SCL  JP3/4 = ID0/1', 16, 80, 'F', 0.8),
+                  ('I2C OUT', 112, 74.5, 'F', 0.8),
                   ('FANS 1 GND 2 +12V 3 TACH 4 PWM', 96, 62.2, 'F', 0.8)]
                  + [('5V%s 5V ONLY' % five_volt.HALF_TAGS[i], cx + 4.4, 13.3, 'F', 0.8) for i, cx in enumerate(col5)]
                  + [('FAN%d' % k, fan_cells[k][0] + 7.6, fan_cells[k][1] + 9.4, 'F', 0.8) for k in range(4)],

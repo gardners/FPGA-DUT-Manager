@@ -74,6 +74,21 @@
   "uuid": "dc5943c6-157f-5b6f-8d92-943fe66eb795",
   "value": "1u"
  },
+ "C11": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "EXRST",
+   "2": "GND"
+  },
+  "uuid": "a7de403b-3d15-5ea8-95c0-bc14ce6829c5",
+  "value": "100n"
+ },
  "C110": {
   "dnp": false,
   "fields": {
@@ -432,6 +447,21 @@
    "2": "GND"
   },
   "uuid": "295793a0-764a-5ac0-952b-98243e91c334",
+  "value": "100n"
+ },
+ "C410": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C14663",
+   "Voltage": "25V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VIO",
+   "2": "GND"
+  },
+  "uuid": "e8612365-dbaa-55cd-a50c-709283f9bea9",
   "value": "100n"
  },
  "C5": {
@@ -1368,21 +1398,20 @@
   "uuid": "ef0817a8-6f63-59de-8d83-2baa88e777e8",
   "value": "green"
  },
- "D14": {
+ "D15": {
   "dnp": false,
   "fields": {
-   "LCSC": "C124205",
-   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
-   "Note": "chain pull-up supply: blocks back-feeding when this half is off; bus high ~3.0 V"
+   "LCSC": "TBD (0603 blue, JLC basic)",
+   "Note": "LOCATE (GPA7)"
   },
-  "footprint": "Diode_SMD:D_SOD-323",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "VPU",
-   "2": "+3V3"
+   "1": "GND",
+   "2": "IDLEDA"
   },
-  "uuid": "de0dd8b8-e89a-5b0e-b306-14a4120e2dcf",
-  "value": "BAT54WS"
+  "uuid": "3b30eeca-f5f8-5425-898e-8a8b53d23aec",
+  "value": "blue"
  },
  "D180": {
   "dnp": false,
@@ -1598,22 +1627,6 @@
    "2": "G3"
   },
   "uuid": "35f3f387-5f4a-5ddd-8f38-7a240fc2d500",
-  "value": "BAT54WS"
- },
- "D513": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C124205",
-   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
-   "Note": "drives the link only from this half's rocker; blocks the other half's 12 V"
-  },
-  "footprint": "Diode_SMD:D_SOD-323",
-  "in_bom": true,
-  "pads": {
-   "1": "MLK_D",
-   "2": "EN_SW"
-  },
-  "uuid": "ecb1cd8e-46c9-5d67-81f7-5dc73bca7b32",
   "value": "BAT54WS"
  },
  "D601": {
@@ -1934,40 +1947,20 @@
   "uuid": "a80f6c36-ff3d-5c15-a065-71a2eb04bcb3",
   "value": "FAN3"
  },
- "J4": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "TBD (2.54 mm 1x8 header)",
-   "Note": "1 GND, 2-5 /FLT0-3, 6 /FLT_AON, 7 /FLT5VA, 8 /FLT5VB (open drain, 10k to the local 3V3); optional: the same faults are on U11 over I2C"
-  },
-  "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
-  "in_bom": true,
-  "pads": {
-   "1": "GND",
-   "2": "~{FLT0}",
-   "3": "~{FLT1}",
-   "4": "~{FLT2}",
-   "5": "~{FLT3}",
-   "6": "~{FLT_AON}",
-   "7": "~{FLT5VA}",
-   "8": "~{FLT5VB}"
-  },
-  "uuid": "15216d8b-4bbf-5a60-8e65-a2fe754ffad9",
-  "value": "STATUS 1x8"
- },
  "J5": {
   "dnp": false,
   "fields": {
-   "LCSC": "C131339",
-   "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
-   "Note": "1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
+   "LCSC": "C131334",
+   "MPN": "JST B4B-PH-K-S 2.0 mm 4-pin vertical",
+   "Note": "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
   },
-  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
   "in_bom": true,
   "pads": {
    "1": "GND",
-   "2": "SDA",
-   "3": "SCL"
+   "2": "VIO",
+   "3": "SDA",
+   "4": "SCL"
   },
   "uuid": "907c6065-6ac9-5f34-a852-7a993da314a3",
   "value": "I2C IN"
@@ -2059,35 +2052,20 @@
   "uuid": "1003d482-3d42-55c4-9e88-7c43dbe2b46e",
   "value": "MASTER SW"
  },
- "J55": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C158012",
-   "MPN": "JST B2B-XH-A",
-   "Note": "1 M_LINK, 2 GND: 2-wire XH cable to the other half's J55 (optional)"
-  },
-  "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-  "in_bom": true,
-  "pads": {
-   "1": "M_LINK",
-   "2": "GND"
-  },
-  "uuid": "dce80169-3b5d-5d0c-94bf-c9fe41c9325f",
-  "value": "MASTER LINK"
- },
  "J6": {
   "dnp": false,
   "fields": {
-   "LCSC": "C131339",
-   "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
-   "Note": "1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
+   "LCSC": "C131334",
+   "MPN": "JST B4B-PH-K-S 2.0 mm 4-pin vertical",
+   "Note": "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
   },
-  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
   "in_bom": true,
   "pads": {
    "1": "GND",
-   "2": "SDA",
-   "3": "SCL"
+   "2": "VIO",
+   "3": "SDA",
+   "4": "SCL"
   },
   "uuid": "c25329f0-6d79-51d8-a05f-8765945f47c7",
   "value": "I2C OUT"
@@ -2510,7 +2488,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9539 U11 (push-pull output once configured)",
+   "Note": "from MCP23017 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2588,7 +2566,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9539 U11 (push-pull output once configured)",
+   "Note": "from MCP23017 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2666,7 +2644,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9539 U11 (push-pull output once configured)",
+   "Note": "from MCP23017 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2760,7 +2738,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from TCA9539 U11 (push-pull output once configured)",
+   "Note": "from MCP23017 U11 (push-pull output once configured)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2881,6 +2859,22 @@
   },
   "uuid": "b1a5f90c-2b7b-5902-a205-5524601c9951",
   "value": "4k7"
+ },
+ "R17": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C21190",
+   "Note": "locate LED: the host sets GPA7 to find this half",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "IDLED",
+   "2": "IDLEDA"
+  },
+  "uuid": "d9cbbb65-7fe4-5227-a820-f9eb556cb034",
+  "value": "1k"
  },
  "R180": {
   "dnp": false,
@@ -3798,38 +3792,6 @@
   "uuid": "5d6a66fa-e588-50b6-a9bf-90170a387a8c",
   "value": "100R"
  },
- "R544": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C25804",
-   "Note": "limits a shorted link cable to ~1.2 mA",
-   "Tolerance": "1%"
-  },
-  "footprint": "Resistor_SMD:R_0603_1608Metric",
-  "in_bom": true,
-  "pads": {
-   "1": "MLK_D",
-   "2": "M_LINK"
-  },
-  "uuid": "c91c883b-00fb-5924-a15f-dbd7ad1c1aca",
-  "value": "10k"
- },
- "R545": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C25803",
-   "Note": "link -> EN: 2.1-2.7 V on (EN threshold ~1 V), M_LINK pulled low via R504 when idle",
-   "Tolerance": "1%"
-  },
-  "footprint": "Resistor_SMD:R_0603_1608Metric",
-  "in_bom": true,
-  "pads": {
-   "1": "M_LINK",
-   "2": "EN"
-  },
-  "uuid": "1e17216e-49f0-5b40-acae-20767cfb016a",
-  "value": "100k"
- },
  "R601": {
   "dnp": false,
   "fields": {
@@ -4007,7 +3969,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from U11 IO0.4 (push-pull once the host configures it as an output)",
+   "Note": "from U11 GPA4 (push-pull once the host configures it as an output)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4023,14 +3985,13 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.4",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "+3V3",
-   "2": "~{FLT5VA}"
+   "1": "OUT5VA",
+   "2": "5VA_OK"
   },
   "uuid": "5f5f4244-f566-5b16-9f2f-11baeddef66f",
   "value": "10k"
@@ -4038,33 +3999,18 @@
  "R614": {
   "dnp": false,
   "fields": {
-   "LCSC": "C25804",
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the outlet is off or either eFuse pulls /FLT low -> U11 GPB4",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "OUT5VA",
-   "2": "5VA_PG"
-  },
-  "uuid": "ddafcf16-a0b4-5f99-89f1-a4c0b4207712",
-  "value": "10k"
- },
- "R615": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C4184",
-   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VA; -> U11 IO1.6",
-   "Tolerance": "1%"
-  },
-  "footprint": "Resistor_SMD:R_0603_1608Metric",
-  "in_bom": true,
-  "pads": {
-   "1": "5VA_PG",
+   "1": "5VA_OK",
    "2": "GND"
   },
-  "uuid": "af8b1480-77d5-528d-a6c9-5e2b6780df3a",
-  "value": "20k"
+  "uuid": "ddafcf16-a0b4-5f99-89f1-a4c0b4207712",
+  "value": "15k"
  },
  "R641": {
   "dnp": false,
@@ -4243,7 +4189,7 @@
   "dnp": false,
   "fields": {
    "LCSC": "C21190",
-   "Note": "from U11 IO0.5 (push-pull once the host configures it as an output)",
+   "Note": "from U11 GPA5 (push-pull once the host configures it as an output)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4259,14 +4205,13 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.5",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "+3V3",
-   "2": "~{FLT5VB}"
+   "1": "OUT5VB",
+   "2": "5VB_OK"
   },
   "uuid": "f739751d-91b4-5fa4-b663-b1894c8f8268",
   "value": "10k"
@@ -4274,39 +4219,24 @@
  "R654": {
   "dnp": false,
   "fields": {
-   "LCSC": "C25804",
+   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "Note": "3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the outlet is off or either eFuse pulls /FLT low -> U11 GPB5",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "OUT5VB",
-   "2": "5VB_PG"
-  },
-  "uuid": "161bfec9-117c-5df3-8241-ef6bc8add812",
-  "value": "10k"
- },
- "R655": {
-  "dnp": false,
-  "fields": {
-   "LCSC": "C4184",
-   "Note": "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VB; -> U11 IO1.7",
-   "Tolerance": "1%"
-  },
-  "footprint": "Resistor_SMD:R_0603_1608Metric",
-  "in_bom": true,
-  "pads": {
-   "1": "5VB_PG",
+   "1": "5VB_OK",
    "2": "GND"
   },
-  "uuid": "0ece6395-0985-5064-9869-9c6e46b0cd3f",
-  "value": "20k"
+  "uuid": "161bfec9-117c-5df3-8241-ef6bc8add812",
+  "value": "15k"
  },
  "R7": {
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "/RESET pull-up (power-on reset only; all pins inputs = every output off)",
+   "Note": "/RESET pull-up; with C11 a ~1 ms power-on reset (all pins inputs = every output off)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4322,13 +4252,13 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "chain pull-up (each powered half adds 10 k; 2 halves = 5 k)",
+   "Note": "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "VPU",
+   "1": "VIO",
    "2": "SDA"
   },
   "uuid": "a1dae0a1-c1f0-5b5a-89d1-52811657b0ef",
@@ -4338,13 +4268,13 @@
   "dnp": false,
   "fields": {
    "LCSC": "C25804",
-   "Note": "chain pull-up (each powered half adds 10 k; 2 halves = 5 k)",
+   "Note": "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
   "in_bom": true,
   "pads": {
-   "1": "VPU",
+   "1": "VIO",
    "2": "SCL"
   },
   "uuid": "7e244ee6-a5a8-566e-b647-bf35cf23103b",
@@ -4392,40 +4322,45 @@
  "U11": {
   "dnp": false,
   "fields": {
-   "LCSC": "C131972",
-   "MPN": "TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, 5 V tolerant I/O; second source NXP PCA9539PW (C129516)",
-   "Note": "0x74 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
+   "Assembly": "THT (socket); the IC is plugged in at assembly",
+   "LCSC": "C647352 (only 97 in stock on 2026-12-09; same chip in SOIC-28: MCP23017-E/SO C47023, 2,836, needs the SOIC-28W footprint)",
+   "MPN": "Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in DIP socket; GPA7/GPB7 output-only on current silicon",
+   "Note": "0x20 + ID (A2 low). GPA0-3 CH0-3 on, GPA4/5 5VA/5VB on, GPA7 locate LED (outputs); GPA6 /VALID1; GPB0-3 /FLT0-3, GPB4/5 5VA/5VB OK, GPB6 /FLT_AON (inputs); GPB7 unused (output-only pin: set as output, driven low)"
   },
-  "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+  "footprint": "Package_DIP:DIP-28_W7.62mm_Socket",
   "in_bom": true,
   "pads": {
-   "1": "unconnected-(U11-~{INT}-Pad1)",
-   "10": "~{VALID1}",
-   "11": "~{FLT_AON}",
-   "12": "GND",
-   "13": "~{FLT0}",
-   "14": "~{FLT1}",
-   "15": "~{FLT2}",
-   "16": "~{FLT3}",
-   "17": "~{FLT5VA}",
-   "18": "~{FLT5VB}",
-   "19": "5VA_PG",
-   "2": "ID1",
-   "20": "5VB_PG",
-   "21": "ID0",
-   "22": "LSCL",
-   "23": "LSDA",
-   "24": "+3V3",
-   "3": "EXRST",
-   "4": "CH0_CTRL",
-   "5": "CH1_CTRL",
-   "6": "CH2_CTRL",
-   "7": "CH3_CTRL",
-   "8": "5VA_CTRL",
-   "9": "5VB_CTRL"
+   "1": "~{FLT0}",
+   "10": "GND",
+   "11": "unconnected-(U11-NC-Pad11)",
+   "12": "LSCL",
+   "13": "LSDA",
+   "14": "unconnected-(U11-NC-Pad14)",
+   "15": "ID0",
+   "16": "ID1",
+   "17": "GND",
+   "18": "EXRST",
+   "19": "unconnected-(U11-INTB-Pad19)",
+   "2": "~{FLT1}",
+   "20": "unconnected-(U11-INTA-Pad20)",
+   "21": "CH0_CTRL",
+   "22": "CH1_CTRL",
+   "23": "CH2_CTRL",
+   "24": "CH3_CTRL",
+   "25": "5VA_CTRL",
+   "26": "5VB_CTRL",
+   "27": "~{VALID1}",
+   "28": "IDLED",
+   "3": "~{FLT2}",
+   "4": "~{FLT3}",
+   "5": "5VA_OK",
+   "6": "5VB_OK",
+   "7": "~{FLT_AON}",
+   "8": "unconnected-(U11-GPB7-Pad8)",
+   "9": "+3V3"
   },
   "uuid": "dc9339e2-dd07-5a75-bdfc-c50d449308b0",
-  "value": "TCA9539PWR"
+  "value": "MCP23017-E/SP"
  },
  "U12": {
   "dnp": false,
@@ -4538,24 +4473,24 @@
  "U18": {
   "dnp": false,
   "fields": {
-   "LCSC": "C880333",
-   "MPN": "TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance SDA/SCL, stuck-bus recovery, MSOP-8",
-   "Note": "local devices join the chain bus only while this half is powered"
+   "LCSC": "C201698",
+   "MPN": "TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant",
+   "Note": "A = chain (VIO 0.9-5.5 V), B = local 3.3 V; EN from the local 3.3 V: an unpowered half is high impedance on both sides"
   },
   "footprint": "Package_SO:MSOP-8_3x3mm_P0.65mm",
   "in_bom": true,
   "pads": {
-   "1": "+3V3",
-   "2": "LSCL",
-   "3": "SCL",
+   "1": "VIO",
+   "2": "SCL",
+   "3": "SDA",
    "4": "GND",
-   "5": "unconnected-(U18-READY-Pad5)",
-   "6": "SDA",
-   "7": "LSDA",
+   "5": "+3V3",
+   "6": "LSDA",
+   "7": "LSCL",
    "8": "+3V3"
   },
   "uuid": "8ab7dc49-43b6-5e99-8957-946c4e537659",
-  "value": "TCA4307DGKR"
+  "value": "TCA9517ADGKR"
  },
  "U2": {
   "dnp": false,
@@ -4745,7 +4680,7 @@
    "10": "ITO5VA",
    "2": "OVO5VA",
    "3": "unconnected-(U61-DNC-Pad3)",
-   "4": "~{FLT5VA}",
+   "4": "5VA_OK",
    "5": "B5VA",
    "6": "OUT5VA",
    "7": "DVO5VA",
@@ -4769,7 +4704,7 @@
    "10": "ITO5VB",
    "2": "OVO5VB",
    "3": "unconnected-(U62-DNC-Pad3)",
-   "4": "~{FLT5VB}",
+   "4": "5VB_OK",
    "5": "B5VB",
    "6": "OUT5VB",
    "7": "DVO5VB",
@@ -4793,7 +4728,7 @@
    "10": "ITI5VA",
    "2": "OVLO",
    "3": "unconnected-(U65-AUXOFF-Pad3)",
-   "4": "~{FLT5VA}",
+   "4": "5VA_OK",
    "5": "VBUS",
    "6": "VIN5VA",
    "7": "DVI5VA",
@@ -4817,7 +4752,7 @@
    "10": "ITI5VB",
    "2": "OVLO",
    "3": "unconnected-(U66-AUXOFF-Pad3)",
-   "4": "~{FLT5VB}",
+   "4": "5VB_OK",
    "5": "VBUS",
    "6": "VIN5VB",
    "7": "DVI5VB",

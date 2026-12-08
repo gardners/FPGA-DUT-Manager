@@ -34,7 +34,7 @@ from parts import (BUCK5, C10U50, C120P, C22U25, EFUSE_A, EFUSE_HI, FP_C1206, L_
 
 CHANNELS = (5, 6, 7)
 TAGS = ('5', '6', '7', 'K')          # chain index 0..3 (legacy one-board design, round 16)
-HALF_TAGS = ('A', 'B')               # half-board (round 17): outlets 5VA, 5VB, both on the TCA9539
+HALF_TAGS = ('A', 'B')               # half-board (round 17): outlets 5VA, 5VB, both on the MCP23017
 FP_VH2 = 'Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical'
 
 RILM_IN = '665'      # input eFuse ILIM 3334 / 665 = 5.0 A (TPS25947 eq. 5)
@@ -53,6 +53,7 @@ def g(n):
 # so that the schematic and the board placement (placement.py) agree on references.
 ROLES_R = ['rilm_i', 'ren', 'rmode', 'rfbt', 'rfbb', 'rilm_o', 'rovt', 'rovb', 'rpgt', 'rpgb', 'rled']
 ROLES_R_K = ['rctl', 'rflt', 'rkpt', 'rkpb']          # K325T outlet only
+ROLES_R_H = ['rctl', 'rkpt', 'rkpb']                  # half-board outlets: /FLT joins the PG divider (no rflt)
 ROLES_C = ['cdv_i', 'cit_i', 'cin_vbus', 'cin1', 'cin2', 'cin3', 'cin_hf', 'cbst', 'cff',
            'cout1', 'cout2', 'cout3', 'cout4', 'cdv_o', 'cit_o', 'cov', 'cout_o']
 ROLES_D = ['dclamp', 'dled']
@@ -67,7 +68,8 @@ def refs(i, half=False):
     """References of chain i (legacy 0..3 = DUT5, DUT6, DUT7, K325T; half 0..1 = 5VA, 5VB): role -> reference."""
     base = 600 + 40 * i
     d = dict(uo='U%d' % (61 + i), ui='U%d' % (65 + i), ub='U%d' % (71 + i), l='L%d' % (61 + i), j='J%d' % (61 + i))
-    for prefix, roles in (('R', ROLES_R + (ROLES_R_K if is_i2c(i, half) else [])), ('C', ROLES_C), ('D', ROLES_D)):
+    extra = ROLES_R_H if half else (ROLES_R_K if is_i2c(i) else [])
+    for prefix, roles in (('R', ROLES_R + extra), ('C', ROLES_C), ('D', ROLES_D)):
         for k, role in enumerate(roles):
             d[role] = '%s%d' % (prefix, base + 1 + k)
     return d
@@ -76,15 +78,18 @@ def refs(i, half=False):
 def nets(i, half=False):
     if half:
         t = HALF_TAGS[i]
-        return dict(en='EN5V' + t, vin='VIN5V' + t, b='B5V' + t, out='OUT5V' + t, flt='~{FLT5V%s}' % t,
-                    ctrl='5V%s_CTRL' % t, pg='5V%s_PG' % t, tag=t)
+        # 0055 round 17b: the MCP23017 has 8 usable inputs, so each outlet reports one line, 5Vx_OK:
+        # the OUT divider (high = output live) with both eFuses' open-drain /FLT on the same node.
+        ok = '5V%s_OK' % t
+        return dict(en='EN5V' + t, vin='VIN5V' + t, b='B5V' + t, out='OUT5V' + t, flt=ok,
+                    ctrl='5V%s_CTRL' % t, pg=ok, tag=t)
     t = TAGS[i]
     return dict(en=('EN5V%s' % t) if i < 3 else 'K5V_EN', vin='VIN5V' + t, b='B5V' + t, out='OUT5V' + t,
                 flt=('~{FLT%s}' % t) if i < 3 else '~{FLTK}', ctrl='K5V_CTRL', pg='K5V_PG', tag=t)
 
 
-# half-board: TCA9539 U11 pins of each chain (control out, /FLT in, PG in)
-HALF_PINS = {0: ('IO0.4', 'IO1.4', 'IO1.6'), 1: ('IO0.5', 'IO1.5', 'IO1.7')}
+# half-board: MCP23017 U11 pins of each chain (control out, OK in = live and not faulted)
+HALF_PINS = {0: ('GPA4', 'GPB4', 'GPB4'), 1: ('GPA5', 'GPB5', 'GPB5')}
 
 
 def chain(S, P, i, bx, by, half=False):
@@ -93,7 +98,8 @@ def chain(S, P, i, bx, by, half=False):
     t = N['tag']
     i2c = is_i2c(i, half)
     if half:
-        title = '5V%s 5V ONLY (TCA9539 U11 %s on, %s /FLT, %s output live)' % ((t,) + HALF_PINS[i])
+        title = '5V%s 5V ONLY (MCP23017 U11 %s on, %s 5V%s_OK = live and no fault)' % (t, HALF_PINS[i][0],
+                                                                                      HALF_PINS[i][1], t)
     elif i < 3:
         title = 'DUT%s 5V ONLY (shares CTRL%s with the 12 V output via JP%s)' % (t, t, t)
     else:
@@ -121,9 +127,9 @@ def chain(S, P, i, bx, by, half=False):
                           % (HALF_PINS[i][0] if half else 'P1.5')})
         P(r('20k'), R['ren'], x + g(12), y, {'1': N['en'], '2': 'GND'},
           fields={'Note': 'outlet off while the U11 pin is an input (power-on default), U11 reset or unpowered'})
-        P(r('10k'), R['rflt'], x + g(15), y - g(12), {'1': '+3V3', '2': N['flt']},
-          fields={'Note': '/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 %s'
-                          % (HALF_PINS[i][1] if half else 'P1.6')})
+        if not half:
+            P(r('10k'), R['rflt'], x + g(15), y - g(12), {'1': '+3V3', '2': N['flt']},
+              fields={'Note': '/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 P1.6'})
 
     # ---------------------------------------------------------------- buck
     bux, buy = bx + g(40), by + g(9)
@@ -181,9 +187,11 @@ def chain(S, P, i, bx, by, half=False):
     P(LED_G, R['dled'], bx + g(97), by + g(11), {'A': led, 'K': 'GND'}, rot=90)
     if i2c:
         P(r('10k'), R['rkpt'], bx + g(102), by + g(5), {'1': N['out'], '2': N['pg']})
-        P(r('20k'), R['rkpb'], bx + g(102), by + g(11), {'1': N['pg'], '2': 'GND'},
-          fields={'Note': '3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on %s; -> U11 %s'
-                          % (N['out'], HALF_PINS[i][2] if half else 'P1.7')})
+        P(r('15k' if half else '20k'), R['rkpb'], bx + g(102), by + g(11), {'1': N['pg'], '2': 'GND'},
+          fields={'Note': ('3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the '
+                           'outlet is off or either eFuse pulls /FLT low -> U11 %s' % HALF_PINS[i][2]) if half else
+                          '3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); TCA9535 high above ~3.5 V on %s; -> U11 P1.7'
+                          % N['out']})
     lab = ('5V%s 5V ONLY' % t) if half else ('DUT%s 5V ONLY' % t) if i < 3 else 'K325T 5V ONLY'
     S.place('Connector_Generic:Conn_01x02', R['j'], lab, bx + g(108), by + g(9),
             {'1': N['out'], '2': 'GND'}, footprint=FP_VH2,
@@ -202,7 +210,7 @@ def chain(S, P, i, bx, by, half=False):
 
 
 def build_half(S, P, ox, oy):
-    """Half-board (round 17): two fixed 5 V outlets, both switched by the TCA9539 U11."""
+    """Half-board (round 17): two fixed 5 V outlets, both switched by the MCP23017 U11."""
     for i in range(2):
         chain(S, P, i, ox + i * g(116), oy, half=True)
     S.text('5 V outlets (issue 0055 round 17): fixed 5 V, JST VH, each its own 12 V -> 5 V buck; no channel switches voltage.\n'

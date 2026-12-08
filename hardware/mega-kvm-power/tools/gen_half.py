@@ -4,24 +4,25 @@ Two identical half-boards replace the single 230 x 138.5 mm board (round 16).
 Each half is self-contained, with no power link to the other half:
 
 * its own inputs: banana pair, PCIe 8-pin, Molex 8981, LTC4417 priority
-  selection (tools/input_stage.py, as before), its own VBUS and master-switch
-  connector J54, plus an optional MASTER LINK J55 (signal only);
+  selection (tools/input_stage.py, as before), its own VBUS and its own
+  master rocker connector J54 (round 17b: a rocker on each half, no link);
 * 4 fixed 12 V DUT channels CH0-3 (TPS259470A eFuses, screw terminals);
 * 2 fixed 5 V outlets 5VA/5VB (12 V -> 5 V TPS56837 buck + input/output
   eFuses, JST VH "5V ONLY"; tools/five_volt.py with half=True);
 * the always-on group: its own eFuse, 1 Mimas outlet, the GS105 barrel jack
   (fitted on both halves, one used), 4 PWM fan headers (2 x EMC2302 behind
   the half's TCA9548A), a TMP75;
-* every output is switched by the half's TCA9539 over I2C (owner change
-  2026-12-09): no CTRL lines, no control header; nothing can change an
-  output's voltage.  All EN lines have pull-downs: off at power-up, while the
-  expander is in reset/unpowered and while its pins are inputs;
-* I2C IN / I2C OUT (JST PH 3-pin: GND, SDA, SCL; wired 1:1) so identical
-  boards daisy-chain with identical cables; no /INT, no supply on the chain
-  (owner 2026-12-09: the host polls).  A TCA4307 isolates the local devices
-  and the chain pull-ups come from the half's own 3.3 V through a Schottky,
-  so an unpowered half neither clamps nor back-feeds the bus; a 2-bit ID (JP3/JP4) sets the addresses: TCA9539 0x74 + ID,
-  TCA9548A 0x70 + ID, TMP75 0x48 + ID.
+* every output is switched by the half's MCP23017 over I2C (owner,
+  2026-12-09): no CTRL lines, no control header, no status header; nothing
+  can change an output's voltage.  All EN lines have pull-downs: off at
+  power-up, while the expander is in reset/unpowered and while its pins are
+  inputs (the MCP23017 power-on state);
+* I2C IN / I2C OUT (JST PH 4-pin: GND, VIO, SDA, SCL; wired 1:1) so identical
+  boards daisy-chain with identical cables.  VIO is the controller's logic
+  supply (reference only).  A TCA9517A repeater per half translates between
+  the VIO bus and the local 3.3 V bus and is high impedance when this half is
+  unpowered; a 2-bit ID (JP3/JP4) sets the addresses: MCP23017 0x20 + ID,
+  TCA9548A 0x70 + ID, TMP75 0x48 + ID (the chain is its own bus).
 """
 import os
 import sys
@@ -30,8 +31,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kigen import Schematic, write_project  # noqa: E402
 import input_stage  # noqa: E402
 import five_volt  # noqa: E402
-from parts import (BAT54WS, EFUSE_A, FAN_CTRL, FAN_HDR, FAN_SW, FP_C1206,  # noqa: E402,F401
-                   HOLE_M3, I2C_MUX, LDO, LED_G, NFET, SS34, TSENS, XH5, c, r)
+from parts import (EFUSE_A, FAN_CTRL, FAN_HDR, FAN_SW, FP_C1206,  # noqa: E402,F401
+                   HOLE_M3, I2C_MUX, LDO, LED_G, NFET, SS34, TSENS, c, r)
 
 NAME = 'mega-kvm-power-half'
 OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', NAME)
@@ -39,15 +40,21 @@ OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', NAME)
 S = Schematic(NAME, 'MEGA-KVM power half-board (2 per KVM): 4 x 12 V, 2 x 5 V, always-on, fans, I2C',
               paper='A1', rev='0.5')
 
-TCA4307 = dict(lib='mega-kvm-power:TCA4307', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA4307DGKR',
-               fields={'LCSC': 'C880333', 'MPN': 'TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance '
-                                                'SDA/SCL, stuck-bus recovery, MSOP-8'})
-# TCA9539 (not TCA9535): addresses 0x74-0x77, clear of the shield (0x20/0x22) and the front panel
-# (TCA9535s 0x25/0x26, LCD backpack 0x27/0x3F) on a shared bus; PCA9539 pinout (pin 3 = /RESET, no A2).
-EXPANDER = dict(lib='Interface_Expansion:PCA9539xPW', fp='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm', value='TCA9539PWR',
-                fields={'LCSC': 'C131972', 'MPN': 'TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, '
-                                                  '5 V tolerant I/O; second source NXP PCA9539PW (C129516)'})
-
+# Round 17b (owner, 2026-12-09): THT where possible -> MCP23017-E/SP (SPDIP-28) in a socket.
+EXPANDER = dict(lib='Interface_Expansion:MCP23017x-x-SP', fp='Package_DIP:DIP-28_W7.62mm_Socket',
+                value='MCP23017-E/SP',
+                fields={'LCSC': 'C647352 (only 97 in stock on 2026-12-09; same chip in SOIC-28: MCP23017-E/SO C47023, '
+                                '2,836, needs the SOIC-28W footprint)',
+                        'MPN': 'Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in '
+                               'DIP socket; GPA7/GPB7 output-only on current silicon',
+                        'Assembly': 'THT (socket); the IC is plugged in at assembly'})
+# Round 17b: VIO-referenced chain bus <-> local 3.3 V bus.  TCA9517A rather than the PCA9306 the lead named:
+# the PCA9306 needs VREF1 <= VREF2 - 0.6 V (VREF1 <= 3.3 V), so with the local 3.3 V on VREF2/EN it cannot take a
+# 5 V controller, and with VIO on VREF2/EN an unpowered half would not be isolated.  The TCA9517A has an A side
+# of 0.9-5.5 V and a B side of 2.7-5.5 V in either order, and high-impedance I2C pins when either side is off.
+REPEATER = dict(lib='Logic_LevelTranslator:TCA9517ADGK', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA9517ADGKR',
+                fields={'LCSC': 'C201698', 'MPN': 'TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, '
+                                                  'B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant'})
 
 def P(part, ref, x, y, nets, value=None, dnp=False, nc=(), fp=None, fields=None, rot=0):
     f = dict(part.get('fields', {}))
@@ -81,7 +88,7 @@ def efuse_cell(i, bx, by, part, en, out, flt, term):
     step = 7.62
     if en[0] is not None:            # expander-controlled: series R + 20k pull-down
         P(r('1k'), 'R%d' % (base + 0), x, y, {'1': en[0], '2': en[1]},
-          fields={'Note': 'from TCA9539 U11 (push-pull output once configured)'})
+          fields={'Note': 'from MCP23017 U11 (push-pull output once configured)'})
         P(r('20k'), 'R%d' % (base + 1), x + step, y, {'1': en[1], '2': 'GND'},
           fields={'Note': 'off while U11 is unpowered, in reset or its pin is an input (power-on default)'})
     else:                            # always-on: UVLO divider from VBUS (~9.4 V rising)
@@ -105,7 +112,7 @@ FP_TERM = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.0
 for n in range(4):
     bx, by = 12.7 + n * 96.52, 15.24
     efuse_cell(n, bx, by, EFUSE_A, ('CH%d_CTRL' % n, 'EN%d' % n), 'OUT%d' % n, '~{FLT%d}' % n,
-               'CH%d fixed 12 V, 5 A (U11 IO0.%d on, IO1.%d /FLT)' % (n, n, n))
+               'CH%d fixed 12 V, 5 A (U11 GPA%d on, GPB%d /FLT)' % (n, n, n))
     conn(2, 'J%d' % (10 + n), bx + 76.2, by + 22.86, {'1': 'OUT%d' % n, '2': 'GND'},
          'CH%d 12V' % n, FP_TERM,
          fields={'MPN': '2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); '
@@ -217,64 +224,69 @@ P(c('100n'), 'C6', bx + 50.8, by + 43.18, {'1': 'OVLO', '2': 'GND'})
 S.text('VBUS 12 V of THIS half only (no link to the other half). Sum of limits\n'
        '4 x 5 A + 5 A + 2 x 5 A exceeds the PCIe/Molex inputs: see the per-half budget.', bx + 2.54, by + 53.34, 1.27)
 
-# ---------------------------------------------------------------- TCA9539 + chain I2C + ID + status
+# ---------------------------------------------------------------- MCP23017 + chain I2C + ID
 bx, by = 302.26, 81.28
 S.box(bx, by, bx + 104.14, by + 130.56,
-      'TCA9539 U11 (0x74 + ID): switches all 6 outputs; I2C IN/OUT chain; TCA4307 isolation; ID; status')
-ex, ey = bx + 25.4, by + 35.56
-nets = {'SDA': 'LSDA', 'SCL': 'LSCL', '~{INT}': None, 'V_{DD}': '+3V3', 'V_{SS}': 'GND',
-        'A0': 'ID0', 'A1': 'ID1', '~{RESET}': 'EXRST'}
+      'MCP23017 U11 (0x20 + ID): switches all 6 outputs; I2C IN/OUT chain via TCA9517A U18; ID')
+ex, ey = bx + 25.4, by + 40.64
+nets = {'SDA': 'LSDA', 'SCK': 'LSCL', 'INTA': None, 'INTB': None, 'V_{DD}': '+3V3', 'V_{SS}': 'GND',
+        'A0': 'ID0', 'A1': 'ID1', 'A2': 'GND', '~{RESET}': 'EXRST'}
 for k in range(4):
-    nets['IO0_%d' % k] = 'CH%d_CTRL' % k          # outputs: 12 V channels on
-    nets['IO1_%d' % k] = '~{FLT%d}' % k           # inputs: 12 V channel faults
-nets.update({'IO0_4': '5VA_CTRL', 'IO0_5': '5VB_CTRL',  # outputs: 5 V outlets on
-             'IO0_6': '~{VALID1}', 'IO0_7': '~{FLT_AON}',
-             'IO1_4': '~{FLT5VA}', 'IO1_5': '~{FLT5VB}', 'IO1_6': '5VA_PG', 'IO1_7': '5VB_PG'})
+    nets['GPA%d' % k] = 'CH%d_CTRL' % k           # outputs: 12 V channels on
+    nets['GPB%d' % k] = '~{FLT%d}' % k            # inputs: 12 V channel faults
+nets.update({'GPA4': '5VA_CTRL', 'GPA5': '5VB_CTRL',    # outputs: 5 V outlets on
+             'GPA6': '~{VALID1}',                         # input: banana selected
+             'GPA7': 'IDLED',                             # output only: locate LED
+             'GPB4': '5VA_OK', 'GPB5': '5VB_OK',          # inputs: outlet live and not faulted
+             'GPB6': '~{FLT_AON}'})                       # input
 S.place(EXPANDER['lib'], 'U11', EXPANDER['value'], ex, ey, nets, footprint=EXPANDER['fp'],
+        nc=('NC', 'GPB7'),
         fields=dict(EXPANDER['fields'],
-                    Note='0x74 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), '
-                         'P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): '
-                         'P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG'))
+                    Note='0x20 + ID (A2 low). GPA0-3 CH0-3 on, GPA4/5 5VA/5VB on, GPA7 locate LED (outputs); '
+                         'GPA6 /VALID1; GPB0-3 /FLT0-3, GPB4/5 5VA/5VB OK, GPB6 /FLT_AON (inputs); GPB7 unused '
+                         '(output-only pin: set as output, driven low)'))
 P(c('100n'), 'C7', bx + 50.8, by + 10.16, {'1': '+3V3', '2': 'GND'})
 P(r('10k'), 'R7', bx + 50.8, by + 25.4, {'1': '+3V3', '2': 'EXRST'},
-  fields={'Note': '/RESET pull-up (power-on reset only; all pins inputs = every output off)'})
+  fields={'Note': '/RESET pull-up; with C11 a ~1 ms power-on reset (all pins inputs = every output off)'})
+P(c('100n'), 'C11', bx + 58.42, by + 25.4, {'1': 'EXRST', '2': 'GND'})
+P(r('1k'), 'R17', bx + 50.8, by + 50.8, {'1': 'IDLED', '2': 'IDLEDA'},
+  fields={'Note': 'locate LED: the host sets GPA7 to find this half'})
+P(LED_G, 'D15', bx + 50.8, by + 60.96, {'A': 'IDLEDA', 'K': 'GND'}, rot=90, value='blue',
+  fields={'LCSC': 'TBD (0603 blue, JLC basic)', 'Note': 'LOCATE (GPA7)'})
 # ID straps: open = 0, shunt fitted = 1 (2-bit, up to 4 halves)
 for b in range(2):
-    P(r('10k'), 'R%d' % (13 + b), bx + 58.42 + b * 7.62, by + 25.4, {'1': 'ID%d' % b, '2': 'GND'},
+    P(r('10k'), 'R%d' % (13 + b), bx + 66.04 + b * 7.62, by + 25.4, {'1': 'ID%d' % b, '2': 'GND'},
       fields={'Note': 'ID%d = 0 without the shunt' % b})
-    S.place('Connector_Generic:Conn_01x02', 'JP%d' % (3 + b), 'ID%d' % b, bx + 60.96 + b * 10.16, by + 10.16,
+    S.place('Connector_Generic:Conn_01x02', 'JP%d' % (3 + b), 'ID%d' % b, bx + 68.58 + b * 10.16, by + 10.16,
             {'1': 'ID%d' % b, '2': '+3V3'},
             footprint='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
             fields={'MPN': '2.54 mm 1x2 pin header + shunt (jumper cap) for ID%d' % b,
-                    'LCSC': 'C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly',
+                    'LCSC': 'C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, '
+                            'fitted at box assembly',
                     'Note': 'shunt = ID%d is 1. Half 0: no shunts; half 1: JP3 only' % b})
-# TCA4307: chain bus (IN side) <-> local devices (OUT side). The chain is SDA, SCL, GND only (owner
-# 2026-12-09): no /INT (the host polls U11), no supply. Each half pulls the chain up from its own 3.3 V
-# through D14, so an unpowered half neither loads nor back-feeds the bus (TCA4307 pins are high-Z unpowered).
-P(TCA4307, 'U18', bx + 25.4, by + 81.28,
-  {'VCC': '+3V3', 'EN': '+3V3', 'SDAIN': 'SDA', 'SCLIN': 'SCL', 'SDAOUT': 'LSDA', 'SCLOUT': 'LSCL', 'GND': 'GND'},
-  nc=('READY',), fields={'Note': 'local devices join the chain bus only while this half is powered'})
-P(c('100n'), 'C408', bx + 7.62, by + 76.2, {'1': '+3V3', '2': 'GND'})
-P(r('4k7'), 'R15', bx + 45.72, by + 76.2, {'1': '+3V3', '2': 'LSDA'}, fields={'Note': 'local SDA pull-up'})
-P(r('4k7'), 'R16', bx + 53.34, by + 76.2, {'1': '+3V3', '2': 'LSCL'}, fields={'Note': 'local SCL pull-up'})
-P(BAT54WS, 'D14', bx + 66.04, by + 63.5, {'A': '+3V3', 'K': 'VPU'}, rot=180,
-  fields={'Note': 'chain pull-up supply: blocks back-feeding when this half is off; bus high ~3.0 V'})
+# TCA9517A: A side = chain bus at VIO (controller logic level), B side = local 3.3 V bus.
+P(REPEATER, 'U18', bx + 25.4, by + 86.36,
+  {'VCCA': 'VIO', 'SCLA': 'SCL', 'SDAA': 'SDA', 'GND': 'GND', 'EN': '+3V3', 'SDAB': 'LSDA', 'SCLB': 'LSCL',
+   'VCCB': '+3V3'},
+  fields={'Note': 'A = chain (VIO 0.9-5.5 V), B = local 3.3 V; EN from the local 3.3 V: an unpowered half is '
+                  'high impedance on both sides'})
+P(c('100n'), 'C408', bx + 7.62, by + 81.28, {'1': '+3V3', '2': 'GND'})
+P(c('100n'), 'C410', bx + 7.62, by + 91.44, {'1': 'VIO', '2': 'GND'})
+P(r('4k7'), 'R15', bx + 45.72, by + 81.28, {'1': '+3V3', '2': 'LSDA'}, fields={'Note': 'local SDA pull-up'})
+P(r('4k7'), 'R16', bx + 53.34, by + 81.28, {'1': '+3V3', '2': 'LSCL'}, fields={'Note': 'local SCL pull-up'})
 for k, net in enumerate(['SDA', 'SCL']):
-    P(r('10k'), 'R%d' % (8 + k), bx + 66.04 + k * 7.62, by + 76.2, {'1': 'VPU', '2': net},
-      fields={'Note': 'chain pull-up (each powered half adds 10 k; 2 halves = 5 k)'})
-I2C_PINS = {'1': 'GND', '2': 'SDA', '3': 'SCL'}
+    P(r('10k'), 'R%d' % (8 + k), bx + 66.04 + k * 7.62, by + 81.28, {'1': 'VIO', '2': net},
+      fields={'Note': 'chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C '
+                      'sink spec; DNP on some halves if the controller adds its own)'})
+I2C_PINS = {'1': 'GND', '2': 'VIO', '3': 'SDA', '4': 'SCL'}
 for ref, lab, x in (('J5', 'I2C IN', bx + 12.7), ('J6', 'I2C OUT', bx + 43.18)):
-    S.place('Connector_Generic:Conn_01x03', ref, lab, x, by + 101.6, I2C_PINS,
-            footprint='Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
-            fields={'MPN': 'JST B3B-PH-K-S 2.0 mm 3-pin vertical', 'LCSC': 'C131339',
-                    'Note': '1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables '
-                            'chain the halves. PH is used for nothing else on the board'})
-conn(8, 'J4', bx + 86.36, by + 106.68,
-     {'1': 'GND', '2': '~{FLT0}', '3': '~{FLT1}', '4': '~{FLT2}', '5': '~{FLT3}', '6': '~{FLT_AON}',
-      '7': '~{FLT5VA}', '8': '~{FLT5VB}'},
-     'STATUS 1x8', 'Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical',
-     fields={'Note': '1 GND, 2-5 /FLT0-3, 6 /FLT_AON, 7 /FLT5VA, 8 /FLT5VB (open drain, 10k to the local 3V3); '
-                     'optional: the same faults are on U11 over I2C', 'LCSC': 'TBD (2.54 mm 1x8 header)'})
+    S.place('Connector_Generic:Conn_01x04', ref, lab, x, by + 106.68, I2C_PINS,
+            footprint='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical',
+            fields={'MPN': 'JST B4B-PH-K-S 2.0 mm 4-pin vertical', 'LCSC': 'C131334',
+                    'Note': '1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. '
+                            'J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. '
+                            'PH is used for nothing else on the board'})
+S.pwr_flag('VIO', bx + 22.86, by + 121.92)
 
 # mounting holes
 for k in range(5):
@@ -285,12 +297,12 @@ S.text('Notes (half-board, 0055 round 17)\n'
        '* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n'
        '* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n'
        '* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n'
-       '* I2C chain: J5 IN = J6 OUT (1:1), GND/SDA/SCL only, 3.3 V bus from each half; a 5 V Arduino needs a level shifter.\n'
+       '* I2C chain: J5 IN = J6 OUT (1:1): GND, VIO, SDA, SCL; VIO = controller logic level (1.8-5.5 V), U18 translates.\n'
        '* Copper: 2 oz both layers. See docs/hardware/power-board.md "Two half-boards (round 17)".',
        213.36, 154.94, 1.5)
 
-# ---------------------------------------------------------------- input stage (0047 round 12) + master link
-input_stage.build(S, P, 609.6, 15.24, link=True)
+# ---------------------------------------------------------------- input stage (0047 round 12)
+input_stage.build(S, P, 609.6, 15.24)
 
 # ---------------------------------------------------------------- 5 V outlets (issue 0055 round 17)
 five_volt.build_half(S, P, 12.7, 228.6)

@@ -3673,9 +3673,9 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Interface_Expansion:PCA9539xPW"
+		(symbol "Interface_Expansion:MCP23017x-x-SP"
 			(property "Reference" "U"
-				(at -8.89 24.13 0)
+				(at -9.398 24.638 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3684,8 +3684,8 @@
 					)
 				)
 			)
-			(property "Value" "PCA9539xPW"
-				(at 6.35 24.13 0)
+			(property "Value" "MCP23017x-x-SP"
+				(at 11.176 24.638 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3694,8 +3694,8 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
-				(at 24.13 -25.4 0)
+			(property "Footprint" "Package_DIP:DIP-28_W7.62mm"
+				(at 5.08 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -3703,9 +3703,22 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCA9539_PCA9539R.pdf"
+			(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf"
+				(at 5.08 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "16-bit I/O expander, I2C, interrupts, w pull-ups, SPDIP-28"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3716,7 +3729,7 @@
 					)
 				)
 			)
-			(property "Description" "16-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, TSSOP-24"
+			(property "ki_keywords" "Microchip port-expander GPIO"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3727,18 +3740,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "NXP IO-expander PCA9539PW PCA9539RPW"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TSSOP*4.4x7.8mm?P0.65mm*"
+			(property "ki_fp_filters" "DIP*W7.62mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3754,7 +3756,7 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(symbol "PCA9539xPW_0_1"
+			(symbol "MCP23017x-x-SP_0_1"
 				(rectangle
 					(start -10.16 22.86)
 					(end 10.16 -22.86)
@@ -3767,11 +3769,11 @@
 					)
 				)
 			)
-			(symbol "PCA9539xPW_1_1"
-				(pin open_collector line
-					(at -12.7 2.54 0)
+			(symbol "MCP23017x-x-SP_1_1"
+				(pin bidirectional line
+					(at 12.7 -2.54 180)
 					(length 2.54)
-					(name "~{INT}"
+					(name "GPB0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3786,10 +3788,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -12.7 -20.32 0)
+				(pin bidirectional line
+					(at 12.7 -5.08 180)
 					(length 2.54)
-					(name "A1"
+					(name "GPB1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3804,10 +3806,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -12.7 -2.54 0)
+				(pin bidirectional line
+					(at 12.7 -7.62 180)
 					(length 2.54)
-					(name "~{RESET}"
+					(name "GPB2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3823,9 +3825,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 12.7 20.32 180)
+					(at 12.7 -10.16 180)
 					(length 2.54)
-					(name "IO0_0"
+					(name "GPB3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3841,9 +3843,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 12.7 17.78 180)
+					(at 12.7 -12.7 180)
 					(length 2.54)
-					(name "IO0_1"
+					(name "GPB4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3859,9 +3861,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 12.7 15.24 180)
+					(at 12.7 -15.24 180)
 					(length 2.54)
-					(name "IO0_2"
+					(name "GPB5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3877,9 +3879,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 12.7 12.7 180)
+					(at 12.7 -17.78 180)
 					(length 2.54)
-					(name "IO0_3"
+					(name "GPB6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3894,10 +3896,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 12.7 10.16 180)
+				(pin output line
+					(at 12.7 -20.32 180)
 					(length 2.54)
-					(name "IO0_4"
+					(name "GPB7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3905,276 +3907,6 @@
 						)
 					)
 					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 7.62 180)
-					(length 2.54)
-					(name "IO0_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 5.08 180)
-					(length 2.54)
-					(name "IO0_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "IO0_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -25.4 90)
-					(length 2.54)
-					(name "V_{SS}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "IO1_0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -5.08 180)
-					(length 2.54)
-					(name "IO1_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -7.62 180)
-					(length 2.54)
-					(name "IO1_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -10.16 180)
-					(length 2.54)
-					(name "IO1_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -12.7 180)
-					(length 2.54)
-					(name "IO1_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -15.24 180)
-					(length 2.54)
-					(name "IO1_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -17.78 180)
-					(length 2.54)
-					(name "IO1_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -20.32 180)
-					(length 2.54)
-					(name "IO1_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -17.78 0)
-					(length 2.54)
-					(name "A0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 20.32 0)
-					(length 2.54)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 17.78 0)
-					(length 2.54)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "23"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4192,7 +3924,351 @@
 							)
 						)
 					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -25.4 90)
+					(length 2.54)
+					(name "V_{SS}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -10.16 15.24 0)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 20.32 0)
+					(length 2.54)
+					(name "SCK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 17.78 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -10.16 12.7 0)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -15.24 0)
+					(length 2.54)
+					(name "A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -17.78 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -20.32 0)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "~{RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "INTB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "INTA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 20.32 180)
+					(length 2.54)
+					(name "GPA0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 17.78 180)
+					(length 2.54)
+					(name "GPA1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "GPA2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 12.7 180)
+					(length 2.54)
+					(name "GPA3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
 					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "GPA4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "GPA5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "GPA6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "GPA7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4203,15 +4279,16 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "mega-kvm-power:TCA4307"
-			(pin_names
-				(offset 0.762)
-			)
+		(symbol "Logic_LevelTranslator:TCA9517ADGK"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -7.62 8.89 0)
+				(at -10.16 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4219,8 +4296,10 @@
 					(justify left)
 				)
 			)
-			(property "Value" "TCA4307DGKR"
-				(at -7.62 -8.89 0)
+			(property "Value" "TCA9517ADGK"
+				(at 1.27 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4228,37 +4307,65 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SO:MSOP-8_3x3mm_P0.65mm"
-				(at 0 -11.43 0)
+			(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
+				(at 1.27 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca4307.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9517a.pdf"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Level-Translating I2C Bus Buffer/Repeater, VSSOP-8"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Description" "Hot-swappable I2C buffer with stuck-bus recovery; SDA/SCL high-impedance when VCC is off (power-off isolation), MSOP-8 (pinout as LTC4300A-1 / PCA9511A)"
+			(property "ki_keywords" "I2C buffer repeater"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(symbol "TCA4307_0_1"
+			(property "ki_fp_filters" "VSSOP*3x3mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TCA9517ADGK_1_1"
 				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -4267,30 +4374,188 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "TCA4307_1_1"
-				(pin power_in line
-					(at -10.16 5.08 0)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+				(polyline
+					(pts
+						(xy -2.54 2.54)
+						(xy -2.54 3.556)
+						(xy -0.762 3.556)
 					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
-				(pin input line
-					(at -10.16 0 0)
+				(polyline
+					(pts
+						(xy -2.54 -2.54)
+						(xy -2.54 -1.524)
+						(xy -0.762 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 2.54)
+						(xy -0.762 4.572)
+						(xy 1.016 3.556)
+						(xy -0.762 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 1.524)
+						(xy -2.54 1.524)
+						(xy -2.54 2.54)
+						(xy -3.81 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 -2.54)
+						(xy -0.762 -0.508)
+						(xy 1.016 -1.524)
+						(xy -0.762 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 -3.556)
+						(xy -2.54 -3.556)
+						(xy -2.54 -2.54)
+						(xy -3.81 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 3.556)
+						(xy 2.794 3.556)
+						(xy 2.794 2.54)
+						(xy 4.064 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 2.54)
+						(xy 1.016 0.762)
+						(xy 1.016 0.508)
+						(xy -0.762 1.524)
+						(xy 1.016 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -1.524)
+						(xy 2.794 -1.524)
+						(xy 2.794 -2.54)
+						(xy 4.064 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -2.54)
+						(xy 1.016 -4.318)
+						(xy 1.016 -4.572)
+						(xy -0.762 -3.556)
+						(xy 1.016 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 2.54)
+						(xy 2.794 1.524)
+						(xy 1.016 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -2.54)
+						(xy 2.794 -3.556)
+						(xy 1.016 -3.556)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at -2.54 12.7 270)
 					(length 2.54)
-					(name "EN"
+					(name "VCCA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4306,81 +4571,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -10.16 -2.54 0)
+					(at -12.7 2.54 0)
 					(length 2.54)
-					(name "SDAIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -10.16 -5.08 0)
-					(length 2.54)
-					(name "SCLIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "READY"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "SDAOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "SCLOUT"
+					(name "SCLA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4395,8 +4588,26 @@
 						)
 					)
 				)
+				(pin bidirectional line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "SDAA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin power_in line
-					(at 0 -10.16 90)
+					(at 0 -12.7 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -4413,456 +4624,10 @@
 						)
 					)
 				)
-			)
-		)
-		(symbol "Connector_Generic:Conn_01x03"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x03"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x03_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x08"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x08"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x08_1_1"
-				(rectangle
-					(start -1.27 8.89)
-					(end 1.27 -11.43)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 7.747)
-					(end 0 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -10.033)
-					(end 0 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 7.62 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_5"
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4877,10 +4642,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_6"
+				(pin bidirectional line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "SDAB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4895,10 +4660,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_7"
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "SCLB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4913,10 +4678,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -10.16 0)
-					(length 3.81)
-					(name "Pin_8"
+				(pin power_in line
+					(at 2.54 12.7 270)
+					(length 2.54)
+					(name "VCCB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6602,6 +6367,193 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Jumper:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -7469,7 +7421,7 @@
 		)
 		(uuid "e74a4557-d868-51d1-b8c3-15c5ab5ef2c1")
 	)
-	(text "U1: CH0 fixed 12 V, 5 A (U11 IO0.0 on, IO1.0 /FLT)"
+	(text "U1: CH0 fixed 12 V, 5 A (U11 GPA0 on, GPB0 /FLT)"
 		(exclude_from_sim no)
 		(at 13.97 16.51 0)
 		(effects
@@ -7775,7 +7727,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
+		(property "Note" "from MCP23017 U11 (push-pull output once configured)"
 			(at 20.32 60.96 0)
 			(effects
 				(font
@@ -9006,7 +8958,7 @@
 		)
 		(uuid "41bdb424-2e9b-5115-83d8-31c905196b42")
 	)
-	(text "U2: CH1 fixed 12 V, 5 A (U11 IO0.1 on, IO1.1 /FLT)"
+	(text "U2: CH1 fixed 12 V, 5 A (U11 GPA1 on, GPB1 /FLT)"
 		(exclude_from_sim no)
 		(at 110.49 16.51 0)
 		(effects
@@ -9312,7 +9264,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
+		(property "Note" "from MCP23017 U11 (push-pull output once configured)"
 			(at 116.84 60.96 0)
 			(effects
 				(font
@@ -10543,7 +10495,7 @@
 		)
 		(uuid "e5e59b89-a52b-57ab-9126-9ec30e64cb0b")
 	)
-	(text "U3: CH2 fixed 12 V, 5 A (U11 IO0.2 on, IO1.2 /FLT)"
+	(text "U3: CH2 fixed 12 V, 5 A (U11 GPA2 on, GPB2 /FLT)"
 		(exclude_from_sim no)
 		(at 207.01 16.51 0)
 		(effects
@@ -10849,7 +10801,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
+		(property "Note" "from MCP23017 U11 (push-pull output once configured)"
 			(at 213.36 60.96 0)
 			(effects
 				(font
@@ -12080,7 +12032,7 @@
 		)
 		(uuid "62c0f862-9494-561a-940a-84747b9b00d4")
 	)
-	(text "U4: CH3 fixed 12 V, 5 A (U11 IO0.3 on, IO1.3 /FLT)"
+	(text "U4: CH3 fixed 12 V, 5 A (U11 GPA3 on, GPB3 /FLT)"
 		(exclude_from_sim no)
 		(at 303.53 16.51 0)
 		(effects
@@ -12386,7 +12338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from TCA9539 U11 (push-pull output once configured)"
+		(property "Note" "from MCP23017 U11 (push-pull output once configured)"
 			(at 309.88 60.96 0)
 			(effects
 				(font
@@ -22837,7 +22789,7 @@
 		)
 		(uuid "8a851273-2c55-5b08-9e29-142559552ff3")
 	)
-	(text "TCA9539 U11 (0x74 + ID): switches all 6 outputs; I2C IN/OUT chain; TCA4307 isolation; ID; status"
+	(text "MCP23017 U11 (0x20 + ID): switches all 6 outputs; I2C IN/OUT chain via TCA9517A U18; ID"
 		(exclude_from_sim no)
 		(at 303.53 82.55 0)
 		(effects
@@ -22846,143 +22798,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "d8656633-010f-5e28-b7f3-22cdc4a8adb3")
-	)
-	(no_connect
-		(at 314.96 114.3)
-		(uuid "82c8579c-2266-55e4-91f1-38f6003126a7")
-	)
-	(label "ID1"
-		(at 314.96 137.16 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "71393340-24f0-5032-b88a-05641becbe50")
-	)
-	(label "EXRST"
-		(at 314.96 119.38 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "1d39bc32-2708-5212-9ca0-d8862898bea6")
-	)
-	(label "CH0_CTRL"
-		(at 340.36 96.52 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "80616050-00a6-58e7-9c83-a209717d98a1")
-	)
-	(label "CH1_CTRL"
-		(at 340.36 99.06 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "e48d7bb1-a4b3-579f-83a1-0454703ecbf2")
-	)
-	(label "CH2_CTRL"
-		(at 340.36 101.6 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "879c7baa-d963-5af5-b5b9-80e700131e1f")
-	)
-	(label "CH3_CTRL"
-		(at 340.36 104.14 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "82b21f86-790c-5bf8-9eca-f69169042eef")
-	)
-	(label "5VA_CTRL"
-		(at 340.36 106.68 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "f063aab3-4690-5c19-9b4a-d0baf47cb0dc")
-	)
-	(label "5VB_CTRL"
-		(at 340.36 109.22 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "204f8001-d917-5322-9bff-9fb26a8f3c18")
-	)
-	(label "~{VALID1}"
-		(at 340.36 111.76 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "505c99a6-656c-5ff0-a22f-16802b51bb2a")
-	)
-	(label "~{FLT_AON}"
-		(at 340.36 114.3 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "bae82b7e-7832-5642-bb93-96f71660ed73")
-	)
-	(label "GND"
-		(at 327.66 142.24 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "38f13254-04f0-5625-b9db-8bde791b4b78")
+		(uuid "5c5c2be3-fed1-5ba8-8f94-dc0253c51c74")
 	)
 	(label "~{FLT0}"
-		(at 340.36 119.38 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "f8cdac69-b002-523d-b685-41da68359a37")
-	)
-	(label "~{FLT1}"
-		(at 340.36 121.92 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "698f59ac-ef8e-5290-86ae-8daf0171ba35")
-	)
-	(label "~{FLT2}"
 		(at 340.36 124.46 0)
 		(effects
 			(font
@@ -22990,9 +22808,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c47f582d-6e8b-5066-af96-3c19bddc8272")
+		(uuid "1fc6ac26-85bb-551b-bf4a-de2e736b1af6")
 	)
-	(label "~{FLT3}"
+	(label "~{FLT1}"
 		(at 340.36 127 0)
 		(effects
 			(font
@@ -23000,9 +22818,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f6005b75-7083-5c92-aad9-d0629402503a")
+		(uuid "146be94d-63e4-5082-9d93-24a313bff3b4")
 	)
-	(label "~{FLT5VA}"
+	(label "~{FLT2}"
 		(at 340.36 129.54 0)
 		(effects
 			(font
@@ -23010,9 +22828,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d713615a-5c84-5809-80a3-6d29fa56bf80")
+		(uuid "c76657ff-1508-5243-8fdc-52790e63233b")
 	)
-	(label "~{FLT5VB}"
+	(label "~{FLT3}"
 		(at 340.36 132.08 0)
 		(effects
 			(font
@@ -23020,9 +22838,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bc9a7fcb-0c5c-5d8f-8e31-b87263763256")
+		(uuid "cf53263d-3ec3-5296-a435-d23e86d9b99b")
 	)
-	(label "5VA_PG"
+	(label "5VA_OK"
 		(at 340.36 134.62 0)
 		(effects
 			(font
@@ -23030,9 +22848,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ed4f0d56-82f7-594d-adc4-6f2338303bfb")
+		(uuid "6e151a8e-7f5f-52e9-96a7-1100933fa177")
 	)
-	(label "5VB_PG"
+	(label "5VB_OK"
 		(at 340.36 137.16 0)
 		(effects
 			(font
@@ -23040,51 +22858,201 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "45eb05cb-7a4c-5f70-9257-25d31f187280")
+		(uuid "68103fe5-a0e4-55d1-bde6-971b2df74c55")
 	)
-	(label "ID0"
-		(at 314.96 134.62 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e2b647d6-4c66-5d59-9e50-fd1fd28632c3")
-	)
-	(label "LSCL"
-		(at 314.96 96.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "99580ff3-9025-560b-a5f6-a26fa0aeb11a")
-	)
-	(label "LSDA"
-		(at 314.96 99.06 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e4c69f25-d93d-53ac-8e24-211c0c81db51")
-	)
-	(label "+3V3"
-		(at 327.66 91.44 90)
+	(label "~{FLT_AON}"
+		(at 340.36 139.7 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "f9e2b9ab-506e-5817-a992-05941befb8c3")
+		(uuid "c23656a1-0579-5e5a-a630-83ed6cbc378f")
+	)
+	(no_connect
+		(at 340.36 142.24)
+		(uuid "a31956ab-34ba-56f5-87c0-45a172826187")
+	)
+	(label "+3V3"
+		(at 327.66 96.52 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "673a9fdc-cbea-5d4a-b49c-ca006966a986")
+	)
+	(label "GND"
+		(at 327.66 147.32 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "4c1a5bc0-8e41-5ea3-841b-fc96861f6b19")
+	)
+	(no_connect
+		(at 317.5 106.68)
+		(uuid "a88b0998-5e6c-55d9-86a5-007333f65219")
+	)
+	(label "LSCL"
+		(at 314.96 101.6 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a49540f5-2037-5f4b-bc92-b32724970160")
+	)
+	(label "LSDA"
+		(at 314.96 104.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e9fc6db0-7a80-51b4-bc34-3b6f193ec314")
+	)
+	(no_connect
+		(at 317.5 109.22)
+		(uuid "4bdbb732-32a1-5e2d-8826-f12ed5d29db0")
+	)
+	(label "ID0"
+		(at 314.96 137.16 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "894d82f7-fe7c-5363-bde6-baa588ea2599")
+	)
+	(label "ID1"
+		(at 314.96 139.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0df7d612-7784-5ffe-a729-afdb5cb75a8c")
+	)
+	(label "GND"
+		(at 314.96 142.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "af8dbdfc-0e47-5825-8983-86de6d6fc6e7")
+	)
+	(label "EXRST"
+		(at 314.96 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ab55690b-f2b2-5ff4-8d73-9bed35f728c1")
+	)
+	(no_connect
+		(at 314.96 119.38)
+		(uuid "8b2d813d-0af8-587a-8a73-7537f87ce55d")
+	)
+	(no_connect
+		(at 314.96 116.84)
+		(uuid "a2590523-0080-5037-9555-e5ff038c8b8d")
+	)
+	(label "CH0_CTRL"
+		(at 340.36 101.6 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "11f79eaf-b5cb-5761-920e-05d9237e68ae")
+	)
+	(label "CH1_CTRL"
+		(at 340.36 104.14 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "41329c2c-ff39-566b-860b-437a990ed895")
+	)
+	(label "CH2_CTRL"
+		(at 340.36 106.68 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "53412819-0469-5aee-8967-d0fd0705c5c3")
+	)
+	(label "CH3_CTRL"
+		(at 340.36 109.22 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4502e77a-b78a-58b9-b2e6-7487d91ca62f")
+	)
+	(label "5VA_CTRL"
+		(at 340.36 111.76 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "96e5cb35-cb16-54df-9af1-22c3704f8bf9")
+	)
+	(label "5VB_CTRL"
+		(at 340.36 114.3 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e13bc6d6-34b9-5bd0-a412-ce5cdce31b47")
+	)
+	(label "~{VALID1}"
+		(at 340.36 116.84 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "16583c15-3859-5ab2-8a88-53e70b2e64a1")
+	)
+	(label "IDLED"
+		(at 340.36 119.38 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "56e67887-8f6e-5467-8061-c80f1bfbf45f")
 	)
 	(symbol
-		(lib_id "Interface_Expansion:PCA9539xPW")
-		(at 327.66 116.84 0)
+		(lib_id "Interface_Expansion:MCP23017x-x-SP")
+		(at 327.66 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -23092,23 +23060,23 @@
 		(dnp no)
 		(uuid "dc9339e2-dd07-5a75-bdfc-c50d449308b0")
 		(property "Reference" "U11"
-			(at 327.66 85.09 0)
+			(at 327.66 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "TCA9539PWR"
-			(at 327.66 87.63 0)
+		(property "Value" "MCP23017-E/SP"
+			(at 327.66 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
-			(at 327.66 116.84 0)
+		(property "Footprint" "Package_DIP:DIP-28_W7.62mm_Socket"
+			(at 327.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23117,7 +23085,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 116.84 0)
+			(at 327.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23126,7 +23094,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 116.84 0)
+			(at 327.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23134,8 +23102,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C131972"
-			(at 327.66 116.84 0)
+		(property "LCSC" "C647352 (only 97 in stock on 2026-12-09; same chip in SOIC-28: MCP23017-E/SO C47023, 2,836, needs the SOIC-28W footprint)"
+			(at 327.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23143,8 +23111,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI TCA9539PWR 16-bit I2C I/O expander, 0x74-0x77, /RESET, 5 V tolerant I/O; second source NXP PCA9539PW (C129516)"
-			(at 327.66 116.84 0)
+		(property "MPN" "Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in DIP socket; GPA7/GPB7 output-only on current silicon"
+			(at 327.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23152,8 +23120,17 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "0x74 + ID. Port 0 = control: P0.0-3 CH0-3 on, P0.4/5 5VA/5VB on (outputs), P0.6 /VALID1 (banana selected), P0.7 /FLT_AON (inputs). Port 1 = status (inputs): P1.0-3 /FLT0-3, P1.4/5 /FLT5VA/B, P1.6/7 5VA/5VB PG"
-			(at 327.66 116.84 0)
+		(property "Assembly" "THT (socket); the IC is plugged in at assembly"
+			(at 327.66 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "0x20 + ID (A2 low). GPA0-3 CH0-3 on, GPA4/5 5VA/5VB on, GPA7 locate LED (outputs); GPA6 /VALID1; GPB0-3 /FLT0-3, GPB4/5 5VA/5VB OK, GPB6 /FLT_AON (inputs); GPB7 unused (output-only pin: set as output, driven low)"
+			(at 327.66 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23232,6 +23209,18 @@
 		)
 		(pin "24"
 			(uuid "a3b89038-8c26-5691-9202-d912ea0daaed")
+		)
+		(pin "25"
+			(uuid "5eeb585d-cf63-5986-8546-0f1ca4df280a")
+		)
+		(pin "26"
+			(uuid "977f412a-a80f-5317-a091-31818fc12fd4")
+		)
+		(pin "27"
+			(uuid "f6f174ae-a51b-50bf-9922-ee33810d3d48")
+		)
+		(pin "28"
+			(uuid "663c805d-ed59-5efb-806e-362b5bdfe82b")
 		)
 		(instances
 			(project "mega-kvm-power-half"
@@ -23441,7 +23430,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "/RESET pull-up (power-on reset only; all pins inputs = every output off)"
+		(property "Note" "/RESET pull-up; with C11 a ~1 ms power-on reset (all pins inputs = every output off)"
 			(at 353.06 106.68 0)
 			(effects
 				(font
@@ -23465,7 +23454,7 @@
 			)
 		)
 	)
-	(label "ID0"
+	(label "EXRST"
 		(at 360.68 102.87 90)
 		(effects
 			(font
@@ -23473,7 +23462,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "032a3ba2-88ca-578f-8bf1-a952f8e7bc62")
+		(uuid "5f6f3026-900a-5edd-84e3-4edfe18d5fd8")
 	)
 	(label "GND"
 		(at 360.68 110.49 270)
@@ -23486,15 +23475,15 @@
 		(uuid "7560d224-2e87-5a68-a641-b11fef6464fe")
 	)
 	(symbol
-		(lib_id "Device:R")
+		(lib_id "Device:C")
 		(at 360.68 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bb19f03d-b646-52eb-bec0-dbd8c11860b2")
-		(property "Reference" "R13"
+		(uuid "a7de403b-3d15-5ea8-95c0-bc14ce6829c5")
+		(property "Reference" "C11"
 			(at 363.22 105.41 0)
 			(effects
 				(font
@@ -23503,7 +23492,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100n"
 			(at 363.22 107.95 0)
 			(effects
 				(font
@@ -23512,7 +23501,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 360.68 106.68 0)
 			(effects
 				(font
@@ -23539,8 +23528,115 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C14663"
 			(at 360.68 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 360.68 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7f9072cc-74d2-5541-b570-eca939fcf4bb")
+		)
+		(pin "2"
+			(uuid "cf1ba0fa-f923-5710-9d28-25b8a76d7a61")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IDLED"
+		(at 353.06 128.27 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e32e823f-3578-53cd-846d-81420b4f4715")
+	)
+	(label "IDLEDA"
+		(at 353.06 135.89 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "2e92e0ea-ca09-5950-a59e-27d0b86c6c9a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 353.06 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d9cbbb65-7fe4-5227-a820-f9eb556cb034")
+		(property "Reference" "R17"
+			(at 355.6 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 355.6 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 353.06 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 353.06 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23549,7 +23645,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 360.68 106.68 0)
+			(at 353.06 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23557,8 +23653,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ID0 = 0 without the shunt"
-			(at 360.68 106.68 0)
+		(property "Note" "locate LED: the host sets GPA7 to find this half"
+			(at 353.06 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23567,51 +23663,51 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b0beeec-81d1-59ff-babe-14ae954b71c7")
+			(uuid "65d7bc6b-1693-52f8-ad98-2614b0d081c2")
 		)
 		(pin "2"
-			(uuid "8ef81f88-65f3-5e17-81e1-0d5d4e5cae08")
+			(uuid "7315db5c-1216-54ff-b493-ffb07d7aa867")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R13")
+					(reference "R17")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "ID0"
-		(at 358.14 91.44 180)
+	(label "GND"
+		(at 353.06 146.05 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "1aae1608-5d1a-52e7-989b-790e42889ad9")
+		(uuid "dc976e34-4d1d-515b-be15-37ddd9fb5529")
 	)
-	(label "+3V3"
-		(at 358.14 93.98 180)
+	(label "IDLEDA"
+		(at 353.06 138.43 90)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "abe1419e-0dbf-57c9-bb0c-6120eb43ad21")
+		(uuid "89e4e183-ecf3-59af-ac09-2a9d70688e9d")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 363.22 91.44 0)
+		(lib_id "Device:LED")
+		(at 353.06 142.24 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ef920573-195c-5d64-a02a-cc5369b04063")
-		(property "Reference" "JP3"
-			(at 365.76 90.17 0)
+		(uuid "3b30eeca-f5f8-5425-898e-8a8b53d23aec")
+		(property "Reference" "D15"
+			(at 355.6 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23619,8 +23715,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ID0"
-			(at 365.76 92.71 0)
+		(property "Value" "blue"
+			(at 355.6 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23628,8 +23724,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 363.22 91.44 0)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 353.06 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23638,7 +23734,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 363.22 91.44 0)
+			(at 353.06 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23647,7 +23743,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 363.22 91.44 0)
+			(at 353.06 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23655,8 +23751,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "2.54 mm 1x2 pin header + shunt (jumper cap) for ID0"
-			(at 363.22 91.44 0)
+		(property "LCSC" "TBD (0603 blue, JLC basic)"
+			(at 353.06 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23664,17 +23760,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly"
-			(at 363.22 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "shunt = ID0 is 1. Half 0: no shunts; half 1: JP3 only"
-			(at 363.22 91.44 0)
+		(property "Note" "LOCATE (GPA7)"
+			(at 353.06 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23683,21 +23770,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "7729e149-19ef-5a13-9ddd-25c954ca3342")
+			(uuid "426620b3-bf9d-50d6-82c5-7c09f2154f0f")
 		)
 		(pin "2"
-			(uuid "48de4516-043e-5e95-933f-2b257de9b98a")
+			(uuid "6e3ed753-dcf8-5e7a-b27f-d9abcaf618d3")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "JP3")
+					(reference "D15")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "ID1"
+	(label "ID0"
 		(at 368.3 102.87 90)
 		(effects
 			(font
@@ -23705,7 +23792,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "948fa87a-4e6e-5d41-9008-88431730d20b")
+		(uuid "8bf334e7-c237-5c9a-b8ae-cd646957eeee")
 	)
 	(label "GND"
 		(at 368.3 110.49 270)
@@ -23725,8 +23812,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "33085f62-0780-5a59-9d05-552c875d8a1b")
-		(property "Reference" "R14"
+		(uuid "bb19f03d-b646-52eb-bec0-dbd8c11860b2")
+		(property "Reference" "R13"
 			(at 370.84 105.41 0)
 			(effects
 				(font
@@ -23789,8 +23876,240 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ID1 = 0 without the shunt"
+		(property "Note" "ID0 = 0 without the shunt"
 			(at 368.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1b0beeec-81d1-59ff-babe-14ae954b71c7")
+		)
+		(pin "2"
+			(uuid "8ef81f88-65f3-5e17-81e1-0d5d4e5cae08")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ID0"
+		(at 365.76 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "3630d190-86cd-55c9-878a-5cffcdb0b25a")
+	)
+	(label "+3V3"
+		(at 365.76 93.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ce16ef16-2670-5d62-987a-f51a6aff369b")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 370.84 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ef920573-195c-5d64-a02a-cc5369b04063")
+		(property "Reference" "JP3"
+			(at 373.38 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ID0"
+			(at 373.38 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 370.84 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 370.84 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "2.54 mm 1x2 pin header + shunt (jumper cap) for ID0"
+			(at 370.84 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly"
+			(at 370.84 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "shunt = ID0 is 1. Half 0: no shunts; half 1: JP3 only"
+			(at 370.84 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7729e149-19ef-5a13-9ddd-25c954ca3342")
+		)
+		(pin "2"
+			(uuid "48de4516-043e-5e95-933f-2b257de9b98a")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ID1"
+		(at 375.92 102.87 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "255f3d22-7b93-562f-8b0a-e7f30fac75f4")
+	)
+	(label "GND"
+		(at 375.92 110.49 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "538c7a90-d92a-5987-a781-83ed9a594686")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 375.92 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "33085f62-0780-5a59-9d05-552c875d8a1b")
+		(property "Reference" "R14"
+			(at 378.46 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 378.46 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 375.92 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 375.92 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 375.92 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 375.92 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "ID1 = 0 without the shunt"
+			(at 375.92 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23814,28 +24133,28 @@
 		)
 	)
 	(label "ID1"
-		(at 368.3 91.44 180)
+		(at 375.92 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "f4360107-8723-558c-bbff-02b3ce1d3a90")
+		(uuid "8a9430e2-84c8-5a49-8e2b-b88f0f4bdb96")
 	)
 	(label "+3V3"
-		(at 368.3 93.98 180)
+		(at 375.92 93.98 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "1dca8c0a-9faf-576a-b142-a9b218cc0df3")
+		(uuid "b9179377-f9c3-58d1-ba89-08148d093c9f")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 373.38 91.44 0)
+		(at 381 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -23843,7 +24162,7 @@
 		(dnp no)
 		(uuid "0e8aa333-6860-5ba8-921a-4567cddc0d16")
 		(property "Reference" "JP4"
-			(at 375.92 90.17 0)
+			(at 383.54 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23852,7 +24171,7 @@
 			)
 		)
 		(property "Value" "ID1"
-			(at 375.92 92.71 0)
+			(at 383.54 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23861,7 +24180,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 373.38 91.44 0)
+			(at 381 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23870,7 +24189,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 373.38 91.44 0)
+			(at 381 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23879,7 +24198,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 373.38 91.44 0)
+			(at 381 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23888,7 +24207,7 @@
 			)
 		)
 		(property "MPN" "2.54 mm 1x2 pin header + shunt (jumper cap) for ID1"
-			(at 373.38 91.44 0)
+			(at 381 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23897,7 +24216,7 @@
 			)
 		)
 		(property "LCSC" "C2902690 (1x2 2.54 mm header, 948 in stock 2026-12-09; any 1x2 works); shunt C100114, fitted at box assembly"
-			(at 373.38 91.44 0)
+			(at 381 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23906,7 +24225,7 @@
 			)
 		)
 		(property "Note" "shunt = ID1 is 1. Half 0: no shunts; half 1: JP3 only"
-			(at 373.38 91.44 0)
+			(at 381 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23929,83 +24248,89 @@
 			)
 		)
 	)
-	(label "+3V3"
-		(at 317.5 157.48 180)
+	(label "VIO"
+		(at 325.12 154.94 90)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "a0c7621e-56dd-5220-bebc-098bac7df8d7")
-	)
-	(label "+3V3"
-		(at 317.5 162.56 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "ecf6741d-e1b2-5ddc-8019-a9e6e7a66264")
-	)
-	(label "SDA"
-		(at 317.5 165.1 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "9ce3d914-67da-5b52-bdba-6ce6917a9984")
+		(uuid "1c2354fa-bb89-51a4-a96c-4556c9d37017")
 	)
 	(label "SCL"
-		(at 317.5 167.64 180)
+		(at 314.96 165.1 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a105b6d4-6110-56a1-a882-c07ecec68298")
+		(uuid "8b435155-d14f-5ff2-9d75-e8c321ebc539")
 	)
-	(no_connect
-		(at 337.82 157.48)
-		(uuid "fec5190e-a52a-54e5-bca4-3ebd64bad1d8")
-	)
-	(label "LSDA"
-		(at 337.82 165.1 0)
+	(label "SDA"
+		(at 314.96 170.18 180)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "7ed740c0-4898-55c0-8103-d7e58b0fb2c7")
-	)
-	(label "LSCL"
-		(at 337.82 167.64 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "5f03b6df-0ba7-5e15-ac2f-e9da73c8004a")
+		(uuid "e6a17eca-d7a5-5eb8-ba64-58a90c98cae4")
 	)
 	(label "GND"
-		(at 327.66 172.72 270)
+		(at 327.66 180.34 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "4b240a1b-7e3a-5041-bc75-0dcc9b88144e")
+		(uuid "84d91d50-cf2e-561d-a7bf-53f39c141364")
+	)
+	(label "+3V3"
+		(at 340.36 175.26 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b2f587c6-50fd-5973-989b-6e433b8dc7c3")
+	)
+	(label "LSDA"
+		(at 340.36 170.18 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3670b489-99fa-52b3-92e5-d66c573a45f5")
+	)
+	(label "LSCL"
+		(at 340.36 165.1 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "00843381-885e-56f8-a7bb-cf388cb2af20")
+	)
+	(label "+3V3"
+		(at 330.2 154.94 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "43440fef-f6df-57e6-8410-e5bae2773d0e")
 	)
 	(symbol
-		(lib_id "mega-kvm-power:TCA4307")
-		(at 327.66 162.56 0)
+		(lib_id "Logic_LevelTranslator:TCA9517ADGK")
+		(at 327.66 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24013,6 +24338,14 @@
 		(dnp no)
 		(uuid "8ab7dc49-43b6-5e99-8957-946c4e537659")
 		(property "Reference" "U18"
+			(at 327.66 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TCA9517ADGKR"
 			(at 327.66 151.13 0)
 			(effects
 				(font
@@ -24020,16 +24353,8 @@
 				)
 			)
 		)
-		(property "Value" "TCA4307DGKR"
-			(at 327.66 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Package_SO:MSOP-8_3x3mm_P0.65mm"
-			(at 327.66 162.56 0)
+			(at 327.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24038,7 +24363,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 162.56 0)
+			(at 327.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24047,7 +24372,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 162.56 0)
+			(at 327.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24055,8 +24380,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C880333"
-			(at 327.66 162.56 0)
+		(property "LCSC" "C201698"
+			(at 327.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24064,8 +24389,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance SDA/SCL, stuck-bus recovery, MSOP-8"
-			(at 327.66 162.56 0)
+		(property "MPN" "TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant"
+			(at 327.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24073,38 +24398,38 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "local devices join the chain bus only while this half is powered"
-			(at 327.66 162.56 0)
+		(property "Note" "A = chain (VIO 0.9-5.5 V), B = local 3.3 V; EN from the local 3.3 V: an unpowered half is high impedance on both sides"
+			(at 327.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "8"
-			(uuid "c123059b-223d-5140-87db-97f27c0c5799")
 		)
 		(pin "1"
 			(uuid "c6aeec38-5a1f-5831-828c-5111d7d59b38")
 		)
-		(pin "6"
-			(uuid "e91abc43-a4d5-52bf-9db5-1dfb24cf0fd9")
+		(pin "2"
+			(uuid "40c0ac66-36f1-5df7-a2d5-b0894fd3406b")
 		)
 		(pin "3"
 			(uuid "a4082fc8-7421-51c7-9902-ae2434535c43")
 		)
+		(pin "4"
+			(uuid "a13f9503-4e92-5ccf-bf53-1462d679aba4")
+		)
 		(pin "5"
 			(uuid "cdd9603b-5718-5b2b-b4ff-f95a956ad6d3")
+		)
+		(pin "6"
+			(uuid "e91abc43-a4d5-52bf-9db5-1dfb24cf0fd9")
 		)
 		(pin "7"
 			(uuid "e83d0d78-57ae-5ce0-85a4-2ed6f92e683f")
 		)
-		(pin "2"
-			(uuid "40c0ac66-36f1-5df7-a2d5-b0894fd3406b")
-		)
-		(pin "4"
-			(uuid "a13f9503-4e92-5ccf-bf53-1462d679aba4")
+		(pin "8"
+			(uuid "c123059b-223d-5140-87db-97f27c0c5799")
 		)
 		(instances
 			(project "mega-kvm-power-half"
@@ -24116,28 +24441,28 @@
 		)
 	)
 	(label "+3V3"
-		(at 309.88 153.67 90)
+		(at 309.88 158.75 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "7e9a0b53-e718-5bfc-87a9-4651a9ec839f")
+		(uuid "13281e4b-c6ed-5cf9-86ad-c2d8ae2948ba")
 	)
 	(label "GND"
-		(at 309.88 161.29 270)
+		(at 309.88 166.37 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "c81962cd-534c-588d-b537-02d674f9f004")
+		(uuid "4efa5d82-1be7-5682-92e7-35f199e18a9e")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 309.88 157.48 0)
+		(at 309.88 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24145,7 +24470,7 @@
 		(dnp no)
 		(uuid "295793a0-764a-5ac0-952b-98243e91c334")
 		(property "Reference" "C408"
-			(at 312.42 156.21 0)
+			(at 312.42 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24154,7 +24479,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 312.42 158.75 0)
+			(at 312.42 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24163,7 +24488,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 309.88 157.48 0)
+			(at 309.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24172,7 +24497,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 157.48 0)
+			(at 309.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24181,7 +24506,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 309.88 157.48 0)
+			(at 309.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24190,7 +24515,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 309.88 157.48 0)
+			(at 309.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24199,7 +24524,7 @@
 			)
 		)
 		(property "Voltage" "25V"
-			(at 309.88 157.48 0)
+			(at 309.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24222,37 +24547,37 @@
 			)
 		)
 	)
-	(label "+3V3"
-		(at 347.98 153.67 90)
+	(label "VIO"
+		(at 309.88 168.91 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "259db948-4d08-56b2-a0e2-2cf7ae8d0d0d")
+		(uuid "c9615690-733c-5e64-8433-816ab940ffbf")
 	)
-	(label "LSDA"
-		(at 347.98 161.29 270)
+	(label "GND"
+		(at 309.88 176.53 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a9354c97-118f-57e7-b624-6f02ae5eb8ee")
+		(uuid "86181397-85aa-5ecf-bcd8-377d710774e4")
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 347.98 157.48 0)
+		(lib_id "Device:C")
+		(at 309.88 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b55a4fcd-ef97-589c-b1f7-b6319d605e06")
-		(property "Reference" "R15"
-			(at 350.52 156.21 0)
+		(uuid "e8612365-dbaa-55cd-a50c-709283f9bea9")
+		(property "Reference" "C410"
+			(at 312.42 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24260,8 +24585,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7"
-			(at 350.52 158.75 0)
+		(property "Value" "100n"
+			(at 312.42 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24269,8 +24594,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 347.98 157.48 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24279,7 +24604,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 347.98 157.48 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24288,7 +24613,114 @@
 			)
 		)
 		(property "Description" ""
-			(at 347.98 157.48 0)
+			(at 309.88 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 309.88 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 309.88 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1028569e-ef1e-535b-a3f2-73f41a473402")
+		)
+		(pin "2"
+			(uuid "7bbdc5d3-5255-5283-9219-536dc37a87cd")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "C410")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+3V3"
+		(at 347.98 158.75 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6e8c6f1-2c99-5336-8465-69e44204e462")
+	)
+	(label "LSDA"
+		(at 347.98 166.37 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0806bd67-7d43-5532-9278-a3b9411f9782")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 347.98 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b55a4fcd-ef97-589c-b1f7-b6319d605e06")
+		(property "Reference" "R15"
+			(at 350.52 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4k7"
+			(at 350.52 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 347.98 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 347.98 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 347.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24297,7 +24729,7 @@
 			)
 		)
 		(property "LCSC" "C23162"
-			(at 347.98 157.48 0)
+			(at 347.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24306,7 +24738,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 347.98 157.48 0)
+			(at 347.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24315,7 +24747,7 @@
 			)
 		)
 		(property "Note" "local SDA pull-up"
-			(at 347.98 157.48 0)
+			(at 347.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24339,28 +24771,28 @@
 		)
 	)
 	(label "+3V3"
-		(at 355.6 153.67 90)
+		(at 355.6 158.75 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "af27e67d-ce6d-5d91-8951-e0a0add87b0d")
+		(uuid "68aa14fb-bfe7-500d-b849-5dddf1838417")
 	)
 	(label "LSCL"
-		(at 355.6 161.29 270)
+		(at 355.6 166.37 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "5badab1b-65c6-5d50-b0fa-d692917cf355")
+		(uuid "91c8ceb9-8e55-596c-b830-0c93e0c7e4db")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 355.6 157.48 0)
+		(at 355.6 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24368,7 +24800,7 @@
 		(dnp no)
 		(uuid "b1a5f90c-2b7b-5902-a205-5524601c9951")
 		(property "Reference" "R16"
-			(at 358.14 156.21 0)
+			(at 358.14 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24377,7 +24809,7 @@
 			)
 		)
 		(property "Value" "4k7"
-			(at 358.14 158.75 0)
+			(at 358.14 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24386,7 +24818,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 355.6 157.48 0)
+			(at 355.6 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24395,7 +24827,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 355.6 157.48 0)
+			(at 355.6 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24404,7 +24836,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 355.6 157.48 0)
+			(at 355.6 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24413,7 +24845,7 @@
 			)
 		)
 		(property "LCSC" "C23162"
-			(at 355.6 157.48 0)
+			(at 355.6 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24422,7 +24854,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 355.6 157.48 0)
+			(at 355.6 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24431,7 +24863,7 @@
 			)
 		)
 		(property "Note" "local SCL pull-up"
-			(at 355.6 157.48 0)
+			(at 355.6 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24454,145 +24886,29 @@
 			)
 		)
 	)
-	(label "VPU"
-		(at 372.11 144.78 0)
+	(label "VIO"
+		(at 368.3 158.75 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "a59382fd-f9be-5a14-806c-5d8fcc144d8c")
-	)
-	(label "+3V3"
-		(at 364.49 144.78 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "444899eb-7a2d-5404-95ed-bfa18cba3983")
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 368.3 144.78 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "de0dd8b8-e89a-5b0e-b306-14a4120e2dcf")
-		(property "Reference" "D14"
-			(at 370.84 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BAT54WS"
-			(at 370.84 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 368.3 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 368.3 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 368.3 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C124205"
-			(at 368.3 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323"
-			(at 368.3 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "chain pull-up supply: blocks back-feeding when this half is off; bus high ~3.0 V"
-			(at 368.3 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a10d0609-b5c8-5c74-82d8-d198e72b782e")
-		)
-		(pin "2"
-			(uuid "7c8575eb-0e3b-5554-8997-1026c8eb4565")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "D14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VPU"
-		(at 368.3 153.67 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "18e3a7d8-9411-5cb3-84fd-d6ed4b291282")
+		(uuid "a228116d-a64c-5dca-94a3-e0730ebaecd5")
 	)
 	(label "SDA"
-		(at 368.3 161.29 270)
+		(at 368.3 166.37 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "bd0ed7b5-32a5-5210-a6fe-5ff5be15a6cf")
+		(uuid "14d88828-455a-5e52-8757-6a65ff63bb15")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 368.3 157.48 0)
+		(at 368.3 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24600,7 +24916,7 @@
 		(dnp no)
 		(uuid "a1dae0a1-c1f0-5b5a-89d1-52811657b0ef")
 		(property "Reference" "R8"
-			(at 370.84 156.21 0)
+			(at 370.84 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24609,7 +24925,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 370.84 158.75 0)
+			(at 370.84 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24618,7 +24934,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 368.3 157.48 0)
+			(at 368.3 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24627,7 +24943,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 368.3 157.48 0)
+			(at 368.3 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24636,7 +24952,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 368.3 157.48 0)
+			(at 368.3 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24645,7 +24961,7 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 368.3 157.48 0)
+			(at 368.3 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24654,7 +24970,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 368.3 157.48 0)
+			(at 368.3 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24662,8 +24978,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "chain pull-up (each powered half adds 10 k; 2 halves = 5 k)"
-			(at 368.3 157.48 0)
+		(property "Note" "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)"
+			(at 368.3 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24686,29 +25002,29 @@
 			)
 		)
 	)
-	(label "VPU"
-		(at 375.92 153.67 90)
+	(label "VIO"
+		(at 375.92 158.75 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "65f613e1-2af5-5167-9e5a-fbce2c62d8e6")
+		(uuid "a841c9f0-7531-56d2-89d2-d9cf12497a1a")
 	)
 	(label "SCL"
-		(at 375.92 161.29 270)
+		(at 375.92 166.37 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "47c76e58-3f20-5ecb-83fe-5bd6d7748614")
+		(uuid "b6ad156a-3eaf-5817-8a9b-3b341aad8a03")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 375.92 157.48 0)
+		(at 375.92 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24716,7 +25032,7 @@
 		(dnp no)
 		(uuid "7e244ee6-a5a8-566e-b647-bf35cf23103b")
 		(property "Reference" "R9"
-			(at 378.46 156.21 0)
+			(at 378.46 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24725,7 +25041,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 378.46 158.75 0)
+			(at 378.46 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24734,7 +25050,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 375.92 157.48 0)
+			(at 375.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24743,7 +25059,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 375.92 157.48 0)
+			(at 375.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24752,7 +25068,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 375.92 157.48 0)
+			(at 375.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24761,7 +25077,7 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 375.92 157.48 0)
+			(at 375.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24770,7 +25086,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 375.92 157.48 0)
+			(at 375.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24778,8 +25094,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "chain pull-up (each powered half adds 10 k; 2 halves = 5 k)"
-			(at 375.92 157.48 0)
+		(property "Note" "chain pull-up to VIO (each half 10 k; 4 halves = 2.5 k = 2 mA at 5 V, inside the 3 mA I2C sink spec; DNP on some halves if the controller adds its own)"
+			(at 375.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24803,26 +25119,6 @@
 		)
 	)
 	(label "GND"
-		(at 309.88 180.34 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "23e59e03-fcc6-5948-aa0e-425648edc0b6")
-	)
-	(label "SDA"
-		(at 309.88 182.88 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "78fa39a2-0127-5483-a22f-1f83f016b8a3")
-	)
-	(label "SCL"
 		(at 309.88 185.42 180)
 		(effects
 			(font
@@ -24830,11 +25126,41 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "24820086-9390-5785-9c03-708e81bdb127")
+		(uuid "0b2e7bae-9438-509a-9f52-10b542c9a91b")
+	)
+	(label "VIO"
+		(at 309.88 187.96 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "4e4a3603-2895-597d-862d-0fb79e368442")
+	)
+	(label "SDA"
+		(at 309.88 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "bf69c0eb-a91b-5c71-be1c-a24ba5b37eb9")
+	)
+	(label "SCL"
+		(at 309.88 193.04 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8840fae1-3c8e-59b3-9f69-b8db2b5091cb")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 314.96 182.88 0)
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 314.96 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24842,7 +25168,7 @@
 		(dnp no)
 		(uuid "907c6065-6ac9-5f34-a852-7a993da314a3")
 		(property "Reference" "J5"
-			(at 317.5 181.61 0)
+			(at 317.5 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24851,7 +25177,7 @@
 			)
 		)
 		(property "Value" "I2C IN"
-			(at 317.5 184.15 0)
+			(at 317.5 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24859,8 +25185,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
-			(at 314.96 182.88 0)
+		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+			(at 314.96 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24869,7 +25195,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 314.96 182.88 0)
+			(at 314.96 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24878,7 +25204,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 314.96 182.88 0)
+			(at 314.96 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24886,8 +25212,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "JST B3B-PH-K-S 2.0 mm 3-pin vertical"
-			(at 314.96 182.88 0)
+		(property "MPN" "JST B4B-PH-K-S 2.0 mm 4-pin vertical"
+			(at 314.96 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24895,8 +25221,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C131339"
-			(at 314.96 182.88 0)
+		(property "LCSC" "C131334"
+			(at 314.96 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24904,8 +25230,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
-			(at 314.96 182.88 0)
+		(property "Note" "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
+			(at 314.96 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24922,6 +25248,9 @@
 		(pin "3"
 			(uuid "a1ae5019-c415-5200-9770-360e9a218d62")
 		)
+		(pin "4"
+			(uuid "18470587-5655-5274-9f43-c2d7aa866a7d")
+		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
@@ -24932,26 +25261,6 @@
 		)
 	)
 	(label "GND"
-		(at 340.36 180.34 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d78df541-3287-5b66-8f8c-9fc3b8fad8cb")
-	)
-	(label "SDA"
-		(at 340.36 182.88 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "f3dccde3-5055-5d3f-9ad4-6d3c53bdf1a9")
-	)
-	(label "SCL"
 		(at 340.36 185.42 180)
 		(effects
 			(font
@@ -24959,11 +25268,41 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "213115bf-dd60-5aea-aa66-fd55722740a1")
+		(uuid "262f1cc6-d03a-5a14-a0fd-abd6a963c41f")
+	)
+	(label "VIO"
+		(at 340.36 187.96 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0ff4b442-16b1-5519-8e80-9c14d7e1f1f1")
+	)
+	(label "SDA"
+		(at 340.36 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "4caa76c8-3194-528e-8212-aa14f3dc7cf7")
+	)
+	(label "SCL"
+		(at 340.36 193.04 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0ab909f3-b2b7-51a3-8e58-26274bd6910b")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 345.44 182.88 0)
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 345.44 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -24971,7 +25310,7 @@
 		(dnp no)
 		(uuid "c25329f0-6d79-51d8-a05f-8765945f47c7")
 		(property "Reference" "J6"
-			(at 347.98 181.61 0)
+			(at 347.98 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24980,7 +25319,7 @@
 			)
 		)
 		(property "Value" "I2C OUT"
-			(at 347.98 184.15 0)
+			(at 347.98 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24988,8 +25327,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
-			(at 345.44 182.88 0)
+		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+			(at 345.44 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24998,7 +25337,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 345.44 182.88 0)
+			(at 345.44 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25007,7 +25346,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 345.44 182.88 0)
+			(at 345.44 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25015,8 +25354,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "JST B3B-PH-K-S 2.0 mm 3-pin vertical"
-			(at 345.44 182.88 0)
+		(property "MPN" "JST B4B-PH-K-S 2.0 mm 4-pin vertical"
+			(at 345.44 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25024,8 +25363,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C131339"
-			(at 345.44 182.88 0)
+		(property "LCSC" "C131334"
+			(at 345.44 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25033,8 +25372,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "1 GND, 2 SDA, 3 SCL (3.3 V bus). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
-			(at 345.44 182.88 0)
+		(property "Note" "1 GND, 2 VIO (controller logic supply 1.8-5.5 V, reference only, in), 3 SDA, 4 SCL. J5 and J6 are wired 1:1: identical PH 4-pin cables chain the halves. PH is used for nothing else on the board"
+			(at 345.44 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25051,6 +25390,9 @@
 		(pin "3"
 			(uuid "5c007ddd-bc82-546c-90e5-dd69d295ca0e")
 		)
+		(pin "4"
+			(uuid "178bd7e4-9b44-519d-8bc2-ae328a2ebf50")
+		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
@@ -25060,97 +25402,37 @@
 			)
 		)
 	)
-	(label "GND"
-		(at 383.54 180.34 180)
+	(label "VIO"
+		(at 325.12 203.2 270)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "ade904ca-08a8-556c-9194-97f25fcd8ad2")
-	)
-	(label "~{FLT0}"
-		(at 383.54 182.88 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e4af00fc-5a68-52e7-a665-ca881e9b2d9f")
-	)
-	(label "~{FLT1}"
-		(at 383.54 185.42 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "4b3c75bf-932b-56c6-886b-c06b22adaf77")
-	)
-	(label "~{FLT2}"
-		(at 383.54 187.96 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "1746d92a-2600-504e-8b48-422bbd0b1b3d")
-	)
-	(label "~{FLT3}"
-		(at 383.54 190.5 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "3bd49206-640b-5f79-a46f-0b80a1262fab")
-	)
-	(label "~{FLT_AON}"
-		(at 383.54 193.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "a1a31327-cbd0-505f-a322-2a88ae3c7e8f")
-	)
-	(label "~{FLT5VA}"
-		(at 383.54 195.58 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "4ebca658-3ebc-5d11-8c1c-43d0c97e3150")
-	)
-	(label "~{FLT5VB}"
-		(at 383.54 198.12 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8381bb6c-d661-5689-afee-5eb5d57afd07")
+		(uuid "4af9fb78-7792-5b90-83a4-044f69eff07a")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x08")
-		(at 388.62 187.96 0)
+		(lib_id "power:PWR_FLAG")
+		(at 325.12 203.2 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(dnp no)
-		(uuid "15216d8b-4bbf-5a60-8e65-a2fe754ffad9")
-		(property "Reference" "J4"
-			(at 391.16 186.69 0)
+		(uuid "6b8944d0-dfcc-554f-aad4-c4aa2e3efc59")
+		(property "Reference" "#FLG03"
+			(at 327.66 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 327.66 204.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25158,17 +25440,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STATUS 1x8"
-			(at 391.16 189.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
-			(at 388.62 187.96 0)
+		(property "Footprint" ""
+			(at 325.12 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25177,7 +25450,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 388.62 187.96 0)
+			(at 325.12 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25186,25 +25459,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 388.62 187.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "1 GND, 2-5 /FLT0-3, 6 /FLT_AON, 7 /FLT5VA, 8 /FLT5VB (open drain, 10k to the local 3V3); optional: the same faults are on U11 over I2C"
-			(at 388.62 187.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "TBD (2.54 mm 1x8 header)"
-			(at 388.62 187.96 0)
+			(at 325.12 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25213,33 +25468,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "978d1d69-6571-5f06-af86-6266df2ecd98")
-		)
-		(pin "2"
-			(uuid "f3dcd2bd-0de0-5a4c-b1ca-28b959d07340")
-		)
-		(pin "3"
-			(uuid "7e7928bf-0baa-5621-9a34-490e4e4b589d")
-		)
-		(pin "4"
-			(uuid "ae576f82-762a-55a7-8879-17c2dda3c693")
-		)
-		(pin "5"
-			(uuid "a26f6d45-50ef-59c2-b1d3-9c3a15815c6b")
-		)
-		(pin "6"
-			(uuid "dd071268-af84-5a47-9c2f-6c5a641e90e1")
-		)
-		(pin "7"
-			(uuid "25af45d2-87fe-5b3c-a66c-26e1086c1a50")
-		)
-		(pin "8"
-			(uuid "41730ab5-4207-574a-9df0-44b168d6647b")
+			(uuid "4a6a91df-b0d3-51e7-81f7-c280c3c89390")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "J4")
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -25560,7 +25794,7 @@
 			)
 		)
 	)
-	(text "Notes (half-board, 0055 round 17)\n* Two identical halves per KVM; each has its own inputs and VBUS. No power link between halves.\n* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n* I2C chain: J5 IN = J6 OUT (1:1), GND/SDA/SCL only, 3.3 V bus from each half; a 5 V Arduino needs a level shifter.\n* Copper: 2 oz both layers. See docs/hardware/power-board.md \"Two half-boards (round 17)\"."
+	(text "Notes (half-board, 0055 round 17)\n* Two identical halves per KVM; each has its own inputs and VBUS. No power link between halves.\n* Every output is switched by U11 over I2C; EN pull-downs keep them off at power-up / reset / U11 unpowered.\n* No output can change voltage: 12 V = screw terminals CH0-3, 5 V = JST VH 5VA/5VB only.\n* eFuse = TPS259470A (auto-retry): 7 on VBUS. 5 V outlets: TPS25970A after a TPS56837 buck.\n* I2C chain: J5 IN = J6 OUT (1:1): GND, VIO, SDA, SCL; VIO = controller logic level (1.8-5.5 V), U18 translates.\n* Copper: 2 oz both layers. See docs/hardware/power-board.md \"Two half-boards (round 17)\"."
 		(exclude_from_sim no)
 		(at 213.36 154.94 0)
 		(effects
@@ -32166,8 +32400,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "6b8944d0-dfcc-554f-aad4-c4aa2e3efc59")
-		(property "Reference" "#FLG03"
+		(uuid "624d0614-0b2a-5581-a056-90b56ca10bcc")
+		(property "Reference" "#FLG04"
 			(at 784.86 207.01 0)
 			(effects
 				(font
@@ -32214,12 +32448,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a6a91df-b0d3-51e7-81f7-c280c3c89390")
+			(uuid "060daf77-b725-588c-a025-0543dd58cbc0")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG03")
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -32243,8 +32477,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "624d0614-0b2a-5581-a056-90b56ca10bcc")
-		(property "Reference" "#FLG04"
+		(uuid "e6f13e31-998f-536b-99ad-8326e9e5292c")
+		(property "Reference" "#FLG05"
 			(at 734.06 227.33 0)
 			(effects
 				(font
@@ -32291,12 +32525,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "060daf77-b725-588c-a025-0543dd58cbc0")
+			(uuid "055a65d0-01ff-56c3-9f74-cef6de24e013")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG04")
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -32972,470 +33206,6 @@
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "C506")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "MLK_D"
-		(at 742.95 266.7 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "9eb87360-53e3-557a-81f6-7f61c3be9a1b")
-	)
-	(label "EN_SW"
-		(at 735.33 266.7 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "f6ca1803-e38e-5923-b4ed-b17fe095821a")
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 739.14 266.7 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ecb1cd8e-46c9-5d67-81f7-5dc73bca7b32")
-		(property "Reference" "D513"
-			(at 741.68 265.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BAT54WS"
-			(at 741.68 267.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 739.14 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 739.14 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 739.14 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C124205"
-			(at 739.14 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323"
-			(at 739.14 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "drives the link only from this half's rocker; blocks the other half's 12 V"
-			(at 739.14 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4d1434f9-c82a-51c6-965c-2a62c18c0a90")
-		)
-		(pin "2"
-			(uuid "5dea39c2-99f1-5f54-90ce-4f2cfaf41705")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "D513")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "MLK_D"
-		(at 751.84 262.89 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "230d70cd-5528-5bac-bbc8-4427b06d4be9")
-	)
-	(label "M_LINK"
-		(at 751.84 270.51 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "a4f97058-b40a-5e40-8650-36f258803bd6")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 751.84 266.7 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c91c883b-00fb-5924-a15f-dbd7ad1c1aca")
-		(property "Reference" "R544"
-			(at 754.38 265.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 754.38 267.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 751.84 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 751.84 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 751.84 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 751.84 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 751.84 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "limits a shorted link cable to ~1.2 mA"
-			(at 751.84 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7c6aae3a-485f-566e-acca-8f301c536ac4")
-		)
-		(pin "2"
-			(uuid "ef74b3c7-73fd-57f9-a542-579db1f34cfb")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R544")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "M_LINK"
-		(at 762 262.89 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "59f575de-b679-5e08-8f22-3b8a7f39e0c7")
-	)
-	(label "EN"
-		(at 762 270.51 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b230254c-ddbf-58c9-86a9-a14bf959f106")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 762 266.7 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1e17216e-49f0-5b40-acae-20767cfb016a")
-		(property "Reference" "R545"
-			(at 764.54 265.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 764.54 267.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 762 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 762 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 762 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25803"
-			(at 762 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 762 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "link -> EN: 2.1-2.7 V on (EN threshold ~1 V), M_LINK pulled low via R504 when idle"
-			(at 762 266.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a134cb87-ab49-5ffc-a0a2-591aa3728e5f")
-		)
-		(pin "2"
-			(uuid "7575e77b-a5df-5bd8-923a-ac68d3deb91f")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R545")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "M_LINK"
-		(at 772.16 269.24 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e2c988b4-0782-53f0-b251-bd86f665affc")
-	)
-	(label "GND"
-		(at 772.16 271.78 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "100e0a00-02ad-566f-ad1c-75d3b1d3f81b")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 777.24 269.24 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dce80169-3b5d-5d0c-94bf-c9fe41c9325f")
-		(property "Reference" "J55"
-			(at 779.78 267.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MASTER LINK"
-			(at 779.78 270.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 777.24 269.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 777.24 269.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 777.24 269.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "1 M_LINK, 2 GND: 2-wire XH cable to the other half's J55 (optional)"
-			(at 777.24 269.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "JST B2B-XH-A"
-			(at 777.24 269.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C158012"
-			(at 777.24 269.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "43d973c0-4860-527b-b386-9b62ea07ae78")
-		)
-		(pin "2"
-			(uuid "745dcd5a-a8ab-5107-ba98-2e42729e197e")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "J55")
 					(unit 1)
 				)
 			)
@@ -35104,7 +34874,7 @@
 		)
 		(uuid "ec210cf5-9bc1-5efe-9dc8-f77e236fefc9")
 	)
-	(text "J61: 12 V -> 5.1 V, 5 A: 5VA 5V ONLY (TCA9539 U11 IO0.4 on, IO1.4 /FLT, IO1.6 output live)"
+	(text "J61: 12 V -> 5.1 V, 5 A: 5VA 5V ONLY (MCP23017 U11 GPA4 on, GPB4 5VA_OK = live and no fault)"
 		(exclude_from_sim no)
 		(at 13.97 229.87 0)
 		(effects
@@ -35175,7 +34945,7 @@
 		)
 		(uuid "20216f62-d4ae-524d-81db-399176c44d01")
 	)
-	(label "~{FLT5VA}"
+	(label "5VA_OK"
 		(at 48.26 248.92 0)
 		(effects
 			(font
@@ -35183,7 +34953,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7565cd78-388d-503e-904f-5c6a29136dcb")
+		(uuid "a1aa9820-f943-5015-b406-fbef16eef6b6")
 	)
 	(no_connect
 		(at 48.26 251.46)
@@ -35865,7 +35635,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from U11 IO0.4 (push-pull once the host configures it as an output)"
+		(property "Note" "from U11 GPA4 (push-pull once the host configures it as an output)"
 			(at 50.8 251.46 0)
 			(effects
 				(font
@@ -36000,122 +35770,6 @@
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "R602")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "+3V3"
-		(at 58.42 247.65 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "dbd76554-9c51-5ae3-8cfb-359520318712")
-	)
-	(label "~{FLT5VA}"
-		(at 58.42 255.27 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "459177cb-6a62-56ce-89c0-697931035dea")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 58.42 251.46 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5f5f4244-f566-5b16-9f2f-11baeddef66f")
-		(property "Reference" "R613"
-			(at 60.96 250.19 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 60.96 252.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 58.42 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 58.42 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 58.42 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 58.42 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.4"
-			(at 58.42 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c1a12f48-6000-54ea-910d-a9004657148b")
-		)
-		(pin "2"
-			(uuid "4929b9a7-a9c0-55be-a709-4d4802fb191b")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R613")
 					(unit 1)
 				)
 			)
@@ -37154,8 +36808,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e6f13e31-998f-536b-99ad-8326e9e5292c")
-		(property "Reference" "#FLG05"
+		(uuid "be2cb213-0a6b-55c4-bbdc-48d3a746b72e")
+		(property "Reference" "#FLG06"
 			(at 177.8 229.87 0)
 			(effects
 				(font
@@ -37202,12 +36856,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "055a65d0-01ff-56c3-9f74-cef6de24e013")
+			(uuid "c2436738-20ad-55f7-8497-3c4010ce1f70")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG05")
+					(reference "#FLG06")
 					(unit 1)
 				)
 			)
@@ -38094,7 +37748,7 @@
 		)
 		(uuid "b53e4458-d24d-5eec-ae52-2d58e2e105e1")
 	)
-	(label "~{FLT5VA}"
+	(label "5VA_OK"
 		(at 220.98 248.92 0)
 		(effects
 			(font
@@ -38102,7 +37756,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6ad2ad4d-a161-5299-97d7-a9c209652bb5")
+		(uuid "297ff849-5014-5f2e-a3f4-f5d175920acf")
 	)
 	(no_connect
 		(at 220.98 251.46)
@@ -39585,7 +39239,7 @@
 		)
 		(uuid "baba0a12-7e5d-5ebb-9352-88320bb835b3")
 	)
-	(label "5VA_PG"
+	(label "5VA_OK"
 		(at 271.78 245.11 270)
 		(effects
 			(font
@@ -39593,7 +39247,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3d6770a8-77ce-555d-9c4e-d153ee0158cb")
+		(uuid "1d6e35b8-d6fa-5626-944a-1419ab7e970d")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -39603,8 +39257,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ddafcf16-a0b4-5f99-89f1-a4c0b4207712")
-		(property "Reference" "R614"
+		(uuid "5f5f4244-f566-5b16-9f2f-11baeddef66f")
+		(property "Reference" "R613"
 			(at 274.32 240.03 0)
 			(effects
 				(font
@@ -39668,21 +39322,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "56acc127-0eee-5dc2-8834-664fc22d6465")
+			(uuid "c1a12f48-6000-54ea-910d-a9004657148b")
 		)
 		(pin "2"
-			(uuid "2d80c9bc-0310-533b-b499-1ceb9d66a99f")
+			(uuid "4929b9a7-a9c0-55be-a709-4d4802fb191b")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R614")
+					(reference "R613")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "5VA_PG"
+	(label "5VA_OK"
 		(at 271.78 252.73 90)
 		(effects
 			(font
@@ -39690,7 +39344,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "06326ee2-1169-5957-b76a-cbee6005952f")
+		(uuid "76b59275-468c-5085-bbae-f09b311ad6cc")
 	)
 	(label "GND"
 		(at 271.78 260.35 270)
@@ -39710,8 +39364,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "af8b1480-77d5-528d-a6c9-5e2b6780df3a")
-		(property "Reference" "R615"
+		(uuid "ddafcf16-a0b4-5f99-89f1-a4c0b4207712")
+		(property "Reference" "R614"
 			(at 274.32 255.27 0)
 			(effects
 				(font
@@ -39720,7 +39374,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "15k"
 			(at 274.32 257.81 0)
 			(effects
 				(font
@@ -39756,7 +39410,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C4184"
+		(property "LCSC" "TBD (1%, JLC basic if stocked)"
 			(at 271.78 256.54 0)
 			(effects
 				(font
@@ -39774,7 +39428,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VA; -> U11 IO1.6"
+		(property "Note" "3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the outlet is off or either eFuse pulls /FLT low -> U11 GPB4"
 			(at 271.78 256.54 0)
 			(effects
 				(font
@@ -39784,15 +39438,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd571ce9-98c9-59f5-96fb-c0ff1b161bba")
+			(uuid "56acc127-0eee-5dc2-8834-664fc22d6465")
 		)
 		(pin "2"
-			(uuid "0d95d009-fae5-5435-8c34-b64661eda1d5")
+			(uuid "2d80c9bc-0310-533b-b499-1ceb9d66a99f")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R615")
+					(reference "R614")
 					(unit 1)
 				)
 			)
@@ -39935,7 +39589,7 @@
 		)
 		(uuid "48cdf80c-8bdd-53db-bc30-4ce5e8d7030e")
 	)
-	(text "J62: 12 V -> 5.1 V, 5 A: 5VB 5V ONLY (TCA9539 U11 IO0.5 on, IO1.5 /FLT, IO1.7 output live)"
+	(text "J62: 12 V -> 5.1 V, 5 A: 5VB 5V ONLY (MCP23017 U11 GPA5 on, GPB5 5VB_OK = live and no fault)"
 		(exclude_from_sim no)
 		(at 308.61 229.87 0)
 		(effects
@@ -40006,7 +39660,7 @@
 		)
 		(uuid "a6ce3c2b-a288-5410-b530-021f8d344419")
 	)
-	(label "~{FLT5VB}"
+	(label "5VB_OK"
 		(at 342.9 248.92 0)
 		(effects
 			(font
@@ -40014,7 +39668,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1717c3c1-ceca-5a61-9acb-8591b27810bd")
+		(uuid "96cf31db-05ae-54bb-aff3-ddd98462b2a3")
 	)
 	(no_connect
 		(at 342.9 251.46)
@@ -40696,7 +40350,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "from U11 IO0.5 (push-pull once the host configures it as an output)"
+		(property "Note" "from U11 GPA5 (push-pull once the host configures it as an output)"
 			(at 345.44 251.46 0)
 			(effects
 				(font
@@ -40831,122 +40485,6 @@
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "R642")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "+3V3"
-		(at 353.06 247.65 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "181b43ea-fe85-5e66-a570-b62ba554ffb3")
-	)
-	(label "~{FLT5VB}"
-		(at 353.06 255.27 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "a930aaf1-3fb5-565c-afb3-6315f80caf31")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 353.06 251.46 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f739751d-91b4-5fa4-b663-b1894c8f8268")
-		(property "Reference" "R653"
-			(at 355.6 250.19 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 355.6 252.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 353.06 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 353.06 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 353.06 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 353.06 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 353.06 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "/FLT of both eFuses of this outlet (open drain, wire-OR) -> U11 IO1.5"
-			(at 353.06 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1554c73d-026b-5dda-822d-688f837d5a48")
-		)
-		(pin "2"
-			(uuid "472cd397-a7b8-5c9d-ade2-1099a5036667")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R653")
 					(unit 1)
 				)
 			)
@@ -41985,8 +41523,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "be2cb213-0a6b-55c4-bbdc-48d3a746b72e")
-		(property "Reference" "#FLG06"
+		(uuid "5f35fa64-bac3-55c3-9cad-4d4ffe12549a")
+		(property "Reference" "#FLG07"
 			(at 472.44 229.87 0)
 			(effects
 				(font
@@ -42033,12 +41571,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c2436738-20ad-55f7-8497-3c4010ce1f70")
+			(uuid "33f6ce79-43ca-56a1-a8c5-3d3ecf41c3a4")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "#FLG06")
+					(reference "#FLG07")
 					(unit 1)
 				)
 			)
@@ -42925,7 +42463,7 @@
 		)
 		(uuid "aaba0068-012e-5363-8ef5-5873ea2e2303")
 	)
-	(label "~{FLT5VB}"
+	(label "5VB_OK"
 		(at 515.62 248.92 0)
 		(effects
 			(font
@@ -42933,7 +42471,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "dbc3c2ca-b1c6-5c27-a65a-5b4be91a7c2e")
+		(uuid "9347d977-ee51-59c5-8133-7a19bb8ec0e9")
 	)
 	(no_connect
 		(at 515.62 251.46)
@@ -44416,7 +43954,7 @@
 		)
 		(uuid "2bc336eb-1a3e-5943-bab5-a910a891d64a")
 	)
-	(label "5VB_PG"
+	(label "5VB_OK"
 		(at 566.42 245.11 270)
 		(effects
 			(font
@@ -44424,7 +43962,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a7f43f92-58d0-5e25-a829-072b65304f8c")
+		(uuid "8de2704f-de77-5804-a08f-3c6cda3313d1")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -44434,8 +43972,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "161bfec9-117c-5df3-8241-ef6bc8add812")
-		(property "Reference" "R654"
+		(uuid "f739751d-91b4-5fa4-b663-b1894c8f8268")
+		(property "Reference" "R653"
 			(at 568.96 240.03 0)
 			(effects
 				(font
@@ -44499,21 +44037,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "f491813c-a405-581c-ab99-df64afe0221b")
+			(uuid "1554c73d-026b-5dda-822d-688f837d5a48")
 		)
 		(pin "2"
-			(uuid "c36944b1-878d-5efe-a69d-9bb51ef5cce5")
+			(uuid "472cd397-a7b8-5c9d-ade2-1099a5036667")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R654")
+					(reference "R653")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "5VB_PG"
+	(label "5VB_OK"
 		(at 566.42 252.73 90)
 		(effects
 			(font
@@ -44521,7 +44059,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "86bf24a9-f9a6-567c-b03b-601b2b5cbb40")
+		(uuid "1aeb9cb0-c029-5238-ab74-72685fa186e7")
 	)
 	(label "GND"
 		(at 566.42 260.35 270)
@@ -44541,8 +44079,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0ece6395-0985-5064-9869-9c6e46b0cd3f")
-		(property "Reference" "R655"
+		(uuid "161bfec9-117c-5df3-8241-ef6bc8add812")
+		(property "Reference" "R654"
 			(at 568.96 255.27 0)
 			(effects
 				(font
@@ -44551,7 +44089,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "15k"
 			(at 568.96 257.81 0)
 			(effects
 				(font
@@ -44587,7 +44125,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C4184"
+		(property "LCSC" "TBD (1%, JLC basic if stocked)"
 			(at 566.42 256.54 0)
 			(effects
 				(font
@@ -44605,7 +44143,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "3.4 V at 5.1 V (4.0 V at the 5.9 V OVLO); expander reads high (TCA9535 above ~3.5 V, TCA9539 above 2.3 V) on OUT5VB; -> U11 IO1.7"
+		(property "Note" "3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the outlet is off or either eFuse pulls /FLT low -> U11 GPB5"
 			(at 566.42 256.54 0)
 			(effects
 				(font
@@ -44615,15 +44153,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6f1c7bb-bb4b-56bf-9efa-cec68fa8094b")
+			(uuid "f491813c-a405-581c-ab99-df64afe0221b")
 		)
 		(pin "2"
-			(uuid "69b696e5-ad75-50c9-8f40-52b492602ec9")
+			(uuid "c36944b1-878d-5efe-a69d-9bb51ef5cce5")
 		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "R655")
+					(reference "R654")
 					(unit 1)
 				)
 			)
