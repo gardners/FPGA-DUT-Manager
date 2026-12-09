@@ -134,6 +134,7 @@ architecture rtl of thumb_rx_writer is
   signal npic : unsigned(31 downto 0) := (others => '0');
   signal fin : std_logic := '0';
   signal fin_rows : unsigned(9 downto 0) := (others => '0');
+  signal fin_rf   : unsigned(7 downto 0) := (others => '0');   -- rframe(pm) + 1, taken with END (issue 0073)
   signal fin_w : unsigned(10 downto 0) := (others => '0');
   -- full-resolution picture
   signal fr_valid : std_logic := '0';       -- a picture is being received
@@ -297,7 +298,7 @@ begin
             ev <= '1'; ev_machine <= pm; ev_buf <= pbuf; ev_quarter <= pq;
             npic <= npic + 1;
             rrows(to_integer(pm)) <= (others => '0');
-            rframe(to_integer(pm)) <= rframe(to_integer(pm)) + 1;   -- duplicates do not re-complete
+            rframe(to_integer(pm)) <= fin_rf;   -- + 1: duplicates do not re-complete
           else
             rrows(to_integer(pm)) <= fin_rows(7 downto 0);
           end if;
@@ -408,6 +409,7 @@ begin
             if pk = '1' and e_d(0) = '1' then
               fin <= '1';
               fin_w <= unsigned(e_d(11 downto 1));
+              fin_rf <= rframe(to_integer(pm)) + 1;   -- rframe(pm) cannot change before fin
               if pfull = '1' then
                 fin_rows <= fr_rows + plines;
               else
