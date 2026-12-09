@@ -34,7 +34,9 @@ $KICAD_PY tools/pcb_build.py $BOARDS 2>&1 | grep -v -i 'gtk-warning' || true
 for b in $BOARDS; do
     p=mega-kvm-power-$b
     $KICAD_CLI sch erc --severity-all -o out/$b-erc.rpt $p/$p.kicad_sch >/dev/null
-    $KICAD_CLI pcb drc --schematic-parity --severity-all -o out/$b-drc.rpt $p/$p.kicad_pcb >/dev/null || true
+    # --refill-zones --save-board: the fill must see the .kicad_dru rules (per-layer zone_connection of the
+    # high-current GND pins), which pcbnew's Python zone filler does not load
+    $KICAD_CLI pcb drc --schematic-parity --severity-all --refill-zones --save-board -o out/$b-drc.rpt $p/$p.kicad_pcb >/dev/null || true
     $KICAD_CLI sch export pdf -o out/$p-schematic.pdf $p/$p.kicad_sch >/dev/null
     $KICAD_CLI sch export bom -o out/$p-bom.csv \
         --fields 'Reference,Value,Footprint,LCSC,MPN,${QUANTITY},${DNP}' \

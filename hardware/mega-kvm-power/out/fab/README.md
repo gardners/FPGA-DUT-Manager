@@ -50,9 +50,15 @@ boards (two per KVM); no panel.
 * **THT parts are hand-fitted** by the owner (fuse holders F1-F3, screw
   terminals J10-J13 and J50, J20, J22, J30-J33, J52, J53, J54, J5-J7, J61/J62,
   JP3/JP4 headers): see `mega-kvm-power-half-tht-bom.csv`. They are not in the
-  JLC BOM/CPL. The heavy THT pads connect to 2 oz pours without thermal
-  reliefs (current): use a large tip / high-mass iron (or preheat) for J50,
-  J52, J53, F1-F3, J10-J13, J20, J22, J61/J62.
+  JLC BOM/CPL. **Soldering**: every through-hole GND pin joins the GND
+  zones (F.Cu, In1, In2, B.Cu) through thermal reliefs (0.5 mm gap, 0.8 mm
+  spokes), so the small pins (JST PH/XH/VH, fan headers, pin headers,
+  barrel jack, Mini-Fit) take an ordinary iron. Exceptions, for current:
+  the GND pins of J50, J52, J53, J10-J13, J20, J22 and J61/J62 are solid to
+  the 2 oz outer layers (reliefs only on the inner planes), and the
+  power-net pins on the F.Cu pours (J50, J52, J53, F1-F3, J10-J13, J20, J22,
+  J61/J62) are solid: use a large tip / high-mass iron (or preheat) for
+  those.
 
 ### Rotations to check in JLC's placement preview
 

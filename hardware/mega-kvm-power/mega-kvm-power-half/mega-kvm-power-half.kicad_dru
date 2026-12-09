@@ -1,19 +1,28 @@
 (version 1)
+# Values carry "mm": KiCad 10 reads a bare number here as internal units (nm), i.e. no rule at all.
 # JLCPCB 2-layer, 2 oz outer copper (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-09):
 # min track/space 0.16 / 0.16 mm (we use 0.2 / 0.2), PTH annular ring >= 0.254 mm for 2 oz,
 # soldermask bridge needs >= 0.20 mm pad spacing, copper >= 0.2 mm from a routed edge (we use 0.3).
 (rule "JLC 2oz PTH annular ring"
-  (constraint annular_width (min 0.25))
+  (constraint annular_width (min 0.25mm))
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
 (rule "JLC 2oz via annular ring"
-  (constraint annular_width (min 0.25))
+  (constraint annular_width (min 0.25mm))
   (condition "A.Type == 'Via'"))
 # JLC multilayer (same page): inner-layer via hole to copper >= 0.2 mm, PTH hole to copper >= 0.3 mm
 (rule "JLC inner PTH hole to copper"
   (layer inner)
-  (constraint hole_clearance (min 0.3))
+  (constraint hole_clearance (min 0.3mm))
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
 (rule "JLC inner via hole to copper"
   (layer inner)
-  (constraint hole_clearance (min 0.2))
+  (constraint hole_clearance (min 0.2mm))
   (condition "A.Type == 'Via'"))
+# GND zones use thermal reliefs on through-hole pads (hand soldering, lead 2026-12-09). The high-current GND pins
+# (J50 pin 2, J52, J53, J10-J13, J20, J22, J61/J62) stay solid on the outer layers (F.Cu and B.Cu, 2 oz), where
+# their return current flows (J10-J13, J20, J22, J61/J62 have no F.Cu GND copper around them: their return is
+# B.Cu and the planes); the 1 oz inner planes keep the spokes.
+(rule "High-current GND pins solid on the outer layers"
+  (layer outer)
+  (constraint zone_connection solid)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && A.NetName == '/GND' && (A.memberOfFootprint('J50') || A.memberOfFootprint('J52') || A.memberOfFootprint('J53') || A.memberOfFootprint('J10') || A.memberOfFootprint('J11') || A.memberOfFootprint('J12') || A.memberOfFootprint('J13') || A.memberOfFootprint('J20') || A.memberOfFootprint('J22') || A.memberOfFootprint('J61') || A.memberOfFootprint('J62'))"))

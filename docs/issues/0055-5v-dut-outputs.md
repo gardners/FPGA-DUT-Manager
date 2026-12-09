@@ -657,3 +657,12 @@ Owner request: route the power half-board for a JLC order tonight (2 layers,
   TVS's GND pad (unchanged since round 18; a wider path runs beside it). Details in power-board.md.
 * `out/fab/` (4-layer Gerbers, drill, JLC BOM/CPL, THT BOM, README) committed; **NOT ORDERABLE until the lead
   verifies**.
+
+### 2026-12-09 18:50 Progress: thermal reliefs for hand soldering (agent)
+
+* Lead: the owner hand-solders the THT parts with an ordinary iron. All GND zones now use reliefs on through-hole
+  pads (0.5 mm gap, 0.8 mm spokes; SMD solid). High-current GND pins (J50.2, J52, J53, J10-J13, J20, J22, J61/J62)
+  solid on F.Cu + B.Cu, relieved on In1/In2, via a `(layer outer)` zone_connection rule in `.kicad_dru` (KiCad 10
+  has no per-layer pad override). `build_all.sh` refills zones with kicad-cli so the rule is honoured. Found and
+  fixed: the `.kicad_dru` values had no units and were silently ineffective; now `mm`. DRC 0 / unconnected 0 /
+  ERC 0 with parity; GND pieces F 124 / In1 1 / In2 23 / B 16, 0 islands; pour widths unchanged.

@@ -53,7 +53,15 @@ def add_zone(board, nets, net, layer, pts, prio=0, name=None):
     z.SetAssignedPriority(prio)
     z.SetLocalClearance(MM(0.3))
     z.SetMinThickness(MM(0.25))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    if net == 'GND':
+        # owner hand-solders the THT parts with an ordinary iron (lead 2026-12-09): GND zones connect through-hole
+        # pads with thermal reliefs (SMD pads solid); the high-current GND pins stay solid on F.Cu through a
+        # per-layer zone_connection rule in the .kicad_dru
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
+        z.SetThermalReliefGap(MM(0.5))
+        z.SetThermalReliefSpokeWidth(MM(0.8))
+    else:
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     if name:
         z.SetZoneName(name)
