@@ -37,3 +37,45 @@ depth properly rather than relying on lucky placement.
 Only the lead loads bitstreams and moves `main`.
 
 ## Progress
+
+### 2026-12-09: logic-depth fixes (branch feature/timing-closure)
+
+Each change keeps behaviour; where a decision moved a cycle later the
+argument is given.
+
+* **DDR3 bridge ready from registers** (`async_fifo`, `mem_app_bridge`):
+  `wfull` is a register computed from the write pointer after this
+  cycle's write (rises right after the filling write, never late; falls a
+  cycle later than before). The bridge's read-credit check is registered
+  from the post-update count (exact). `ready` = AND of three flops, so the
+  arbiter accept and every client's request logic no longer start at the
+  gray-pointer compare (the normal build's failing path). New
+  `tb_async_fifo` (order, no loss/duplication, occupancy <= depth against
+  a true model, wfull never late, not stuck); `rdq`'s wfull is unused
+  (credits).
+* **full_display / mosaic_display drop flag** from `req_v`/`outst` only
+  (not after the accept and the outstanding adder). It may clear one cycle
+  after the last response, or be set one cycle with nothing outstanding;
+  neither can drop or keep a response, because a new fetch starts only at
+  outst = 0 and its first response is many cycles away.
+* **mosaic line setup** in two registered stages (row, then tiles); the
+  fetch starts one clk_sys cycle later per line (thousands of cycles of
+  slack per line).
+* **rx taps** (text/thumb/kvm, rx_c0): destination MAC compared with a byte
+  shift register loaded at frame start instead of an idx-indexed byte mux.
+* **thumb_rx_writer**: registered `rcnt /= 0` and `w + 1 = nw`; the run
+  length/pixel mux no longer depends on `take_e` (only the enable does).
+  Still one RUN entry per cycle.
+* **uart_bridge**: free space kept as a counter; snapshot spacing flag and
+  RX-history limit kept as registers. Simulation asserts each equals the
+  expression it replaces.
+* **jtag_engine**: request registered with its sequence/format checks;
+  `dec_valid` one cycle later (the dispatcher waits for it).
+* **net_rx** S_MGMT: key (all keys < 0x80) and value-length compares
+  registered in the existing arm cycle.
+* **eth_mac_tx**: output byte source decided a cycle ahead.
+* **thumb_tx**: packet budget compare registered, `S_FIT` state before
+  `S_DECIDE` (one cycle per line).
+
+`make test` green with these: 46 HDL tests (+tb_async_fifo), dutctl 1014,
+relay 52.
