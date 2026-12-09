@@ -156,14 +156,19 @@ begin
       if acc then o := o + 1; end if;
       if mem_rsp.rvalid = '1' then o := o - 1; end if;
       outst <= o;
-      if o = 0 then drop <= '0'; end if;
+      -- drop from registers only (issue 0073: not after the accept and the
+      -- counter): it may clear a cycle after the last response and be set
+      -- for a cycle with nothing outstanding; either way no response is
+      -- lost or wrongly kept, as a new fetch starts only once outst = 0
+      -- and its first response is many cycles away
+      if outst = 0 then drop <= '0'; end if;
 
       -- a new line request abandons an unfinished fetch
       startf := false;
       if pend = '1' then
         if req_v = '1' or outst /= 0 then
           req_v <= '0';
-          if o /= 0 then drop <= '1'; end if;
+          drop  <= '1';
         elsif not acc and gv = '1' then
           startf := true;
         end if;
