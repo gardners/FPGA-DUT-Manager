@@ -461,3 +461,27 @@ So: the MCP23017 goes back to SMD (MCP23017-E/SO, SOIC-28W, C47023; the DIP-28 s
 earlier THT preference). Connectors, fuse holders, banana sockets, fan headers and the ID jumper headers stay THT
 (mechanical). Every fitted part gets a real LCSC number (no "TBD") and the BOM/CPL are made JLC-assembly ready,
 THT parts included where JLC can fit them.
+
+### 2026-12-09 Progress: round 17e applied (agent, feature/power-halves)
+
+* MCP23017-E/SO (SOIC-28W, C47023, 2,836) replaces the DIP-28 + socket. Every
+  other part was already SMD except the mechanically justified THT ones
+  (banana sockets, ATO fuse holders, power/signal connectors, fan headers,
+  screw terminals, barrel jack, ID headers).
+* Every fitted part has an LCSC number except F1-F3: no ATO PCB fuse holder is
+  in the JLC catalogue, so they are consigned (or hand-soldered). New picks:
+  UNI-ROYAL/Samsung basic passives, 470 uF 25 V polymer 10x10 SMD (C5246547),
+  BCIHP1040SC-3R3M inductor (C2921228, 236), KT-0603G / 19-217 LEDs, L78L33
+  C14170, KF128 terminals C474952, Mini-Fit 2-pin C234186, PJ-102AH C3096093
+  (129; PJ-102A C20518877 second source), Mini-Fit 2x4 C293503 (PCIe keying
+  to check), TE 350211-1 C305826 for the Molex 8981 header.
+* 5V IN: U19's VCCA now comes from an XC6206P332MR-G LDO (U20, C5446, basic)
+  on the Arduino's 5 V, with A-side pull-ups via BAT54WS + 10 k, so a 5 V
+  Arduino plugged into any half reaches every live half even if its own half
+  is off; the dead half's TCA4307 is high-Z.
+* `tools/jlc_export.py` writes `out/mega-kvm-power-half-jlc-bom.csv` (79
+  lines) and `-jlc-cpl.csv` (302 placements). Rotations to check in JLC's
+  preview listed in power-board.md "Assembly at JLC". LTC4417 stock is 20.
+* Estimated parts cost per board: ~$156 for 2 boards, ~$105 for 5 (incl. $3
+  per extended line per order; excl. PCB/assembly fees).
+* ERC 0, DRC 0 (unrouted).

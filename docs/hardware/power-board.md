@@ -48,8 +48,8 @@ from `tools/five_volt.py` with `half=True`, the input stage from
 `tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
 rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
 which the case generator still reads until the case follows round 17.
-Results (2026-12-09, round 17d): **ERC 0, DRC 0** with schematic parity
-(unrouted: 499 unconnected pads, as in round 16), 304 parts.
+Results (2026-12-09, round 17e): **ERC 0, DRC 0** with schematic parity
+(unrouted: 499 unconnected pads, as in round 16), 310 footprints (302 placed parts, 79 BOM lines; JLC BOM/CPL in `out/`).
 
 ### What changed and why
 
@@ -213,13 +213,24 @@ C201698, 15,156 in stock, $0.49), datasheet SCPS245E:
   So the A side may share the chain with the TCA4307s' IN sides and their
   accelerators. A target's low reaches the chain at its VOL + ~60 mV
   (TCA4307), well under the A side's 1.0 V threshold.
-* **One controller per chain**: use either one 5V IN (on one half) or one
+* **One controller per chain**: use either one 5V IN (on any half) or one
   3.3 V controller on a 3V3 IN, never both, and never two 5V INs.
-* **Limitation**: the Arduino reaches the chain through the half it is
-  plugged into, so if that half is unpowered (VCCA = 0, U19 off) the Arduino
-  cannot reach the other halves either. Plug it into the half that is
-  normally powered (half 0); a 3.3 V controller on the plain chain has no
-  such dependency.
+* **Round 17e: the Arduino side supplies U19 completely**, so the Arduino
+  can plug into **any** half, powered or not. U20 (Torex XC6206P332MR-G,
+  C5446, JLC basic, 6 V max input, 1 uF in/out per its datasheet) makes
+  **A3V3** from J7's +5V and feeds U19's VCCA (reference only, microamps)
+  in place of the half's own 3.3 V. With VCCB and VCCA both from the
+  Arduino, U19 works even when its half is dead; that half's TCA4307 is
+  high-Z below UVLO (TCA4307 7.3.5), so nothing on the dead half is
+  back-fed through the chain.
+* **A-side pull-ups from the Arduino side**: 10 k (R22/R23) from A3V3
+  through a BAT54WS (D16), so the chain idles high even when no half is
+  powered (TI: "each side of the repeater must have a pullup resistor"; a
+  floating A side could read low and hold the Arduino's bus low). The diode
+  keeps an unused 5V IN (no Arduino) from loading the chain. The chain high
+  level is ~3.0 V (D14/D16 drops); the A-side threshold is 0.3 x VCCA =
+  1.0 V, met for any chain level from 0 to 3.3 V, whether the chain is
+  pulled up by U19's own resistors only or also by the live halves.
 
 #### MCP23017 outputs drive the enables directly (no output buffer)
 
@@ -242,7 +253,7 @@ Each enable is MCP23017 GPIO -> 1 k -> EN node -> 20 k to GND:
 
 ### Address map (2-bit ID; the chain is its own bus)
 
-ID jumpers: **JP3 = ID bit 0, JP4 = ID bit 1** (right of the MCP23017 socket, JP3 above JP4; silk "ID0 ID1"; 1x2 2.54 mm headers +
+ID jumpers: **JP3 = ID bit 0, JP4 = ID bit 1** (right of the MCP23017, JP3 above JP4; silk "ID0 ID1"; 1x2 2.54 mm headers +
 shunts, fitted at box assembly; open = 0, shunt = 1; 10 k pull-downs
 R13/R14). Half 0 (left): no shunts. Half 1 (right): JP3 only. IDs 2-3 are
 free for more halves at no extra cost.
@@ -261,12 +272,10 @@ collides with them).
 
 ### U11 MCP23017 (0x20 + ID): pins and use
 
-MCP23017-E/SP (SPDIP-28) in a 28-pin 0.3 in DIP socket (owner: THT where
-possible), powered from the local 3.3 V. **Stock risk**: the SPDIP part
-shows **only 97** at JLC (C647352, $3.17, 2026-12-09); the same chip as
-MCP23017-E/SO (SOIC-28W, C47023, 2,836, $1.76) needs the SOIC footprint
-(`Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm`, symbol `MCP23017x-x-SO`, same
-pins): if the THT part runs out, swap `EXPANDER` in `gen_half.py`.
+**MCP23017-E/SO, SOIC-28W** (C47023, 2,836 in stock, $1.76; round 17e:
+the owner wants the board SMD and JLC-assembled, so the 17b DIP socket is
+gone; MCP23017T-E/SO C629440 is the same part on tape), powered from the
+local 3.3 V.
 Current Microchip silicon makes **GPA7 and GPB7 output-only**: GPA7 drives
 the LOCATE LED, GPB7 is unused (set it as an output, low).
 
@@ -305,7 +314,7 @@ the LOCATE LED, GPB7 is unused (set it as an output, low).
 |---|---|
 | 3.3 V Arduino-class (Due, Zero, Nano 33, ESP32, RP2040/Pico) | GND, SDA, SCL straight to J5 of half 0 |
 | FPGA board (e.g. a Mimas A7 header pin pair on a 3.3 V bank) | GND, SDA, SCL to J5; open-drain I2C master in the FPGA (drive low or release) |
-| **5 V Arduino (Uno, Nano, Mega)** | **J7 "5V IN" of half 0** (PH 4-pin): 1 GND, 2 the Arduino's 5 V pin, 3 SDA (A4 / pin 20), 4 SCL (A5 / pin 21). U19 translates; then half 0's J6 3V3 OUT chains to half 1's J5 3V3 IN as usual. Never also connect a 3.3 V controller |
+| **5 V Arduino (Uno, Nano, Mega)** | **J7 "5V IN" of any half** (PH 4-pin): 1 GND, 2 the Arduino's 5 V pin, 3 SDA (A4 / pin 20), 4 SCL (A5 / pin 21). U19 translates (powered from the Arduino, so the half need not be on); the 3V3 OUT / 3V3 IN cable chains the halves as usual. Never also connect a 3.3 V controller |
 
 One cable from the controller to half 0's J5 (or, for a 5 V Arduino,
 half 0's J7), one from half 0's J6 to half 1's J5 (more halves continue the
@@ -353,7 +362,7 @@ the fuses and eFuses remain the hard limit.
   holders F1-F3 21 mm behind the edge, then rocker J54 (x 83-94).
   Input-selected LEDs D507-D509 behind the connectors.
 * **Logic pocket** on the left (x 1-27, y 40-81): ID jumpers JP3/JP4,
-  5V IN J7 (pins at x 3.5, y 46.5-52.5), 3V3 IN J5 (pins at x 3.5, y 59-63), TCA9517A U19, TCA4307 U18 and D14, the MCP23017 socket
+  5V IN J7 (pins at x 3.5, y 46.5-52.5), 3V3 IN J5 (pins at x 3.5, y 59-63), TCA9517A U19 and its LDO U20, TCA4307 U18 and D14, the MCP23017
   (x 11.4-22.2, y 41.4-77.7) and its passives, the LOCATE LED.
   **Right edge**: 3V3 OUT J6 (pins at x 112.5, y 64.5-68.5).
 * Middle: VBUS pour (bulk caps, LDO, the two buck input eFuses with B.Cu
@@ -368,7 +377,9 @@ the fuses and eFuses remain the hard limit.
 
 | Part | Use | LCSC | Stock / price |
 |---|---|---|---|
-| Microchip MCP23017-E/SP (SPDIP-28) + 28-pin 0.3 in DIP socket | U11 output/status expander | C647352 (SOIC-28 MCP23017-E/SO C47023 as same-chip fallback) | **97** ($3.17); SOIC 2,836 ($1.76). Socket: TBD (JLC-stocked 28-pin 0.3 in) |
+| Microchip MCP23017-E/SO (SOIC-28W) | U11 output/status expander | C47023 (MCP23017T-E/SO C629440) | 2,836, $1.76 (1,319) |
+| Torex XC6206P332MR-G | U20 5V IN reference LDO (round 17e) | C5446 (JLC basic) | 742k, $0.13 |
+| BAT54WS + 2 x 10 k | D16, R22/R23 5V IN A-side pull-ups (round 17e) | C124205, C25804 | |
 | TI TCA4307DGKR | U18 chain isolation buffer (3.3 V both sides) | C880333 | 9,513, $2.69 |
 | TI TCA9517ADGKR | U19 5V IN translator (round 17d) | C201698 | 15,156, $0.49 |
 | BAT54WS | D14 chain pull-up supply | C124205 | as round 13 |
@@ -382,13 +393,80 @@ Also: J54's XH 3-pin is C144394 (B3B-XH-A, 48k; the note said C144395
 JP1 (3V3 to I2C), JP5-JP7, J21 (second Mimas), J34-J37 + U34-U37 (fans
 4-7), U16/U17 (EMC2302 2-3), U5-U8 (12 V eFuses 4-7), the third/fourth 5 V
 chains (U63/U64, U67/U68, U73/U74, J63/J64), the TCA9535, R4-R6, R10/R12,
-and the 5 V outlets' separate /FLT pull-ups. Per half 304 parts; two
+and the 5 V outlets' separate /FLT pull-ups. Per half 302 placed parts; two
 halves need 2 x the BOM (`out/mega-kvm-power-half-bom.csv` is per board).
 Evaluated and not used: TCA9517A as the chain translator (round 17b;
 the chain stays plain 3.3 V, the TCA9517A now only serves 5V IN), PCA9306 (VREF1 <=
 VREF2 - 0.6 V: no fixed orientation serves 1.8-5.5 V controllers and
 isolates a dead half), TCA9539/TCA9535 (owner prefers THT; MCP23017 is
 1.8-5.5 V and THT-available).
+
+### Assembly at JLC (round 17e)
+
+Owner: "make it all SMD except where THT makes sense mechanically, and we
+get JLC to assemble." Everything is SMD except the parts that are THT for
+mechanical reasons: the banana sockets J50/J51, the ATO fuse holders F1-F3,
+the PCIe/Molex/Mini-Fit/VH/XH/PH connectors, the fan headers J30-J33, the
+screw terminals J10-J13, the barrel jack J22 and the ID jumper headers
+JP3/JP4. Not fitted: the mounting holes and the JP2 solder jumper (no
+part).
+
+Files (written by `tools/build_all.sh` via `tools/jlc_export.py`):
+
+* `out/mega-kvm-power-half-jlc-bom.csv`: Comment, Designator, Footprint,
+  LCSC (79 lines, 302 placed parts per board).
+* `out/mega-kvm-power-half-jlc-cpl.csv`: Designator, Mid X, Mid Y, Layer,
+  Rotation (KiCad page coordinates, the same as the Gerbers; no auxiliary
+  origin). THT parts are included; JLC wave/hand-solders stocked THT parts.
+
+Every fitted part has an LCSC number except **F1-F3**: an ATO PCB fuse
+holder (Littelfuse 178.6165.0002) is **not in the JLC/LCSC catalogue**
+(jlcsearch, 2026-12-09: no blade-fuse holder at all), so they are
+**consigned** (send them to JLC as customer parts) or hand-soldered (three
+THT parts). Their CPL rows stay in; their BOM LCSC cell is empty.
+
+Stock and sourcing notes (jlcsearch 2026-12-09; it shows no stock figure
+for many standard parts, including the JLC basic passives, so recheck in
+JLC's BOM tool when ordering):
+
+| Part | LCSC | Stock | Note |
+|---|---|---|---|
+| LTC4417CGN U50 | C688500 | **20** | 10 boards need 10; thin: buy the reel early or use JLC global sourcing |
+| BCIHP1040SC-3R3M L61/L62 | C2921228 | 236 | 11.6 x 10 mm, 12 A sat; replaces FXL1040-3R3-M (no stock figure). Check its pads against the FXL1040 land pattern (`Inductor_SMD:L_Changjiang_FXL1040`) in JLC's preview |
+| PJ-102AH J22 | C3096093 | **129** | second source CUI PJ-102A C20518877 (1,465), same land pattern, 2.5 A (enough for the GS105) |
+| Molex 39281023 J20 | C234186 | 17.5k | Mini-Fit Jr 2-pin vertical |
+| Molex 39281083 J52 | C293503 | 10.9k | LCSC calls it "right angle": **check it is the vertical 5566-08A**; it has standard Mini-Fit keying, **check that a PCIe 6+2 plug mates** (else consign a PCIe-keyed Molex 45558-0002, not at JLC) |
+| TE 350211-1 J53 | C305826 | 958 | Mate-N-Lok 4-pin 5.08 mm PCB header in place of a Molex 8981; check pins vs our land pattern |
+| KF128-5.08-2P-AA J10-J13 | C474952 | 27.8k | screw terminals, 24 A |
+| Banana 24.243.1/.2 J50/J51 | C7437321/2 | not shown | Staeubli PCB-mount 4 mm, extended; recheck, else consign |
+| 470 uF 25 V polymer C1/C2 | C5246547 | 16.7k | D10 x L10 SMD; aluminium alternative VZL471M1ETE-1010L C2902802 (319) |
+| MCP23017-E/SO U11 | C47023 | 2,836 | |
+| Fuse holders F1-F3 | none | - | consigned (see above) |
+
+Rotations: `tools/jlc_export.py` writes KiCad's rotation unchanged
+(`ROT_OFFSET` is empty). JLC's convention differs for some packages, so
+check these in JLC's placement preview and put any correction into
+`ROT_OFFSET`: the TI VQFN-HR (RPW0010A eFuses, RPA0010A bucks; project
+footprints), Infineon TDSON-8 (input FETs), SOT-223 (BSP452), SOT-89
+(L78L33), SOT-23 / SOT-23-3 (2N7002, XC6206), diodes (SMA, SMC, SOD-123,
+SOD-323: cathode bar), the polymer electrolytics, the 0603 LEDs (cathode),
+MSOP-10 (EMC2302, project footprint), MSOP-8, SOIC-8, SOIC-28W, TSSOP-24,
+SSOP-24 and the inductor.
+
+**Estimated parts cost** (jlcsearch unit prices at the order quantity;
+excludes the PCB, assembly and setup fees, JLC's minimum-quantity buys of
+cheap passives, shipping and the three consigned fuse holders at ~$1.50
+each, which are included):
+
+| Boards | Parts per board | Extended-part loading fees (50 extended lines x $3 per order) | Total per board |
+|---|---|---|---|
+| 2 | ~$81 | $150 per order = $75 per board | **~$156** |
+| 5 | ~$75 | $150 per order = $30 per board | **~$105** |
+
+The biggest items per board: LTC4417 (~$15), 8 input FETs, 7 TPS259470A,
+the bucks and output eFuses, the connectors. Extended-part fees dominate
+small orders; a few lines (e.g. the 1 % values with no basic equivalent)
+could be swapped for basic values to trim them.
 
 ### Fans
 
