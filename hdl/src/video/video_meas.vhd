@@ -52,6 +52,7 @@ architecture rtl of video_meas is
   signal win : integer range 0 to CLK_HZ - 1 := 0;
   signal last : unsigned(31 downto 0) := (others => '0');
   signal hz : unsigned(31 downto 0) := (others => '0');
+  signal pres_r : std_logic := '0';
   signal r_ht, r_vt, r_ha, r_va : unsigned(15 downto 0) := (others => '0');
   signal r_hp, r_vp : std_logic := '0';
   signal r_fr : unsigned(31 downto 0) := (others => '0');
@@ -126,11 +127,14 @@ begin
       else
         win <= win + 1;
       end if;
+      -- registered (issue 0073: the 32-bit compare fed the HDMI IN status
+      -- and video selection logic directly); hz changes once a second
+      if hz > 1_000_000 then pres_r <= '1'; else pres_r <= '0'; end if;
     end if;
   end process;
 
   h_total <= r_ht; v_total <= r_vt; h_active <= r_ha; v_active <= r_va;
   hs_pol <= r_hp; vs_pol <= r_vp; frames <= r_fr;
   pixel_hz <= hz;
-  present <= '1' when hz > 1_000_000 else '0';
+  present <= pres_r;
 end architecture;
