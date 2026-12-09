@@ -503,3 +503,9 @@ Done; details and how to re-run in `docs/hardware/shield.md` "Routing".
   flagged in shield.md (TCA6416APWR, FH-00285, 1x11 header).
 * Open choices for the owner: shield.md "Open choices" 3-5 (In2 GND
   island, inter-pair length matching, a rev B pin plan without TMDS vias).
+
+### 2026-12-09: owner: re-plan the HDMI pairs on the FPGA side for straight routing
+
+Owner, verbatim: "So reorder the HDMI pairs on the FPGA side now, so that the routing is as simple and straight as possible. We are using FPGAs, it is one of the benefits :)" and "let me know when both boards are ready on main/master for me to look at and make any final requests for changes before I order them all."
+
+Plan: assign the P13 header pins to HDMI1/HDMI2 lanes (true LVDS/TMDS-capable P/N pairs, same banks, INVERT for P/N swaps where that straightens a pair) so every TMDS pair runs on one layer without vias; change the XDC/HDL pin plan, rerun make test + Vivado build (timing), re-route the shield, DRC/ERC 0, refresh the fab package. Main moves only with a hwtest-proven bitstream built from the new pin plan.

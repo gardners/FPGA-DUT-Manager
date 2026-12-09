@@ -666,3 +666,11 @@ Owner request: route the power half-board for a JLC order tonight (2 layers,
   has no per-layer pad override). `build_all.sh` refills zones with kicad-cli so the rule is honoured. Found and
   fixed: the `.kicad_dru` values had no units and were silently ineffective; now `mm`. DRC 0 / unconnected 0 /
   ERC 0 with parity; GND pieces F 124 / In1 1 / In2 23 / B 16, 0 islands; pour widths unchanged.
+
+### 2026-12-09 evening: owner on Q1-Q3 after the 4-layer route (b1122e1)
+
+Owner, verbatim: "Q1. So how much effort to rework it to avoid this problem? If we need to defer ordering a day or so, that's okay, compared with things bursting into flames. Q2. Merge away, all the way up to main if the power half-boards are ready for ordering. Q3. Put silkscreen to mark the 5v and 12v sides. Then if it's a problem, it will be obvious. I'm thinking we don't get JLC to fit that part, then there's no risk."
+
+* Q1: widen the three power-pour necks (V2 2.2 mm beside D502, VBUS 4.2 mm, V1/V3 5.9 mm) so that no point of a power path is below its IPC-2221 width for a modest rise at the fuse current; ordering may slip a day.
+* Q2: b1122e1 merged into feature/foundation (fast-forward); main once both boards are ready and the known-good rule is met (see 0045 note on the HDMI pin plan).
+* Q3: J53 silkscreen "+12V" / "+5V" at the two ends (plus "chamfers this side"); J53 is already hand-fitted by the owner (THT BOM), not JLC.
