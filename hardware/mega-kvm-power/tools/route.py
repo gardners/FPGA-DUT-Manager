@@ -96,12 +96,16 @@ def keepout_polys(b):
 
 
 KO_GRID = 0.5      # keepout raster (mm)
+# smaller windows where a pour is narrow between parts: the B5V spines to the 5 V output eFuses, the fan block,
+# the fused-input pours (a wide window there let tracks cut them)
+WINDOW_BY_NET = {'B5VA': 1.2, 'B5VB': 1.2, 'AON12': 1.6, 'V1': 1.6, 'V2': 1.6, 'V3': 1.6,
+                 'OUT5VA': 1.6, 'OUT5VB': 1.6}
 # Passages (board-local mm, F.Cu): places where signals must cross a pour on F.Cu because B.Cu is taken there
 # too. The fan block's AON12 bottom edge sits over the VIN5VB strip (B.Cu, y 73.9-76.1): the EMC2302 PWM / tach
 # lines (U14/U15, below) reach the fan cells (above) through this gap, which only trims the edge of the pour.
 PASSAGES = [(36.0, 71.0, 55.5, 76.5)]
-KO_INSET = float(os.environ.get('KO_INSET', 0.5))     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
-KO_WINDOW = float(os.environ.get('KO_WINDOW', 1.6))    # around every other-net pad inside a pour: room for its escape stub and via
+KO_INSET = float(os.environ.get('KO_INSET', 1.0))     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
+KO_WINDOW = float(os.environ.get('KO_WINDOW', 2.5))    # around every other-net pad inside a pour: room for its escape stub and via
 
 
 def power_keepouts(b):
@@ -134,7 +138,8 @@ def power_keepouts(b):
             # narrow copper (B.Cu strips, small islands): keep out right up to the outline
             inset = 0.0 if (lay == pcbnew.B_Cu or min(x1 - x0, y1 - y0) < 6.0
                             or net.startswith(('VIN5V', 'SW5V', 'IN1_', 'IN2_', 'IN3_'))) else KO_INSET
-            wins = [(a - KO_WINDOW, c - KO_WINDOW, d + KO_WINDOW, e + KO_WINDOW) for n, a, c, d, e, onf, onb in pads
+            kw = min(KO_WINDOW, WINDOW_BY_NET.get(net, KO_WINDOW))
+            wins = [(a - kw, c - kw, d + kw, e + kw) for n, a, c, d, e, onf, onb in pads
                     if n != net and (onf if lay == pcbnew.F_Cu else onb)
                     and a < x1 + 2 and d > x0 - 2 and c < y1 + 2 and e > y0 - 2] + chans
             gx = round(x0 / KO_GRID)
@@ -208,6 +213,12 @@ def export(which):
         raise SystemExit('DSN export failed')
     txt = open(dsn).read()
     txt = txt.replace('(type route))', '(type protect))')      # generator tracks/vias stay
+    # 4 layers: In1/In2 are GND planes, not for routing. Freerouting routes on "power" layers too and a
+    # keepout there would also block every via, so the router gets a 2-layer board: the inner layer
+    # definitions and every pad/keepout shape on them are taken out (vias go through anyway)
+    txt = drop_sexprs(txt, r'\((?:layer In\d\.Cu|plane \S+ \(\w+ In\d\.Cu|(?:shape|keepout "[^"]*"|via_keepout "[^"]*") \(\w+ In\d\.Cu)')
+    inner = []
+    txt = re.sub(r'(\(layer B\.Cu\s*\(type \w+\)\s*\(property\s*\(index )\d+', r'\g<1>1', txt)
     txt = re.sub(r'\(clearance \d+\)', '(clearance %d)' % ROUTE_CLEARANCE_UM, txt)
     txt = re.sub(r'\(clearance \d+ \(type smd_smd\)\)', '(clearance %d (type smd_smd))' % ROUTE_CLEARANCE_UM, txt)
     txt = re.sub(r'(\(rule\s*\(width )\d+', r'\g<1>%d' % round(SIG_W * 1000), txt, count=1)
@@ -245,6 +256,8 @@ def export(which):
         else:
             ko += '    (keepout "gt%d" (rect %s %d %d %d %d))\n' % (i, ln, round(xa * 1000), round(-yb * 1000),
                                                                    round(xb * 1000), round(-ya * 1000))
+    for ln in sorted(set(inner)):     # and nothing routes on them: a keepout over the whole board
+        ko += '    (keepout "inner_%s" (rect %s -1000000 -1000000 1000000 1000000))\n' % (ln[:3], ln)
     txt = txt.replace('    (via "', ko + '    (via "', 1)
     # classes: wide power stubs; fine-pitch signal nets
     cls = ''
@@ -268,6 +281,33 @@ def export(which):
     open(dsn, 'w').write(txt)
     shrink_boundary(dsn, EDGE_INSET_UM)
     print('%s: %s, %d keepouts' % (which, dsn, len(kos)))
+
+
+def drop_sexprs(txt, start_rx):
+    """Remove every complete s-expression whose opening matches start_rx (plus its leading whitespace)."""
+    out, pos = [], 0
+    for m in re.finditer(start_rx, txt):
+        if m.start() < pos:
+            continue
+        depth, i = 0, m.start()
+        while True:
+            c = txt[i]
+            if c == '(':
+                depth += 1
+            elif c == ')':
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        a = m.start()
+        while a > pos and txt[a - 1] in ' \t':
+            a -= 1
+        if a > pos and txt[a - 1] == '\n':
+            a -= 1
+        out.append(txt[pos:a])
+        pos = i + 1
+    out.append(txt[pos:])
+    return ''.join(out)
 
 
 def shrink_boundary(path, inset):

@@ -83,7 +83,8 @@ def build(which):
     pdir = os.path.join(HERE, '..', name)
     parts = json.load(open(os.path.join(pdir, name + '.netlist.json')))
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(2)
+    nlayers = cfg.get('layers', 2)
+    board.SetCopperLayerCount(nlayers)
     ds = board.GetDesignSettings()
     ds.SetBoardThickness(MM(1.6))
 
@@ -153,10 +154,14 @@ def build(which):
     if gnd_fill:     # F.Cu GND fill under everything else (lowest priority)
         add_zone(board, nets, 'GND', pcbnew.F_Cu, [(ox + 0.5, oy + 0.5), (ox + w - 0.5, oy + 0.5),
                                                   (ox + w - 0.5, oy + h - 0.5), (ox + 0.5, oy + h - 0.5)], 0)
+    if nlayers == 4:     # In1 and In2: unbroken GND planes over the whole board
+        for lay in (pcbnew.In1_Cu, pcbnew.In2_Cu):
+            add_zone(board, nets, 'GND', lay, [(ox + 0.5, oy + 0.5), (ox + w - 0.5, oy + 0.5),
+                                               (ox + w - 0.5, oy + h - 0.5), (ox + 0.5, oy + h - 0.5)], 0)
     for z in cfg['zones']:
         net, layer, pts = z[:3]
         prio = z[3] if len(z) > 3 else (1 if gnd_fill and net != 'GND' else 0)
-        lay = pcbnew.F_Cu if layer == 'F' else pcbnew.B_Cu
+        lay = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu, 'In1': pcbnew.In1_Cu, 'In2': pcbnew.In2_Cu}[layer]
         add_zone(board, nets, net, lay, [(ox + a, oy + b) for a, b in pts], prio)
     for layer, (xa, ya, xb, yb) in cfg.get('pour_keepouts', []):
         ra = pcbnew.ZONE(board)
@@ -224,7 +229,7 @@ def build(which):
             filler = pcbnew.ZONE_FILLER(board)
             filler.Fill(board.Zones())
         print('GND stitching: %d vias (%d island-only removed)' % (len(added) - nr, nr))
-        for _ in range(4):      # GND fill pieces cut off by the routing: a via to the main plane where one fits
+        for _ in range(4 if nlayers == 2 else 0):   # 2 layers: GND pieces cut off by the routing get a via
             nh = fanout.heal(board, nets['GND'], (ox, oy, w, h), vd, vdr)
             if not nh:
                 break
@@ -234,7 +239,7 @@ def build(which):
             print('GND healing: %d vias' % nh)
     out = os.path.join(pdir, name + '.kicad_pcb')
     board.Save(out)
-    set_copper_2oz(out)
+    set_copper_2oz(out, nlayers)
     print('wrote', out, len(parts), 'parts')
 
 
@@ -285,15 +290,24 @@ def efuse_bars(board):
             board.Add(t)
 
 
-def set_copper_2oz(path):
-    """Insert a 2-layer stackup with 70 um (2 oz) copper."""
+def set_copper_2oz(path, nlayers=2):
+    """Insert the stackup: 2 layers with 70 um (2 oz) copper, or JLC's 4-layer 1.6 mm JLC04161H-7628 build
+    (7628 prepreg 0.2104 mm, 1.065 mm core) with 2 oz outer and 1 oz inner copper."""
     t = open(path).read()
-    stack = ('(stackup\n'
-             '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))\n'
-             '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))\n'
-             '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))\n'
-             '\t\t\t(layer "F.Cu" (type "copper") (thickness 0.07))\n'
-             '\t\t\t(layer "dielectric 1" (type "core") (thickness 1.44) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))\n'
+    top = ('(stackup\n'
+           '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))\n'
+           '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))\n'
+           '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))\n'
+           '\t\t\t(layer "F.Cu" (type "copper") (thickness 0.07))\n')
+    if nlayers == 4:
+        mid = ('\t\t\t(layer "dielectric 1" (type "prepreg") (thickness 0.2104) (material "7628") (epsilon_r 4.4) (loss_tangent 0.02))\n'
+               '\t\t\t(layer "In1.Cu" (type "copper") (thickness 0.035))\n'
+               '\t\t\t(layer "dielectric 2" (type "core") (thickness 1.065) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))\n'
+               '\t\t\t(layer "In2.Cu" (type "copper") (thickness 0.035))\n'
+               '\t\t\t(layer "dielectric 3" (type "prepreg") (thickness 0.2104) (material "7628") (epsilon_r 4.4) (loss_tangent 0.02))\n')
+    else:
+        mid = '\t\t\t(layer "dielectric 1" (type "core") (thickness 1.44) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))\n'
+    stack = (top + mid +
              '\t\t\t(layer "B.Cu" (type "copper") (thickness 0.07))\n'
              '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))\n'
              '\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))\n'

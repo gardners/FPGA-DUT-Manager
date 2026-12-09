@@ -8,3 +8,12 @@
 (rule "JLC 2oz via annular ring"
   (constraint annular_width (min 0.25))
   (condition "A.Type == 'Via'"))
+# JLC multilayer (same page): inner-layer via hole to copper >= 0.2 mm, PTH hole to copper >= 0.3 mm
+(rule "JLC inner PTH hole to copper"
+  (layer inner)
+  (constraint hole_clearance (min 0.3))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+(rule "JLC inner via hole to copper"
+  (layer inner)
+  (constraint hole_clearance (min 0.2))
+  (condition "A.Type == 'Via'"))

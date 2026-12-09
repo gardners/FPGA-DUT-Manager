@@ -11,7 +11,7 @@ PCB=$P/$P.kicad_pcb
 FAB=out/fab
 rm -rf $FAB && mkdir -p $FAB/gerber
 $KICAD_CLI pcb export gerbers --no-protel-ext \
-    -l F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts -o $FAB/gerber/ $PCB >/dev/null
+    -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts -o $FAB/gerber/ $PCB >/dev/null
 $KICAD_CLI pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2 \
     -o $FAB/gerber/ $PCB >/dev/null
 (cd $FAB/gerber && zip -q -r ../$P-gerber.zip .)
@@ -20,7 +20,7 @@ rm -rf $FAB/gerber
 cp out/$P-jlc-bom.csv out/$P-jlc-cpl.csv out/$P-tht-bom.csv $FAB/
 cp tools/fab_readme.md $FAB/README.md
 # review plots: copper per layer (with the outline), PNG
-for l in F.Cu B.Cu; do
+for l in F.Cu In1.Cu In2.Cu B.Cu; do
     n=$(echo $l | tr 'A-Z.' 'a-z-')
     $KICAD_CLI pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --black-and-white \
         -l $l,Edge.Cuts -o out/$P-$n.svg $PCB >/dev/null

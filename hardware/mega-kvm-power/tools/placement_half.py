@@ -159,7 +159,7 @@ def build(MAIN):
         'origin': (100, 100),
         'size': (115, 138.5),
         'fab_refs': ['J5', 'J6', 'J7', 'J50', 'U18', 'U19', 'JP3', 'JP4', 'U71', 'U72',
-                     'J10', 'J11', 'J12', 'J13', 'J61', 'J62'],   # crowded or edge refs: fab layer (silk labels instead)
+                     'J10', 'J11', 'J12', 'J13', 'J61', 'J62', 'U50'],   # crowded or edge refs: fab layer (silk labels instead)
         'place': H,
         'zones': [
             ('GND', 'B', [(0.5, 0.5), (114.5, 0.5), (114.5, 138), (0.5, 138)]),
@@ -330,7 +330,13 @@ def routing_fixes(cfg):
                            ('C602', 70.9, 90.7, 0), ('R601', 70.9, 92.3, 0), ('C601', 70.9, 93.9, 0),
                            ('C643', 63.2, 96.0, 0), ('C603', 69.72, 96.0, 0)):
         put(ref, x, y, rot)
-    lanes = [('VBUS', 61.75, 90.0, 61.75, 98.0, 1.0), ('VBUS', 68.25, 90.0, 68.25, 98.0, 1.0)]
+    lanes = [('VBUS', 61.75, 90.4, 61.75, 98.0, 1.0), ('VBUS', 68.25, 90.4, 68.25, 98.0, 1.0)]
+    # LTC4417 turned 180 deg: its gate / source-sense / input-sense pins (13-24) now face east, towards the
+    # FETs and the V / VS pours they sense, and EN / UV / OV / VALID (1-12) face west, towards the master-switch
+    # and LED logic; the HYS resistor follows pin 3 to the west side
+    x, y, rot, side = place['U50']
+    place['U50'] = (x, y, (rot + 180) % 360, side)
+    place['R501'] = (24.4, 32.6, 90, 'F')
     # zones replaced below
     drop = {('IN1_RAW', 'F'), ('V1', 'F'), ('V2', 'F'), ('V3', 'F'),
             ('VIN5VA', 'F'), ('VIN5VB', 'F'), ('VIN5VA', 'B'), ('VIN5VB', 'B'), ('SW5VA', 'F'), ('SW5VB', 'F')}
@@ -415,6 +421,7 @@ def routing_fixes(cfg):
                                            (29.0, 85.95), (29.0, 92.0), (21.6, 92.0)]), 5))
     out = dict(cfg)
     out.update(place=place, zones=zones, vias=vias, texts=texts,
+               layers=4,                    # owner 2026-12-09: JLC 4-layer (In1/In2 GND planes)
                gnd_fill=True,               # F.Cu GND fill under all other pours
                gnd_fanout=True,             # a via per F.Cu GND pad (tools/fanout.py)
                stitch=3.0,                  # post-route GND stitching grid (mm)

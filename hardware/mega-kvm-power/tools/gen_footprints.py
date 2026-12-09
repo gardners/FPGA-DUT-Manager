@@ -36,6 +36,10 @@ def rect(x1, y1, x2, y2, layer, w=0.05):
     return '\t(fp_rect (start %g %g) (end %g %g) (stroke (width %g) (type solid)) (fill no) (layer "%s"))' % (x1, y1, x2, y2, w, layer)
 
 
+def smd_rect(num, x, y, w, h):
+    return ('\t(pad "%s" smd rect (at %g %g) (size %g %g) (layers "F.Cu" "F.Paste" "F.Mask"))' % (num, x, y, w, h))
+
+
 def smd(num, x, y, w, h):
     return ('\t(pad "%s" smd roundrect (at %g %g) (size %g %g) (layers "F.Cu" "F.Paste" "F.Mask") '
             '(roundrect_rratio 0.2))' % (num, x, y, w, h))
@@ -47,19 +51,26 @@ def tht(num, x, y, d, drill, shape='circle'):
 
 
 def rpw():
+    """Land pattern per TI TPS25947 datasheet p.73 "EXAMPLE BOARD LAYOUT", drawing 4225183/A (checked by the
+    lead 2026-12-09): IN/OUT bars 0.30 x 2.40 (past the body at both ends), corner pins 1/4/7/10 L-shaped
+    (0.60 x 0.30 pad + 0.25 mm arm out to y +-1.20), pins 2/3/8/9 0.60 x 0.25."""
     name = 'Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm'
-    L = head(name, 'TI RPW0010A VQFN-HR-10 2x2 mm 0.45 mm pitch (TPS25947xx). Pads from TI example layout; verify before fab.')
-    ys = [-0.675, -0.225, 0.225, 0.675]
-    for i, y in enumerate(ys):           # pins 1..4 down the left side
-        L.append(smd(str(i + 1), -0.9, y, 0.6, 0.25))
-    for i, y in enumerate(reversed(ys)):  # pins 7..10 up the right side (10 top)
-        L.append(smd(str(7 + i), 0.9, y, 0.6, 0.25))
-    L.append(smd('5', -0.25, 0, 0.3, 1.75))   # IN
-    L.append(smd('6', 0.25, 0, 0.3, 1.75))    # OUT
+    L = head(name, 'TI RPW0010A VQFN-HR-10 2x2 mm 0.45 mm pitch (TPS25947xx). Pads from TI example layout; '
+                   'checked against TI 4225183/A land pattern by the lead 2026-12-09.')
+    corner = {'1': (-1, -1), '4': (-1, 1), '10': (1, -1), '7': (1, 1)}
+    for num, x, y in (('1', -0.9, -0.675), ('2', -0.9, -0.225), ('3', -0.9, 0.225), ('4', -0.9, 0.675),
+                      ('7', 0.9, 0.675), ('8', 0.9, 0.225), ('9', 0.9, -0.225), ('10', 0.9, -0.675)):
+        if num in corner:
+            sx, sy = corner[num]
+            L.append(smd(num, sx * 0.9, sy * 0.7, 0.6, 0.3))
+            L.append(smd_rect(num, sx * 0.725, sy * 0.95, 0.25, 0.5))      # arm out to y +-1.20
+        else:
+            L.append(smd(num, x, y, 0.6, 0.25))
+    L.append(smd('5', -0.25, 0, 0.3, 2.4))    # IN
+    L.append(smd('6', 0.25, 0, 0.3, 2.4))     # OUT
     L.append(rect(-1.0, -1.0, 1.0, 1.0, 'F.Fab', 0.1))
-    L.append(rect(-1.45, -1.25, 1.45, 1.25, 'F.CrtYd'))
-    L.append(line(-1.3, -1.15, -0.7, -1.15, 'F.SilkS'))
-    L.append('\t(fp_circle (center -1.35 -0.95) (end -1.25 -0.95) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))')
+    L.append(rect(-1.45, -1.45, 1.45, 1.45, 'F.CrtYd'))
+    L.append('\t(fp_circle (center -1.3 -1.2) (end -1.2 -1.2) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))')
     L.append(')')
     return name, L
 
