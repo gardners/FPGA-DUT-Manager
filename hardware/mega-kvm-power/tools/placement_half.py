@@ -250,7 +250,7 @@ def routing_fixes(cfg):
     # legend at JLC's 1.0 mm minimum: long lines split or moved where they do not run over pads or the edge
     moved = {'FANS 1 GND 2 +12V 3 TACH 4 PWM': ('FANS: 1 GND 2 +12V 3 TACH 4 PWM', 22.0, 39.4),
              '3V3 IN/OUT: 1 GND 2 SDA 3 SCL   5V IN: 1 GND 2 +5V 3 SDA 4 SCL': ('3V3: 1GND 2SDA 3SCL', 97.5, 59.3),
-             '3V3 OUT': ('3V3 OUT', 5.2, None),
+             '3V3 OUT': ('3V3 OUT', 5.2, None), '5V BUCK INPUT EFUSES': ('5V BUCK INPUT EFUSES', 65.5, 99.8),
              '5VA 5V ONLY': ('5VA 5V ONLY', 26.1, 136.9), '5VB 5V ONLY': ('5VB 5V ONLY', 11.4, 136.9)}
     nt = []
     for t in texts:
@@ -326,9 +326,10 @@ def routing_fixes(cfg):
         put(u, xu, 88.5, 0)
         channels.append(('F', (round(xu - 3.5, 3), 87.25, round(xu + 3.5, 3), 89.75)))
     for ref, x, y, rot in (('R642', 58.7, 90.7, 180), ('C641', 58.7, 92.3, 180),
-                           ('C642', 64.4, 90.7, 0), ('R641', 64.4, 92.3, 0), ('R602', 64.4, 93.9, 180),
-                           ('C602', 70.9, 90.7, 0), ('R601', 70.9, 92.3, 0), ('C601', 70.9, 93.9, 0),
-                           ('C643', 63.2, 96.0, 0), ('C603', 69.72, 96.0, 0)):
+                           ('C642', 65.5, 91.7, 0), ('R641', 65.5, 93.3, 0), ('R602', 65.5, 94.9, 0),
+                           # U65's three: vertical, signal pad up, right under their escape vias
+                           ('C601', 69.6, 92.6, 270), ('R601', 71.2, 92.6, 270), ('C602', 72.8, 92.6, 270),
+                           ('C643', 63.2, 97.0, 0), ('C603', 69.72, 97.0, 0)):
         put(ref, x, y, rot)
     lanes = [('VBUS', 61.75, 90.4, 61.75, 98.0, 1.0), ('VBUS', 68.25, 90.4, 68.25, 98.0, 1.0)]
     # LTC4417 turned 180 deg: its gate / source-sense / input-sense pins (13-24) now face east, towards the
@@ -372,11 +373,15 @@ def routing_fixes(cfg):
         # IN3 (drive header, 10 A fuse): B.Cu from J53 pin 1 to F3's input pads (crosses under the IN2 band)
         ('IN3_RAW', 'B', [(36.3, 5.3), (41.6, 5.3), (41.6, 11.4), (51.2, 11.4), (51.2, 22.6), (36.3, 22.6)], 2),
         # fused inputs: each V pour now reaches up to its fuse holder's output pads (right-hand pads)
-        ('V1', 'F', [(114.0, 40.5), (81.0, 40.5), (81.0, 33.7), (89.5, 33.7), (89.5, 25.0), (104.0, 25.0),
-                     (104.0, 16.6), (111.2, 16.6), (111.2, 25.0), (114.0, 25.0)], 2),
-        ('V2', 'F', [(80.5, 40.5), (66.0, 40.5), (66.0, 33.7), (64.5, 33.7), (64.5, 25.0), (79.2, 25.0),
+        # (round 18: each V pour also reaches up beside its fuse holder to y 22.9, so the fused current has a
+        # second way round the input TVS, whose GND pad sits in the path)
+        ('V1', 'F', [(114.0, 40.5), (81.0, 40.5), (81.0, 33.7), (89.5, 33.7), (89.5, 25.0), (101.6, 25.0),
+                     (101.6, 22.9), (104.0, 22.9), (104.0, 16.6), (111.2, 16.6), (111.2, 25.0), (114.0, 25.0)], 2),
+        ('V2', 'F', [(80.5, 40.5), (66.0, 40.5), (66.0, 33.7), (64.5, 33.7), (64.5, 25.0), (76.7, 25.0),
+                     (76.7, 22.9), (79.2, 22.9),
                      (79.2, 16.6), (86.2, 16.6), (86.2, 25.0), (89.0, 25.0), (89.0, 33.3), (80.5, 33.3)], 2),
-        ('V3', 'F', [(65.5, 40.5), (53.0, 40.5), (53.0, 33.7), (39.0, 33.7), (39.0, 25.0), (54.2, 25.0),
+        ('V3', 'F', [(65.5, 40.5), (53.0, 40.5), (53.0, 33.7), (39.0, 33.7), (39.0, 25.0), (51.7, 25.0),
+                     (51.7, 22.9), (54.2, 22.9),
                      (54.2, 16.6), (61.2, 16.6), (61.2, 25.0), (64.0, 25.0), (64.0, 33.3), (65.5, 33.3)], 2),
         # 5 V input eFuse islands (on the VBUS pour) and their B.Cu strips to the buck columns. Strip B runs
         # behind column A (y 73.9-76.1) so the B.Cu under buck A's hot loop stays GND.
@@ -419,8 +424,24 @@ def routing_fixes(cfg):
         # SW node: only pin 6 (track added by pcb_build), the BST cap's SW pad and the inductor pad
         zones.append(('SW5V' + t, 'F', sh([(21.6, 86.75), (25.8, 86.75), (25.8, 87.3), (27.45, 87.3), (27.45, 85.95),
                                            (29.0, 85.95), (29.0, 92.0), (21.6, 92.0)]), 5))
+    # B5V bridge on B.Cu: the output caps' GND pads (y 106.4-107.6) lie across the B5V path from the inductor to
+    # the output eFuse, leaving only 0.2 mm gaps on F.Cu; a B.Cu B5V pour under the caps, stitched above the caps
+    # and in the spine to the eFuse, carries the 5 A past them
+    late_zones, late_vias = [], []      # added after the GND fan-out (which the stored routing was made around)
+    for i, t in enumerate(('A', 'B')):
+        dx = _col5(i)
+        late_zones.append(('B5V' + t, 'B', [(round(x + dx, 3), y) for x, y in (
+            (18.2, 98.0), (30.4, 98.0), (30.4, 108.6), (25.9, 108.6), (25.9, 111.3), (23.1, 111.3), (23.1, 108.6),
+            (18.2, 108.6))], 2))
+        for vx, vy in ((19.0, 102.4), (20.4, 102.4), (27.4, 102.4), (28.8, 102.4), (30.0, 102.4),
+                       (25.1, 109.5), (24.5, 110.7)):
+            late_vias.append(('B5V' + t, round(vx + dx, 3), vy))
+    # VIN5V B.Cu strips 0.3 mm wider on their free side (a signal track/via beside each strip trims its fill)
+    late_zones += [('VIN5VA', 'B', [(27.6, 83.6), (71.1, 83.6), (71.1, 84.1), (27.6, 84.1)], 3),
+                   ('VIN5VB', 'B', [(12.2, 75.9), (59.6, 75.9), (59.6, 76.4), (12.2, 76.4)], 3)]
     out = dict(cfg)
     out.update(place=place, zones=zones, vias=vias, texts=texts,
+               late_zones=late_zones, late_vias=late_vias,
                layers=4,                    # owner 2026-12-09: JLC 4-layer (In1/In2 GND planes)
                gnd_fill=True,               # F.Cu GND fill under all other pours
                gnd_fanout=True,             # a via per F.Cu GND pad (tools/fanout.py)
@@ -429,7 +450,14 @@ def routing_fixes(cfg):
                fanout_via=(0.9, 0.38),      # GND fan-out vias: 0.26 mm ring
                efuse_bars=True,             # tracks out of the RPW0010A IN/OUT bars
                silk_min=(1.0, 0.15),        # JLC legend minimum (text height, line width)
-               pour_keepouts=channels)      # no pour (tracks allowed) around the eFuse signal pins
+               pour_keepouts=channels,      # no pour (tracks allowed) around the eFuse signal pins
+               # U66: GND pin 8's via down to the right, clear of the escape vias of pins 7/9/10
+               fanout_fixed={'U66.8': [(1.0, 0.0), (1.6, 0.6), (1.6, 1.725)],
+                             'C642.2': [(0.0, 1.6), 'novia'], 'R641.2': [(0.0, 1.6), 'novia'],   # GND pads chained down
+                             'R602.2': [(0.0, 1.4)],
+                             'U65.8': [(1.0, 0.0), (1.6, 0.6), (1.6, 1.725)],
+                             'C601.2': [(1.6, 0.0), 'novia'], 'R601.2': [(1.6, 0.0), 'novia'],
+                             'C602.2': [(0.0, 1.1)], 'C2.2': [(0.0, 2.6)]})
     # the buck's SW pin 6 sits 0.25 mm from BST pin 7: a short track joins it to the SW copper below
     # and the analog GND pin 3 joins PGND pin 9 across the gap between FB (pin 2) and PG (pin 4)
     out['gen_tracks'] = [g for i in range(2) for g in (

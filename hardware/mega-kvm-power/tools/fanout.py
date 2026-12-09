@@ -63,7 +63,8 @@ def _obstacles(board, gnd):
     return pads, vias, zones
 
 
-def gnd_fanout(board, gnd, frame, vd, vdr):
+def gnd_fanout(board, gnd, frame, vd, vdr, fixed=None):
+    fixed = fixed or {}
     ox, oy, w, h = frame
     pads, vias, zones = _obstacles(board, gnd)
     rv = vd / 2
@@ -79,6 +80,31 @@ def gnd_fanout(board, gnd, frame, vd, vdr):
             if not p.IsOnLayer(pcbnew.F_Cu):
                 continue
             if any(g.Contains(p.GetPosition()) for g in gpours):
+                continue
+            key = '%s.%s' % (fp.GetReference(), p.GetNumber())
+            if key in fixed:      # hand-picked: a polyline from the pad centre (offsets in mm), the via at its end
+                c = p.GetPosition()
+                novia = fixed[key][-1] == 'novia'      # just a track to another GND pad
+                pts = [c] + [pcbnew.VECTOR2I(c.x + MM(a), c.y + MM(b_)) for a, b_ in [q for q in fixed[key] if q != 'novia']]
+                end = pts[-1]
+                if not novia:
+                    v = pcbnew.PCB_VIA(board)
+                    v.SetPosition(end)
+                    v.SetWidth(MM(vd))
+                    v.SetDrill(MM(vdr))
+                    v.SetNet(gnd)
+                    board.Add(v)
+                for q0, q1 in zip(pts, pts[1:]):
+                    t = pcbnew.PCB_TRACK(board)
+                    t.SetStart(q0)
+                    t.SetEnd(q1)
+                    t.SetWidth(MM(0.25))
+                    t.SetLayer(pcbnew.F_Cu)
+                    t.SetNet(gnd)
+                    board.Add(t)
+                if not novia:
+                    vias.append((T(end.x), T(end.y), vd, True))
+                placed += 1
                 continue
             cx, cy = T(p.GetPosition().x), T(p.GetPosition().y)
             own = _rect(p.GetBoundingBox())

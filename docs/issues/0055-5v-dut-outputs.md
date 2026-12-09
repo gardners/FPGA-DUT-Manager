@@ -643,3 +643,17 @@ Owner request: route the power half-board for a JLC order tonight (2 layers,
 ### 2026-12-09 Progress: 4-layer route (agent, feature/power-half-route)
 
 * 4 layers set up (JLC04161H-7628, 2 oz outer / 1 oz inner, In1/In2 solid GND); RPW0010A land pattern corrected to TI 4225183/A; LTC4417 turned 180 deg. GND fully connected (no islands; B.Cu GND fill 30 pieces, all via-stitched to the planes). 21 signal connections still open after Freerouting, being closed by hand; not orderable yet.
+
+### 2026-12-09 18:35 Progress: 4-layer route clean (agent, feature/power-half-route)
+
+* In2.Cu became a signal layer with a stitched GND fill (kept out from under the buck SW nodes/inductors); In1.Cu
+  stays one unbroken GND plane. Freerouting (run 12) plus hand-finished tracks (`tools/hand_route.py`,
+  `manual-tracks.json`, `tools/drc_fix.py`): **DRC 0 violations, 0 unconnected, 0 footprint errors, ERC 0, schematic
+  parity**; a clean `tools/build_all.sh` reproduces it from `tracks-half.json` + `manual-tracks.json`.
+* GND: island removal "always" on every GND zone; fill pieces F.Cu 127, In1 1, In2 21, B.Cu 16; KiCad flags 0
+  islands; no In2/B.Cu piece without a GND via/pad/track.
+* Pour widths measured (`tools/pour_widths.py`) against the round-18 board: none narrower; B5V improved from 0.4 to
+  1.7 mm by a B.Cu bridge under the output caps; VIN5V strips 1.8/2.3 mm. V2 has a 2.2 mm neck beside the input
+  TVS's GND pad (unchanged since round 18; a wider path runs beside it). Details in power-board.md.
+* `out/fab/` (4-layer Gerbers, drill, JLC BOM/CPL, THT BOM, README) committed; **NOT ORDERABLE until the lead
+  verifies**.

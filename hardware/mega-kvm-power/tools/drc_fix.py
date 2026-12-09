@@ -59,11 +59,14 @@ for b in blocks:
     elif b.startswith('[track_dangling]'):
         for x, y, net, layer, length in re.findall(
                 r'@\(([0-9.]+) mm, ([0-9.]+) mm\): Track \[/?([^\]]*)\] on (\S+), length ([0-9.]+) mm', b):
-            length = float(length)
+            length, x, y = float(length), float(x), float(y)
             n0 = len(data['tracks'])
+
+            def at(p):
+                return abs(p[0] - x) < 0.002 and abs(p[1] - y) < 0.002
             data['tracks'] = [t for t in data['tracks'] if not (
-                t['net'] == net and t['layer'] == layer and abs(((t['a'][0] - t['b'][0]) ** 2 +
-                                                                 (t['a'][1] - t['b'][1]) ** 2) ** 0.5 - length) < 0.002)]
+                t['net'] == net and t['layer'] == layer and (at(t['a']) or at(t['b'])) and
+                abs(((t['a'][0] - t['b'][0]) ** 2 + (t['a'][1] - t['b'][1]) ** 2) ** 0.5 - length) < 0.002)]
             removed += n0 - len(data['tracks'])
 print('removed %d dangling vias / stubs' % removed)
 json.dump(data, open(path, 'w'), indent=0)

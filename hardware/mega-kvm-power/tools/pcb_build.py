@@ -195,9 +195,13 @@ def build(which):
         board.Add(t)
     if cfg.get('efuse_bars'):
         efuse_bars(board)
+    import route
+    have_routing = bool(cfg.get('tracks')) and not os.environ.get('NO_TRACKS') and \
+        os.path.exists(os.path.join(pdir, cfg['tracks']))
     if cfg.get('gnd_fanout'):
         import fanout
-        nf, miss = fanout.gnd_fanout(board, nets['GND'], (ox, oy, w, h), *cfg.get('fanout_via', (vd, vdr)))
+        nf, miss = fanout.gnd_fanout(board, nets['GND'], (ox, oy, w, h), *cfg.get('fanout_via', (vd, vdr)),
+                                     fixed=cfg.get('fanout_fixed'))
         print('GND fanout: %d vias; no room at %s' % (nf, ' '.join(miss) or '-'))
     for t in cfg.get('texts', []):
         txt, x, y = t[:3]
@@ -208,13 +212,23 @@ def build(which):
         add_text(board, txt, ox + x, oy + y, pcbnew.F_SilkS if side == 'F' else pcbnew.B_SilkS,
                  size, mirror=(side == 'B'))
 
+    for net, layer, pts, prio in cfg.get('late_zones', []):
+        add_zone(board, nets, net, {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu}[layer], [(ox + a, oy + b_) for a, b_ in pts], prio)
+    for net, x, y in cfg.get('late_vias', []):
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(vec(ox + x, oy + y))
+        v.SetWidth(MM(vd))
+        v.SetDrill(MM(vdr))
+        v.SetNet(nets[net])
+        board.Add(v)
     n_tracks = 0
     if cfg.get('tracks'):
         import route
         n = n_tracks = route.apply_tracks(board, {k.lstrip('/'): v for k, v in nets.items()}, os.path.join(pdir, cfg['tracks']))
         if n:
             print('applied %d stored tracks from %s' % (n, cfg['tracks']))
-            # hand-placed tracks for what the router left open (same format, board mm); only with a routing
+            # hand-placed tracks for what the router left open (tools/hand_route.py); after the GND fan-out,
+            # whose vias the stored routing was made around
             nm = route.apply_tracks(board, {k.lstrip('/'): v for k, v in nets.items()},
                                     os.path.join(pdir, cfg.get('manual_tracks', 'manual-tracks.json')))
             if nm:
