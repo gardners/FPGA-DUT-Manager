@@ -189,6 +189,10 @@ architecture rtl of net_rx is
   signal f_udp, f_udp_bad, f_identity, f_mgmt, f_kbd, f_uart, f_jtag, f_text : boolean := false;
   signal f_dut_ff : std_logic := '0';
   signal f_jbad   : boolean := false;                    -- JTAG request malformed
+  -- ... or its length disagrees with bit_count: computed every cycle from
+  -- the registered byte count (issue 0073, timing); valid from S_PARSE's
+  -- next cycle, i.e. in S_JTAG_ADM
+  signal f_jlen   : boolean := false;
   signal j_nb_r   : unsigned(31 downto 0) := (others => '0');
   signal j_bits_r : unsigned(31 downto 0) := (others => '0');
 
@@ -286,6 +290,7 @@ begin
       adm_valid  <= "00";
       uwr_valid  <= "00";
       mgmt_dup   <= last_cmd_v(d) = '1' and last_cmd(d) = be16(h, 50);
+      f_jlen <= resize(be16(h, 46), 32) /= JTAG_REQ_FIXED + 2 * j_nb_r;
       vl1 <= be16(h, 54) = 1;  vl2 <= be16(h, 54) = 2;  vl4 <= be16(h, 54) = 4;
       vl6 <= be16(h, 54) = 6;  vl8 <= be16(h, 54) = 8;  vl12 <= be16(h, 54) = 12;
       vl18 <= be16(h, 54) = 18;
@@ -437,7 +442,6 @@ begin
           -- a truncated frame (longer than an RX slot, issue 0059) is
           -- answered as malformed too
           f_jbad   <= bits = 0 or bits > JTAG_MAX_BITS or
-                      resize(be16(h, 46), 32) /= JTAG_REQ_FIXED + 2 * nb or
                       ip_total + 14 > flen;
 
         when S_PARSE =>
@@ -741,7 +745,7 @@ begin
           jt <= t;
           if jr_r(t).pend = '1' then
             null;                       -- wait for previous response to go
-          elsif f_jbad then
+          elsif f_jbad or f_jlen then
             -- malformed: answer without involving the engine
             jr_r(t)    <= ('1', d, slv48(h, 6), slv32(h, 26), h(34) & h(35), rvid, '0');
             jrst_r(t)  <= JS_BAD_FMT;
