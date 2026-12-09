@@ -2,8 +2,9 @@
  "C1": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (470uF 25V 10x10 SMD)",
-   "Value2": "470uF 25V low-ESR"
+   "LCSC": "C5246547",
+   "MPN": "HV1E477M1010PZ 470 uF 25 V polymer, D10 x L10 mm SMD (16.7k in stock 2026-12-09); aluminium alternative Lelon VZL471M1ETE-1010L C2902802",
+   "Value2": "470uF 25V polymer"
   },
   "footprint": "Capacitor_SMD:CP_Elec_10x10",
   "in_bom": true,
@@ -17,7 +18,7 @@
  "C100": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1604",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -32,7 +33,7 @@
  "C101": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -47,7 +48,7 @@
  "C102": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -62,7 +63,7 @@
  "C103": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -92,7 +93,7 @@
  "C110": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1604",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -107,7 +108,7 @@
  "C111": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -122,7 +123,7 @@
  "C112": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -137,7 +138,7 @@
  "C113": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -152,7 +153,7 @@
  "C120": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1604",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -167,7 +168,7 @@
  "C121": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -182,7 +183,7 @@
  "C122": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -197,7 +198,7 @@
  "C123": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -212,7 +213,7 @@
  "C130": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1604",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -227,7 +228,7 @@
  "C131": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -242,7 +243,7 @@
  "C132": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -257,7 +258,7 @@
  "C133": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -272,7 +273,7 @@
  "C180": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1604",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -287,7 +288,7 @@
  "C181": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -302,7 +303,7 @@
  "C182": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -317,7 +318,7 @@
  "C183": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -332,8 +333,9 @@
  "C2": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (470uF 25V 10x10 SMD)",
-   "Value2": "470uF 25V low-ESR"
+   "LCSC": "C5246547",
+   "MPN": "HV1E477M1010PZ 470 uF 25 V polymer, D10 x L10 mm SMD (16.7k in stock 2026-12-09); aluminium alternative Lelon VZL471M1ETE-1010L C2902802",
+   "Value2": "470uF 25V polymer"
   },
   "footprint": "Capacitor_SMD:CP_Elec_10x10",
   "in_bom": true,
@@ -347,7 +349,7 @@
  "C3": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 25V)",
+   "LCSC": "C13585",
    "Voltage": "25V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -362,7 +364,7 @@
  "C4": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C15849",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -479,10 +481,42 @@
   "uuid": "1ed0a9b1-c49e-5e52-9b09-09a3b0d37f3f",
   "value": "100n"
  },
+ "C412": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C15849",
+   "Note": "XC6206 CIN 1 uF",
+   "Voltage": "16V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "ARD5V",
+   "2": "GND"
+  },
+  "uuid": "c4298832-35c8-5429-93d3-bf421541889d",
+  "value": "1u"
+ },
+ "C413": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C15849",
+   "Note": "XC6206 CL 1 uF",
+   "Voltage": "16V"
+  },
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "A3V3",
+   "2": "GND"
+  },
+  "uuid": "44fdf944-96d7-5b43-9877-8deee083f925",
+  "value": "1u"
+ },
  "C5": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 16V)",
+   "LCSC": "C15849",
    "Voltage": "16V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -497,7 +531,7 @@
  "C501": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -512,7 +546,7 @@
  "C502": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -527,7 +561,7 @@
  "C503": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -542,7 +576,7 @@
  "C504": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 25V)",
+   "LCSC": "C13585",
    "Voltage": "25V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -557,7 +591,7 @@
  "C505": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 25V)",
+   "LCSC": "C13585",
    "Voltage": "25V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -587,7 +621,7 @@
  "C507": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C15849",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -602,7 +636,7 @@
  "C511": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C21122",
    "Note": "CS: gate-to-VOUT slew cap, >= 10 x Crss(max) of the output FETs; 0.79*RS*CS adds to switchover droop (eq. 14); value TBD on bench",
    "Voltage": "50V"
   },
@@ -618,7 +652,7 @@
  "C512": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C21122",
    "Note": "CS: gate-to-VOUT slew cap, >= 10 x Crss(max) of the output FETs; 0.79*RS*CS adds to switchover droop (eq. 14); value TBD on bench",
    "Voltage": "50V"
   },
@@ -634,7 +668,7 @@
  "C513": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C21122",
    "Note": "CS: gate-to-VOUT slew cap, >= 10 x Crss(max) of the output FETs; 0.79*RS*CS adds to switchover droop (eq. 14); value TBD on bench",
    "Voltage": "50V"
   },
@@ -650,7 +684,7 @@
  "C514": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C15849",
    "Note": "CVS: VS1 bypass, >= 10 x CS (datasheet)",
    "Voltage": "50V"
   },
@@ -666,7 +700,7 @@
  "C515": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C15849",
    "Note": "CVS: VS2 bypass, >= 10 x CS (datasheet)",
    "Voltage": "50V"
   },
@@ -682,7 +716,7 @@
  "C516": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C15849",
    "Note": "CVS: VS3 bypass, >= 10 x CS (datasheet)",
    "Voltage": "50V"
   },
@@ -698,7 +732,7 @@
  "C517": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C57112",
    "Note": "CF (datasheet Fig. 10)",
    "Voltage": "50V"
   },
@@ -729,7 +763,7 @@
  "C601": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1588",
    "Note": "~2 V/ms (TPS25947: 2000 pF / C)",
    "Voltage": "50V"
   },
@@ -745,7 +779,7 @@
  "C602": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -760,7 +794,7 @@
  "C603": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -937,7 +971,7 @@
  "C614": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1613",
    "Note": "1.0 V/ms",
    "Voltage": "50V"
   },
@@ -953,7 +987,7 @@
  "C615": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -983,7 +1017,7 @@
  "C617": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -998,7 +1032,7 @@
  "C641": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1588",
    "Note": "~2 V/ms (TPS25947: 2000 pF / C)",
    "Voltage": "50V"
   },
@@ -1014,7 +1048,7 @@
  "C642": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -1029,7 +1063,7 @@
  "C643": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -1206,7 +1240,7 @@
  "C654": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1613",
    "Note": "1.0 V/ms",
    "Voltage": "50V"
   },
@@ -1222,7 +1256,7 @@
  "C655": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C53987",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_0603_1608Metric",
@@ -1252,7 +1286,7 @@
  "C657": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (X7R 50V)",
+   "LCSC": "C1848",
    "Voltage": "50V"
   },
   "footprint": "Capacitor_SMD:C_1206_3216Metric",
@@ -1282,7 +1316,8 @@
  "D1": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1312,7 +1347,8 @@
  "D101": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1342,7 +1378,8 @@
  "D111": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1372,7 +1409,8 @@
  "D121": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1402,7 +1440,8 @@
  "D131": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1432,7 +1471,8 @@
  "D15": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 blue, JLC basic)",
+   "LCSC": "C2986058",
+   "MPN": "Everlight 19-217/BHC-ZL1M2RY/6T 0603 blue",
    "Note": "LOCATE (GPA7)"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
@@ -1443,6 +1483,22 @@
   },
   "uuid": "3b30eeca-f5f8-5425-898e-8a8b53d23aec",
   "value": "blue"
+ },
+ "D16": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C124205",
+   "MPN": "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323",
+   "Note": "A-side pull-up supply: an unused 5V IN (no Arduino) cannot load the chain"
+  },
+  "footprint": "Diode_SMD:D_SOD-323",
+  "in_bom": true,
+  "pads": {
+   "1": "VPUA",
+   "2": "A3V3"
+  },
+  "uuid": "292b6bb2-6609-5a02-bf7f-96a7e83d107d",
+  "value": "BAT54WS"
  },
  "D180": {
   "dnp": false,
@@ -1463,7 +1519,8 @@
  "D181": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1570,7 +1627,8 @@
  "D507": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)",
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green",
    "Note": "IN1 banana selected"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
@@ -1585,7 +1643,8 @@
  "D508": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)",
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green",
    "Note": "IN2 PCIe selected"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
@@ -1600,7 +1659,8 @@
  "D509": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)",
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green",
    "Note": "IN3 Molex selected"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
@@ -1679,7 +1739,8 @@
  "D602": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1709,7 +1770,8 @@
  "D642": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (0603 green, JLC basic)"
+   "LCSC": "C12624",
+   "MPN": "KT-0603G 0603 green"
   },
   "footprint": "LED_SMD:LED_0603_1608Metric",
   "in_bom": true,
@@ -1723,8 +1785,8 @@
  "F1": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "TBD",
+   "Assembly": "THT, consigned",
+   "LCSC": "consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder",
    "MPN": "Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse 25A ATO"
   },
   "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
@@ -1739,8 +1801,8 @@
  "F2": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "TBD",
+   "Assembly": "THT, consigned",
+   "LCSC": "consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder",
    "MPN": "Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse 15A ATO"
   },
   "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
@@ -1755,8 +1817,8 @@
  "F3": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "TBD",
+   "Assembly": "THT, consigned",
+   "LCSC": "consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder",
    "MPN": "Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse 10A ATO"
   },
   "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
@@ -1816,7 +1878,8 @@
  "J10": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "Assembly": "THT",
+   "LCSC": "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)",
    "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
   },
   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
@@ -1831,7 +1894,8 @@
  "J11": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "Assembly": "THT",
+   "LCSC": "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)",
    "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
   },
   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
@@ -1846,7 +1910,8 @@
  "J12": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "Assembly": "THT",
+   "LCSC": "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)",
    "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
   },
   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
@@ -1861,7 +1926,8 @@
  "J13": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)",
+   "Assembly": "THT",
+   "LCSC": "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)",
    "MPN": "2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); pin 1 = + (OUTn), pin 2 = - (GND)"
   },
   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
@@ -1876,7 +1942,8 @@
  "J20": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD",
+   "Assembly": "THT",
+   "LCSC": "C234186 (Molex 39281023, 17.5k in stock 2026-12-09)",
    "MPN": "Molex 39-28-1023 (5566-02A) Mini-Fit Jr 2-pin vertical, 9 A",
    "Note": "to the shield power input -> Mimas header VIN (issue 0045)"
   },
@@ -1892,8 +1959,9 @@
  "J22": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD",
-   "MPN": "CUI PJ-102AH 2.1 mm, 2.5 A",
+   "Assembly": "THT",
+   "LCSC": "C3096093 (129 in stock 2026-12-09; CUI PJ-102A C20518877, 1,465, same land pattern, 2.5 A)",
+   "MPN": "CUI PJ-102AH 2.1 mm, 5 A",
    "Note": "fitted on both halves, one used: male-male 5.5/2.1 lead to the Netgear GS105"
   },
   "footprint": "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal",
@@ -2029,7 +2097,7 @@
   "dnp": false,
   "fields": {
    "Assembly": "THT",
-   "LCSC": "TBD (JLC-stocked Mini-Fit 2x4 vertical)",
+   "LCSC": "C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed Molex 45558-0002, not in the JLC catalogue)",
    "MPN": "Molex Mini-Fit Jr 8-pin vertical header with PCIe keying (45558-series or 39-28-1083 + check keying); pins 1-3 +12 V, 4-8 GND (sense pins grounded)"
   },
   "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical",
@@ -2051,7 +2119,7 @@
   "dnp": false,
   "fields": {
    "Assembly": "THT",
-   "LCSC": "TBD",
+   "LCSC": "C305826 (TE 350211-1 Mate-N-Lok 4-pin 5.08 mm PCB header, 958 in stock 2026-12-09; check its pins against this land pattern)",
    "MPN": "Molex 8981 4-pin male PCB header, vertical (e.g. 15-24-4048); 1 +12 V, 2-3 GND, 4 +5 V not used (0055 round 16: the 5 V outputs have their own bucks)"
   },
   "footprint": "mega-kvm-power:Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical",
@@ -2198,8 +2266,8 @@
  "L61": {
   "dnp": false,
   "fields": {
-   "LCSC": "C167229",
-   "MPN": "Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, 11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)"
+   "LCSC": "C2921228",
+   "MPN": "BCIHP1040SC-3R3M 3.3 uH, 13.2 mOhm, Irms 11 A, Isat 12 A, 11.6 x 10 mm (236 in stock 2026-12-09; check the pads against the FXL1040 land pattern). Alternatives: Changjiang FXL1040-3R3-M C167229, Sunlord MWSA1004S-3R3MT C408483 (stock not shown)"
   },
   "footprint": "Inductor_SMD:L_Changjiang_FXL1040",
   "in_bom": true,
@@ -2213,8 +2281,8 @@
  "L62": {
   "dnp": false,
   "fields": {
-   "LCSC": "C167229",
-   "MPN": "Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, 11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)"
+   "LCSC": "C2921228",
+   "MPN": "BCIHP1040SC-3R3M 3.3 uH, 13.2 mOhm, Irms 11 A, Isat 12 A, 11.6 x 10 mm (236 in stock 2026-12-09; check the pads against the FXL1040 land pattern). Alternatives: Changjiang FXL1040-3R3-M C167229, Sunlord MWSA1004S-3R3MT C408483 (stock not shown)"
   },
   "footprint": "Inductor_SMD:L_Changjiang_FXL1040",
   "in_bom": true,
@@ -2566,7 +2634,7 @@
  "R102": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
@@ -2644,7 +2712,7 @@
  "R112": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
@@ -2722,7 +2790,7 @@
  "R122": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
@@ -2816,7 +2884,7 @@
  "R132": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
@@ -2941,7 +3009,7 @@
  "R181": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C22874",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2956,7 +3024,7 @@
  "R182": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
@@ -3002,7 +3070,7 @@
  "R2": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C22862",
    "Note": "OVLO 14.8 V shared by the 7 VBUS eFuses (4 x 12 V, always-on, 2 x 5 V buck input U65/U66)",
    "Tolerance": "1%"
   },
@@ -3045,6 +3113,38 @@
    "2": "ASCL"
   },
   "uuid": "04436b3a-80ec-5576-b336-4ea3fcf42195",
+  "value": "10k"
+ },
+ "R22": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "chain pull-up from the Arduino side: the bus stays high even when no half is powered",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VPUA",
+   "2": "SDA"
+  },
+  "uuid": "b5ecb2ce-bab9-522b-ba8a-a0d481519724",
+  "value": "10k"
+ },
+ "R23": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C25804",
+   "Note": "chain pull-up from the Arduino side: the bus stays high even when no half is powered",
+   "Tolerance": "1%"
+  },
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "in_bom": true,
+  "pads": {
+   "1": "VPUA",
+   "2": "SCL"
+  },
+  "uuid": "6c54cb85-b1af-5cc6-821c-f4531fc7286f",
   "value": "10k"
  },
  "R3": {
@@ -3508,7 +3608,7 @@
  "R502": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C17969",
    "Note": "limits lamp/short current on the front-panel cable",
    "Tolerance": "1%"
   },
@@ -3539,7 +3639,7 @@
  "R504": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C4216",
    "Note": "EN = 12 V * 33/133 = 3 V on, pulled low when open",
    "Tolerance": "1%"
   },
@@ -3570,7 +3670,7 @@
  "R506": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C4216",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3630,7 +3730,7 @@
  "R510": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C166902",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3645,7 +3745,7 @@
  "R511": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23003",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3691,7 +3791,7 @@
  "R520": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C166902",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3706,7 +3806,7 @@
  "R521": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23003",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3752,7 +3852,7 @@
  "R530": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C166902",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3767,7 +3867,7 @@
  "R531": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23003",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3874,7 +3974,7 @@
  "R601": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R)",
    "Tolerance": "1%"
   },
@@ -3969,7 +4069,7 @@
  "R607": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23152",
    "Note": "OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling",
    "Tolerance": "1%"
   },
@@ -4078,7 +4178,7 @@
  "R614": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C22809",
    "Note": "3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the outlet is off or either eFuse pulls /FLT low -> U11 GPB4",
    "Tolerance": "1%"
   },
@@ -4094,7 +4194,7 @@
  "R641": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23096",
    "Note": "ILIM 5.0 A (3334/R)",
    "Tolerance": "1%"
   },
@@ -4189,7 +4289,7 @@
  "R647": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C23152",
    "Note": "OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling",
    "Tolerance": "1%"
   },
@@ -4298,7 +4398,7 @@
  "R654": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (1%, JLC basic if stocked)",
+   "LCSC": "C22809",
    "Note": "3.06 V at 5.1 V, 3.54 V at the 5.9 V OVLO (MCP23017 pin max VDD + 0.6 = 3.9 V; GPIO VIH 1.63 V); low when the outlet is off or either eFuse pulls /FLT low -> U11 GPB5",
    "Tolerance": "1%"
   },
@@ -4385,8 +4485,8 @@
  "U10": {
   "dnp": false,
   "fields": {
-   "LCSC": "TBD (78L33 SOT-89, 30 V in)",
-   "MPN": "ST L78L33ACUTR"
+   "LCSC": "C14170",
+   "MPN": "ST L78L33ACUTR (322k in stock 2026-12-09)"
   },
   "footprint": "Package_TO_SOT_SMD:SOT-89-3",
   "in_bom": true,
@@ -4401,12 +4501,11 @@
  "U11": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT (socket); the IC is plugged in at assembly",
-   "LCSC": "C647352 (only 97 in stock on 2026-12-09; same chip in SOIC-28: MCP23017-E/SO C47023, 2,836, needs the SOIC-28W footprint)",
-   "MPN": "Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in DIP socket; GPA7/GPB7 output-only on current silicon",
+   "LCSC": "C47023 (2,836 in stock 2026-12-09; MCP23017T-E/SO C629440, 1,319, same part on tape)",
+   "MPN": "Microchip MCP23017-E/SO 16-bit I2C I/O expander, SOIC-28W; GPA7/GPB7 output-only on current silicon",
    "Note": "0x20 + ID (A2 low). GPA0-3 CH0-3 on, GPA4/5 5VA/5VB on, GPA7 locate LED (outputs); GPA6 /VALID1; GPB0-3 /FLT0-3, GPB4/5 5VA/5VB OK, GPB6 /FLT_AON (inputs); GPB7 unused (output-only pin: set as output, driven low)"
   },
-  "footprint": "Package_DIP:DIP-28_W7.62mm_Socket",
+  "footprint": "Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm",
   "in_bom": true,
   "pads": {
    "1": "~{FLT0}",
@@ -4439,7 +4538,7 @@
    "9": "+3V3"
   },
   "uuid": "dc9339e2-dd07-5a75-bdfc-c50d449308b0",
-  "value": "MCP23017-E/SP"
+  "value": "MCP23017-E/SO"
  },
  "U12": {
   "dnp": false,
@@ -4576,12 +4675,12 @@
   "fields": {
    "LCSC": "C201698",
    "MPN": "TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant",
-   "Note": "A = shared 3.3 V chain (VCCA local 3.3 V: reference only), B = Arduino (VCCB = its 5 V, powers the part); EN tied to VCCB; off and high-Z without the Arduino or with this half unpowered"
+   "Note": "A = shared 3.3 V chain (VCCA = A3V3 from U20, reference only), B = Arduino (VCCB = its 5 V, powers the part); EN tied to VCCB. Works whether or not this half is powered; off and high-Z without an Arduino"
   },
   "footprint": "Package_SO:MSOP-8_3x3mm_P0.65mm",
   "in_bom": true,
   "pads": {
-   "1": "+3V3",
+   "1": "A3V3",
    "2": "SCL",
    "3": "SDA",
    "4": "GND",
@@ -4615,6 +4714,23 @@
   },
   "uuid": "18d40d39-8fe0-573f-b29f-3db7556d23eb",
   "value": "TPS259470ARPWR"
+ },
+ "U20": {
+  "dnp": false,
+  "fields": {
+   "LCSC": "C5446",
+   "MPN": "Torex XC6206P332MR-G 3.3 V 200 mA LDO, 6 V in, JLC basic (742k in stock)",
+   "Note": "A3V3 for U19 VCCA (and the A-side pull-ups) from the Arduino 5 V: independent of this half"
+  },
+  "footprint": "Package_TO_SOT_SMD:SOT-23-3",
+  "in_bom": true,
+  "pads": {
+   "1": "GND",
+   "2": "A3V3",
+   "3": "ARD5V"
+  },
+  "uuid": "106c7946-a442-5446-b576-7702aaa2f474",
+  "value": "XC6206P332MR-G"
  },
  "U3": {
   "dnp": false,

@@ -42,22 +42,20 @@ OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', NAME)
 S = Schematic(NAME, 'MEGA-KVM power half-board (2 per KVM): 4 x 12 V, 2 x 5 V, always-on, fans, I2C',
               paper='A1', rev='0.5')
 
-# Round 17b (owner, 2026-12-09): THT where possible -> MCP23017-E/SP (SPDIP-28) in a socket.
-EXPANDER = dict(lib='Interface_Expansion:MCP23017x-x-SP', fp='Package_DIP:DIP-28_W7.62mm_Socket',
-                value='MCP23017-E/SP',
-                fields={'LCSC': 'C647352 (only 97 in stock on 2026-12-09; same chip in SOIC-28: MCP23017-E/SO C47023, '
-                                '2,836, needs the SOIC-28W footprint)',
-                        'MPN': 'Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in '
-                               'DIP socket; GPA7/GPB7 output-only on current silicon',
-                        'Assembly': 'THT (socket); the IC is plugged in at assembly'})
-# Round 17c: plain 3.3 V chain; same-voltage isolation buffer (MCP23017 SDA/SCL clamp to VDD: datasheet
-# abs max "-0.6 V to (VDD + 0.6 V)" on all pins, input clamp current IIK for VI > VDD).
+# Round 17e (owner): SMD, JLC-assembled -> MCP23017-E/SO, SOIC-28W (the DIP socket of 17b is gone).
+EXPANDER = dict(lib='Interface_Expansion:MCP23017x-x-SO', fp='Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm',
+                value='MCP23017-E/SO',
+                fields={'LCSC': 'C47023 (2,836 in stock 2026-12-09; MCP23017T-E/SO C629440, 1,319, same part on tape)',
+                        'MPN': 'Microchip MCP23017-E/SO 16-bit I2C I/O expander, SOIC-28W; GPA7/GPB7 output-only on '
+                               'current silicon'})
 # Round 17d: "5V IN" for a 5 V Arduino: TCA9517A, B side (VCCB, ~0.5 V buffered low) = the Arduino's 5 V bus,
 # A side (VCCA, hard low, no offset) = the shared 3.3 V chain. SCPS245E: any supply order (9), I/Os 5.5 V tolerant
 # and drivers off while VCCB < 2.5 V or VCCA < 0.8 V, A side may meet other buffers / accelerators (7.1).
 REPEATER = dict(lib='Logic_LevelTranslator:TCA9517ADGK', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA9517ADGKR',
                 fields={'LCSC': 'C201698', 'MPN': 'TI TCA9517ADGKR level-shifting I2C repeater, A 0.9-5.5 V, '
                                                   'B 2.7-5.5 V, high-Z when unpowered, 5.5 V tolerant'})
+# Round 17c: same-voltage isolation buffer, because the MCP23017's SDA/SCL clamp to its VDD (DS20001952D abs max
+# "-0.6V to (VDD + 0.6V)" on all pins, IIK for VI > VDD).
 TCA4307 = dict(lib='mega-kvm-power:TCA4307', fp='Package_SO:MSOP-8_3x3mm_P0.65mm', value='TCA4307DGKR',
                fields={'LCSC': 'C880333', 'MPN': 'TI TCA4307DGKR hot-swap I2C buffer, powered-off high-impedance '
                                                 'SDA/SCL, stuck-bus recovery, MSOP-8'})
@@ -123,7 +121,8 @@ for n in range(4):
          'CH%d 12V' % n, FP_TERM,
          fields={'MPN': '2-pole 5.08 mm PCB screw terminal, MKDS 1,5/2-5,08 class (13.5 A); '
                         'pin 1 = + (OUTn), pin 2 = - (GND)',
-                 'LCSC': 'TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)'})
+                 'LCSC': 'C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)',
+                 'Assembly': 'THT'})
 
 # Always-on cell
 bx, by = 12.7, 81.28
@@ -133,11 +132,13 @@ ax = bx + 96.52
 FP_MF2 = 'Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical'
 conn(2, 'J20', ax + 15.24, by + 15.24, {'1': 'AON12', '2': 'GND'}, 'MIMAS 12V', FP_MF2,
      fields={'MPN': 'Molex 39-28-1023 (5566-02A) Mini-Fit Jr 2-pin vertical, 9 A',
-             'LCSC': 'TBD', 'Note': 'to the shield power input -> Mimas header VIN (issue 0045)'})
+             'LCSC': 'C234186 (Molex 39281023, 17.5k in stock 2026-12-09)', 'Assembly': 'THT',
+             'Note': 'to the shield power input -> Mimas header VIN (issue 0045)'})
 S.place('Connector:Barrel_Jack_Switch', 'J22', 'GS105 12V', ax + 7.62, by + 35.56,
         {'1': 'AON12', '2': 'GND', '3': 'GND'},
         footprint='Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal',
-        fields={'MPN': 'CUI PJ-102AH 2.1 mm, 2.5 A', 'LCSC': 'TBD',
+        fields={'MPN': 'CUI PJ-102AH 2.1 mm, 5 A', 'Assembly': 'THT',
+                'LCSC': 'C3096093 (129 in stock 2026-12-09; CUI PJ-102A C20518877, 1,465, same land pattern, 2.5 A)',
                 'Note': 'fitted on both halves, one used: male-male 5.5/2.1 lead to the Netgear GS105'})
 S.text('4 x 4-pin PWM fans: see the fan section below.', ax + 38.1, by + 22.86, 1.27)
 
@@ -216,7 +217,9 @@ S.pwr_flag('GND', bx + 22.86, by + 27.94)
 for k in range(2):
     S.place('Device:C_Polarized', 'C%d' % (1 + k), '470u 25V', bx + 33.02 + k * 7.62, by + 20.32,
             {'1': 'VBUS', '2': 'GND'}, footprint='Capacitor_SMD:CP_Elec_10x10',
-            fields={'Value2': '470uF 25V low-ESR', 'LCSC': 'TBD (470uF 25V 10x10 SMD)'})
+            fields={'Value2': '470uF 25V polymer', 'LCSC': 'C5246547',
+                    'MPN': 'HV1E477M1010PZ 470 uF 25 V polymer, D10 x L10 mm SMD (16.7k in stock 2026-12-09); '
+                           'aluminium alternative Lelon VZL471M1ETE-1010L C2902802'})
 P(c('10u', '25V', FP_C1206), 'C3', bx + 48.26, by + 20.32, {'1': 'VBUS', '2': 'GND'})
 P(LDO, 'U10', bx + 66.04, by + 17.78, {'IN': 'VBUS', 'OUT': '+3V3', 'GND': 'GND'})
 P(c('1u', '50V'), 'C4', bx + 55.88, by + 27.94, {'1': 'VBUS', '2': 'GND'})
@@ -258,7 +261,7 @@ P(c('100n'), 'C11', bx + 58.42, by + 25.4, {'1': 'EXRST', '2': 'GND'})
 P(r('1k'), 'R17', bx + 50.8, by + 50.8, {'1': 'IDLED', '2': 'IDLEDA'},
   fields={'Note': 'locate LED: the host sets GPA7 to find this half'})
 P(LED_G, 'D15', bx + 50.8, by + 60.96, {'A': 'IDLEDA', 'K': 'GND'}, rot=90, value='blue',
-  fields={'LCSC': 'TBD (0603 blue, JLC basic)', 'Note': 'LOCATE (GPA7)'})
+  fields={'LCSC': 'C2986058', 'MPN': 'Everlight 19-217/BHC-ZL1M2RY/6T 0603 blue', 'Note': 'LOCATE (GPA7)'})
 # ID straps: open = 0, shunt fitted = 1 (2-bit, up to 4 halves)
 for b in range(2):
     P(r('10k'), 'R%d' % (13 + b), bx + 66.04 + b * 7.62, by + 25.4, {'1': 'ID%d' % b, '2': 'GND'},
@@ -285,10 +288,22 @@ for k, net in enumerate(['SDA', 'SCL']):
       fields={'Note': 'chain pull-up, fitted on every half so each half works alone (2 halves = 5 k, 4 = 2.5 k)'})
 # 5V IN (round 17d): a 5 V Arduino joins the 3.3 V chain through U19 on whichever half it plugs into.
 P(REPEATER, 'U19', bx + 76.2, by + 111.76,
-  {'VCCA': '+3V3', 'SCLA': 'SCL', 'SDAA': 'SDA', 'GND': 'GND', 'EN': 'ARD5V', 'SDAB': 'ASDA', 'SCLB': 'ASCL',
+  {'VCCA': 'A3V3', 'SCLA': 'SCL', 'SDAA': 'SDA', 'GND': 'GND', 'EN': 'ARD5V', 'SDAB': 'ASDA', 'SCLB': 'ASCL',
    'VCCB': 'ARD5V'},
-  fields={'Note': 'A = shared 3.3 V chain (VCCA local 3.3 V: reference only), B = Arduino (VCCB = its 5 V, powers the '
-                  'part); EN tied to VCCB; off and high-Z without the Arduino or with this half unpowered'})
+  fields={'Note': 'A = shared 3.3 V chain (VCCA = A3V3 from U20, reference only), B = Arduino (VCCB = its 5 V, '
+                  'powers the part); EN tied to VCCB. Works whether or not this half is powered; off and high-Z '
+                  'without an Arduino'})
+P(dict(lib='Regulator_Linear:XC6206PxxxMR', fp='Package_TO_SOT_SMD:SOT-23-3', value='XC6206P332MR-G',
+       fields={'LCSC': 'C5446', 'MPN': 'Torex XC6206P332MR-G 3.3 V 200 mA LDO, 6 V in, JLC basic (742k in stock)'}),
+  'U20', bx + 76.2, by + 137.16, {'VI': 'ARD5V', 'VO': 'A3V3', 'GND': 'GND'},
+  fields={'Note': 'A3V3 for U19 VCCA (and the A-side pull-ups) from the Arduino 5 V: independent of this half'})
+P(c('1u', '16V'), 'C412', bx + 63.5, by + 137.16, {'1': 'ARD5V', '2': 'GND'}, fields={'Note': 'XC6206 CIN 1 uF'})
+P(c('1u', '16V'), 'C413', bx + 88.9, by + 137.16, {'1': 'A3V3', '2': 'GND'}, fields={'Note': 'XC6206 CL 1 uF'})
+P(BAT54WS, 'D16', bx + 63.5, by + 147.32, {'A': 'A3V3', 'K': 'VPUA'}, rot=180,
+  fields={'Note': 'A-side pull-up supply: an unused 5V IN (no Arduino) cannot load the chain'})
+for k, net in enumerate(['SDA', 'SCL']):
+    P(r('10k'), 'R%d' % (22 + k), bx + 76.2 + k * 7.62, by + 147.32, {'1': 'VPUA', '2': net},
+      fields={'Note': 'chain pull-up from the Arduino side: the bus stays high even when no half is powered'})
 P(c('100n'), 'C409', bx + 96.52, by + 106.68, {'1': 'ARD5V', '2': 'GND'})
 P(c('100n'), 'C411', bx + 96.52, by + 116.84, {'1': '+3V3', '2': 'GND'})
 for k, net in enumerate(['ASDA', 'ASCL']):

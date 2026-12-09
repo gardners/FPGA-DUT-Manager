@@ -3673,7 +3673,12 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Interface_Expansion:MCP23017x-x-SP"
+		(symbol "Interface_Expansion:MCP23017x-x-SO"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
 				(at -9.398 24.638 0)
 				(show_name no)
@@ -3684,7 +3689,7 @@
 					)
 				)
 			)
-			(property "Value" "MCP23017x-x-SP"
+			(property "Value" "MCP23017x-x-SO"
 				(at 11.176 24.638 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3694,7 +3699,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_DIP:DIP-28_W7.62mm"
+			(property "Footprint" "Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm"
 				(at 5.08 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3718,7 +3723,7 @@
 					(justify left)
 				)
 			)
-			(property "Description" "16-bit I/O expander, I2C, interrupts, w pull-ups, SPDIP-28"
+			(property "Description" "16-bit I/O expander, I2C, interrupts, w pull-ups, GPA7/GPB7 output only (https://microchip.my.site.com/s/article/GPA7---GPB7-Cannot-Be-Used-as-Inputs-In-MCP23017),  SOIC-28"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3740,7 +3745,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP*W7.62mm*"
+			(property "ki_fp_filters" "SOIC*7.5x17.9mm*P1.27mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3751,12 +3756,7 @@
 					)
 				)
 			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(symbol "MCP23017x-x-SP_0_1"
+			(symbol "MCP23017x-x-SO_0_1"
 				(rectangle
 					(start -10.16 22.86)
 					(end 10.16 -22.86)
@@ -3769,7 +3769,7 @@
 					)
 				)
 			)
-			(symbol "MCP23017x-x-SP_1_1"
+			(symbol "MCP23017x-x-SO_1_1"
 				(pin bidirectional line
 					(at 12.7 -2.54 180)
 					(length 2.54)
@@ -4901,6 +4901,163 @@
 						)
 					)
 					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Regulator_Linear:XC6206PxxxMR"
+			(property "Reference" "U"
+				(at -3.81 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "XC6206PxxxMR"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
+				(at 0 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.torexsemi.com/file/xc6206/XC6206.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Torex LDO Voltage Regulator Fixed Positive"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23?3*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "XC6206PxxxMR_0_1"
+				(rectangle
+					(start -5.08 1.905)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "XC6206PxxxMR_1_1"
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "VO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "VI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8153,7 +8310,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 35.56 60.96 0)
 			(effects
 				(font
@@ -8269,7 +8426,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1604"
 			(at 43.18 60.96 0)
 			(effects
 				(font
@@ -8376,7 +8533,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 50.8 60.96 0)
 			(effects
 				(font
@@ -8590,7 +8747,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 66.04 60.96 0)
 			(effects
 				(font
@@ -8697,7 +8854,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 73.66 60.96 0)
 			(effects
 				(font
@@ -8911,7 +9068,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 91.44 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 91.44 68.58 0)
 			(effects
 				(font
@@ -9134,7 +9300,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)"
+		(property "LCSC" "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)"
+			(at 88.9 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Assembly" "THT"
 			(at 88.9 38.1 0)
 			(effects
 				(font
@@ -9690,7 +9865,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 132.08 60.96 0)
 			(effects
 				(font
@@ -9806,7 +9981,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1604"
 			(at 139.7 60.96 0)
 			(effects
 				(font
@@ -9913,7 +10088,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 147.32 60.96 0)
 			(effects
 				(font
@@ -10127,7 +10302,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 162.56 60.96 0)
 			(effects
 				(font
@@ -10234,7 +10409,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 170.18 60.96 0)
 			(effects
 				(font
@@ -10448,7 +10623,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 187.96 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 187.96 68.58 0)
 			(effects
 				(font
@@ -10671,7 +10855,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)"
+		(property "LCSC" "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)"
+			(at 185.42 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Assembly" "THT"
 			(at 185.42 38.1 0)
 			(effects
 				(font
@@ -11227,7 +11420,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 228.6 60.96 0)
 			(effects
 				(font
@@ -11343,7 +11536,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1604"
 			(at 236.22 60.96 0)
 			(effects
 				(font
@@ -11450,7 +11643,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 243.84 60.96 0)
 			(effects
 				(font
@@ -11664,7 +11857,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 259.08 60.96 0)
 			(effects
 				(font
@@ -11771,7 +11964,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 266.7 60.96 0)
 			(effects
 				(font
@@ -11985,7 +12178,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 284.48 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 284.48 68.58 0)
 			(effects
 				(font
@@ -12208,7 +12410,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)"
+		(property "LCSC" "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)"
+			(at 281.94 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Assembly" "THT"
 			(at 281.94 38.1 0)
 			(effects
 				(font
@@ -12764,7 +12975,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 325.12 60.96 0)
 			(effects
 				(font
@@ -12880,7 +13091,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1604"
 			(at 332.74 60.96 0)
 			(effects
 				(font
@@ -12987,7 +13198,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 340.36 60.96 0)
 			(effects
 				(font
@@ -13201,7 +13412,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 355.6 60.96 0)
 			(effects
 				(font
@@ -13308,7 +13519,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 363.22 60.96 0)
 			(effects
 				(font
@@ -13522,7 +13733,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 381 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 381 68.58 0)
 			(effects
 				(font
@@ -13745,7 +13965,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD: JLC-stocked KF128/DG128-5.08-2P clone (THT, machine/wave assembled)"
+		(property "LCSC" "C474952 (Cixi Kefa KF128-5.08-2P-AA, 24 A rated, 27.8k in stock 2026-12-09)"
+			(at 378.46 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Assembly" "THT"
 			(at 378.46 38.1 0)
 			(effects
 				(font
@@ -14176,7 +14405,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C22874"
 			(at 27.94 127 0)
 			(effects
 				(font
@@ -14283,7 +14512,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 35.56 127 0)
 			(effects
 				(font
@@ -14399,7 +14628,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1604"
 			(at 43.18 127 0)
 			(effects
 				(font
@@ -14506,7 +14735,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 50.8 127 0)
 			(effects
 				(font
@@ -14720,7 +14949,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 66.04 127 0)
 			(effects
 				(font
@@ -14827,7 +15056,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 73.66 127 0)
 			(effects
 				(font
@@ -15041,7 +15270,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 91.44 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 91.44 134.62 0)
 			(effects
 				(font
@@ -15287,7 +15525,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C234186 (Molex 39281023, 17.5k in stock 2026-12-09)"
+			(at 124.46 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Assembly" "THT"
 			(at 124.46 96.52 0)
 			(effects
 				(font
@@ -15404,7 +15651,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CUI PJ-102AH 2.1 mm, 2.5 A"
+		(property "MPN" "CUI PJ-102AH 2.1 mm, 5 A"
 			(at 116.84 116.84 0)
 			(effects
 				(font
@@ -15413,7 +15660,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "Assembly" "THT"
+			(at 116.84 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C3096093 (129 in stock 2026-12-09; CUI PJ-102A C20518877, 1,465, same land pattern, 2.5 A)"
 			(at 116.84 116.84 0)
 			(effects
 				(font
@@ -21862,7 +22118,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value2" "470uF 25V low-ESR"
+		(property "Value2" "470uF 25V polymer"
 			(at 238.76 101.6 0)
 			(effects
 				(font
@@ -21871,7 +22127,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (470uF 25V 10x10 SMD)"
+		(property "LCSC" "C5246547"
+			(at 238.76 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "HV1E477M1010PZ 470 uF 25 V polymer, D10 x L10 mm SMD (16.7k in stock 2026-12-09); aluminium alternative Lelon VZL471M1ETE-1010L C2902802"
 			(at 238.76 101.6 0)
 			(effects
 				(font
@@ -21969,7 +22234,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value2" "470uF 25V low-ESR"
+		(property "Value2" "470uF 25V polymer"
 			(at 246.38 101.6 0)
 			(effects
 				(font
@@ -21978,7 +22243,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (470uF 25V 10x10 SMD)"
+		(property "LCSC" "C5246547"
+			(at 246.38 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "HV1E477M1010PZ 470 uF 25 V polymer, D10 x L10 mm SMD (16.7k in stock 2026-12-09); aluminium alternative Lelon VZL471M1ETE-1010L C2902802"
 			(at 246.38 101.6 0)
 			(effects
 				(font
@@ -22076,7 +22350,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 25V)"
+		(property "LCSC" "C13585"
 			(at 254 101.6 0)
 			(effects
 				(font
@@ -22193,7 +22467,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (78L33 SOT-89, 30 V in)"
+		(property "LCSC" "C14170"
 			(at 271.78 99.06 0)
 			(effects
 				(font
@@ -22202,7 +22476,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ST L78L33ACUTR"
+		(property "MPN" "ST L78L33ACUTR (322k in stock 2026-12-09)"
 			(at 271.78 99.06 0)
 			(effects
 				(font
@@ -22303,7 +22577,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C15849"
 			(at 261.62 109.22 0)
 			(effects
 				(font
@@ -22410,7 +22684,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 16V)"
+		(property "LCSC" "C15849"
 			(at 284.48 109.22 0)
 			(effects
 				(font
@@ -22624,7 +22898,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 223.52 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 223.52 132.08 0)
 			(effects
 				(font
@@ -22722,7 +23005,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C22862"
 			(at 241.3 124.46 0)
 			(effects
 				(font
@@ -23263,7 +23546,7 @@
 		(uuid "56e67887-8f6e-5467-8061-c80f1bfbf45f")
 	)
 	(symbol
-		(lib_id "Interface_Expansion:MCP23017x-x-SP")
+		(lib_id "Interface_Expansion:MCP23017x-x-SO")
 		(at 327.66 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -23279,7 +23562,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP23017-E/SP"
+		(property "Value" "MCP23017-E/SO"
 			(at 327.66 92.71 0)
 			(effects
 				(font
@@ -23287,7 +23570,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-28_W7.62mm_Socket"
+		(property "Footprint" "Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm"
 			(at 327.66 121.92 0)
 			(effects
 				(font
@@ -23314,7 +23597,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C647352 (only 97 in stock on 2026-12-09; same chip in SOIC-28: MCP23017-E/SO C47023, 2,836, needs the SOIC-28W footprint)"
+		(property "LCSC" "C47023 (2,836 in stock 2026-12-09; MCP23017T-E/SO C629440, 1,319, same part on tape)"
 			(at 327.66 121.92 0)
 			(effects
 				(font
@@ -23323,16 +23606,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Microchip MCP23017-E/SP 16-bit I2C I/O expander, SPDIP-28, in a 28-pin 0.3 in DIP socket; GPA7/GPB7 output-only on current silicon"
-			(at 327.66 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Assembly" "THT (socket); the IC is plugged in at assembly"
+		(property "MPN" "Microchip MCP23017-E/SO 16-bit I2C I/O expander, SOIC-28W; GPA7/GPB7 output-only on current silicon"
 			(at 327.66 121.92 0)
 			(effects
 				(font
@@ -23963,7 +24237,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 blue, JLC basic)"
+		(property "LCSC" "C2986058"
+			(at 353.06 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Everlight 19-217/BHC-ZL1M2RY/6T 0603 blue"
 			(at 353.06 142.24 0)
 			(effects
 				(font
@@ -25333,7 +25616,7 @@
 			)
 		)
 	)
-	(label "+3V3"
+	(label "A3V3"
 		(at 375.92 180.34 90)
 		(effects
 			(font
@@ -25341,7 +25624,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8a06f6af-caed-562b-86a5-f240d42dcfd8")
+		(uuid "34f31804-a185-53aa-a1cd-42c71c448906")
 	)
 	(label "SCL"
 		(at 365.76 190.5 180)
@@ -25483,7 +25766,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "A = shared 3.3 V chain (VCCA local 3.3 V: reference only), B = Arduino (VCCB = its 5 V, powers the part); EN tied to VCCB; off and high-Z without the Arduino or with this half unpowered"
+		(property "Note" "A = shared 3.3 V chain (VCCA = A3V3 from U20, reference only), B = Arduino (VCCB = its 5 V, powers the part); EN tied to VCCB. Works whether or not this half is powered; off and high-Z without an Arduino"
 			(at 378.46 193.04 0)
 			(effects
 				(font
@@ -25520,6 +25803,715 @@
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "U19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "GND"
+		(at 378.46 226.06 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f2c7fc0a-af36-59e7-93d7-3a918d91c836")
+	)
+	(label "A3V3"
+		(at 386.08 218.44 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "77200e94-9b3b-55d1-b9c1-624221d016ed")
+	)
+	(label "ARD5V"
+		(at 370.84 218.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a542362d-d264-5442-99f1-352d4f2408af")
+	)
+	(symbol
+		(lib_id "Regulator_Linear:XC6206PxxxMR")
+		(at 378.46 218.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "106c7946-a442-5446-b576-7702aaa2f474")
+		(property "Reference" "U20"
+			(at 381 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XC6206P332MR-G"
+			(at 381 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
+			(at 378.46 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 378.46 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C5446"
+			(at 378.46 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Torex XC6206P332MR-G 3.3 V 200 mA LDO, 6 V in, JLC basic (742k in stock)"
+			(at 378.46 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "A3V3 for U19 VCCA (and the A-side pull-ups) from the Arduino 5 V: independent of this half"
+			(at 378.46 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9c5bcdf7-d5f4-53b4-b11d-b4031897f46f")
+		)
+		(pin "2"
+			(uuid "b43801e3-4b85-5ea0-afa0-53186da6154a")
+		)
+		(pin "3"
+			(uuid "a9b46a08-4afe-5713-87b2-0bcdcebbd2e7")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "U20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ARD5V"
+		(at 365.76 214.63 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c9c12eb-ae93-5243-94cb-95996d144a65")
+	)
+	(label "GND"
+		(at 365.76 222.25 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "fd69b574-dcf3-50f4-b8c0-2b76d5f5d15a")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 365.76 218.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c4298832-35c8-5429-93d3-bf421541889d")
+		(property "Reference" "C412"
+			(at 368.3 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1u"
+			(at 368.3 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 365.76 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 365.76 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 365.76 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 365.76 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "XC6206 CIN 1 uF"
+			(at 365.76 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e1a3f6d2-f7fb-5784-819c-bc6bb11da768")
+		)
+		(pin "2"
+			(uuid "cdaa0c3c-8f39-5630-b09e-73854a4c528f")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "C412")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "A3V3"
+		(at 391.16 214.63 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "98747ee0-037c-5204-9355-4ce01d07cc6a")
+	)
+	(label "GND"
+		(at 391.16 222.25 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "047f39a7-06cb-5941-96d5-719ff2caf5f4")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 391.16 218.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "44fdf944-96d7-5b43-9877-8deee083f925")
+		(property "Reference" "C413"
+			(at 393.7 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1u"
+			(at 393.7 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 391.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 391.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage" "16V"
+			(at 391.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "XC6206 CL 1 uF"
+			(at 391.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bb93aea2-6b47-50ee-93f8-3f7f2e95c350")
+		)
+		(pin "2"
+			(uuid "dda3b01d-422a-51fd-9313-d4a7057da7a0")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "C413")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VPUA"
+		(at 369.57 228.6 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "af37c36b-b6c1-5dd8-89db-d2af9e4c7bdd")
+	)
+	(label "A3V3"
+		(at 361.95 228.6 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1c42d22c-a271-5c6b-b5f8-d037be6d76f6")
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 365.76 228.6 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "292b6bb2-6609-5a02-bf7f-96a7e83d107d")
+		(property "Reference" "D16"
+			(at 368.3 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BAT54WS"
+			(at 368.3 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 365.76 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 365.76 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C124205"
+			(at 365.76 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "Diodes BAT54WS-7-F 30 V 0.2 A Schottky SOD-323"
+			(at 365.76 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "A-side pull-up supply: an unused 5V IN (no Arduino) cannot load the chain"
+			(at 365.76 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "239dbe4c-dca9-5e22-914b-8aa4665bc83e")
+		)
+		(pin "2"
+			(uuid "9c1d515d-4400-506e-bb11-46627843e774")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "D16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VPUA"
+		(at 378.46 224.79 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7d79faf8-85f7-5408-b733-396cc4cdfc40")
+	)
+	(label "SDA"
+		(at 378.46 232.41 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ac2d098d-c216-5894-981b-91043ae57bb4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 378.46 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b5ecb2ce-bab9-522b-ba8a-a0d481519724")
+		(property "Reference" "R22"
+			(at 381 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 381 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 378.46 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 378.46 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 378.46 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 378.46 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "chain pull-up from the Arduino side: the bus stays high even when no half is powered"
+			(at 378.46 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "89c15e0e-9bdd-5d1c-8e45-927bed965a34")
+		)
+		(pin "2"
+			(uuid "1815b13c-fa04-5632-8d05-6bb0eacf42e2")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VPUA"
+		(at 386.08 224.79 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "da87301a-3c8f-592f-9c96-e0793e7317af")
+	)
+	(label "SCL"
+		(at 386.08 232.41 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "cd30614f-005b-5f33-b955-d97e88826a0b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 386.08 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6c54cb85-b1af-5cc6-821c-f4531fc7286f")
+		(property "Reference" "R23"
+			(at 388.62 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 388.62 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 386.08 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 386.08 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 386.08 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 386.08 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 386.08 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "chain pull-up from the Arduino side: the bus stays high even when no half is powered"
+			(at 386.08 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "10aadf7b-b73c-5b22-95a6-dab2e1d9b384")
+		)
+		(pin "2"
+			(uuid "b86e52bc-5f18-53fa-b10a-70ae08362ebc")
+		)
+		(instances
+			(project "mega-kvm-power-half"
+				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -27086,7 +28078,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder"
 			(at 647.7 35.56 0)
 			(effects
 				(font
@@ -27095,7 +28087,7 @@
 				(hide yes)
 			)
 		)
-		(property "Assembly" "THT"
+		(property "Assembly" "THT, consigned"
 			(at 647.7 35.56 0)
 			(effects
 				(font
@@ -27300,7 +28292,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 673.1 35.56 0)
 			(effects
 				(font
@@ -27523,7 +28515,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C166902"
 			(at 701.04 35.56 0)
 			(effects
 				(font
@@ -27630,7 +28622,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23003"
 			(at 708.66 35.56 0)
 			(effects
 				(font
@@ -28850,7 +29842,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C21122"
 			(at 795.02 22.86 0)
 			(effects
 				(font
@@ -28966,7 +29958,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C15849"
 			(at 795.02 38.1 0)
 			(effects
 				(font
@@ -29183,7 +30175,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (JLC-stocked Mini-Fit 2x4 vertical)"
+		(property "LCSC" "C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed Molex 45558-0002, not in the JLC catalogue)"
 			(at 622.3 99.06 0)
 			(effects
 				(font
@@ -29317,7 +30309,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder"
 			(at 647.7 93.98 0)
 			(effects
 				(font
@@ -29326,7 +30318,7 @@
 				(hide yes)
 			)
 		)
-		(property "Assembly" "THT"
+		(property "Assembly" "THT, consigned"
 			(at 647.7 93.98 0)
 			(effects
 				(font
@@ -29531,7 +30523,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 673.1 93.98 0)
 			(effects
 				(font
@@ -29754,7 +30746,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C166902"
 			(at 701.04 93.98 0)
 			(effects
 				(font
@@ -29861,7 +30853,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23003"
 			(at 708.66 93.98 0)
 			(effects
 				(font
@@ -30559,7 +31551,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C21122"
 			(at 795.02 81.28 0)
 			(effects
 				(font
@@ -30675,7 +31667,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C15849"
 			(at 795.02 96.52 0)
 			(effects
 				(font
@@ -30848,7 +31840,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C305826 (TE 350211-1 Mate-N-Lok 4-pin 5.08 mm PCB header, 958 in stock 2026-12-09; check its pins against this land pattern)"
 			(at 622.3 157.48 0)
 			(effects
 				(font
@@ -30970,7 +31962,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder"
 			(at 647.7 152.4 0)
 			(effects
 				(font
@@ -30979,7 +31971,7 @@
 				(hide yes)
 			)
 		)
-		(property "Assembly" "THT"
+		(property "Assembly" "THT, consigned"
 			(at 647.7 152.4 0)
 			(effects
 				(font
@@ -31184,7 +32176,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 673.1 152.4 0)
 			(effects
 				(font
@@ -31407,7 +32399,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C166902"
 			(at 701.04 152.4 0)
 			(effects
 				(font
@@ -31514,7 +32506,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23003"
 			(at 708.66 152.4 0)
 			(effects
 				(font
@@ -32212,7 +33204,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C21122"
 			(at 795.02 139.7 0)
 			(effects
 				(font
@@ -32328,7 +33320,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C15849"
 			(at 795.02 154.94 0)
 			(effects
 				(font
@@ -33095,7 +34087,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C57112"
 			(at 721.36 228.6 0)
 			(effects
 				(font
@@ -33211,7 +34203,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 25V)"
+		(property "LCSC" "C13585"
 			(at 721.36 215.9 0)
 			(effects
 				(font
@@ -33318,7 +34310,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 25V)"
+		(property "LCSC" "C13585"
 			(at 728.98 215.9 0)
 			(effects
 				(font
@@ -33590,7 +34582,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C17969"
 			(at 711.2 241.3 0)
 			(effects
 				(font
@@ -34031,7 +35023,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C4216"
 			(at 764.54 241.3 0)
 			(effects
 				(font
@@ -34361,7 +35353,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C4216"
 			(at 789.94 241.3 0)
 			(effects
 				(font
@@ -34468,7 +35460,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C15849"
 			(at 797.56 241.3 0)
 			(effects
 				(font
@@ -35026,7 +36018,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 690.88 335.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 690.88 335.28 0)
 			(effects
 				(font
@@ -35240,7 +36241,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 716.28 335.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 716.28 335.28 0)
 			(effects
 				(font
@@ -35565,7 +36575,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 749.3 335.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 749.3 335.28 0)
 			(effects
 				(font
@@ -36140,7 +37159,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 20.32 281.94 0)
 			(effects
 				(font
@@ -36256,7 +37275,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1588"
 			(at 27.94 281.94 0)
 			(effects
 				(font
@@ -36372,7 +37391,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 35.56 281.94 0)
 			(effects
 				(font
@@ -36479,7 +37498,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 43.18 281.94 0)
 			(effects
 				(font
@@ -37726,7 +38745,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C167229"
+		(property "LCSC" "C2921228"
 			(at 160.02 241.3 0)
 			(effects
 				(font
@@ -37735,7 +38754,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, 11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)"
+		(property "MPN" "BCIHP1040SC-3R3M 3.3 uH, 13.2 mOhm, Irms 11 A, Isat 12 A, 11.6 x 10 mm (236 in stock 2026-12-09; check the pads against the FXL1040 land pattern). Alternatives: Changjiang FXL1040-3R3-M C167229, Sunlord MWSA1004S-3R3MT C408483 (stock not shown)"
 			(at 160.02 241.3 0)
 			(effects
 				(font
@@ -39059,7 +40078,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1613"
 			(at 205.74 281.94 0)
 			(effects
 				(font
@@ -39175,7 +40194,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 213.36 281.94 0)
 			(effects
 				(font
@@ -39282,7 +40301,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23152"
 			(at 220.98 281.94 0)
 			(effects
 				(font
@@ -39835,7 +40854,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 259.08 281.94 0)
 			(effects
 				(font
@@ -40174,7 +41193,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 259.08 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 259.08 256.54 0)
 			(effects
 				(font
@@ -40379,7 +41407,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C22809"
 			(at 271.78 256.54 0)
 			(effects
 				(font
@@ -40855,7 +41883,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23096"
 			(at 314.96 281.94 0)
 			(effects
 				(font
@@ -40971,7 +41999,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1588"
 			(at 322.58 281.94 0)
 			(effects
 				(font
@@ -41087,7 +42115,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 330.2 281.94 0)
 			(effects
 				(font
@@ -41194,7 +42222,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 337.82 281.94 0)
 			(effects
 				(font
@@ -42441,7 +43469,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C167229"
+		(property "LCSC" "C2921228"
 			(at 454.66 241.3 0)
 			(effects
 				(font
@@ -42450,7 +43478,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Changjiang FXL1040-3R3-M 3.3 uH, 11.8 mOhm, Irms 11 A, Isat 16 A, 11.5 x 10 mm; second source Sunlord MWSA1004S-3R3MT (C408483)"
+		(property "MPN" "BCIHP1040SC-3R3M 3.3 uH, 13.2 mOhm, Irms 11 A, Isat 12 A, 11.6 x 10 mm (236 in stock 2026-12-09; check the pads against the FXL1040 land pattern). Alternatives: Changjiang FXL1040-3R3-M C167229, Sunlord MWSA1004S-3R3MT C408483 (stock not shown)"
 			(at 454.66 241.3 0)
 			(effects
 				(font
@@ -43774,7 +44802,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1613"
 			(at 500.38 281.94 0)
 			(effects
 				(font
@@ -43890,7 +44918,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C53987"
 			(at 508 281.94 0)
 			(effects
 				(font
@@ -43997,7 +45025,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C23152"
 			(at 515.62 281.94 0)
 			(effects
 				(font
@@ -44550,7 +45578,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (X7R 50V)"
+		(property "LCSC" "C1848"
 			(at 553.72 281.94 0)
 			(effects
 				(font
@@ -44889,7 +45917,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (0603 green, JLC basic)"
+		(property "LCSC" "C12624"
+			(at 553.72 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603G 0603 green"
 			(at 553.72 256.54 0)
 			(effects
 				(font
@@ -45094,7 +46131,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD (1%, JLC basic if stocked)"
+		(property "LCSC" "C22809"
 			(at 566.42 256.54 0)
 			(effects
 				(font

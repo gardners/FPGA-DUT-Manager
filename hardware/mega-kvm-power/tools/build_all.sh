@@ -37,6 +37,8 @@ for b in $BOARDS; do
     # Placement only: the board is unrouted, so this is for review/costing.
     $KICAD_CLI pcb export pos --format csv --units mm --side both --exclude-dnp \
         -o out/$p-cpl.csv $p/$p.kicad_pcb >/dev/null
+    # JLC assembly BOM / CPL (0055 round 17e)
+    python3 tools/jlc_export.py $b
     $KICAD_CLI pcb render --side top --width 1600 --height 1000 -o out/$p-top.png $p/$p.kicad_pcb >/dev/null 2>&1 || true
     $KICAD_CLI pcb render --side bottom --width 1600 --height 1000 -o out/$p-bottom.png $p/$p.kicad_pcb >/dev/null 2>&1 || true
     echo "$b: $(grep 'ERC messages' out/$b-erc.rpt)"

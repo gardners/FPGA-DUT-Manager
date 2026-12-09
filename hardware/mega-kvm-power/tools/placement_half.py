@@ -6,7 +6,7 @@ footprint. Origin rear-left, y grows towards the front (inputs on the front
 edge, as on the one board). Rear edge, left to right: CH0-3 screw terminals |
 Mimas Mini-Fit + GS105 jack (always-on) | 5VA / 5VB JST VH columns.
 Middle: the logic pocket on the left (x 1-27, y 40.4-80.9: I2C IN J5,
-TCA4307 U18, ID jumpers JP3/JP4, the MCP23017 U11 in a DIP-28 socket and
+TCA4307 U18, ID jumpers JP3/JP4, the MCP23017 U11 (SOIC-28W), the 5V IN LDO U20 and
 its passives); the VBUS pour (x 27.6-56, and full width at y 24-40 and
 81-86) with the bulk caps, LDO and the two buck input eFuses; the fan/mux
 column (x 57-79.5); the always-on corridor (x 79.8-83.6) down to the 2 x 2
@@ -51,7 +51,9 @@ def build(MAIN):
         'U19': (8.7, 47, 90), 'C409': (8.2, 51.5), 'U18': (8.7, 56, 90), 'C408': (8.2, 60.3),
         'D14': (8.2, 62.5), 'R8': (8.2, 64.7), 'R9': (8.2, 66.5), 'R20': (8.2, 68.3), 'R21': (8.2, 70.1),
         'C411': (8.2, 71.9),
-        'U11': (13, 43),
+        'U11': (16.8, 52),
+        # 5V IN LDO (A3V3) and A-side pull-ups (round 17e)
+        'U20': (14, 65.5), 'C412': (14, 69), 'C413': (14, 71.5), 'D16': (19, 65.5), 'R22': (19, 68.5), 'R23': (19, 70.5),
         'C7': (24.8, 42.5), 'R7': (24.8, 44.5), 'C11': (24.8, 46.5), 'R13': (24.8, 48.5), 'R14': (24.8, 50.5),
         'R17': (24.8, 52.5), 'D15': (24.8, 54.5), 'R15': (24.8, 56.5), 'R16': (24.8, 58.5),
         'JP3': (24.8, 61.5), 'JP4': (24.8, 68),

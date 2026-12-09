@@ -45,18 +45,23 @@ def build(S, P, ox, oy):
                     footprint='Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical',
                     fields={'MPN': 'Molex Mini-Fit Jr 8-pin vertical header with PCIe keying (45558-series '
                                    'or 39-28-1083 + check keying); pins 1-3 +12 V, 4-8 GND (sense pins grounded)',
-                            'LCSC': 'TBD (JLC-stocked Mini-Fit 2x4 vertical)', 'Assembly': 'THT'})
+                            'LCSC': 'C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard '
+                                    'Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed '
+                                    'Molex 45558-0002, not in the JLC catalogue)', 'Assembly': 'THT'})
         else:
             S.place('Connector_Generic:Conn_01x04', 'J53', 'Molex 4-pin', bx + 12.7, by + 25.4,
                     {'1': raw, '2': 'GND', '3': 'GND', '4': None},
                     footprint='mega-kvm-power:Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical',
                     fields={'MPN': 'Molex 8981 4-pin male PCB header, vertical (e.g. 15-24-4048); '
                                    '1 +12 V, 2-3 GND, 4 +5 V not used (0055 round 16: the 5 V outputs have their own bucks)',
-                            'LCSC': 'TBD', 'Assembly': 'THT'})
+                            'LCSC': 'C305826 (TE 350211-1 Mate-N-Lok 4-pin 5.08 mm PCB header, 958 in stock 2026-12-09; '
+                                    'check its pins against this land pattern)', 'Assembly': 'THT'})
         S.place('Device:Fuse', 'F%d' % n, fuse, bx + 38.1, by + 20.32, {'1': raw, '2': vn},
                 footprint=FUSE_FP,
                 fields={'MPN': 'Littelfuse 178.6165.0002 ATO PCB holder + ATO blade fuse %s' % fuse,
-                        'LCSC': 'TBD', 'Assembly': 'THT'})
+                        'LCSC': 'consigned: Littelfuse 178.6165.0002 ATO PCB fuse holder is not in the JLC/LCSC '
+                                'catalogue (jlcsearch 2026-12-09); supply it to JLC or hand-solder',
+                        'Assembly': 'THT, consigned'})
         P(TVS, 'D%d' % (500 + n), bx + 53.34, by + 20.32, {'K': vn, 'A': 'GND'}, rot=90)
         P(c('1u', '50V', FP_C1206), 'C%d' % (500 + n), bx + 63.5, by + 20.32, {'1': vn, '2': 'GND'})
         P(B5819W, 'D%d' % (503 + n), bx + 76.2, by + 15.24, {'A': vn, 'K': 'VIN_OR'}, rot=180,
