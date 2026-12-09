@@ -599,3 +599,38 @@ as needed. The first boards run bare on the bench; the case follows later.
 J52 changed to Molex 455860105 (matte tin, PCIe-CEM compliant); drawing 455860000-SD rev A4 lists it with 455860005 as plating options of one part (same housing, pins, hole layout), so the footprint is unchanged. Not listed at DigiKey or LCSC (2026-12-09); Mouser could not be reached from here. Fallback: 455860005 (gold), 0455860005-ND, 3,406 in stock, $4.94 / $4.198. ERC 0, DRC 0.
 * Owner (same day): "we'll live with goldflahs. merge the stuff in." J52 back to Molex 455860005 (gold flash,
   0455860005-ND, stocked); merged.
+
+### 2026-12-09 Progress: half-board routed for JLC (agent, feature/power-half-route)
+
+Owner request: route the power half-board for a JLC order tonight (2 layers,
+1.6 mm, 2 oz outer). Details in `docs/hardware/power-board.md`, "Routing
+(round 18)".
+
+* **Rules** from JLC's capabilities page (2026-12-09), 2-layer 2 oz outer:
+  track/space 0.16 mm, PTH ring >= 0.254 mm, mask bridge >= 0.20 mm pad
+  spacing, legend >= 1.0 mm. Board rules: 0.2 / 0.2 mm, rings >= 0.25 (all
+  vias 0.26-0.275), 0.3 mm to the edge, 1.0 mm legend. The 0.45 mm-pitch
+  eFuse pads (0.20 mm gaps) meet them: no 1 oz / 4-layer change needed.
+* **High current on polygons** sized with IPC-2221 (2 oz external): IN1
+  F+B 8.3 mm (~4 K at 25 A), IN2 6.4 mm band (~10 K at 15 A), IN3 B.Cu
+  5.3 mm, V1-V3 ~14 mm, VBUS 11.7 / 28 / 13 mm (<= ~15 K at 25 A), outputs
+  12.8-14 mm. GND: B.Cu plane + F.Cu fill, a via per GND pad, stitching grid.
+* **Changes to make it routable and correct**: fuse holders turned 180 deg;
+  input LEDs regrouped; all nine RPW0010A eFuse cells rebuilt so their
+  passives no longer sit in the IN current path (the bars can only be fed
+  from their ends); 5 V bucks' hot loop tightened (HF cap over VIN/PGND,
+  BST cap at the pins, small SW pour, PGND pour + via farm, FB cap by the
+  divider); VIN5VB strip moved off buck A's PGND; VBUS strip behind the
+  logic pocket widened (it was 4.7 mm for 25 A); PH headers with 0.26 mm
+  rings.
+* **Flow**: `tools/route.sh` (Freerouting with keepouts over the pours, then
+  an incremental pass), tracks stored in `tracks-half.json` and re-applied
+  by the generator; `tools/fab.sh` -> `out/fab/` (Gerber zip, drill,
+  JLC BOM/CPL, THT BOM, README with the order options).
+* **Result: not orderable on 2 layers.** With F.Cu given to the power pours,
+  all signals cross on B.Cu and cut the B.Cu GND plane into 55 pieces
+  (38 GND disconnections in DRC; the 25 A return path runs through slotted
+  copper); 9 signal connections stay open. Recommendation to the owner:
+  **4 layers** (F pours at 2 oz, In1/In2 GND, B signals), ~1.5-2 h more; or
+  a 2-layer rework of the pours (several hours, uncertain). `out/fab/` is
+  not committed.

@@ -250,3 +250,103 @@ def prune(board, gnd, stitched):
             board.Remove(v)
             removed += 1
     return removed
+
+
+def heal(board, gnd, frame, vd, vdr, step=0.5):
+    """Join GND fill pieces that are cut off from the main GND (the component holding the biggest B.Cu
+    piece) by a via where one fits inside both that piece and a main piece on the other layer. Returns the
+    number of vias added (call again after a refill until it returns 0)."""
+    layers = (pcbnew.F_Cu, pcbnew.B_Cu)
+    frags = {l: _fragments(board, gnd, l) for l in layers}
+    parent = {(l, i): (l, i) for l in layers for i in range(len(frags[l]))}
+
+    def find(n):
+        while parent[n] != n:
+            parent[n] = parent[parent[n]]
+            n = parent[n]
+        return n
+
+    def union(a, b):
+        if a and b:
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+
+    def piece(l, pt):
+        best = None
+        for i, (ps, a) in enumerate(frags[l]):
+            if ps.Contains(pt) and (best is None or a < frags[l][best][1]):
+                best = i
+        return None if best is None else (l, best)
+
+    # explicit item nodes: a via joins its F and B pieces, a pad the pieces of its layers, a track the pieces
+    # of its own layer at both ends and whatever via / pad sits on its ends
+    at = {}          # rounded position -> item nodes there (vias, pads) for track ends
+
+    def key(q):
+        return (round(q.x / 10000), round(q.y / 10000))      # 10 um
+    k = 0
+    for t in board.GetTracks():
+        if t.GetNetCode() == gnd.GetNetCode() and t.GetClass() == 'PCB_VIA':
+            node = ('via', k)
+            k += 1
+            parent[node] = node
+            for l in layers:
+                union(node, piece(l, t.GetPosition()))
+            at.setdefault(key(t.GetPosition()), []).append(node)
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.GetNetCode() == gnd.GetNetCode():
+                node = ('pad', k)
+                k += 1
+                parent[node] = node
+                for l in layers:
+                    if p.IsOnLayer(l):
+                        union(node, piece(l, p.GetPosition()))
+                at.setdefault(key(p.GetPosition()), []).append(node)
+    for t in board.GetTracks():
+        if t.GetNetCode() == gnd.GetNetCode() and t.GetClass() != 'PCB_VIA':
+            node = ('trk', k)
+            k += 1
+            parent[node] = node
+            for q in (t.GetStart(), t.GetEnd()):
+                union(node, piece(t.GetLayer(), q))
+                for other in at.get(key(q), []):
+                    union(node, other)
+    if not frags[pcbnew.B_Cu]:
+        return 0
+    mainb = max(range(len(frags[pcbnew.B_Cu])), key=lambda i: frags[pcbnew.B_Cu][i][1])
+    main = find((pcbnew.B_Cu, mainb))
+    added = 0
+    rv = vd / 2 + 0.05
+    for l in layers:
+        other = layers[1] if l == layers[0] else layers[0]
+        for i, (ps, a) in enumerate(frags[l]):
+            if find((l, i)) == find((pcbnew.B_Cu, mainb)):
+                continue
+            bb = ps.BBox()
+            x0, y0, x1, y1 = T(bb.GetX()), T(bb.GetY()), T(bb.GetRight()), T(bb.GetBottom())
+            done = False
+            y = y0 + rv
+            while y < y1 - rv and not done:
+                x = x0 + rv
+                while x < x1 - rv and not done:
+                    pts = [pcbnew.VECTOR2I(MM(x), MM(y))] + [
+                        pcbnew.VECTOR2I(MM(x + rv * math.cos(k * math.pi / 4)), MM(y + rv * math.sin(k * math.pi / 4)))
+                        for k in range(8)]
+                    if all(ps.Contains(q) for q in pts):
+                        for j, (po, ao) in enumerate(frags[other]):
+                            if find((other, j)) == find((pcbnew.B_Cu, mainb)) and all(po.Contains(q) for q in pts):
+                                v = pcbnew.PCB_VIA(board)
+                                v.SetPosition(pts[0])
+                                v.SetWidth(MM(vd))
+                                v.SetDrill(MM(vdr))
+                                v.SetNet(gnd)
+                                board.Add(v)
+                                union((l, i), (other, j))
+                                added += 1
+                                done = True
+                                break
+                    x += step
+                y += step
+    return added

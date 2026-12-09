@@ -385,7 +385,15 @@ rear edge, and the outputs face the front.
 ### Routing (round 18, 2026-12-09): 2 layers, 2 oz, JLCPCB
 
 The half-board is routed for a JLCPCB order (2 layers, 1.6 mm, **2 oz outer
-copper**). Status: see "Result" at the end of this section.
+copper**). **Status (2026-12-09, end of the agent's
+session): NOT orderable.** Signals route to within 9 open connections and the
+pours are intact, but with F.Cu given to the power pours every signal crosses
+on B.Cu, and the B.Cu GND plane ends up in 55 pieces (largest 2,061 of
+10,577 mm2) joined only through vias and small F.Cu GND islands: DRC still
+reports 38 GND disconnections, and the 25 A return path from the outputs
+(front) to the inputs (rear) runs through slotted copper. Recommendation:
+**4 layers** (F.Cu pours as now at 2 oz, In1 solid GND, In2 GND or a VBUS
+mirror, B.Cu signals); see "Result" at the end of this section.
 
 **Flow (reproducible from the generator).** `tools/route.sh` builds the board
 without stored tracks, exports a Specctra DSN (`tools/route.py export`),
@@ -492,6 +500,28 @@ track), the BST cap's SW pad and the inductor pad (~6 x 5 mm); the
 feed-forward cap (C609/C649) moved next to the FB divider, so the FB node
 is a few mm long and on the side away from SW. VIN5VB's B.Cu strip now runs
 behind column A (y 74-76) so the B.Cu under buck A's hot loop is GND.
+
+**Result (2026-12-09)**: placement, pours, fan-out, keepouts and the
+route/fab flow are done and reproducible; ERC 0. The last 2-layer routing
+(`tracks-half.json`, Freerouting 50 + 30 incremental passes) leaves 9 open
+signal connections (LTC4417 sense pins V1/V2/VS1/VS3, OVLO, ITI5VA,
+ITI5VB/ILI5VB, ID1), 8 small DRC items (two 0.19 mm clearances from
+Freerouting's geometry, dangling vias) and 38 GND fill disconnections (B.Cu
+plane cut into pieces by the signal tracks). `out/fab/` is not committed:
+do not order this state. Two ways on:
+
+* **4 layers (recommended)**: JLC 4-layer 1.6 mm, outer 2 oz (JLC offers 1 or
+  2 oz finished outer copper on multilayer; 2 oz outer: 0.15/0.15 mm
+  track/space, PTH ring >= 0.254 mm), inner 1 oz: In1 solid GND, In2 solid GND
+  (or VBUS under the VBUS corridor). The F.Cu pours, fan-out vias (they then
+  land on In1), keepouts and the route flow stay; B.Cu becomes all signals,
+  so routing converges and GND is solid. About 1.5-2 h of agent time
+  (stackup, inner zones, rules, re-route, 4-layer Gerbers, docs); the board
+  costs more at JLC (check the quote: 4 layers + 2 oz outer).
+* **Stay on 2 layers**: shrink the pours that carry little current (the fan
+  block's AON12, parts of the output columns) to free F.Cu for signal
+  channels, and reserve B.Cu GND spines front-to-rear that signals may not
+  cut. Several hours with an uncertain result; GND stays a slotted plane.
 
 **Placement changes for routing** (all in `placement_half.routing_fixes()`,
 final frame): fuse holders F1-F3 turned 180 deg (input pads left); input LEDs

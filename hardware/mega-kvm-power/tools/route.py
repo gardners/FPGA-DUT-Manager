@@ -49,7 +49,7 @@ BOARDS = {
 # Power nets carried by polygons only need short stubs from a pad to their
 # polygon or between small parts; the widths cover the stub's current.
 WIDE = {
-    'VBUS': 0.5, 'AON12': 0.5, '+3V3': 0.3, 'ARD5V': 0.3, 'VIN_OR': 0.3,
+    'VBUS': 0.5, 'AON12': 0.5, 'VIN_OR': 0.3,     # +3V3 / ARD5V (< 50 mA) route as signals: they reach 0.5 mm-pitch pins
     'FANPWR0': 0.5, 'FANPWR1': 0.5, 'FANPWR2': 0.5, 'FANPWR3': 0.5,
     'OUT0': 0.3, 'OUT1': 0.3, 'OUT2': 0.3, 'OUT3': 0.3, 'OUT5VA': 0.3, 'OUT5VB': 0.3,
     'B5VA': 0.3, 'B5VB': 0.3,

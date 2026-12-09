@@ -27,7 +27,7 @@ test -s route/half.ses || { echo "Freerouting wrote no route/half.ses"; exit 1; 
 $KICAD_PY tools/route.py import half 2>&1 | filt
 # incremental pass: the first routing fixed, only the open connections routed
 $KICAD_PY tools/pcb_build.py half 2>&1 | filt
-INCREMENTAL=1 ROUTE_TAG=inc $KICAD_PY tools/route.py export half 2>&1 | filt
+INCREMENTAL=1 ROUTE_TAG=inc KO_WINDOW=2.5 KO_INSET=1.0 $KICAD_PY tools/route.py export half 2>&1 | filt
 rm -f route/halfinc.ses
 $FR -mp "$PASSES2" -de route/halfinc.dsn -do route/halfinc.ses > route/halfinc.log 2>&1 || true
 grep -E 'Auto-routing stage completed' route/halfinc.log | cut -c60-220 || true

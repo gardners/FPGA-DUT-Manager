@@ -224,6 +224,14 @@ def build(which):
             filler = pcbnew.ZONE_FILLER(board)
             filler.Fill(board.Zones())
         print('GND stitching: %d vias (%d island-only removed)' % (len(added) - nr, nr))
+        for _ in range(4):      # GND fill pieces cut off by the routing: a via to the main plane where one fits
+            nh = fanout.heal(board, nets['GND'], (ox, oy, w, h), vd, vdr)
+            if not nh:
+                break
+            board.BuildConnectivity()
+            filler = pcbnew.ZONE_FILLER(board)
+            filler.Fill(board.Zones())
+            print('GND healing: %d vias' % nh)
     out = os.path.join(pdir, name + '.kicad_pcb')
     board.Save(out)
     set_copper_2oz(out)
