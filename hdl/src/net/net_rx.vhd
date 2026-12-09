@@ -165,6 +165,9 @@ architecture rtl of net_rx is
   -- registered value-length compares for S_MGMT (issue 0073, timing; h is
   -- stable from the S_MGMT arm cycle on)
   signal vl1, vl2, vl4, vl6, vl8, vl12, vl18 : boolean := false;
+  -- and the key: every MGMT key is < 0x80, so 7 bits + "high bits zero"
+  signal mk_lo : unsigned(6 downto 0) := (others => '0');
+  signal mk_ok : boolean := false;
 
   signal arp_r, icmp_r, ack_r : reply_t := REPLY_NONE;
   signal jr_r    : jreply_arr_t := (others => REPLY_NONE);
@@ -286,6 +289,8 @@ begin
       vl1 <= be16(h, 54) = 1;  vl2 <= be16(h, 54) = 2;  vl4 <= be16(h, 54) = 4;
       vl6 <= be16(h, 54) = 6;  vl8 <= be16(h, 54) = 8;  vl12 <= be16(h, 54) = 12;
       vl18 <= be16(h, 54) = 18;
+      mk_lo <= be16(h, 52)(6 downto 0);
+      mk_ok <= be16(h, 52)(15 downto 7) = 0;
       jreq_valid <= "000";
       jvec_we    <= "000";
       jgo        <= "000";
@@ -554,7 +559,7 @@ begin
           if mgmt_arm = '0' then
             mgmt_arm <= '1';
           elsif ack_r.pend = '0' then
-            key  := to_integer(be16(h, 52));
+            if mk_ok then key := to_integer(mk_lo); else key := 255; end if;   -- 255: no key
             st   := ST_OK;
             if mgmt_dup and key /= K_IDENTITY then
               st := ST_DUPLICATE;
