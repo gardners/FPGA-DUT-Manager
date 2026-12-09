@@ -25,14 +25,11 @@ BOARD = {
                                                      'footprint from Phoenix drawing 00866522/02 (9.52 mm, '
                                                      'drill 1.4 mm); on the rear edge (round 17h)'),
     'Molex_PCIe_455860005_2x04_P4.20mm_Horizontal': ('PCIe 8-pin input header, right angle, PCIe keyed, board lock',
-                                                            'Molex', '0455860105 (Mini-Fit Jr PCI Express, 45586, matte tin "MS", '
-                                                            'PCIe-CEM compliant per drawing note 15)',
-                                                            'not listed at DigiKey (2026-12-09)', None, None,
-                                                            'owner: tin is fine. Same drawing 455860000-SD rev A4 and '
-                                                            'footprint as 455860005 (plating option only: GS gold vs MS '
-                                                            'tin). Not at DigiKey or LCSC; Mouser/Octopart unreachable from '
-                                                            'here: check Mouser/Arrow. Fallback: 0455860005 (gold, '
-                                                            '0455860005-ND, $4.94 / $4.198, 3,406 in stock)'),
+                                                            'Molex', '0455860005 (Mini-Fit Jr PCI Express, 45586, gold flash "GS")',
+                                                            '0455860005-ND', 4.94, 4.198,
+                                                            'owner 2026-12-09: live with gold flash (the tin PCIe-CEM '
+                                                            'version 455860105 is not stocked). Footprint from Molex '
+                                                            'drawing 455860000-SD rev A4; 3,406 in stock on 2026-12-09'),
     'TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical': ('drive-power 4-pin header (mates a PC PSU 5.25-inch drive plug), 12 A',
                                                      'TE Connectivity', '350211-1 (Commercial MATE-N-LOK)', 'A1212-ND',
                                                      1.56, 1.327, 'footprint from TE drawing 350211 (1.78 mm holes, no '

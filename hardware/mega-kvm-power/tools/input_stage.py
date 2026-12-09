@@ -27,7 +27,7 @@ FET_DNP = ('Q512', 'Q513')
 
 def build(S, P, ox, oy, r502='47R', half=False):
     """half=True (0055 round 17g): J50 = one 2-pole 30 A screw terminal (the panel banana sockets are wired to
-    it, no J51), J52 = right-angle PCIe-keyed Molex 0455860105 (tin) on the rear edge (17h), J53 = TE 350211-1 drive header."""
+    it, no J51), J52 = right-angle PCIe-keyed Molex 0455860005 (gold flash) on the rear edge (17h), J53 = TE 350211-1 drive header."""
     for n, label, fuse in INPUTS:
         bx, by = ox, oy + (n - 1) * 58.42
         S.box(bx, by, bx + 193.04, by + 53.34, 'Input V%d: %s, fuse %s, priority %d' % (n, label, fuse, n))
@@ -50,14 +50,14 @@ def build(S, P, ox, oy, r502='47R', half=False):
                                        'CHECK the footprint against the chosen part)' % (col, 1 if col == 'red' else 2),
                                 'LCSC': 'C7437321' if col == 'red' else 'C7437322', 'Assembly': 'THT'})
         elif n == 2 and half:
-            S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', '455860105 PCIe 8-pin R/A', bx + 12.7, by + 25.4,
+            S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', '455860005 PCIe 8-pin R/A', bx + 12.7, by + 25.4,
                     {'1': raw, '2': raw, '3': raw, '4': 'GND', '5': 'GND', '6': 'GND', '7': 'GND', '8': 'GND'},
                     footprint='mega-kvm-power:Molex_PCIe_455860005_2x04_P4.20mm_Horizontal',
-                    fields={'MPN': 'Molex 0455860105 (tin; or 0455860005 gold, same footprint) Mini-Fit Jr PCI Express '
+                    fields={'MPN': 'Molex 0455860005 (gold flash; owner 2026-12-09, tin 455860105 not stocked) Mini-Fit Jr PCI Express '
                                    '8-pin right-angle header (PCIe keyed, '
                                    'board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). '
                                    'footprint from Molex drawing 455860000-SD rev A4',
-                            'DigiKey': 'not listed (0455860105); fallback 0455860005-ND', 'Assembly': 'THT, hand-fitted'})
+                            'DigiKey': '0455860005-ND', 'Assembly': 'THT, hand-fitted'})
         elif n == 2:
             S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', 'PCIe 8-pin', bx + 12.7, by + 25.4,
                     {'1': raw, '2': raw, '3': raw, '4': 'GND', '5': 'GND', '6': 'GND', '7': 'GND', '8': 'GND'},

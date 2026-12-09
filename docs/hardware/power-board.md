@@ -442,7 +442,7 @@ in `tools/tht_parts.py`):
 | J54 | 1 | JST XH 3-pin vertical | B3B-XH-A(LF)(SN) | 455-2248-ND | 0.13 / 0.11 | drawn for this part |
 | J61, J62 | 2 | JST VH 2-pin vertical | B2P-VH(LF)(SN) | 455-1639-ND | 0.16 / 0.134 | drawn for this part |
 | J53 | 1 | drive-power header (mates a PC PSU 5.25-inch drive plug), 12 A | TE 350211-1 (Commercial MATE-N-LOK) | A1212-ND (stock 0 on 2026-12-09; 100 due 22-Jan-2027) | 1.56 / 1.327 | **new footprint from TE drawing 350211 rev U6** (`mega-kvm-power:TE_MATE-N-LOK_350211-1`): 5.08 mm, holes 1.78 +-0.08 mm (was 2.0), no pegs, housing 23.24 x 8.26 mm (25.40 x 9.65 over the tabs) |
-| J52 | 1 | PCIe 8-pin input, right angle, PCIe keyed, board lock | **Molex 0455860105** (Mini-Fit Jr PCI Express, 45586, matte tin, PCIe-CEM compliant; owner: tin is fine) | **not listed at DigiKey** (nor LCSC) on 2026-12-09; Mouser/Octopart could not be reached from here: check Mouser/Arrow. Fallback **0455860005** (gold flash, same footprint): 0455860005-ND, 3,406 in stock | 0455860005: 4.94 / 4.198 | footprint from Molex drawing 455860000-SD rev A4 (`Molex_PCIe_455860005`, 4.20 x 4.20 mm grid, pegs dia 3.0) |
+| J52 | 1 | PCIe 8-pin input, right angle, PCIe keyed, board lock | **Molex 0455860005** (Mini-Fit Jr PCI Express, 45586, gold flash; owner: live with gold flash, the tin 455860105 is not stocked) | 0455860005-ND, 3,406 in stock on 2026-12-09 | 4.94 / 4.198 | footprint from Molex drawing 455860000-SD rev A4 (`Molex_PCIe_455860005`, 4.20 x 4.20 mm grid, pegs dia 3.0) |
 | J50 | 1 | IN1 input terminal, 2-pole 9.52 mm, 30 A (UL), AWG 24-10 / 0.2-6 mm2 | Phoenix Contact 1714971 (MKDS 5/ 2-9,52) | 277-1271-ND (20k in stock) | 1.91 / 1.323 | footprint from Phoenix drawing 00866522/02 (`Phoenix_MKDS-5-2-9.52`, drill 1.4 mm, pads 4.0 mm) |
 | JP3, JP4 | 2 | 1x2 2.54 mm header + shunt | e.g. Sullins PEC02SAAN | to look up | ~0.10 | generic |
 
@@ -478,13 +478,14 @@ in `tools/tht_parts.py`):
   Pin functions follow the PCIe 8-pin standard: 1-3 +12 V, 4-8 GND (sense
   pins grounded). Drawing notes: "part is not designed for current
   sharing"; "the tin plated version complies with PCIe-CEM spec". **Part:
-  455860105** (owner, round 17h: "Tin is fine"). The drawing's part table
+  455860005** (gold flash). The owner first chose tin 455860105 ("Tin is
+  fine"), then, as no distributor lists it, "we'll live with goldflash". The drawing's part table
   lists 455860005 (plating GS = select gold) and 455860105 (MS = matte tin)
   with the same third-generation polarisation, nylon housing, tray packing
   and standard pins on all 8 circuits, and one hole layout for the
   family ("455860*0*"): the plating suffix is the only difference, so the
   footprint is shared. DigiKey has no listing for 455860105 (2026-12-09);
-  455860005 (gold) is the drop-in fallback.
+  455860005 is stocked (0455860005-ND).
 * **IN3 (PC drive power)**: J53 = TE 350211-1 (footprint from TE drawing
   350211 rev U6: 5.08 mm, holes 1.78 +-0.08 mm, no pegs, 23.24 x 8.26 mm),
   vertical, plugged from above. Pin order (drive-power standard): **1 +12 V
