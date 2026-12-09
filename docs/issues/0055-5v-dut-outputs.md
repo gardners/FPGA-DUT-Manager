@@ -590,3 +590,6 @@ as needed. The first boards run bare on the bench; the case follows later.
   half). Mounting holes moved accordingly. Case list updated (positions
   flipped; boards run bare first).
 * ERC 0, DRC 0 (unrouted); JLC CPL, THT BOM, renders regenerated.
+
+* Owner (same day): "Q1. Tin is fine." The PCIe input J52 becomes the tin-plated Molex 455860105 (PCIe-CEM version,
+  same drawing 455860000-SD and footprint as 455860005).
