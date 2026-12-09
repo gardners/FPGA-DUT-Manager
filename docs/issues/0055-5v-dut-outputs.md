@@ -690,3 +690,10 @@ Owner, verbatim: "Q1. So how much effort to rework it to avoid this problem? If 
   legends at the JST PH headers.
 * DRC 0 / unconnected 0 / ERC 0 with parity from a clean build_all.sh; thermal reliefs unchanged; In1 one piece,
   GND islands 0. Still NOT ORDERABLE until the lead verifies.
+
+### 2026-12-09 late: silk fix, fab README status (agent, feature/power-half-silk)
+
+* Lead verified round 19 (merged fa96d38). J53's labels no longer run together: +12V / +5V alone above pins 1 / 4,
+  "J53 DRIVE PWR" on its own line under "chamfers this side". Also spaced: J22's vertical label (was touching
+  "J61 5VA 5V ONLY"), J6's two lines. Fab README status: verified by the lead 2026-12-09; owner orders.
+  DRC 0 / unconnected 0 / ERC 0 with parity from a clean build_all.sh.

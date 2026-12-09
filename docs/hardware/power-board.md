@@ -457,7 +457,7 @@ with the power copies), every In2 / B.Cu piece holding a GND via, KiCad islands 
 "In general, when we have THT parts I like to have silkscreen to make it unambiguous what goes where." Every
 hand-fitted THT part carries "REF function" (1.0 mm, outside its courtyard where there is room; the references
 themselves moved to F.Fab): F1 25A / F2 15A / F3 10A, J50 IN1 12V 25A (+12V / - GND at the pins), J52 PCIe 8-pin,
-J53 DRIVE PWR with +12V at pin 1, +5V at pin 4 and "chamfers this side" on the chamfered edge, J54 ROCKER, J20
+J53 DRIVE PWR (own line under "chamfers this side" on the chamfered edge) with +12V above pin 1 and +5V above pin 4, J54 ROCKER, J20
 MIMAS 12V, J22 GS105 12V, J10-J13 CH0-CH3 12V and J61/J62 5VA/5VB 5V ONLY with "+" at pin 1, J30-J33 FAN0-FAN3
 (the fans' net numbering), JP4 ID1 / JP3 ID0, J5 3V3 IN, J6 3V3 OUT, J7 5V IN. The 2 mm JST PH headers have no room
 for a name at each pin: their pin legend ("J5 J6 3V3: 1GND 2SDA 3SCL", "J7 5V: 1GND 2+5V 3SDA 4SCL", and one under

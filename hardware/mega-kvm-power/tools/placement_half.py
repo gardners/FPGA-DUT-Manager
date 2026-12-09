@@ -253,7 +253,7 @@ def routing_fixes(cfg):
     # legend at JLC's 1.0 mm minimum: long lines split or moved where they do not run over pads or the edge
     moved = {'FANS 1 GND 2 +12V 3 TACH 4 PWM': ('FANS: 1 GND 2 +12V 3 TACH 4 PWM', 22.0, 39.4),
              '3V3 IN/OUT: 1 GND 2 SDA 3 SCL   5V IN: 1 GND 2 +5V 3 SDA 4 SCL': ('3V3: 1GND 2SDA 3SCL', 97.5, 59.3),
-             '3V3 OUT': ('3V3 OUT', 5.2, None), '5V BUCK INPUT EFUSES': ('5V BUCK INPUT EFUSES', 65.5, 99.8),
+             '3V3 OUT': ('3V3 OUT', 5.2, 63.7), '5V BUCK INPUT EFUSES': ('5V BUCK INPUT EFUSES', 65.5, 99.8),
              '5VA 5V ONLY': ('5VA 5V ONLY', 26.1, 136.9), '5VB 5V ONLY': ('5VB 5V ONLY', 11.4, 136.9)}
     nt = []
     for t in texts:
@@ -454,11 +454,12 @@ def routing_fixes(cfg):
     relabel.update({'CH%d 12V' % n: 'J1%d CH%d 12V' % (n, n) for n in range(4)})
     gone = {'3V3 IN', '5V IN', 'ID1 ID0', '3V3: 1GND 2SDA 3SCL', '5V: 1GND 2+5V 3SDA 4SCL'}
     texts = [(relabel.get(t[0], t[0]),) + tuple(t[1:]) for t in texts if t[0] not in gone]
-    texts = [t if t[0] != 'J53 DRIVE PWR' else (t[0], 46.75, 1.6) + tuple(t[3:]) for t in texts]
+    # J53: +12V / +5V alone on the rear line above pins 1 and 4, the name on its own line under the chamfer note
+    texts = [t if t[0] != 'J53 DRIVE PWR' else (t[0], 46.4, 14.5) + tuple(t[3:]) for t in texts]
     texts += [('F1 25A', 102.6, 24.4, 'F', 1.0), ('F2 15A', 77.6, 24.4, 'F', 1.0), ('F3 10A', 52.6, 24.4, 'F', 1.0),
               ('J52 PCIe 8-pin', 23.8, 21.1, 'F', 1.0),
               ('+5V', 54.0, 1.6, 'F', 1.0), ('chamfers this side', 46.4, 12.9, 'F', 1.0),
-              ('J22 GS105 12V', 32.4, 130.2, 'F', 1.0, 90), ('+', 36.6, 124.0, 'F', 1.0),
+              ('J22 GS105 12V', 32.4, 128.4, 'F', 1.0, 90), ('+', 36.6, 124.0, 'F', 1.0),
               ('+', 55.5, 130.0, 'F', 1.0),
               ('+', 28.1, 128.2, 'F', 1.0), ('+', 13.4, 128.2, 'F', 1.0),
               # the 2 mm JST PH headers have no room for a name per pin: a pin legend beside them
