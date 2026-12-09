@@ -527,3 +527,16 @@ Lead plan (round 17f, branch feature/power-halves):
 * Cost per board (parts; excl. PCB/assembly fees): ~$146 USD / ~A$222 for 2
   boards, ~$116 / ~A$177 for 5 (1 USD = 1.521 AUD, 2026-12-09).
 * ERC 0, DRC 0 (unrouted).
+
+### 2026-12-09 owner answers on round 17f (logged before implementation)
+
+Owner: "Q1. right angle is fine. q2. I'll buy them from jaycar or somewhere local if I need them. q4. the one used on
+5.25" floppy drives, so that it can mate with the matching ones on PC power supplies. Are they 10A limited or more?
+They look pretty chonky."
+
+* PCIe input J52: right-angle PCIe-keyed Molex 0455860005, plugged from the front (new footprint, case cut-out).
+* Banana: owner buys locally (Jaycar or similar); keep a generic 4 mm footprint and document the hole/pad sizes
+  and the panel-mount alternative.
+* Drive-power input J53 (owner's "q4" = Q3): the standard 5.25-inch drive power header (AMP/TE Mate-n-Lok
+  350211-1, mates the Molex 8981 plug on PC PSUs). Rating: the 8981-series contacts are about 11 A per contact
+  (18 AWG), and there is only one +12 V pin, so the 10 A fuse F3 stays the input limit.
