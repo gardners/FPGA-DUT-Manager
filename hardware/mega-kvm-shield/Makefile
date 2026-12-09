@@ -79,6 +79,7 @@ fab:
 	python3 scripts/fab.py $(FAB)/shield-pos.csv out/bom-jlcpcb.csv $(FAB) mega-kvm-shield
 	python3 scripts/fab.py $(FAB)/kbdsub-pos.csv kbd-sub/out/bom-jlcpcb.csv $(FAB) mega-kvm-kbdsub
 	rm -rf $(FAB)/shield-gerber $(FAB)/kbdsub-gerber $(FAB)/*-pos.csv
+	cp scripts/fab_instructions.md $(FAB)/INSTRUCTIONS.md
 	ls -l $(FAB)
 
 clean:

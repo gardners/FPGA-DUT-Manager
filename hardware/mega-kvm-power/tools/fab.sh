@@ -19,6 +19,7 @@ cp $FAB/gerber/*.drl $FAB/
 rm -rf $FAB/gerber
 cp out/$P-jlc-bom.csv out/$P-jlc-cpl.csv out/$P-tht-bom.csv $FAB/
 cp tools/fab_readme.md $FAB/README.md
+cp tools/fab_instructions.md $FAB/INSTRUCTIONS.md
 # review plots: copper per layer (with the outline), PNG
 for l in F.Cu In1.Cu In2.Cu B.Cu; do
     n=$(echo $l | tr 'A-Z.' 'a-z-')

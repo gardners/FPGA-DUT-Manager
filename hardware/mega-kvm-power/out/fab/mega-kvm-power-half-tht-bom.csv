@@ -11,17 +11,17 @@ board,J53,1,"drive-power 4-pin header (mates a PC PSU 5.25-inch drive plug), 12 
 board,J54,1,"master rocker, JST XH 3-pin vertical",JST,B3B-XH-A(LF)(SN),455-2248-ND,0.130,0.130,
 board,J61 J62,2,"5 V outlet, JST VH 2-pin vertical",JST,B2P-VH(LF)(SN),455-1639-ND,0.160,0.134,footprint drawn for this part
 board,J7,1,"5V IN I2C, JST PH 4-pin vertical",JST,B4B-PH-K-S(LF)(SN),455-1706-ND,0.200,0.200,
-board,JP3 JP4,2,ID jumper header 1x2 2.54 mm (+ shunt),any (e.g. Sullins PEC02SAAN),PEC02SAAN,to look up,0.100,0.100,shunts: any 2.54 mm jumper (e.g. Sullins QPC02SXGN-RC)
-cable side,,2,JST VH 2-pin housing (5 V outlets),JST,VHR-2N,to look up,,,per 5 V lead; crimps SVH-21T-P1.1 (18-22 AWG)
-cable side,,4,JST VH crimp,JST,SVH-21T-P1.1,to look up,,,
-cable side,,2,JST PH 3-pin housing (3.3 V chain),JST,PHR-3,to look up,,,both ends of each chain cable; crimps SPH-002T-P0.5S
-cable side,,1,JST PH 4-pin housing (5V IN),JST,PHR-4,to look up,,,Arduino end is Dupont/whatever the Arduino needs
-cable side,,10,JST PH crimp,JST,SPH-002T-P0.5S,to look up,,,24-30 AWG
-cable side,,1,JST XH 3-pin housing (rocker lead),JST,XHP-3,to look up,,,crimps SXH-001T-P0.6
-cable side,,3,JST XH crimp,JST,SXH-001T-P0.6,to look up,,,
-cable side,,1,Mini-Fit Jr 2-pin receptacle (Mimas lead),Molex,0039012020 (5557-02R),to look up ($0.27),,,"both ends if the shield side is also Mini-Fit; crimps 0039000039 (18-24 AWG, $0.17)"
-cable side,,2,Mini-Fit Jr crimp,Molex,0039000039,to look up,,,
-cable side,,1,2.0/5.5 mm barrel plug lead (GS105),any,male-male 5.5/2.1 lead,to look up,,,only on the half that powers the GS105
+board,JP3 JP4,2,ID jumper header 1x2 2.54 mm (+ shunt),Sullins,"PRPC002SAAN-RC (breakaway 1x2, gold)",S1011EC-02-ND,0.100,0.100,"shunt per header: Sullins QPC02SXGN-RC, DigiKey S9337-ND"
+cable side,,2,JST VH 2-pin housing (5 V outlets),JST,VHR-2N,455-1183-ND,,,per 5 V lead; crimps SVH-21T-P1.1 (18-22 AWG)
+cable side,,4,JST VH crimp,JST,SVH-21T-P1.1,455-1133-1-ND (cut tape),,,
+cable side,,2,JST PH 3-pin housing (3.3 V chain),JST,PHR-3,455-1126-ND,,,both ends of each chain cable; crimps SPH-002T-P0.5S
+cable side,,1,JST PH 4-pin housing (5V IN),JST,PHR-4,455-1164-ND,,,Arduino end is Dupont/whatever the Arduino needs
+cable side,,10,JST PH crimp,JST,SPH-002T-P0.5S,455-1127-1-ND (cut tape),,,24-30 AWG
+cable side,,1,JST XH 3-pin housing (rocker lead),JST,XHP-3,455-2219-ND,,,crimps SXH-001T-P0.6
+cable side,,3,JST XH crimp,JST,SXH-001T-P0.6,455-1135-1-ND (cut tape),,,
+cable side,,1,Mini-Fit Jr 2-pin receptacle (Mimas lead),Molex,0039012020 (5557-02R),WM3700-ND,,,"both ends if the shield side is also Mini-Fit; crimps 0039000039 (18-24 AWG, $0.17)"
+cable side,,2,Mini-Fit Jr crimp,Molex,0039000039,WM2501-ND,,,
+cable side,,1,2.0/5.5 mm barrel plug lead (GS105),any,male-male 5.5/2.1 lead,"local, owner",,,only on the half that powers the GS105
 cable side,,2,"4 mm panel-mount banana sockets, red + black (front panel)",local (Jaycar or similar),owner choice,"local, owner",,,"wired to J50 with 10-12 AWG (4-6 mm2): ring lug on the socket stud, bootlace ferrule into the terminal"
 cable side,,4,bootlace ferrules 4-6 mm2 + ring lugs for the banana studs,any,,"local, owner",,,
 cable side,,3,ATO blade fuses 25 / 15 / 10 A,any,,"local, owner",,,one each for F1/F2/F3

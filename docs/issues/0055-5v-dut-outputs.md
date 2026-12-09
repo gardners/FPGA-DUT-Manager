@@ -697,3 +697,9 @@ Owner, verbatim: "Q1. So how much effort to rework it to avoid this problem? If 
   "J53 DRIVE PWR" on its own line under "chamfers this side". Also spaced: J22's vertical label (was touching
   "J61 5VA 5V ONLY"), J6's two lines. Fab README status: verified by the lead 2026-12-09; owner orders.
   DRC 0 / unconnected 0 / ERC 0 with parity from a clean build_all.sh.
+
+### 2026-12-10: owner: DigiKey shopping list + INSTRUCTIONS.md for the JLC order
+Owner, verbatim: "So you've got a digikey shopping list of part numbers for me? And you've dropped an INSTRUCTIONS.md in the directory with the JLC gerbers and other build files? i.e., is everything ready for me to feed into JLC and make my parts order?"
+* `hardware/ORDERING.md`: the three orders (JLC power, JLC shield + kbdsub + LCSC sockets, DigiKey).
+* `hardware/digikey-cart.csv`: DigiKey upload file for one KVM (two half-boards and their leads). The remaining "to look up" DigiKey numbers in `tools/tht_parts.py` were filled in (VH/PH/XH housings and crimps, Mini-Fit WM3700-ND / WM2501-ND, header S1011EC-02-ND, shunt S9337-ND).
+* `INSTRUCTIONS.md` in `hardware/mega-kvm-power/out/fab/` and `hardware/mega-kvm-shield/fab/`: JLC settings field by field, assembly, preview checks. Sources `tools/fab_instructions.md` / `scripts/fab_instructions.md`, copied by `fab.sh` / `make fab`, so a regenerated fab folder keeps them.
