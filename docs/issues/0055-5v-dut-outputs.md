@@ -461,6 +461,10 @@ So: the MCP23017 goes back to SMD (MCP23017-E/SO, SOIC-28W, C47023; the DIP-28 s
 earlier THT preference). Connectors, fuse holders, banana sockets, fan headers and the ID jumper headers stay THT
 (mechanical). Every fitted part gets a real LCSC number (no "TBD") and the BOM/CPL are made JLC-assembly ready,
 THT parts included where JLC can fit them.
+* Owner (same day): "Q1. Keep the buffer. Q2. If the arduino is plugged in, it's 5V is supply is used to derive the
+  3.3V. There's no separate 3.3V supply. so add the regulator." So the TCA4307 stays, and each half gets a small
+  3.3 V LDO fed from the 5V IN header's +5V that supplies the TCA9517A's VCCA (reference only), so a 5 V Arduino
+  reaches every live half whichever half it is plugged into.
 
 ### 2026-12-09 Progress: round 17e applied (agent, feature/power-halves)
 
