@@ -518,3 +518,6 @@ They look pretty chonky."
 * Drive-power input J53 (owner's "q4" = Q3): the standard 5.25-inch drive power header (AMP/TE Mate-n-Lok
   350211-1, mates the Molex 8981 plug on PC PSUs). Rating: the 8981-series contacts are about 11 A per contact
   (18 AWG), and there is only one +12 V pin, so the 10 A fuse F3 stays the input limit.
+* Owner (same day): "just put some big fat screw terminal block on the board for the banana leads to connect to."
+  So the PCB banana sockets go: a 2-pole high-current screw terminal (>= 30 A, takes 10-12 AWG) replaces them; the
+  panel-mount banana sockets (bought locally) are wired to it.
