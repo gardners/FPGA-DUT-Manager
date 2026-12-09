@@ -313,7 +313,7 @@ for k, net in enumerate(['ASDA', 'ASCL']):
       fields={'Note': '5 V side pull-up to the Arduino 5 V (Wire\'s internal pull-ups are only ~30-50 k)'})
 S.place('Connector_Generic:Conn_01x04', 'J7', '5V IN', bx + 86.36, by + 127.0,
         {'1': 'GND', '2': 'ARD5V', '3': 'ASDA', '4': 'ASCL'},
-        footprint='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical',
+        footprint='mega-kvm-power:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical_R26',
         fields={'MPN': 'JST B4B-PH-K-S 2.0 mm 4-pin vertical', 'LCSC': 'C131334',
                 'Note': '5 V Arduino only: 1 GND, 2 +5V (from the Arduino: supplies U19 only), 3 SDA, 4 SCL. 4 pins so '
                         'it cannot be swapped with the 3-pin 3.3 V headers. One controller per chain'})
@@ -321,7 +321,7 @@ S.pwr_flag('ARD5V', bx + 96.52, by + 127.0)
 I2C_PINS = {'1': 'GND', '2': 'SDA', '3': 'SCL'}
 for ref, lab, x in (('J5', '3V3 IN', bx + 12.7), ('J6', '3V3 OUT', bx + 43.18)):
     S.place('Connector_Generic:Conn_01x03', ref, lab, x, by + 106.68, I2C_PINS,
-            footprint='Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
+            footprint='mega-kvm-power:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical_R26',
             fields={'MPN': 'JST B3B-PH-K-S 2.0 mm 3-pin vertical', 'LCSC': 'C131339',
                     'Note': '1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: '
                             'identical PH 3-pin cables chain the halves. PH is used for nothing else on the board'})
@@ -349,5 +349,14 @@ five_volt.build_half(S, P, 12.7, 228.6)
 if __name__ == '__main__':
     os.makedirs(OUTDIR, exist_ok=True)
     S.write(OUTDIR)
-    write_project(OUTDIR, NAME)
+    # JLCPCB 2-layer, 2 oz outer (jlcpcb.com/capabilities/pcb-capabilities, 2026-12-09): track/space >= 0.16 mm,
+    # PTH annular ring >= 0.254 mm, copper >= 0.2 mm from a routed edge, legend text >= 1.0 mm high / 0.15 mm
+    # line. Our rules keep a margin: 0.2 mm track and space, 0.25 mm rings (vias are 0.26-0.275), 0.3 mm edge.
+    # The annular-ring rules for vias and PTH pads are in mega-kvm-power-half.kicad_dru.
+    write_project(OUTDIR, NAME, rules={
+        'min_clearance': 0.2, 'min_track_width': 0.2, 'min_via_diameter': 0.8, 'min_via_annular_width': 0.25,
+        'min_through_hole_diameter': 0.3, 'min_hole_clearance': 0.25, 'min_hole_to_hole': 0.25,
+        'min_copper_edge_clearance': 0.3, 'min_silk_clearance': 0.0, 'min_text_height': 1.0,
+        'min_text_thickness': 0.15},
+        default_class={'clearance': 0.2, 'track_width': 0.25, 'via_diameter': 0.82, 'via_drill': 0.3})
     print('wrote', OUTDIR)

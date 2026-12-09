@@ -2053,7 +2053,7 @@
    "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
    "Note": "1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
   },
-  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  "footprint": "mega-kvm-power:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical_R26",
   "in_bom": true,
   "pads": {
    "1": "GND",
@@ -2143,7 +2143,7 @@
    "MPN": "JST B3B-PH-K-S 2.0 mm 3-pin vertical",
    "Note": "1 GND, 2 SDA, 3 SCL: plain 3.3 V I2C (3.3 V controller only). J5 and J6 are wired 1:1: identical PH 3-pin cables chain the halves. PH is used for nothing else on the board"
   },
-  "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  "footprint": "mega-kvm-power:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical_R26",
   "in_bom": true,
   "pads": {
    "1": "GND",
@@ -2194,7 +2194,7 @@
    "MPN": "JST B4B-PH-K-S 2.0 mm 4-pin vertical",
    "Note": "5 V Arduino only: 1 GND, 2 +5V (from the Arduino: supplies U19 only), 3 SDA, 4 SCL. 4 pins so it cannot be swapped with the 3-pin 3.3 V headers. One controller per chain"
   },
-  "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+  "footprint": "mega-kvm-power:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical_R26",
   "in_bom": true,
   "pads": {
    "1": "GND",

@@ -155,9 +155,11 @@ def build(MAIN):
 
     cfg = {
         'name': 'mega-kvm-power-half',
+        'tracks': 'tracks-half.json',      # routing (tools/route.sh); applied unless NO_TRACKS=1
         'origin': (100, 100),
         'size': (115, 138.5),
-        'fab_refs': ['J5', 'J6', 'J7', 'J50', 'U18', 'U19', 'JP3', 'JP4'],   # crowded or edge refs: fab layer (silk labels instead)
+        'fab_refs': ['J5', 'J6', 'J7', 'J50', 'U18', 'U19', 'JP3', 'JP4', 'U71', 'U72',
+                     'J10', 'J11', 'J12', 'J13', 'J61', 'J62'],   # crowded or edge refs: fab layer (silk labels instead)
         'place': H,
         'zones': [
             ('GND', 'B', [(0.5, 0.5), (114.5, 0.5), (114.5, 138), (0.5, 138)]),
@@ -193,7 +195,7 @@ def build(MAIN):
                  + [('5V%s 5V ONLY' % five_volt.HALF_TAGS[i], cx + 4.4, 13.3, 'F', 0.8) for i, cx in enumerate(col5)]
                  + [('FAN%d' % k, fan_cells[k][0] + 7.6, fan_cells[k][1] + 9.4, 'F', 0.8) for k in range(4)],
     }
-    return rotate180(cfg)
+    return routing_fixes(rotate180(cfg))
 
 
 def rotate180(cfg):
@@ -217,5 +219,149 @@ def rotate180(cfg):
     vias = [(n, ) + pt(x, y) for n, x, y in cfg.get('vias', [])]
     texts = [(t[0], ) + pt(t[1], t[2]) + tuple(t[3:]) for t in cfg.get('texts', [])]
     out = dict(cfg)
-    out.update(place=place, zones=zones, vias=vias, texts=texts)
+    out.update(place=place, zones=zones, vias=vias, texts=texts,
+               gnd_fill=True,               # F.Cu GND fill under all other pours
+               gnd_fanout=True,             # a via per F.Cu GND pad (tools/fanout.py)
+               stitch=3.0,                  # post-route GND stitching grid (mm)
+               via_size=(1.0, 0.45),        # power / stitching vias: 0.275 mm ring (JLC 2 oz PTH >= 0.254)
+               fanout_via=(0.9, 0.38),      # GND fan-out vias: 0.26 mm ring
+               efuse_bars=True,             # tracks out of the RPW0010A IN/OUT bars
+               silk_min=(1.0, 0.15))        # JLC legend minimum (text height, line width)             # tracks out of the RPW0010A IN/OUT bars (pcb_build.efuse_bars)
+    return out
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Round 18 (2026-12-09, routing for the JLC order): changes in the FINAL frame (after rotate180: origin rear-left,
+# inputs on the rear edge y = 0, outputs on the front edge y = 138.5). See docs/hardware/power-board.md "Routing".
+
+def _col5(i):
+    """5 V column offset in x (final frame): column A (5VA, J61) is i = 0, column B (5VB, J62) i = 1, 14.7 mm left."""
+    return -14.7 * i
+
+
+def routing_fixes(cfg):
+    place = dict(cfg['place'])
+    zones = list(cfg['zones'])
+    vias = list(cfg['vias'])
+    texts = list(cfg['texts'])
+
+    # Fuse holders turned 180 deg (input pads on the LEFT): IN1 runs straight from J50 pin 1 down to F1, and the
+    # IN2/IN3 feeds cross only once (IN3 on B.Cu). The holders are symmetric, so only the pads swap sides.
+    for f in ('F1', 'F2', 'F3'):
+        x, y, rot, side = place[f]       # the footprint anchor is pad 1 (not the centre): keep the centre
+        place[f] = (round(x - 12.8, 3), round(y - 2.5, 3), (rot + 180) % 360, side)
+    # input-selected LEDs out of the IN2 polygon: a row of three between F2 and F1, labelled IN3 IN2 IN1
+    place['D509'] = (81.5, 14.9, place['D509'][2], 'F')
+    place['D508'] = (86.0, 14.9, place['D508'][2], 'F')
+    texts.append(('IN3  IN2  IN1', 86.0, 12.6, 'F', 1.0))
+    # legend at JLC's 1.0 mm minimum: long lines split or moved where they do not run over pads or the edge
+    moved = {'FANS 1 GND 2 +12V 3 TACH 4 PWM': ('FANS: 1 GND 2 +12V 3 TACH 4 PWM', 22.0, 39.4),
+             '3V3 IN/OUT: 1 GND 2 SDA 3 SCL   5V IN: 1 GND 2 +5V 3 SDA 4 SCL': ('3V3: 1GND 2SDA 3SCL', 97.5, 59.3),
+             '3V3 OUT': ('3V3 OUT', 5.2, None),
+             '5VA 5V ONLY': ('5VA 5V ONLY', 26.1, 136.9), '5VB 5V ONLY': ('5VB 5V ONLY', 11.4, 136.9)}
+    nt = []
+    for t in texts:
+        if t[0] in moved:
+            txt, x, y = moved[t[0]]
+            t = (txt, t[1] if x is None else x, t[2] if y is None else y) + tuple(t[3:])
+        nt.append(t)
+    texts = [t for t in nt if t[0] not in ('CH0 12V', 'CH3 12V')] + [('5V: 1GND 2+5V 3SDA 4SCL', 97.5, 61.0, 'F', 1.0)]
+    texts += [('CH%d 12V' % n, round(108.96 - 13.5 * n, 2), 124.95, 'F', 1.0) for n in range(4)]
+
+    # 5 V buck columns: hot loop per TPS56837 layout guidance (input HF cap straddling VIN/PGND, BST cap at the
+    # pins, feed-forward cap beside the FB divider, SW copper only from the pin to the inductor)
+    for i, t in enumerate(('A', 'B')):
+        dx = _col5(i)
+        R = five_volt.refs(i, half=True)
+        bx, by = 23.9 + dx, 84.7                       # buck centre (moved 0.4 mm to the front)
+        place[R['ub']] = (bx, by, place[R['ub']][2], 'F')
+        for k, c in enumerate(('cin1', 'cin2', 'cin3')):
+            x, y, rot, side = place[R[c]]
+            place[R[c]] = (round(x - 1.0, 3), round(y - 0.6, 3), rot, side)
+        place[R['cin_hf']] = (24.4 + dx, 81.65, 180, 'F')    # GND pad over PGND (pin 9), VIN pad over VIN (pin 8)
+        place[R['cbst']] = (27.4 + dx, 86.6, 0, 'F')         # BST pad by pin 7, SW pad in the SW copper
+        place[R['cff']] = (17.3 + dx, 89.1, 90, 'F')         # FB pad next to the FB divider
+    # 12 V eFuse cells: the output cap 1.2 mm to the left, so the eFuse's GND pin 8 gets its via straight below
+    for ref in ('C103', 'C113', 'C123', 'C133', 'C183'):
+        x, y, rot, side = place[ref]
+        place[ref] = (round(x - 1.2, 3), y, rot, side)
+    # zones replaced below
+    drop = {('IN1_RAW', 'F'), ('V1', 'F'), ('V2', 'F'), ('V3', 'F'),
+            ('VIN5VA', 'F'), ('VIN5VB', 'F'), ('VIN5VA', 'B'), ('VIN5VB', 'B'), ('SW5VA', 'F'), ('SW5VB', 'F')}
+    zones = [z for z in zones if (z[0], z[1]) not in drop]
+    vias = [v for v in vias if not v[0].startswith('VIN5V')]
+
+    zones += [
+        # IN1 (25 A): J50 pin 1 straight down to F1's input pads, both layers (J50 and F1 are THT)
+        ('IN1_RAW', 'F', [(93.0, 4.6), (101.3, 4.6), (101.3, 22.7), (93.0, 22.7)], 2),
+        ('IN1_RAW', 'B', [(93.0, 4.6), (101.3, 4.6), (101.3, 22.7), (93.0, 22.7)], 2),
+        # IN2 (PCIe, 15 A fuse): F.Cu band from J52 pins 1-3 over the drive header's pins to F2's input pads;
+        # above J52 pin 4 (GND) it necks to 3.7 mm, so a B.Cu copy carries part of it to x 35.5
+        ('IN2_RAW', 'F', [(15.4, 8.4), (36.6, 8.4), (36.6, 9.6), (76.3, 9.6), (76.3, 22.6), (69.6, 22.6),
+                          (69.6, 16.0), (33.0, 16.0), (33.0, 12.1), (27.9, 12.1), (27.9, 15.4), (15.4, 15.4)], 2),
+        ('IN2_RAW', 'B', [(15.4, 8.4), (35.6, 8.4), (35.6, 12.1), (27.9, 12.1), (27.9, 15.4), (15.4, 15.4)], 2),
+        # IN3 (drive header, 10 A fuse): B.Cu from J53 pin 1 to F3's input pads (crosses under the IN2 band)
+        ('IN3_RAW', 'B', [(36.3, 5.3), (41.6, 5.3), (41.6, 11.4), (51.2, 11.4), (51.2, 22.6), (36.3, 22.6)], 2),
+        # fused inputs: each V pour now reaches up to its fuse holder's output pads (right-hand pads)
+        ('V1', 'F', [(114.0, 40.5), (81.0, 40.5), (81.0, 33.7), (89.5, 33.7), (89.5, 25.0), (104.0, 25.0),
+                     (104.0, 16.6), (111.2, 16.6), (111.2, 25.0), (114.0, 25.0)], 2),
+        ('V2', 'F', [(80.5, 40.5), (66.0, 40.5), (66.0, 33.7), (64.5, 33.7), (64.5, 25.0), (79.2, 25.0),
+                     (79.2, 16.6), (86.2, 16.6), (86.2, 25.0), (89.0, 25.0), (89.0, 33.3), (80.5, 33.3)], 2),
+        ('V3', 'F', [(65.5, 40.5), (53.0, 40.5), (53.0, 33.7), (39.0, 33.7), (39.0, 25.0), (54.2, 25.0),
+                     (54.2, 16.6), (61.2, 16.6), (61.2, 25.0), (64.0, 25.0), (64.0, 33.3), (65.5, 33.3)], 2),
+        # 5 V input eFuse islands (on the VBUS pour) and their B.Cu strips to the buck columns. Strip B runs
+        # behind column A (y 73.9-76.1) so the B.Cu under buck A's hot loop stays GND.
+        ('VIN5VA', 'F', [(65.5, 83.9), (71.5, 83.9), (71.5, 88.4), (65.5, 88.4)], 3),
+        ('VIN5VB', 'F', [(56.6, 73.8), (59.6, 73.8), (59.6, 81.3), (65.0, 81.3), (65.0, 88.4), (59.0, 88.4),
+                         (59.0, 82.0), (56.6, 82.0)], 3),
+        ('VIN5VA', 'B', [(27.6, 83.9), (71.1, 83.9), (71.1, 85.6), (27.6, 85.6)], 2),
+        ('VIN5VB', 'B', [(12.2, 73.9), (59.6, 73.9), (59.6, 76.1), (12.2, 76.1)], 2),
+    ]
+    for (vx, vy) in ((33.7, 10.5), (34.9, 10.5), (33.7, 11.6), (34.9, 11.6)):
+        vias.append(('IN2_RAW', vx, vy))
+    for x in (67.3, 68.5, 69.7):
+        for y in (84.35, 85.15):
+            vias.append(('VIN5VA', x, y))
+    for x in (28.1, 29.3):
+        for y in (84.35, 85.15):
+            vias.append(('VIN5VA', x, y))
+    for x in (57.3, 58.6):
+        for y in (74.5, 75.5):
+            vias.append(('VIN5VB', x, y))
+    for x in (12.9, 14.15, 15.4):
+        for y in (74.5, 75.5):
+            vias.append(('VIN5VB', x, y))
+    for i, t in enumerate(('A', 'B')):
+        dx = _col5(i)
+        def sh(pts):
+            return [(round(x + dx, 3), y) for x, y in pts]
+        top = 73.7 if t == 'B' else 75.8
+        vin = [(21.7, 75.8), (30.7, 75.8), (30.7, 85.75), (24.45, 85.75), (24.45, 81.0), (21.7, 81.0)]
+        if t == 'B':        # strip B lands at the top of column B: the pour reaches up over the strip's vias
+            vin = [(21.7, 75.8), (26.9, 75.8), (26.9, top), (30.7, top)] + vin[2:]
+        zones.append(('VIN5V' + t, 'F', sh(vin), 3))
+        # PGND: input caps' GND, the HF cap and pin 9 joined on F.Cu, with a via farm to the B.Cu plane
+        zones.append(('GND', 'F', sh([(16.6, 76.1), (21.65, 76.1), (21.65, 79.15), (29.3, 79.15), (29.3, 80.95),
+                                      (24.3, 80.95), (24.3, 83.6), (23.35, 83.6), (23.35, 80.95), (21.65, 80.95),
+                                      (21.65, 81.4), (16.6, 81.4)]), 4))
+        for vx in (17.4, 18.65, 19.9):
+            for vy in (77.0, 78.3, 79.6):
+                vias.append(('GND', round(vx + dx, 3), vy))
+        # SW node: only pin 6 (track added by pcb_build), the BST cap's SW pad and the inductor pad
+        zones.append(('SW5V' + t, 'F', sh([(21.6, 86.75), (25.8, 86.75), (25.8, 87.3), (27.45, 87.3), (27.45, 85.95),
+                                           (29.0, 85.95), (29.0, 92.0), (21.6, 92.0)]), 5))
+    out = dict(cfg)
+    out.update(place=place, zones=zones, vias=vias, texts=texts,
+               gnd_fill=True,               # F.Cu GND fill under all other pours
+               gnd_fanout=True,             # a via per F.Cu GND pad (tools/fanout.py)
+               stitch=3.0,                  # post-route GND stitching grid (mm)
+               via_size=(1.0, 0.45),        # power / stitching vias: 0.275 mm ring (JLC 2 oz PTH >= 0.254)
+               fanout_via=(0.9, 0.38),      # GND fan-out vias: 0.26 mm ring
+               efuse_bars=True,             # tracks out of the RPW0010A IN/OUT bars
+               silk_min=(1.0, 0.15))        # JLC legend minimum (text height, line width)             # tracks out of the RPW0010A IN/OUT bars (pcb_build.efuse_bars)
+    # the buck's SW pin 6 sits 0.25 mm from BST pin 7: a short track joins it to the SW copper below
+    # and the analog GND pin 3 joins PGND pin 9 across the gap between FB (pin 2) and PG (pin 4)
+    out['gen_tracks'] = [g for i in range(2) for g in (
+        ('SW5V' + 'AB'[i], 24.27 + _col5(i), 85.6, 24.27 + _col5(i), 87.3, 0.25),
+        ('GND', 22.5 + _col5(i), 84.95, 23.69 + _col5(i), 84.95, 0.25))]
     return out

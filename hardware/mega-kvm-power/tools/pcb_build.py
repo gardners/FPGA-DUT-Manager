@@ -71,7 +71,7 @@ def add_text(board, text, x, y, layer=pcbnew.F_SilkS, size=1.5, mirror=False):
     t.SetPosition(vec(x, y))
     t.SetLayer(layer)
     t.SetTextSize(vec(size, size))
-    t.SetTextThickness(MM(size * 0.15))
+    t.SetTextThickness(MM(max(size * 0.15, 0.15)))
     if mirror:
         t.SetMirrored(True)
     board.Add(t)
@@ -116,7 +116,22 @@ def build(which):
         if small or ref in cfg.get('fab_refs', ()):   # dense passives (or listed): reference on the fab layer
             ref_t = fp.Reference()
             ref_t.SetLayer(pcbnew.F_Fab)
+        if cfg.get('silk_min'):     # JLC legend: text >= 1.0 mm high, lines >= 0.15 mm
+            hmin, tmin = cfg['silk_min']
+            for t in [fp.Reference(), fp.Value()] + [i for i in fp.GraphicalItems() if isinstance(i, pcbnew.PCB_TEXT)]:
+                if t.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                    if t.GetTextHeight() < MM(hmin):
+                        t.SetTextSize(pcbnew.VECTOR2I(MM(hmin), MM(hmin)))
+                    if t.GetTextThickness() < MM(tmin):
+                        t.SetTextThickness(MM(tmin))
         board.Add(fp)
+        if cfg.get('min_ring'):     # JLC 2 oz: PTH annular ring >= 0.254 mm (library PH pads have 0.225)
+            for pad in fp.Pads():
+                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                    sz, dr = pad.GetSize(), pad.GetDrillSize()
+                    need = dr.x + 2 * MM(cfg['min_ring'])
+                    if min(sz.x, sz.y) < need:
+                        pad.SetSize(pcbnew.VECTOR2I(max(sz.x, need), max(sz.y, need)))
         for pad in fp.Pads():
             net = p['pads'].get(pad.GetNumber())
             if net:
@@ -134,32 +149,93 @@ def build(which):
 
     w, h = cfg['size']
     add_outline(board, [(ox, oy), (ox + w, oy), (ox + w, oy + h), (ox, oy + h)])
+    gnd_fill = cfg.get('gnd_fill', False)
+    if gnd_fill:     # F.Cu GND fill under everything else (lowest priority)
+        add_zone(board, nets, 'GND', pcbnew.F_Cu, [(ox + 0.5, oy + 0.5), (ox + w - 0.5, oy + 0.5),
+                                                  (ox + w - 0.5, oy + h - 0.5), (ox + 0.5, oy + h - 0.5)], 0)
     for z in cfg['zones']:
         net, layer, pts = z[:3]
-        prio = z[3] if len(z) > 3 else 0
+        prio = z[3] if len(z) > 3 else (1 if gnd_fill and net != 'GND' else 0)
         lay = pcbnew.F_Cu if layer == 'F' else pcbnew.B_Cu
         add_zone(board, nets, net, lay, [(ox + a, oy + b) for a, b in pts], prio)
+    vd, vdr = cfg.get('via_size', (0.8, 0.4))
     for net, x, y in cfg.get('vias', []):
         v = pcbnew.PCB_VIA(board)
         v.SetPosition(vec(ox + x, oy + y))
-        v.SetWidth(MM(0.8))
-        v.SetDrill(MM(0.4))
+        v.SetWidth(MM(vd))
+        v.SetDrill(MM(vdr))
         v.SetNet(nets[net])
         board.Add(v)
+    for net, x1, y1, x2, y2, tw in cfg.get('gen_tracks', []):
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(vec(ox + x1, oy + y1))
+        t.SetEnd(vec(ox + x2, oy + y2))
+        t.SetWidth(MM(tw))
+        t.SetLayer(pcbnew.F_Cu)
+        t.SetNet(nets[net])
+        board.Add(t)
+    if cfg.get('efuse_bars'):
+        efuse_bars(board)
+    if cfg.get('gnd_fanout'):
+        import fanout
+        nf, miss = fanout.gnd_fanout(board, nets['GND'], (ox, oy, w, h), *cfg.get('fanout_via', (vd, vdr)))
+        print('GND fanout: %d vias; no room at %s' % (nf, ' '.join(miss) or '-'))
     for t in cfg.get('texts', []):
         txt, x, y = t[:3]
         side = t[3] if len(t) > 3 else 'F'
         size = t[4] if len(t) > 4 else 1.5
+        if cfg.get('silk_min'):
+            size = max(size, cfg['silk_min'][0])
         add_text(board, txt, ox + x, oy + y, pcbnew.F_SilkS if side == 'F' else pcbnew.B_SilkS,
                  size, mirror=(side == 'B'))
 
+    n_tracks = 0
+    if cfg.get('tracks'):
+        import route
+        n = n_tracks = route.apply_tracks(board, {k.lstrip('/'): v for k, v in nets.items()}, os.path.join(pdir, cfg['tracks']))
+        if n:
+            print('applied %d stored tracks from %s' % (n, cfg['tracks']))
     board.BuildConnectivity()   # island removal needs it; without it the fill varies run to run
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
+    if cfg.get('stitch') and n_tracks:
+        import fanout
+        ns = fanout.stitch(board, nets['GND'], (ox, oy, w, h), vd, vdr, cfg['stitch'])
+        board.BuildConnectivity()
+        filler = pcbnew.ZONE_FILLER(board)
+        filler.Fill(board.Zones())
+        print('GND stitching: %d vias' % ns)
     out = os.path.join(pdir, name + '.kicad_pcb')
     board.Save(out)
     set_copper_2oz(out)
     print('wrote', out, len(parts), 'parts')
+
+
+def efuse_bars(board):
+    """TI RPW0010A (TPS259470A / TPS25970A): IN (pad 5) and OUT (pad 6) are parallel 0.3 mm bars 0.2 mm apart,
+    between the two pin rows, so copper can only reach them at their ends, and a pour (0.3 mm clearance) cannot
+    get there. IN leaves its -x (or -y) end and OUT its +x (or +y) end on a 0.3 mm track that runs 1.1 mm into the
+    IN / OUT pour, which carries the current from there (the bars themselves are 0.3 mm wide)."""
+    for fp in board.GetFootprints():
+        if 'RPW0010A' not in fp.GetFPID().GetLibItemName().wx_str():
+            continue
+        for num, sgn in (('5', -1), ('6', 1)):
+            p = [q for q in fp.Pads() if q.GetNumber() == num][0]
+            bb = p.GetBoundingBox()
+            c = p.GetPosition()
+            if bb.GetWidth() > bb.GetHeight():
+                end = pcbnew.VECTOR2I(c.x + sgn * bb.GetWidth() // 2, c.y)
+                far = pcbnew.VECTOR2I(end.x + sgn * MM(1.1), c.y)
+            else:
+                end = pcbnew.VECTOR2I(c.x, c.y + sgn * bb.GetHeight() // 2)
+                far = pcbnew.VECTOR2I(c.x, end.y + sgn * MM(1.1))
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(c)
+            t.SetEnd(far)
+            t.SetWidth(MM(0.3))
+            t.SetLayer(pcbnew.F_Cu)
+            t.SetNet(p.GetNet())
+            board.Add(t)
 
 
 def set_copper_2oz(path):

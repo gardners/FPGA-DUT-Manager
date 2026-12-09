@@ -1,0 +1,10 @@
+(version 1)
+# JLCPCB 2-layer, 2 oz outer copper (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-09):
+# min track/space 0.16 / 0.16 mm (we use 0.2 / 0.2), PTH annular ring >= 0.254 mm for 2 oz,
+# soldermask bridge needs >= 0.20 mm pad spacing, copper >= 0.2 mm from a routed edge (we use 0.3).
+(rule "JLC 2oz PTH annular ring"
+  (constraint annular_width (min 0.25))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+(rule "JLC 2oz via annular ring"
+  (constraint annular_width (min 0.25))
+  (condition "A.Type == 'Via'"))

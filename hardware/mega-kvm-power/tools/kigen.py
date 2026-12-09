@@ -243,7 +243,7 @@ class Schematic:
             json.dump(self.parts, f, indent=1, sort_keys=True)
 
 
-def write_project(outdir, name):
+def write_project(outdir, name, rules=None, default_class=None):
     pro = {
         "board": {"design_settings": {"defaults": {"copper_line_width": 0.2},
                                        "rules": {"min_clearance": 0.2, "min_track_width": 0.2,
@@ -258,6 +258,10 @@ def write_project(outdir, name):
         "schematic": {"meta": {"version": 1}},
         "sheets": [[uid(name, 'root'), "Root"]],
     }
+    if rules:
+        pro['board']['design_settings']['rules'].update(rules)
+    if default_class:
+        pro['net_settings']['classes'][0].update(default_class)
     with open(os.path.join(outdir, name + '.kicad_pro'), 'w') as f:
         json.dump(pro, f, indent=2)
     with open(os.path.join(outdir, 'sym-lib-table'), 'w') as f:

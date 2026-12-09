@@ -26919,7 +26919,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+		(property "Footprint" "mega-kvm-power:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical_R26"
 			(at 388.62 208.28 0)
 			(effects
 				(font
@@ -27128,7 +27128,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+		(property "Footprint" "mega-kvm-power:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical_R26"
 			(at 314.96 187.96 0)
 			(effects
 				(font
@@ -27257,7 +27257,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+		(property "Footprint" "mega-kvm-power:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical_R26"
 			(at 345.44 187.96 0)
 			(effects
 				(font
