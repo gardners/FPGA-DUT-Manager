@@ -2083,8 +2083,8 @@
   "dnp": false,
   "fields": {
    "Assembly": "THT, hand-fitted",
-   "DigiKey": "0455860005-ND",
-   "MPN": "Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). footprint from Molex drawing 455860000-SD rev A4"
+   "DigiKey": "not listed (0455860105); fallback 0455860005-ND",
+   "MPN": "Molex 0455860105 (tin; or 0455860005 gold, same footprint) Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). footprint from Molex drawing 455860000-SD rev A4"
   },
   "footprint": "mega-kvm-power:Molex_PCIe_455860005_2x04_P4.20mm_Horizontal",
   "in_bom": true,
@@ -2099,7 +2099,7 @@
    "8": "GND"
   },
   "uuid": "e1abb032-74bc-531d-99d6-6358782e0a92",
-  "value": "PCIe 8-pin R/A"
+  "value": "455860105 PCIe 8-pin R/A"
  },
  "J53": {
   "dnp": false,

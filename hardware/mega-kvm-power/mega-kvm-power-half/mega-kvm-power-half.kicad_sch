@@ -29930,7 +29930,7 @@
 				)
 			)
 		)
-		(property "Value" "PCIe 8-pin R/A"
+		(property "Value" "455860105 PCIe 8-pin R/A"
 			(at 622.3 92.71 0)
 			(effects
 				(font
@@ -29965,7 +29965,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). footprint from Molex drawing 455860000-SD rev A4"
+		(property "MPN" "Molex 0455860105 (tin; or 0455860005 gold, same footprint) Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). footprint from Molex drawing 455860000-SD rev A4"
 			(at 622.3 99.06 0)
 			(effects
 				(font
@@ -29974,7 +29974,7 @@
 				(hide yes)
 			)
 		)
-		(property "DigiKey" "0455860005-ND"
+		(property "DigiKey" "not listed (0455860105); fallback 0455860005-ND"
 			(at 622.3 99.06 0)
 			(effects
 				(font

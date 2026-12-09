@@ -593,3 +593,7 @@ as needed. The first boards run bare on the bench; the case follows later.
 
 * Owner (same day): "Q1. Tin is fine." The PCIe input J52 becomes the tin-plated Molex 455860105 (PCIe-CEM version,
   same drawing 455860000-SD and footprint as 455860005).
+
+### 2026-12-09 Progress: J52 = tin 455860105 (agent)
+
+J52 changed to Molex 455860105 (matte tin, PCIe-CEM compliant); drawing 455860000-SD rev A4 lists it with 455860005 as plating options of one part (same housing, pins, hole layout), so the footprint is unchanged. Not listed at DigiKey or LCSC (2026-12-09); Mouser could not be reached from here. Fallback: 455860005 (gold), 0455860005-ND, 3,406 in stock, $4.94 / $4.198. ERC 0, DRC 0.
