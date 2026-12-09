@@ -289,8 +289,8 @@ begin
       vl1 <= be16(h, 54) = 1;  vl2 <= be16(h, 54) = 2;  vl4 <= be16(h, 54) = 4;
       vl6 <= be16(h, 54) = 6;  vl8 <= be16(h, 54) = 8;  vl12 <= be16(h, 54) = 12;
       vl18 <= be16(h, 54) = 18;
-      mk_lo <= be16(h, 52)(6 downto 0);
-      mk_ok <= be16(h, 52)(15 downto 7) = 0;
+      mk_lo <= unsigned(h(53)(6 downto 0));
+      mk_ok <= h(52) = x"00" and h(53)(7) = '0';
       jreq_valid <= "000";
       jvec_we    <= "000";
       jgo        <= "000";
