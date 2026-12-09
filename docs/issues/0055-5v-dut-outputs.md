@@ -561,3 +561,7 @@ They look pretty chonky."
   ~22 x 14 mm per half at x 81.7-100.8 (or plug inside the case).
 * Cost per board: ~$138 / A$210 (2 boards), ~$108 / A$164 (5 boards).
 * ERC 0, DRC 0 (unrouted).
+
+* Owner (same day): "just put some big fat screw terminal block on the board for the banana leads to connect to."
+  So the PCB banana sockets go: a 2-pole high-current screw terminal (>= 30 A, takes 10-12 AWG) replaces them; the
+  panel-mount banana sockets (bought locally) are wired to it.
