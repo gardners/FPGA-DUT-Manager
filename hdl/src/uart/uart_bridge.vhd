@@ -113,10 +113,14 @@ architecture rtl of uart_bridge is
   -- snapshot latches
   signal l_rx_seq, l_tx_emitted, l_rx_clear : unsigned(31 downto 0) := (others => '0');
   signal zero_rx, zero_tx, sel_tx : std_logic := '0';
+  -- 512 - min512(l_rx_seq - l_rx_clear), latched with them (issue 0073:
+  -- the readout compare no longer follows a 32-bit subtraction)
+  signal lim_rx : unsigned(9 downto 0) := to_unsigned(512, 10);
 
   -- scheduler
   signal pending      : std_logic := '0';
   signal since_last   : unsigned(15 downto 0) := (others => '1');
+  signal spaced       : std_logic := '1';   -- since_last >= MIN_SPACING_US (issue 0073)
   signal since_period : unsigned(15 downto 0) := (others => '0');
 
   function min512(d : unsigned(31 downto 0)) return unsigned is
@@ -139,13 +143,12 @@ begin
   txd_oe        <= out_enable;
   rx_seq_o      <= rx_seq;
   tx_accepted_o <= tx_accepted;
-  snap_req      <= '1' when pending = '1' and since_last >= MIN_SPACING_US else '0';
+  snap_req      <= pending and spaced;
 
   ---------------------------------------------------------------- main
   process (clk)
     variable free       : unsigned(31 downto 0);
     variable fi, fd     : boolean;
-    variable vcount     : unsigned(9 downto 0);
     variable p          : unsigned(9 downto 0);
     variable want_snap  : boolean;
   begin
@@ -239,6 +242,7 @@ begin
       if tick_1us = '1' then
         if since_last /= x"FFFF" then
           since_last <= since_last + 1;
+          if since_last + 1 >= MIN_SPACING_US then spaced <= '1'; end if;
         end if;
         since_period <= since_period + 1;
       end if;
@@ -253,16 +257,19 @@ begin
         l_rx_seq     <= rx_seq;
         l_tx_emitted <= tx_emitted;
         l_rx_clear   <= rx_seq_at_clear;
+        lim_rx       <= 512 - min512(rx_seq - rx_seq_at_clear);
       end if;
       if snap_ack = '1' then
         pending      <= '0';
         since_last   <= (others => '0');
+        spaced       <= '0';               -- MIN_SPACING_US >= 1
         since_period <= (others => '0');
         snap_count   <= snap_count + 1;
         -- latch counters
         l_rx_seq     <= rx_seq;
         l_tx_emitted <= tx_emitted;
         l_rx_clear   <= rx_seq_at_clear;
+        lim_rx       <= 512 - min512(rx_seq - rx_seq_at_clear);
         snap_rx_seq       <= rx_seq;
         snap_tx_accepted  <= tx_accepted;
         snap_tx_emitted   <= tx_emitted;
@@ -278,8 +285,13 @@ begin
       -- history readout: flags registered alongside the RAM read
       p := hist_addr;
       sel_tx <= p(9);
-      vcount := min512(l_rx_seq - l_rx_clear);
-      if p(8 downto 0) < 512 - vcount then zero_rx <= '1'; else zero_rx <= '0'; end if;
+      -- pragma translate_off
+      assert (spaced = '1') = (since_last >= MIN_SPACING_US)
+        report "uart_bridge: spaced out of step" severity failure;
+      assert lim_rx = 512 - min512(l_rx_seq - l_rx_clear)
+        report "uart_bridge: lim_rx out of step" severity failure;
+      -- pragma translate_on
+      if p(8 downto 0) < lim_rx then zero_rx <= '1'; else zero_rx <= '0'; end if;
       if l_tx_emitted < 128 and p(6 downto 0) < 128 - l_tx_emitted(6 downto 0) then
         zero_tx <= '1';
       else
