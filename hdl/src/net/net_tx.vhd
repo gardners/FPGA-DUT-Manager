@@ -185,6 +185,7 @@ architecture rtl of net_tx is
   signal rr      : std_logic := '0';      -- round robin between DUTs
   signal jtg     : integer range 0 to 2 := 0;   -- JTAG target of a K_JRESP
   signal jr_nb   : unsigned(31 downto 0) := (others => '0');  -- JRESP TDO bytes (S_LATCH)
+  signal jr_plen : natural range 0 to 65535 := 0;              -- JRESP_FIXED_LEN + those (issue 0073)
 
   -- raster
   type hist_t is array (0 to 15) of byte_t;
@@ -317,6 +318,7 @@ begin
     variable sport   : natural;
     variable typ     : byte_t;
     variable plen    : natural;     -- custom payload length (excl. 8-byte hdr)
+    variable jnb     : unsigned(31 downto 0);
     variable tl      : natural;     -- tail bytes
     variable iplen   : unsigned(15 downto 0);
     variable proto   : byte_t;
@@ -442,8 +444,11 @@ begin
           -- snap_ack; wait for them before using snap(d). Also precompute
           -- the JTAG response byte count (timing, issue 0019).
           jr_nb <= (others => '0');
+          jr_plen <= JRESP_FIXED_LEN;
           if jr_status(jtg) = JS_DONE then
-            jr_nb <= shift_right(j_bits(jtg) + 7, 3);
+            jnb := shift_right(j_bits(jtg) + 7, 3);
+            jr_nb <= jnb;
+            jr_plen <= JRESP_FIXED_LEN + to_integer(jnb(11 downto 0));
           end if;
           state <= S_PREP;
           if kind = K_RAST then
@@ -506,7 +511,7 @@ begin
               dmac := jr(jtg).mac; dip := jr(jtg).ip; dport := jr(jtg).port_n; sport := PORT_JTAG;
               typ := T_JTAG_RESP;
               nbytes := jr_nb;
-              plen := JRESP_FIXED_LEN + to_integer(nbytes(11 downto 0));
+              plen := jr_plen;              -- = JRESP_FIXED_LEN + nbytes(11 downto 0)
               tl   := to_integer(nbytes(11 downto 0));
               for i in 0 to 3 loop
                 pf(8 + i)  <= bu(jr_seq(jtg), i);
