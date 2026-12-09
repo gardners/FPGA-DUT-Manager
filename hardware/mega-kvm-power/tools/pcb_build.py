@@ -158,6 +158,20 @@ def build(which):
         prio = z[3] if len(z) > 3 else (1 if gnd_fill and net != 'GND' else 0)
         lay = pcbnew.F_Cu if layer == 'F' else pcbnew.B_Cu
         add_zone(board, nets, net, lay, [(ox + a, oy + b) for a, b in pts], prio)
+    for layer, (xa, ya, xb, yb) in cfg.get('pour_keepouts', []):
+        ra = pcbnew.ZONE(board)
+        ra.SetIsRuleArea(True)
+        ra.SetLayer(pcbnew.F_Cu if layer == 'F' else pcbnew.B_Cu)
+        ra.SetDoNotAllowZoneFills(True)
+        ra.SetDoNotAllowTracks(False)
+        ra.SetDoNotAllowVias(False)
+        ra.SetDoNotAllowPads(False)
+        ra.SetDoNotAllowFootprints(False)
+        ol = ra.Outline()
+        ol.NewOutline()
+        for px, py in ((xa, ya), (xb, ya), (xb, yb), (xa, yb)):
+            ol.Append(MM(ox + px), MM(oy + py))
+        board.Add(ra)
     vd, vdr = cfg.get('via_size', (0.8, 0.4))
     for net, x, y in cfg.get('vias', []):
         v = pcbnew.PCB_VIA(board)
@@ -200,11 +214,16 @@ def build(which):
     filler.Fill(board.Zones())
     if cfg.get('stitch') and n_tracks:
         import fanout
-        ns = fanout.stitch(board, nets['GND'], (ox, oy, w, h), vd, vdr, cfg['stitch'])
+        added = fanout.stitch(board, nets['GND'], (ox, oy, w, h), vd, vdr, cfg['stitch'])
         board.BuildConnectivity()
         filler = pcbnew.ZONE_FILLER(board)
         filler.Fill(board.Zones())
-        print('GND stitching: %d vias' % ns)
+        nr = fanout.prune(board, nets['GND'], added)
+        if nr:
+            board.BuildConnectivity()
+            filler = pcbnew.ZONE_FILLER(board)
+            filler.Fill(board.Zones())
+        print('GND stitching: %d vias (%d island-only removed)' % (len(added) - nr, nr))
     out = os.path.join(pdir, name + '.kicad_pcb')
     board.Save(out)
     set_copper_2oz(out)
@@ -219,16 +238,36 @@ def efuse_bars(board):
     for fp in board.GetFootprints():
         if 'RPW0010A' not in fp.GetFPID().GetLibItemName().wx_str():
             continue
-        for num, sgn in (('5', -1), ('6', 1)):
-            p = [q for q in fp.Pads() if q.GetNumber() == num][0]
+        bars = {q.GetNumber(): q for q in fp.Pads() if q.GetNumber() in ('5', '6')}
+        # each bar leaves the end that points into its own pour (IN behind, OUT in front, or the other way)
+        p5 = bars['5']
+        bb5, c5 = p5.GetBoundingBox(), p5.GetPosition()
+        horiz = bb5.GetWidth() > bb5.GetHeight()
+        probe = pcbnew.VECTOR2I(c5.x - MM(2.5), c5.y) if horiz else pcbnew.VECTOR2I(c5.x, c5.y - MM(2.5))
+        owners = sorted([z for z in board.Zones() if not z.GetIsRuleArea() and z.IsOnLayer(pcbnew.F_Cu)
+                         and z.Outline().Contains(probe)], key=lambda z: -z.GetAssignedPriority())
+        in_first = bool(owners) and owners[0].GetNetCode() == p5.GetNetCode()
+        for num, sgn in (('5', -1 if in_first else 1), ('6', 1 if in_first else -1)):
+            p = bars[num]
             bb = p.GetBoundingBox()
             c = p.GetPosition()
+            # run 0.6 mm past the pour-free channel around the eFuse (if any), at least 1.1 mm
+            ln = MM(1.1)
+            for ra in board.Zones():
+                if ra.GetIsRuleArea() and ra.GetDoNotAllowZoneFills() and ra.Outline().Contains(c):
+                    rb = ra.Outline().BBox()
+                    if bb.GetWidth() > bb.GetHeight():
+                        edge = rb.GetLeft() if sgn < 0 else rb.GetRight()
+                        ln = max(ln, abs(edge - (c.x + sgn * bb.GetWidth() // 2)) + MM(0.6))
+                    else:
+                        edge = rb.GetTop() if sgn < 0 else rb.GetBottom()
+                        ln = max(ln, abs(edge - (c.y + sgn * bb.GetHeight() // 2)) + MM(0.6))
             if bb.GetWidth() > bb.GetHeight():
                 end = pcbnew.VECTOR2I(c.x + sgn * bb.GetWidth() // 2, c.y)
-                far = pcbnew.VECTOR2I(end.x + sgn * MM(1.1), c.y)
+                far = pcbnew.VECTOR2I(end.x + sgn * ln, c.y)
             else:
                 end = pcbnew.VECTOR2I(c.x, c.y + sgn * bb.GetHeight() // 2)
-                far = pcbnew.VECTOR2I(c.x, end.y + sgn * MM(1.1))
+                far = pcbnew.VECTOR2I(c.x, end.y + sgn * ln)
             t = pcbnew.PCB_TRACK(board)
             t.SetStart(c)
             t.SetEnd(far)

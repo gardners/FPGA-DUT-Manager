@@ -16,7 +16,7 @@ NO_TRACKS=1 $KICAD_PY tools/pcb_build.py half 2>&1 | grep -v -i -E 'gtk|leak' ||
 $KICAD_PY tools/route.py export half 2>&1 | grep -v -i -E 'gtk|leak|debug:' || true
 rm -f route/half.ses
 java -jar "$JAR" --gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true \
-    --api_server.enabled=false -mp "$PASSES" -mt 1 -de route/half.dsn -do route/half.ses > route/half.log 2>&1 || true
+    --api_server.enabled=false -mp "$PASSES" -mt "${MT:-0}" -de route/half.dsn -do route/half.ses > route/half.log 2>&1 || true
 rm -f hs_err_pid*.log replay_pid*.log
 grep -E 'Auto-routing stage completed|Optimization stage completed|could not be routed' route/half.log | cut -c1-200 || true
 test -s route/half.ses || { echo "Freerouting wrote no route/half.ses"; exit 1; }

@@ -219,14 +219,7 @@ def rotate180(cfg):
     vias = [(n, ) + pt(x, y) for n, x, y in cfg.get('vias', [])]
     texts = [(t[0], ) + pt(t[1], t[2]) + tuple(t[3:]) for t in cfg.get('texts', [])]
     out = dict(cfg)
-    out.update(place=place, zones=zones, vias=vias, texts=texts,
-               gnd_fill=True,               # F.Cu GND fill under all other pours
-               gnd_fanout=True,             # a via per F.Cu GND pad (tools/fanout.py)
-               stitch=3.0,                  # post-route GND stitching grid (mm)
-               via_size=(1.0, 0.45),        # power / stitching vias: 0.275 mm ring (JLC 2 oz PTH >= 0.254)
-               fanout_via=(0.9, 0.38),      # GND fan-out vias: 0.26 mm ring
-               efuse_bars=True,             # tracks out of the RPW0010A IN/OUT bars
-               silk_min=(1.0, 0.15))        # JLC legend minimum (text height, line width)             # tracks out of the RPW0010A IN/OUT bars (pcb_build.efuse_bars)
+    out.update(place=place, zones=zones, vias=vias, texts=texts)
     return out
 
 
@@ -281,14 +274,70 @@ def routing_fixes(cfg):
         place[R['cin_hf']] = (24.4 + dx, 81.65, 180, 'F')    # GND pad over PGND (pin 9), VIN pad over VIN (pin 8)
         place[R['cbst']] = (27.4 + dx, 86.6, 0, 'F')         # BST pad by pin 7, SW pad in the SW copper
         place[R['cff']] = (17.3 + dx, 89.1, 90, 'F')         # FB pad next to the FB divider
-    # 12 V eFuse cells: the output cap 1.2 mm to the left, so the eFuse's GND pin 8 gets its via straight below
-    for ref in ('C103', 'C113', 'C123', 'C133', 'C183'):
-        x, y, rot, side = place[ref]
-        place[ref] = (round(x - 1.2, 3), y, rot, side)
+    # RPW0010A eFuses: IN/OUT bars vertical, so the bars' ends face the IN pour (behind) and the OUT pour (in
+    # front) and the signal pins face sideways into a small pour-free channel (pour_keepouts below), from which
+    # their stubs reach vias; before, the pins faced straight into the pours and their escapes cut the copper
+    # that feeds the bars
+    channels = []
+
+    def put(ref, x, y, rot):
+        place[ref] = (round(x, 3), round(y, 3), rot, 'F')
+
+    # 12 V cells (CH0-3) and the always-on cell: the eFuse in the middle of its column, its passives in two
+    # stacks beside it (EN/FLT side left, DVDT/ILM/ITMR side right, signal pads facing the pins), all inside a
+    # pour-free channel; VBUS reaches the IN bar from behind and OUT leaves the OUT bar to the front through
+    # solid copper (the passives used to sit in the VBUS path between the strip and the eFuse)
+    cells = [(100 + 10 * n, 'U%d' % (n + 1), 100.1 - 13.5 * n + 6.4) for n in range(4)] + [(180, 'U9', 54.0)]
+    for base, u, xc in cells:
+        r = lambda k: 'R%d' % (base + k)       # noqa: E731
+        c = lambda k: 'C%d' % (base + k)       # noqa: E731
+        put(u, xc, 114.5, 0)
+        put(r(0), xc - 4.2, 112.7, 0)          # CH_CTRL | EN   (U9: VBUS | EN_AON, the UVLO divider top)
+        put(r(1), xc - 4.2, 114.3, 180)        # EN | GND
+        put(r(3), xc - 4.2, 115.9, 0)          # +3V3 | FLT
+        put(c(1), xc + 4.2, 112.7, 0)          # ITMR | GND
+        put(r(2), xc + 4.2, 114.3, 0)          # ILM | GND   (room for the GND pin's via between pins and stack)
+        put(c(0), xc + 4.2, 115.9, 0)          # DVDT | GND
+        put(c(3), xc - 1.225, 117.9, 180)      # output cap: its OUT pad right under the OUT bar
+        channels.append(('F', (round(xc - 6.1, 3), 111.6, round(xc + 6.1, 3), 116.75)))
+        if base != 180:                        # output-live LED and its resistor 1.3 mm to the front
+            x, y, rot, side = place['D%d' % (base + 1)]
+            place['D%d' % (base + 1)] = (x, 118.3, rot, side)
+            x, y, rot, side = place['R%d' % (base + 4)]
+            place['R%d' % (base + 4)] = (x, 122.3, rot, side)
+    # 5 V output eFuses (U61/U62): same idea, the passives left of a B5V spine that runs from the output caps
+    # down to the IN bar, the three timing/limit parts right of it
+    for i in range(2):
+        dx = _col5(i)
+        R = five_volt.refs(i, half=True)
+        put(R['uo'], 24.8 + dx, 116.5, 0)
+        # left: the four parts to GND in one column (GND pads right, vias between the columns), the two B5V
+        # pull-ups and the OK pull-up in the next (B5V pads toward the spine)
+        for ref, x, y, rot in ((R['rpgb'], 17.6, 109.3, 0), (R['rovb'], 17.6, 110.9, 0),
+                               (R['cov'], 17.6, 112.5, 0), (R['rkpb'], 17.6, 114.1, 0),
+                               (R['rpgt'], 21.6, 109.3, 180), (R['rovt'], 21.6, 110.9, 180),
+                               (R['rkpt'], 21.6, 112.5, 0),
+                               (R['cit_o'], 29.0, 115.0, 0), (R['rilm_o'], 29.0, 116.6, 0), (R['cdv_o'], 29.0, 118.2, 0)):
+            put(ref, x + dx, y, rot)
+        channels.append(('F', (round(22.6 + dx, 3), 115.0, round(27.3 + dx, 3), 118.0)))
+    # 5 V input eFuses (U65/U66): a 1 mm VBUS lane from each IN bar straight to the front, over its input cap's
+    # VBUS pad into the solid VBUS strip; the passives in three columns beside the lanes
+    for u, xu in (('U66', 62.0), ('U65', 68.5)):
+        put(u, xu, 88.5, 0)
+        channels.append(('F', (round(xu - 3.5, 3), 87.25, round(xu + 3.5, 3), 89.75)))
+    for ref, x, y, rot in (('R642', 58.7, 90.7, 180), ('C641', 58.7, 92.3, 180),
+                           ('C642', 64.4, 90.7, 0), ('R641', 64.4, 92.3, 0), ('R602', 64.4, 93.9, 180),
+                           ('C602', 70.9, 90.7, 0), ('R601', 70.9, 92.3, 0), ('C601', 70.9, 93.9, 0),
+                           ('C643', 63.2, 96.0, 0), ('C603', 69.72, 96.0, 0)):
+        put(ref, x, y, rot)
+    lanes = [('VBUS', 61.75, 90.0, 61.75, 98.0, 1.0), ('VBUS', 68.25, 90.0, 68.25, 98.0, 1.0)]
     # zones replaced below
     drop = {('IN1_RAW', 'F'), ('V1', 'F'), ('V2', 'F'), ('V3', 'F'),
             ('VIN5VA', 'F'), ('VIN5VB', 'F'), ('VIN5VA', 'B'), ('VIN5VB', 'B'), ('SW5VA', 'F'), ('SW5VB', 'F')}
     zones = [z for z in zones if (z[0], z[1]) not in drop]
+    # VBUS reaches down beside the always-on eFuse (U9's IN bar now points into it)
+    zones = [(z[0], z[1], [(x, 103.0) if (z[0] == 'VBUS' and y == 111.2) else (x, y) for x, y in z[2]]) + tuple(z[3:])
+             for z in zones]
     vias = [v for v in vias if not v[0].startswith('VIN5V')]
 
     zones += [
@@ -358,10 +407,11 @@ def routing_fixes(cfg):
                via_size=(1.0, 0.45),        # power / stitching vias: 0.275 mm ring (JLC 2 oz PTH >= 0.254)
                fanout_via=(0.9, 0.38),      # GND fan-out vias: 0.26 mm ring
                efuse_bars=True,             # tracks out of the RPW0010A IN/OUT bars
-               silk_min=(1.0, 0.15))        # JLC legend minimum (text height, line width)             # tracks out of the RPW0010A IN/OUT bars (pcb_build.efuse_bars)
+               silk_min=(1.0, 0.15),        # JLC legend minimum (text height, line width)
+               pour_keepouts=channels)      # no pour (tracks allowed) around the eFuse signal pins
     # the buck's SW pin 6 sits 0.25 mm from BST pin 7: a short track joins it to the SW copper below
     # and the analog GND pin 3 joins PGND pin 9 across the gap between FB (pin 2) and PG (pin 4)
     out['gen_tracks'] = [g for i in range(2) for g in (
         ('SW5V' + 'AB'[i], 24.27 + _col5(i), 85.6, 24.27 + _col5(i), 87.3, 0.25),
-        ('GND', 22.5 + _col5(i), 84.95, 23.69 + _col5(i), 84.95, 0.25))]
+        ('GND', 22.5 + _col5(i), 84.95, 23.69 + _col5(i), 84.95, 0.25))] + lanes
     return out

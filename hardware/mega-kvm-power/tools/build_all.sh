@@ -1,7 +1,13 @@
 #!/bin/sh
 # Regenerate the power HALF-BOARD (two identical halves per KVM since 0055
 # owner round 17, 2026-12-09) and its outputs: schematic (Python generator) -> ERC -> board (pcbnew Python) -> DRC
-# (with schematic parity) -> schematic PDF, BOM and CPL CSVs, 3D renders (PNG).
+# (with schematic parity) -> schematic PDF, BOM and CPL CSVs, 3D renders (PNG), and for the half-board the
+# JLC fabrication package (tools/fab.sh -> out/fab/) and per-layer copper plots.
+#
+# Routing (round 18, 2026-12-09): the half-board's tracks live in mega-kvm-power-half/tracks-half.json
+# (written by tools/route.sh, which runs Freerouting and then this script); pcb_build.py adds them to the
+# generated board, so regenerating keeps the routing. After a placement or netlist change, run
+# tools/route.sh again (DRC below reports what no longer fits).
 #
 # Legacy, not built by default: the round-16 one board (mega-kvm-power-main;
 # the case generator still reads it until the case follows round 17) and the
@@ -15,6 +21,7 @@ mkdir -p out
 
 BOARDS=half
 python3 tools/gen_footprints.py
+$KICAD_PY tools/ring_footprints.py 2>&1 | grep -v -i -E 'gtk|leak' || true
 python3 tools/gen_half.py
 if [ -n "$LEGACY" ]; then
     python3 tools/gen_main.py
@@ -33,8 +40,7 @@ for b in $BOARDS; do
         --fields 'Reference,Value,Footprint,LCSC,MPN,${QUANTITY},${DNP}' \
         --labels 'Refs,Value,Footprint,LCSC,MPN,Qty,DNP' \
         --group-by 'Value,Footprint,LCSC,${DNP}' --ref-range-delimiter '' $p/$p.kicad_sch >/dev/null
-    # CPL (pick and place) for JLC: board coordinates in mm, DNP excluded.
-    # Placement only: the board is unrouted, so this is for review/costing.
+    # CPL (pick and place): board coordinates in mm, DNP excluded (JLC's own format: jlc_export.py below)
     $KICAD_CLI pcb export pos --format csv --units mm --side both --exclude-dnp \
         -o out/$p-cpl.csv $p/$p.kicad_pcb >/dev/null
     # JLC assembly BOM / CPL (0055 round 17e)
@@ -44,6 +50,8 @@ for b in $BOARDS; do
     echo "$b: $(grep 'ERC messages' out/$b-erc.rpt)"
     grep -E '^\*\* Found' out/$b-drc.rpt | sed "s/^/$b: /"
 done
+
+sh tools/fab.sh >/dev/null
 
 if [ -n "$LEGACY" ]; then
     p=mega-kvm-power-inputs-lm74700

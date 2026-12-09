@@ -58,7 +58,9 @@ WIDE = {
 }
 SIG_W = 0.25
 MIN_W = 0.2                 # Freerouting necks tracks at pads; never below this (JLC 2 oz: 0.16)
-ROUTE_CLEARANCE_UM = 200    # router clearance = board rule (JLC 2 oz outer: 0.16 mm)
+ROUTE_CLEARANCE_UM = 230    # router clearance: board rule 0.2 mm + margin (Freerouting's pad shapes are approximate)
+FINE_FP = ('RPW0010A', 'RPA0010A', 'MSOP-10')   # 0.45-0.5 mm pitch: their nets route 0.2 mm wide, 0.21 mm apart
+FINE_W_UM, FINE_CLR_UM = 200, 210
 EDGE_INSET_UM = 500         # copper keeps >= 0.5 mm from the outline (board rule 0.3)
 VIA = 'Via[0-1]_820:300_um'  # signal via: 0.82 / 0.30 mm (0.26 mm ring, JLC 2 oz PTH >= 0.254)
 VIA_PWR = 'Via[0-1]_1000:450_um'
@@ -87,7 +89,7 @@ def keepout_polys(b):
     """Rule areas drawn by pcb_build.py from the placement's 'keepouts' (corridors)."""
     out = []
     for z in b.Zones():
-        if not z.GetIsRuleArea():
+        if not z.GetIsRuleArea() or not z.GetDoNotAllowTracks():     # pour-only keepouts: tracks welcome
             continue
         ol = z.Outline().Outline(0)
         lays = [b.GetLayerName(l) for l in (pcbnew.F_Cu, pcbnew.B_Cu) if z.IsOnLayer(l)]
@@ -96,8 +98,12 @@ def keepout_polys(b):
 
 
 KO_GRID = 0.5      # keepout raster (mm)
+# Passages (board-local mm, F.Cu): places where signals must cross a pour on F.Cu because B.Cu is taken there
+# too. The fan block's AON12 bottom edge sits over the VIN5VB strip (B.Cu, y 73.9-76.1): the EMC2302 PWM / tach
+# lines (U14/U15, below) reach the fan cells (above) through this gap, which only trims the edge of the pour.
+PASSAGES = [(36.0, 71.0, 55.5, 76.5)]
 KO_INSET = 1.0     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
-KO_WINDOW = 1.6    # around every other-net pad inside a pour: room for its escape stub and via
+KO_WINDOW = float(os.environ.get('KO_WINDOW', 1.6))    # around every other-net pad inside a pour: room for its escape stub and via
 
 
 def power_keepouts(b):
@@ -112,6 +118,12 @@ def power_keepouts(b):
                 pads.append((n, mm(bb.GetX()), mm(bb.GetY()), mm(bb.GetRight()), mm(bb.GetBottom())))
     out = []
     for lay, lname in ((pcbnew.F_Cu, 'F.Cu'), (pcbnew.B_Cu, 'B.Cu')):
+        chans = [(x0 + 100, y0 + 100, x1 + 100, y1 + 100) for x0, y0, x1, y1 in PASSAGES] if lay == pcbnew.F_Cu else []
+        # pour-free channels (eFuse pins): open to the router
+        for z in b.Zones():
+            if z.GetIsRuleArea() and not z.GetDoNotAllowTracks() and z.IsOnLayer(lay):
+                bb = z.Outline().BBox()
+                chans.append((mm(bb.GetX()), mm(bb.GetY()), mm(bb.GetRight()), mm(bb.GetBottom())))
         cells = set()
         for z in b.Zones():
             net = z.GetNetname().lstrip('/')
@@ -121,7 +133,7 @@ def power_keepouts(b):
             bb = ol.BBox()
             x0, y0, x1, y1 = mm(bb.GetX()), mm(bb.GetY()), mm(bb.GetRight()), mm(bb.GetBottom())
             wins = [(a - KO_WINDOW, c - KO_WINDOW, d + KO_WINDOW, e + KO_WINDOW) for n, a, c, d, e in pads
-                    if n != net and a < x1 + 2 and d > x0 - 2 and c < y1 + 2 and e > y0 - 2]
+                    if n != net and a < x1 + 2 and d > x0 - 2 and c < y1 + 2 and e > y0 - 2] + chans
             gx = round(x0 / KO_GRID)
             while gx * KO_GRID < x1:
                 gy = round(y0 / KO_GRID)
@@ -169,6 +181,13 @@ def export(which):
     json.dump({'tracks': base_tracks, 'vias': base_vias},
               open(os.path.join(RDIR, which + '-base.json'), 'w'), indent=0)
     kos = keepout_polys(b) + power_keepouts(b)
+    fine_nets = set()        # (the SWIG objects are unusable after ExportSpecctraDSN: collect this first)
+    for fp in b.GetFootprints():
+        if any(k in fp.GetFPID().GetLibItemName().wx_str() for k in FINE_FP):
+            for p in fp.Pads():
+                n = p.GetNetname().lstrip('/')
+                if n and n != 'GND' and n not in WIDE and not n.startswith('unconnected'):
+                    fine_nets.add('/' + n)
     gnd_items = [(mm(t.GetPosition().x), mm(t.GetPosition().y), mm(t.GetWidth(pcbnew.F_Cu)))
                  for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.GetNetname().lstrip('/') == 'GND']
     gnd_tracks = [(b.GetLayerName(t.GetLayer()), mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x),
@@ -178,7 +197,7 @@ def export(which):
         # GND is not routed (pours + tools/fanout.py vias); rule areas go in as keepouts below
         if z.GetIsRuleArea() or z.GetNetname().lstrip('/') == 'GND':
             b.Remove(z)
-    dsn = os.path.join(RDIR, which + '.dsn')
+    dsn = os.path.join(RDIR, which + os.environ.get('ROUTE_TAG', '') + '.dsn')
     if not pcbnew.ExportSpecctraDSN(b, dsn):
         raise SystemExit('DSN export failed')
     txt = open(dsn).read()
@@ -221,8 +240,14 @@ def export(which):
             ko += '    (keepout "gt%d" (rect %s %d %d %d %d))\n' % (i, ln, round(xa * 1000), round(-yb * 1000),
                                                                    round(xb * 1000), round(-ya * 1000))
     txt = txt.replace('    (via "', ko + '    (via "', 1)
-    # classes: wide power stubs
+    # classes: wide power stubs; fine-pitch signal nets
     cls = ''
+    fine = sorted(n for n in fine_nets if re.search(r'\(net %s\s' % re.escape(n), txt))
+    for dn in fine:
+        txt = re.sub(r'(\(class kicad_default[^(]*?)\s%s(?=\s)' % re.escape(dn), r'\1', txt)
+    if fine:
+        cls += ('    (class fine %s\n      (circuit (use_via "%s"))\n      (rule (width %d) (clearance %d))\n    )\n'
+                % (' '.join(fine), VIA, FINE_W_UM, FINE_CLR_UM))
     for n, w in WIDE.items():
         dn = '/' + n
         if not re.search(r'\(net %s\s' % re.escape(dn), txt):
@@ -231,7 +256,8 @@ def export(which):
         cls += ('    (class w_%s %s\n      (circuit (use_via "%s"))\n'
                 '      (rule (width %d) (clearance %d))\n    )\n'
                 % (re.sub(r'\W', '', n), dn, VIA_PWR if w >= 0.5 else VIA, round(w * 1000), ROUTE_CLEARANCE_UM))
-    txt = re.sub(r'(\(class kicad_default[^)]*?\(circuit\s*\(use_via )"[^"]*"', r'\1"%s"' % VIA, txt)
+    # default class (signals): our 0.82 / 0.30 via (KiCad exports the netclass via on its own line)
+    txt = re.sub(r'\(use_via "Via\[0-1\]_\d+:\d+_um"\)', '(use_via "%s")' % VIA, txt)
     txt = txt.replace('    (class kicad_default', cls + '    (class kicad_default', 1)
     open(dsn, 'w').write(txt)
     shrink_boundary(dsn, EDGE_INSET_UM)
@@ -296,8 +322,10 @@ def collect(which):
                    for a, bb in by_net.get((t['net'], t['layer']), ()))
     tracks = [t for t in tracks if not known(t)]
     vias = [v for v in vias if not any(v['net'] == bv['net'] and near(v['at'], bv['at']) for bv in base['vias'])]
-    for t in tracks:
-        t['w'] = max(t['w'], WIDE.get(t['net'], SIG_W) if t['w'] >= MIN_W else MIN_W)
+    for v in vias:     # the SES import takes the netclass via; set ours (JLC 2 oz ring >= 0.254 mm)
+        v['d'], v['drill'] = (1.0, 0.45) if WIDE.get(v['net'], 0) >= 0.5 else (0.82, 0.3)
+    for t in tracks:     # keep the router's widths (widening breaks its clearances); never below MIN_W
+        t['w'] = max(t['w'], MIN_W)
     with open(cfg['tracks'], 'w') as f:
         json.dump({'note': 'generated by tools/route.py (tools/route.sh); board coordinates in mm',
                    'tracks': tracks, 'vias': vias}, f, indent=0)

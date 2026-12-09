@@ -40,6 +40,14 @@ def _obstacles(board, gnd):
             th = p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
             pads.append((r, p.GetNetCode() == gnd.GetNetCode() and p.GetNetCode() > 0, th, p))
     vias = []
+    for t in board.GetTracks():     # existing (generator) tracks of other nets: sampled as small squares
+        if t.GetClass() != 'PCB_VIA' and t.GetNetCode() != gnd.GetNetCode():
+            a, b, hw = t.GetStart(), t.GetEnd(), T(t.GetWidth()) / 2
+            n = max(1, int(T((b - a).EuclideanNorm()) / 0.1))
+            for k in range(n + 1):
+                x = T(a.x + (b.x - a.x) * k // n)
+                y = T(a.y + (b.y - a.y) * k // n)
+                pads.append(((x - hw, y - hw, x + hw, y + hw), False, False, None))
     for t in board.GetTracks():
         if t.GetClass() == 'PCB_VIA':
             vias.append((T(t.GetPosition().x), T(t.GetPosition().y), T(t.GetWidth(pcbnew.F_Cu)),
@@ -158,6 +166,7 @@ def stitch(board, gnd, frame, vd, vdr, pitch):
                 holes.append(_rect(p.GetBoundingBox()))
     rv = vd / 2 + 0.05
     n = 0
+    added = []
     y = oy + 2.0
     while y < oy + h - 1.5:
         x = ox + 2.0
@@ -173,7 +182,66 @@ def stitch(board, gnd, frame, vd, vdr, pitch):
                 v.SetNet(gnd)
                 board.Add(v)
                 vias.append((x, y))
+                added.append(v)
                 n += 1
             x += pitch
         y += pitch
-    return n
+    return added
+
+
+def _fragments(board, gnd, lay):
+    """GND fill pieces on one layer: (SHAPE_POLY_SET of the outline, area)."""
+    out = []
+    for z in board.Zones():
+        if z.GetNetCode() != gnd.GetNetCode() or z.GetIsRuleArea() or not z.IsOnLayer(lay):
+            continue
+        f = z.GetFilledPolysList(lay)
+        for i in range(f.OutlineCount()):
+            ps = pcbnew.SHAPE_POLY_SET()
+            ps.AddOutline(f.Outline(i))
+            out.append((ps, ps.Area()))
+    return out
+
+
+def prune(board, gnd, stitched):
+    """Remove stitching vias that only join GND fill pieces holding nothing else of GND (no pad, track or
+    other via) on either layer: such pairs would stay as islands that DRC reports as unconnected."""
+    sid = {id(v) for v in stitched}
+    anchors = {pcbnew.F_Cu: [], pcbnew.B_Cu: []}
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.GetNetCode() == gnd.GetNetCode():
+                for l in anchors:
+                    if p.IsOnLayer(l):
+                        anchors[l].append(p.GetPosition())
+    keep_pos = {(v.GetPosition().x, v.GetPosition().y) for v in stitched}
+    for t in board.GetTracks():
+        if t.GetNetCode() != gnd.GetNetCode():
+            continue
+        if t.GetClass() == 'PCB_VIA':
+            if (t.GetPosition().x, t.GetPosition().y) not in keep_pos:
+                for l in anchors:
+                    anchors[l].append(t.GetPosition())
+        else:
+            anchors[t.GetLayer()].extend([t.GetStart(), t.GetEnd()]) if t.GetLayer() in anchors else None
+    frags = {l: _fragments(board, gnd, l) for l in anchors}
+
+    def piece(l, pt):
+        best = None
+        for ps, a in frags[l]:
+            if ps.Contains(pt) and (best is None or a < best[1]):
+                best = (ps, a)
+        return best
+
+    removed = 0
+    for v in stitched:
+        ok = False
+        for l in anchors:
+            pc = piece(l, v.GetPosition())
+            if pc and any(pc[0].Contains(a) for a in anchors[l]):
+                ok = True
+                break
+        if not ok:
+            board.Remove(v)
+            removed += 1
+    return removed

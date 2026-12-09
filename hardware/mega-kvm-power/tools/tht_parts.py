@@ -8,7 +8,8 @@ not listed here but matched by THT_LIBS are THT too and must be added.
 
 THT_LIBS = ('Connector_JST:', 'Connector_Molex:', 'TerminalBlock_Phoenix:', 'Fuse:FuseHolder', 'Connector:Banana',
             'Connector:FanPinHeader', 'Connector_BarrelJack:', 'Connector_PinHeader_2.54mm:',
-            'mega-kvm-power:Molex_8981', 'mega-kvm-power:TE_MATE-N-LOK', 'mega-kvm-power:Phoenix_MKDS', 'mega-kvm-power:Molex_PCIe')
+            'mega-kvm-power:Molex_8981', 'mega-kvm-power:TE_MATE-N-LOK', 'mega-kvm-power:Phoenix_MKDS', 'mega-kvm-power:Molex_PCIe',
+            'mega-kvm-power:JST_PH')
 
 
 def is_tht(footprint):
