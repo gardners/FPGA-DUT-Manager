@@ -192,6 +192,9 @@ architecture rtl of net_tx is
   signal hist_sr : hist_t := (others => (others => '0'));
   signal hcnt    : integer range 0 to 16 := 0;
   signal rast_nb : unsigned(11 downto 0) := (others => '0');   -- pixel bytes = 3 * count
+  -- RASTER_FIXED_LEN + rast_nb, registered every cycle (issue 0073); rast_nb
+  -- is set in S_LATCH, at least 17 cycles (S_HIST) before S_PREP reads this
+  signal rast_plen : natural range 0 to 65535 := 0;
   signal rast_rxseq : unsigned(31 downto 0) := (others => '0');
   signal raddr   : unsigned(15 downto 0) := (others => '0');
   signal pix_sr  : std_logic_vector(23 downto 0) := (others => '0');
@@ -339,6 +342,7 @@ begin
       mem_we     <= '0';
       rast_pop   <= '0';
       hist_latch <= "00";
+      rast_plen  <= RASTER_FIXED_LEN + to_integer(rast_nb);
       th_taken   <= '0';
       treq_taken <= '0';
       kvm_taken  <= '0';
@@ -547,7 +551,7 @@ begin
             when K_RAST =>
               sport := PORT_RAST; dport := std_logic_vector(to_unsigned(PORT_RAST, 16));
               typ := T_RASTER;
-              plen := RASTER_FIXED_LEN + to_integer(rast_nb);
+              plen := rast_plen;            -- = RASTER_FIXED_LEN + rast_nb
               tl   := to_integer(rast_nb);
               rv(8) := RASTER_VERSION; rv(9) := x"00";       -- raw RGB888
               rv(10) := rast_desc.flags; rv(11) := x"00";
