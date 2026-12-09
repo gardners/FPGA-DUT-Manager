@@ -86,8 +86,9 @@ relay 52.
   -directive AltSpreadLogic_high`, `phys_opt_design` and `route_design
   -directive AggressiveExplore`. On the same shield netlist (post-synth
   checkpoint of d93a43c) default directives gave -0.641 ns, these +0.027
-  ns (ExtraTimingOpt placement failed to place; Explore was slower and not
-  better). Costs ~5 min (normal) to ~20 min (shield) more per build.
+  ns (ExtraTimingOpt placement failed to place; an Explore run was
+  stopped unfinished). Costs a few minutes (normal) to ~20 min (shield)
+  more per build.
 * Further paths fixed as they surfaced (same behaviour): net_rx JTAG
   length check a cycle after the registered byte count (`f_jlen`, still
   before S_JTAG_ADM); net_tx JRESP/raster payload lengths registered
@@ -97,6 +98,25 @@ relay 52.
   rframe(pm) + 1 taken with END; `video_meas` present registered; net_rx
   header byte registered once after the RX slot RAM before it fans out
   into `h` (one more cycle per frame).
-* `make test` green at b49a27b: 46 HDL tests, dutctl 1014, relay 52.
-* **Normal build b49a27b**: TIMING MET, **WNS +0.166 ns, WHS +0.009 ns**
-  (worst: net_rx md_r -> h, routing only; RGMII TX outputs +0.28).
+* Also: net_tx payload length for S_PREP registered (`plen_r`, asserted
+  equal to the per-kind length in sim); thumb_rx_writer `rrows`/`rframe`
+  with one write port each, mapped to LUT RAM.
+* The shield build sits near congestion: each build moved the worst path
+  to another 5-8 level path with long routes (b49a27b +0.034, f50a947
+  -0.361 on trw rrows). Builds of intermediate commits: normal d93a43c
+  +0.229 (default directives), b49a27b +0.166, f50a947 +0.101; shield
+  0d222af +0.129, b49a27b +0.034, f50a947 -0.361.
+
+### 2026-12-10: result (6e2e29c, timing met on both builds)
+
+* `make test` green at 6e2e29c: 46 HDL tests, dutctl 1014, relay 52.
+* **Shield build** (`VIVADO_GENERICS="SHIELD_RX=3"`) of 6e2e29c: TIMING
+  MET, **WNS +0.175 ns, WHS +0.014 ns** (worst: net_tx state -> pf,
+  1 level, fanout routing).
+* **Normal build** of 6e2e29c: TIMING MET, WNS +0.276 ns (RGMII TX
+  outputs; internal paths >= +0.35), WHS +0.014 ns. The normal bitstream
+  for the lead is rebuilt from the commit that adds these notes (HDL
+  identical).
+* Not yet done, kept as candidates if a later shield build fails again
+  (seen at -0.2/-0.14 in f50a947): dhcp_client `t1_left <= 1` as a kept
+  flag; mem_arbiter writing the read tag a cycle after the accept.
