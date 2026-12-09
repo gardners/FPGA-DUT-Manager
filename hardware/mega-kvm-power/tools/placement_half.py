@@ -92,9 +92,9 @@ def build(MAIN):
         'Q509': (94, 110), 'Q510': (99, 110), 'Q511': (104, 110),
         # round 17g front edge: IN1 screw terminal (wire entry to the front), drive-power header, right-angle
         # PCIe header (mating face at the front edge, latch on top), rocker; master passives moved behind them
-        'J50': (17, 131.5, 180), 'D507': (24.5, 123.6),
+        'J50': (17, 130.58, 180), 'D507': (24.5, 123.6),
         'J53': (76.24, 131),
-        'J52': (97.5, 124.05, 180),
+        'J52': (97.5, 124.6, 180),
         'J54': (103.8, 132), 'JP2': (104, 127),
         'R502': (84.5, 114.6, 0), 'R503': (88.5, 114.6, 0), 'R504': (91.6, 114.6, 0), 'C506': (94.7, 114.6, 0),
         'R505': (97.8, 114.6, 0), 'R506': (100.9, 114.6, 0), 'C507': (104.0, 114.6, 0),
@@ -153,7 +153,7 @@ def build(MAIN):
             for dx in (0.8, 2.0, 3.2):
                 vias5.append(('VIN5V' + t, cx + dx, ym + dy))
 
-    return {
+    cfg = {
         'name': 'mega-kvm-power-half',
         'origin': (100, 100),
         'size': (115, 138.5),
@@ -186,10 +186,36 @@ def build(MAIN):
                   ('5V BUCK INPUT EFUSES', 49.5, 40.2, 'F', 0.8),
                   ('CH0 12V', 8.5, 14.7, 'F', 0.8), ('CH3 12V', 49, 14.7, 'F', 0.8),
                   ('MIMAS (always on)', 62, 10.5, 'F', 0.8),
-                  ('5V IN', 3.5, 43.0, 'F', 0.8), ('3V3 IN', 3.5, 67.3, 'F', 0.8), ('ID0 ID1', 25.2, 74.2, 'F', 0.8),
+                  ('5V IN', 3.5, 43.0, 'F', 0.8), ('3V3 IN', 3.5, 67.3, 'F', 0.8), ('ID1 ID0', 25.2, 74.2, 'F', 0.8),
                   ('3V3 IN/OUT: 1 GND 2 SDA 3 SCL   5V IN: 1 GND 2 +5V 3 SDA 4 SCL', 23.5, 80, 'F', 0.8),
                   ('3V3 OUT', 112, 74.5, 'F', 0.8),
                   ('FANS 1 GND 2 +12V 3 TACH 4 PWM', 96, 62.2, 'F', 0.8)]
                  + [('5V%s 5V ONLY' % five_volt.HALF_TAGS[i], cx + 4.4, 13.3, 'F', 0.8) for i, cx in enumerate(col5)]
                  + [('FAN%d' % k, fan_cells[k][0] + 7.6, fan_cells[k][1] + 9.4, 'F', 0.8) for k in range(4)],
     }
+    return rotate180(cfg)
+
+
+def rotate180(cfg):
+    """Round 17h (owner: "Put these connectors at the rear, not the front ... It's going to be bare, not in a box
+    to begin with"): the whole layout is turned 180 degrees about the board centre. Inputs (J50 IN1 terminal, J52
+    PCIe, J53 drive power) with the fuses, input FETs and LTC4417 are now on the REAR edge (y = 0); the outputs
+    (CH0-3, 5VA/5VB, Mimas, GS105) on the FRONT edge (y = 138.5); 3V3 IN / 5V IN on the right edge, 3V3 OUT on the
+    left. The coordinates above are in the pre-rotation frame (inputs at y = 138.5); texts keep their reading
+    direction (only their positions turn)."""
+    W, Hh = cfg['size']
+
+    def pt(x, y):
+        return (round(W - x, 3), round(Hh - y, 3))
+
+    place = {}
+    for ref, v in cfg['place'].items():
+        v = list(v) + [0, 'F'][len(v) - 2:]
+        x, y = pt(v[0], v[1])
+        place[ref] = (x, y, (v[2] + 180) % 360, v[3])
+    zones = [(z[0], z[1], [pt(x, y) for x, y in z[2]]) + tuple(z[3:]) for z in cfg['zones']]
+    vias = [(n, ) + pt(x, y) for n, x, y in cfg.get('vias', [])]
+    texts = [(t[0], ) + pt(t[1], t[2]) + tuple(t[3:]) for t in cfg.get('texts', [])]
+    out = dict(cfg)
+    out.update(place=place, zones=zones, vias=vias, texts=texts)
+    return out

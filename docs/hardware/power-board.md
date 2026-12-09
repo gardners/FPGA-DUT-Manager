@@ -48,7 +48,7 @@ from `tools/five_volt.py` with `half=True`, the input stage from
 `tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
 rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
 which the case generator still reads until the case follows round 17.
-Results (2026-12-09, round 17g): **ERC 0, DRC 0** with schematic parity
+Results (2026-12-09, round 17h): **ERC 0, DRC 0** with schematic parity
 (unrouted: 499 unconnected pads, as in round 16), 309 footprints: 277 SMD parts on the JLC BOM/CPL (54 lines), 24 hand-fitted THT parts (`out/`).
 
 ### What changed and why
@@ -94,9 +94,9 @@ Results (2026-12-09, round 17g): **ERC 0, DRC 0** with schematic parity
 
 | Ref | Connector | Pins |
 |---|---|---|
-| J5 "3V3 IN" (left edge) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
-| J6 "3V3 OUT" (right edge) | same part | same pins, wired 1:1 to J5 (pass-through) |
-| J7 "5V IN" (left edge, above J5; round 17d) | JST PH 4-pin vertical, B4B-PH-K-S (C131334, 132k, $0.05) | 1 GND, 2 +5V (from the Arduino), 3 SDA, 4 SCL: for a 5 V Arduino, see "5V IN" below |
+| J5 "3V3 IN" (right edge since round 17h) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
+| J6 "3V3 OUT" (left edge since round 17h) | same part | same pins, wired 1:1 to J5 (pass-through) |
+| J7 "5V IN" (right edge, next to J5; round 17d) | JST PH 4-pin vertical, B4B-PH-K-S (C131334, 132k, $0.05) | 1 GND, 2 +5V (from the Arduino), 3 SDA, 4 SCL: for a 5 V Arduino, see "5V IN" below |
 
 * **Owner (round 17c): no level translator on the bus.** The chain is a
   plain **3.3 V** I2C bus and the controller must be a 3.3 V device (a
@@ -104,8 +104,8 @@ Results (2026-12-09, round 17g): **ERC 0, DRC 0** with schematic parity
   PRESENT on the chain; the host polls.
 * **One connector type, identical cables**: a PH 3-pin to PH 3-pin cable
   (pin 1 to 1) goes from the controller to the first half's IN and from each
-  OUT to the next IN. IN is on the left edge and OUT on the right edge, so
-  the left half's OUT is next to the right half's IN. PH 2.0 mm is used for
+  OUT to the next IN. IN is on the right edge and OUT on the left edge (round 17h), so
+  the right half's OUT is next to the left half's IN. PH 2.0 mm is used for
   nothing else on the board (rocker XH, fans KK-style), so a chain cable
   cannot land on 12 V.
 
@@ -350,31 +350,37 @@ channels. The host can read GPA6 (/VALID1) to know whether a half runs from
 the banana input (full budget) and budget the 12 V channels accordingly;
 the fuses and eFuses remain the hard limit.
 
-### Placement (115 x 138.5 mm, origin rear-left)
+### Placement (115 x 138.5 mm, origin rear-left; round 17h: inputs at the rear)
 
-* **Rear edge** (y 0), left to right: CH0-3 screw terminals (x 4.4-56.2,
-  13.5 mm pitch, LED beside each) | Mimas Mini-Fit J20 (x 59.5) + GS105 jack
-  J22 (x 76) | 5VA/5VB VH J61/J62 (pin 1 at x 86.9 / 101.6, 14.7 mm column
-  pitch). The 5 V columns (buck, inductor, eFuses) run from the rear edge
-  to y 63 at x 84-113.
-* **Front edge** (y 138.5, round 17g): IN1 screw terminal J50 (x 2.2-22.3,
-  wire entry facing the front edge; pin 1 +12 V at x 17, pin 2 GND at
-  x 7.5), drive-power header J53 (x 55.6-81.6, pin 1 +12 V at x 76.2),
-  right-angle PCIe header J52 (x 81.7-100.8, mating face at the edge, 22 mm
-  deep), rocker J54 (x 100.8-111.8); fuse holders F1-F3 21 mm behind the
-  edge; master-switch passives behind J52 (y 114.6). Input-selected LEDs
-  D507-D509 behind the fuses.
-* **Logic pocket** on the left (x 1-27, y 40-81): ID jumpers JP3/JP4,
-  5V IN J7 (pins at x 3.5, y 46.5-52.5), 3V3 IN J5 (pins at x 3.5, y 59-63), TCA9517A U19 and its LDO U20, TCA4307 U18 and D14, the MCP23017
-  (x 11.4-22.2, y 41.4-77.7) and its passives, the LOCATE LED.
-  **Right edge**: 3V3 OUT J6 (pins at x 112.5, y 64.5-68.5).
-* Middle: VBUS pour (bulk caps, LDO, the two buck input eFuses with B.Cu
-  strips to the 5 V columns); the mux / fan-controller column (U12, U14,
-  U15) at x 57-79; the always-on corridor (x 80-84) down to the 2 x 2 fan
-  block (x 60-110, y 63-98); LTC4417 and LED logic at x 62-110, y 98-125.
-* **Mounting holes (M3)**: H1 (3.5, 40), H2 (3.5, 77), H3 (111.7, 8),
-  H5 (111.5, 99.5), H4 (111.5, 135) in board coordinates (x from the left
-  edge, y from the rear edge).
+Owner (round 17h): "Put these connectors at the rear, not the front ... It's
+going to be bare, not in a box to begin with." The whole layout was turned
+180 degrees (`placement_half.rotate180()`), so the high-current input path
+(connectors, fuses, input FETs, LTC4417) stays short and wide, now along the
+rear edge, and the outputs face the front.
+
+* **Rear edge** (y 0), left to right: rocker J54 (x 3.2-14.2), PCIe J52
+  (right-angle, mating face at the rear edge, x 14.3-33.3, 20 mm deep),
+  drive-power header J53 (x 33.4-59.4, pin 1 +12 V at x 38.8), IN1 screw
+  terminal J50 (x 92.7-112.8, wire entry at the rear edge; pin 1 +12 V at
+  x 98.0, pin 2 GND at x 107.5; silk +12V / GND). Behind them the fuse
+  holders F1-F3, the input FETs and the LTC4417.
+* **Front edge** (y 138.5), left to right: 5VB/5VA JST VH J62/J61, GS105
+  jack J22, Mimas Mini-Fit J20, CH3..CH0 screw terminals J13..J10 (CH0 at
+  the right), each with its output-live LED.
+* **Right edge**: 3V3 IN J5 (pins at x 111.5, y 75.5-79.5) and 5V IN J7
+  (y 86-92), next to the logic pocket (MCP23017, TCA4307, TCA9517A, ID
+  jumpers). **Left edge**: 3V3 OUT J6 (pins at x 2.5, y 70-74). Two halves
+  side by side therefore chain right-to-left: the controller goes to the
+  right half's 3V3 IN (or 5V IN), the right half's 3V3 OUT (on its left
+  edge) to the left half's 3V3 IN (on its right edge), so **half 0 is now
+  the right-hand half**.
+* Middle: VBUS pour, the mux / fan-controller column, the always-on
+  corridor and the 2 x 2 fan block (fan headers reachable from above).
+* **Mounting holes (M3)**: H1 (111.5, 98.5), H2 (111.5, 61.5), H3 (3.3,
+  130.5), H4 (3.5, 18.0), H5 (3.5, 39.0) (x from the left edge, y from the
+  rear edge).
+* Bare bench use: every connector is on an edge or plugged from above; the
+  first boards run without a case.
 
 ### New parts (JLC stock checked with jlcsearch, 2026-12-09)
 
@@ -404,7 +410,7 @@ VREF2 - 0.6 V: no fixed orientation serves 1.8-5.5 V controllers and
 isolates a dead half), TCA9539/TCA9535 (owner prefers THT; MCP23017 is
 1.8-5.5 V and THT-available).
 
-### Assembly: JLC (SMD) + hand-fitted THT (rounds 17e-17g)
+### Assembly: JLC (SMD) + hand-fitted THT (rounds 17e-17h)
 
 Owner (round 17f): **JLC assembles the SMD parts only**; every THT part is
 left off the JLC files and hand-fitted by the owner, bought from DigiKey.
@@ -436,34 +442,48 @@ in `tools/tht_parts.py`):
 | J54 | 1 | JST XH 3-pin vertical | B3B-XH-A(LF)(SN) | 455-2248-ND | 0.13 / 0.11 | drawn for this part |
 | J61, J62 | 2 | JST VH 2-pin vertical | B2P-VH(LF)(SN) | 455-1639-ND | 0.16 / 0.134 | drawn for this part |
 | J53 | 1 | drive-power header (mates a PC PSU 5.25-inch drive plug), 12 A | TE 350211-1 (Commercial MATE-N-LOK) | A1212-ND (stock 0 on 2026-12-09; 100 due 22-Jan-2027) | 1.56 / 1.327 | **new footprint from TE drawing 350211 rev U6** (`mega-kvm-power:TE_MATE-N-LOK_350211-1`): 5.08 mm, holes 1.78 +-0.08 mm (was 2.0), no pegs, housing 23.24 x 8.26 mm (25.40 x 9.65 over the tabs) |
-| J52 | 1 | PCIe 8-pin input, right angle, PCIe keyed, board lock | Molex 0455860005 (Mini-Fit Jr PCI Express, 45586) | 0455860005-ND | 4.94 / 4.198 | footprint = KiCad Mini-Fit Jr 5569-08A2 (R/A, 4.2 mm grid, pegs); Molex's 455860005 drawing could not be fetched here (molex.com timed out): **check pegs and row spacing against it** |
-| J50 | 1 | IN1 input terminal, 2-pole 9.5 mm, 30 A (UL), AWG 24-10 / 0.2-6 mm2 | Phoenix Contact 1714971 (MKDS 5/ 2-9,5) | 277-1271-ND (20k in stock) | 1.91 / 1.323 | new project footprint `Phoenix_MKDS-5-2-9.5`: pitch 9.5 mm; **drill 1.8 mm, pads 4.0 mm and the 19 x 12.5 mm body are assumed** (Phoenix's drawing returned 403): check before fab |
+| J52 | 1 | PCIe 8-pin input, right angle, PCIe keyed, board lock | Molex 0455860005 (Mini-Fit Jr PCI Express, 45586) | 0455860005-ND | 4.94 / 4.198 | footprint from Molex drawing 455860000-SD rev A4 (`Molex_PCIe_455860005`, 4.20 x 4.20 mm grid, pegs dia 3.0) |
+| J50 | 1 | IN1 input terminal, 2-pole 9.52 mm, 30 A (UL), AWG 24-10 / 0.2-6 mm2 | Phoenix Contact 1714971 (MKDS 5/ 2-9,52) | 277-1271-ND (20k in stock) | 1.91 / 1.323 | footprint from Phoenix drawing 00866522/02 (`Phoenix_MKDS-5-2-9.52`, drill 1.4 mm, pads 4.0 mm) |
 | JP3, JP4 | 2 | 1x2 2.54 mm header + shunt | e.g. Sullins PEC02SAAN | to look up | ~0.10 | generic |
 
-#### Front-edge inputs (round 17g, owner answers)
+#### Inputs on the rear edge (rounds 17g/17h)
 
-* **IN1 (bench supply)**: the two PCB banana sockets are gone. One 2-pole
-  Phoenix MKDS 5/2-9,5 screw terminal J50 (30 A UL, up to 6 mm2 / 10 AWG,
-  wire entry towards the front edge) takes leads from the owner's
-  **panel-mount 4 mm banana sockets** (bought locally, Jaycar or similar):
-  10-12 AWG (4-6 mm2), a ring lug on each socket stud and a bootlace ferrule
-  into the terminal. Silk marks **+12V** (pin 1, right) and **GND** (pin 2,
-  left). IN1 runs from J50 pin 1 to the F1 holder on a 5.5-6.5 mm wide F.Cu
-  polygon (`IN1_RAW`, 2 oz; about 20-25 K rise at 25 A on this short run;
-  widen or add B.Cu when routing).
-* **IN2 (PCIe)**: J52 is the right-angle PCIe-keyed Molex 0455860005, mating
-  face at the front edge, latch on top (reachable from above and from the
-  front); the PSU's PCIe 6+2 plug goes in from the front. PCIe numbering:
-  pins 1-3 +12 V, 4-8 GND (sense pins grounded), as the PCIe 8-pin
-  auxiliary-power pinout. Note: the requested 45558-0002 is a 6-pin
-  right-angle part (obsolete).
-* **IN3 (PC drive power)**: J53 = TE 350211-1, the standard 5.25-inch drive
-  header that mates PSU drive plugs. Pin order (drive-power standard, TE
-  numbering 1-4): **1 +12 V (yellow), 2 GND (black), 3 GND (black), 4 +5 V
-  (red, not connected)**. The chamfered (polarising) corners are on one long
-  side of the housing (silk shows them). Rating: **12 A** (DigiKey listing
-  for 350211-1; earlier notes said ~11 A per Molex 8981 contact), above the
-  **10 A ATO fuse F3**.
+* **IN1 (bench supply)**: one 2-pole **Phoenix MKDS 5/2-9,52** (1714971) screw
+  terminal J50 (30 A UL, 0.2-6 mm2 / AWG 24-10), wire entry at the rear
+  edge. The owner's panel-mount 4 mm banana sockets (bought locally) are
+  wired to it with 10-12 AWG, ring lugs on the socket studs and bootlace
+  ferrules into the terminal; on the bare board, bench leads go straight
+  into it. Silk **+12V** (pin 1) / **GND** (pin 2). IN1 runs from J50 pin 1
+  to F1 on a 5.5-6.5 mm F.Cu polygon (2 oz; ~20-25 K rise at 25 A on this
+  short run; widen or add B.Cu when routing).
+  **Footprint checked** against Phoenix drawing **00866522 rev 02
+  (03.03.2025, "MKDS 5/..-9.52")**: pitch 9.52 +-0.15 mm; first pin 4.76 mm
+  from the body end; body 19.04 x 12.52 mm, 21.5 mm high; pins 0.9 mm
+  square; pin row 7.92 mm behind the wire-entry face (4.60 mm from the
+  back). Phoenix's footprint hole is 1.3 mm "for information only"; we use
+  **1.4 mm** (0.9 mm square pin = 1.27 mm diagonal) with 4.0 mm pads. The
+  wire-entry side was read from the drawing's views (first-angle
+  projection): confirm on the first part.
+* **IN2 (PCIe)**: **Molex 455860005**, right-angle PCIe-keyed 8-pin
+  (Mini-Fit Jr PCI Express), mating face at the rear board edge (flush, no
+  overhang), latch on top. **Footprint checked** against Molex drawing
+  **455860000-SD rev A4 (2024-05-24)**, "recommended hole layout ... viewed
+  from component side": pins dia 1.80 +-0.05 mm (8), pitch 4.20, row spacing
+  **4.20** +-0.10 (KiCad's 5569-08A2, 5.5 mm, did not fit), circuits 1-4 in
+  the row nearer the mating face, circuit 1 at the left when looking from
+  above with the face away from you, circuit 5 behind circuit 1;
+  board-lock pegs dia 3.00 +-0.05 mm, 12.60 mm apart, 7.30 +-0.08 mm from the
+  circuit-1 row towards the face; mating face 6.6 mm beyond the pegs
+  (13.9 mm from the circuit-1 row); housing 18.0 wide, 12.8 deep, 9.6 high.
+  Pin functions follow the PCIe 8-pin standard: 1-3 +12 V, 4-8 GND (sense
+  pins grounded). Drawing notes: "part is not designed for current
+  sharing"; "the tin plated version complies with PCIe-CEM spec" (that is
+  455860105; 455860005 is the gold-flash version).
+* **IN3 (PC drive power)**: J53 = TE 350211-1 (footprint from TE drawing
+  350211 rev U6: 5.08 mm, holes 1.78 +-0.08 mm, no pegs, 23.24 x 8.26 mm),
+  vertical, plugged from above. Pin order (drive-power standard): **1 +12 V
+  (yellow), 2-3 GND (black), 4 +5 V (red, not connected)**. Rating **12 A**
+  (DigiKey), above the 10 A ATO fuse F3.
 
 Cable side (separate section of the CSV, for the owner's looms): JST VHR-2N
 + SVH-21T-P1.1 (5 V leads), PHR-3 / PHR-4 + SPH-002T-P0.5S (I2C chain /
@@ -554,8 +574,10 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
 
 17f Q1 (PCIe: right-angle 0455860005 from the front), Q2 (banana: bought
 locally, now on the panel, wired to a screw terminal), Q3 (TE 350211-1).
-Still to check before fab: the MKDS 5 footprint (drill/outline assumed),
-the 0455860005 pegs/row spacing (Molex drawing), and TE 350211-1 stock.
+Round 17h: the MKDS 5 and 455860005 footprints are now drawn from the
+manufacturer drawings (see "Inputs on the rear edge"). Still open before
+fab: TE 350211-1 stock (0 at DigiKey on 2026-12-09), the MKDS 5 wire-entry
+side on the first part.
 
 ### Changes needed elsewhere (not done here)
 
@@ -566,10 +588,12 @@ the 0455860005 pegs/row spacing (Molex drawing), and TE 350211-1 stock.
    placed twice side by side (x offset 115 mm, or 115 + gap if a gap is
    wanted between them); fallback size 115 x 138.5 each. Until then the case
    reads the legacy round-16 board, whose outline is the same 230 x 138.5.
-2. **Mounting holes**: per half H1 (3.5, 40), H2 (3.5, 77), H3 (111.7, 8),
-   H5 (111.5, 99.5), H4 (111.5, 135) (board-local, x from the left edge,
-   y from the rear edge); the round-16 holes no longer exist. The standoffs
-   under the deck need moving to match.
+2. **Mounting holes (round 17h)**: per half H1 (111.5, 98.5), H2 (111.5,
+   61.5), H3 (3.3, 130.5), H4 (3.5, 18.0), H5 (3.5, 39.0) (board-local, x from
+   the left edge, y from the rear edge); the round-16 holes no longer exist.
+   **Round 17h: the first boards run bare (no case); the case comes later,
+   and every connector position below is flipped front-to-rear compared with
+   round 17g.**
 3. **Two rocker holes** on the front panel (`FRONT['rocker']`, and the 0050
    front-panel layout / `panel-holes.json`): one master rocker per half,
    each on a 3-wire lead to that half's J54.
@@ -577,23 +601,25 @@ the 0455860005 pegs/row spacing (Molex drawing), and TE 350211-1 stock.
    but `'extra': ['6V']` becomes **four 5 V leads** (2 per half; e.g.
    `['5V', '5V', '5V', '5V']`, one of which feeds the K325T). The "6V"
    label is obsolete since round 16.
-5. **Inputs (round 17g)**:
-   * **Banana sockets move to the front panel**: two panel-mount 4 mm
-     sockets per half (red + black, bought locally), i.e. **four holes**
-     (about 8-12 mm each, per the chosen socket) in the panel, wired to each
-     half's J50 screw terminal (x 2-22 from the half's left edge, wire entry
-     at the front edge).
-   * **PCIe**: the PSU plug enters J52 from the front: J52's face is at the
-     board's front edge, at x 81.7-100.8 from each half's left edge (x 81.7
-     and 196.7 for the pair), height ~9.6 mm above the board top. Either
-     bring the board's front edge to the panel's inner face and cut a
-     **~22 x 14 mm opening** per half there (plug body ~20 x 12 mm plus
-     clearance; check against the plug), or keep the current 40 mm gap and
-     plug the lead inside the case (no cut-out). Rec: the opening.
-   * The drive-power header J53 stays vertical, plugged from the open top.
+5. **Inputs (round 17h: on the REAR edge)**:
+   * **Banana sockets** stay panel-mount (bought locally), wired to each
+     half's J50 screw terminal, now at x 92.7-112.8 on the rear edge, so the
+     sockets belong on the **rear panel** (four holes, about 8-12 mm each),
+     or the leads run from the front panel to the rear of the board.
+   * **PCIe**: J52's mating face is on the rear edge at x 14.3-33.3 from each
+     half's left edge, ~9.6 mm above the board: the PSU lead plugs in from the
+     rear (a ~22 x 14 mm rear-panel opening per half if the board edge sits
+     at the rear panel, else inside the case).
+   * **Drive power J53** (x 33.4-59.4, rear edge) and the **rocker J54**
+     (x 3.2-14.2, rear edge) are plugged from above; the rocker lead runs to
+     the front panel's two rocker holes.
+   * **Outputs now face the front**: CH0-3 screw terminals, 5VA/5VB VH, Mimas
+     Mini-Fit and GS105 jack on the front edge, so the DUT leads leave
+     towards the front/side of the deck.
 6. Cables and connectors: **three I2C headers per half**, all vertical on
    the board, plugged from above: J7 "5V IN" (PH 4-pin) and J5 "3V3 IN"
-   (PH 3-pin) on the left edge, J6 "3V3 OUT" (PH 3-pin) on the right edge.
+   (PH 3-pin) on the **right** edge, J6 "3V3 OUT" (PH 3-pin) on the **left**
+   edge (round 17h; half 0 is the right-hand half).
    A cable from the controller (PH 4-pin to J7 for a 5 V Arduino, or PH
    3-pin to J5 for a 3.3 V controller) and a short PH 3-pin from half 0's J6
    to half 1's J5; room for the controller near the halves.

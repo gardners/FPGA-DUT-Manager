@@ -128,20 +128,45 @@ def te350211():
 
 
 def mkds5_2():
-    """Phoenix Contact MKDS 5/ 2-9,5 (1714971) 2-pole screw terminal, 9.5 mm pitch, 30 A (UL) / 41 A (IEC),
-    0.2-6 mm2 (AWG 24-10), wire entry parallel to the board (round 17g: the panel banana sockets are wired to it).
-    Phoenix's drawing could not be fetched here (403): pitch 9.5 mm from the part name (DigiKey: 9.53 mm), drill
-    1.8 mm and the 19 x 12.5 mm body are assumed: CHECK AGAINST THE PHOENIX DRAWING BEFORE FAB."""
-    name = 'Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal'
-    L = head(name, 'Phoenix MKDS 5/2-9,5 (1714971) 2-pole PCB screw terminal, 9.5 mm, 30 A, wire entry at -y. '
-                   'Drill/outline ASSUMED: check against the Phoenix drawing', smd=False)
-    L.append(tht('1', 0, 0, 4.0, 1.8, 'rect'))
-    L.append(tht('2', 9.5, 0, 4.0, 1.8))
-    x0, x1, y0, y1 = -4.75, 14.25, -7.0, 5.5          # y0 = wire-entry face
+    """Phoenix Contact MKDS 5/ 2-9,52 (1714971), from Phoenix drawing 00866522 rev 02 (03.03.2025, "MKDS 5/..-9.52"):
+    pitch 9.52 +-0.15 mm, first pin 4.76 mm from the body end, body 19.04 x 12.52 mm, 21.5 mm high, pins 0.9 mm square,
+    footprint hole 1.3 mm ("for information only"; 1.4 mm used: 0.9 mm square = 1.27 mm diagonal), pin row 7.92 mm
+    behind the wire-entry face and 4.60 mm in front of the back face. 30 A (UL), 0.2-6 mm2 / AWG 24-10."""
+    name = 'Phoenix_MKDS-5-2-9.52_1x02_P9.52mm_Horizontal'
+    L = head(name, 'Phoenix MKDS 5/2-9,52 (1714971) 2-pole PCB screw terminal, 9.52 mm, 30 A, wire entry at -y '
+                   '(Phoenix drawing 00866522/02)', smd=False)
+    L.append(tht('1', 0, 0, 4.0, 1.4, 'rect'))
+    L.append(tht('2', 9.52, 0, 4.0, 1.4))
+    x0, x1, y0, y1 = -4.76, 14.28, -7.92, 4.60          # y0 = wire-entry face
     L.append(rect(x0, y0, x1, y1, 'F.Fab', 0.1))
     L.append(rect(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5, 'F.CrtYd'))
     L += [line(x0 - 0.1, y1 + 0.1, x1 + 0.1, y1 + 0.1, 'F.SilkS'),        # silk stops 0.6 mm short of the entry face
           line(x0 - 0.1, y0 + 0.6, x0 - 0.1, y1 + 0.1, 'F.SilkS'), line(x1 + 0.1, y0 + 0.6, x1 + 0.1, y1 + 0.1, 'F.SilkS')]
+    L.append(')')
+    return name, L
+
+
+def molex455860005():
+    """Molex 455860005 Mini-Fit Jr PCI Express 8-circuit right-angle header, from Molex drawing 455860000-SD rev A4
+    (2024-05-24), "recommended hole layout ... viewed from component side": pins 1.80 +-0.05 mm (8), pitch 4.20, row
+    spacing 4.20 +-0.10 (circuits 1-4 in the row nearer the mating face, circuit 1 at the left when the face points
+    up, circuit 5 behind circuit 1), board-lock pegs 3.00 +-0.05 mm (2) at 12.60 mm spacing, 7.30 +-0.08 mm from the
+    circuit-1 row towards the face; mating face 6.6 mm beyond the pegs (13.9 mm from the circuit-1 row); housing
+    18.00 wide, 12.8 deep, 9.6 high. Note 6: not designed for current sharing; note 15: the tin version (455860105)
+    is the PCIe-CEM compliant one."""
+    name = 'Molex_PCIe_455860005_2x04_P4.20mm_Horizontal'
+    L = head(name, 'Molex 455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (drawing 455860000-SD rev A4); '
+                   'mating face at -y, 13.9 mm from the pin-1 row', smd=False)
+    for i in range(4):
+        L.append(tht(str(i + 1), i * 4.2, 0, 2.6, 1.8, 'rect' if i == 0 else 'circle'))
+        L.append(tht(str(i + 5), i * 4.2, 4.2, 2.6, 1.8))
+    for x in (0, 12.6):
+        L.append('\t(pad "" np_thru_hole circle (at %g -7.3) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))' % x)
+    x0, x1, y0, y1 = 6.3 - 9.0, 6.3 + 9.0, -13.9, -1.1                 # housing 18.0 x 12.8 from the mating face
+    L.append(rect(x0, y0, x1, y1, 'F.Fab', 0.1))
+    L.append(rect(x0 - 0.5, y0 - 0.5, x1 + 0.5, 4.2 + 1.3 + 0.5, 'F.CrtYd'))
+    L += [line(x0 - 0.1, y0 + 0.6, x0 - 0.1, y1 + 0.1, 'F.SilkS'), line(x1 + 0.1, y0 + 0.6, x1 + 0.1, y1 + 0.1, 'F.SilkS'),
+          line(x0 - 0.1, y1 + 0.1, -1.6, y1 + 0.1, 'F.SilkS'), line(13.9, y1 + 0.1, x1 + 0.1, y1 + 0.1, 'F.SilkS')]
     L.append(')')
     return name, L
 
@@ -166,7 +191,7 @@ def msop10_narrow():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for fn in (rpw, rpa, molex8981, te350211, mkds5_2, msop10_narrow):
+    for fn in (rpw, rpa, molex8981, te350211, mkds5_2, molex455860005, msop10_narrow):
         name, lines = fn()
         with open(os.path.join(OUT, name + '.kicad_mod'), 'w') as f:
             f.write('\n'.join(lines) + '\n')

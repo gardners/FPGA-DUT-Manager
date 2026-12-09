@@ -2070,7 +2070,7 @@
    "DigiKey": "277-1271-ND",
    "MPN": "Phoenix Contact 1714971 MKDS 5/2-9,5 2-pole PCB screw terminal, 9.5 mm, 30 A (UL), 0.2-6 mm2 / AWG 24-10; pin 1 = +12 V (IN1), pin 2 = GND. The front-panel 4 mm banana sockets are wired to it (round 17g)"
   },
-  "footprint": "mega-kvm-power:Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal",
+  "footprint": "mega-kvm-power:Phoenix_MKDS-5-2-9.52_1x02_P9.52mm_Horizontal",
   "in_bom": true,
   "pads": {
    "1": "IN1_RAW",
@@ -2084,9 +2084,9 @@
   "fields": {
    "Assembly": "THT, hand-fitted",
    "DigiKey": "0455860005-ND",
-   "MPN": "Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). Footprint = Mini-Fit Jr 5569-08A2 R/A with pegs: CHECK against Molex drawing 455860005"
+   "MPN": "Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). footprint from Molex drawing 455860000-SD rev A4"
   },
-  "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal",
+  "footprint": "mega-kvm-power:Molex_PCIe_455860005_2x04_P4.20mm_Horizontal",
   "in_bom": true,
   "pads": {
    "1": "IN2_RAW",

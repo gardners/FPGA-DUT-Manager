@@ -36,7 +36,7 @@ def build(S, P, ox, oy, r502='47R', half=False):
         if n == 1 and half:
             S.place('Connector_Generic:Conn_01x02', 'J50', 'IN1 +12V | GND', bx + 12.7, by + 15.24,
                     {'1': raw, '2': 'GND'},
-                    footprint='mega-kvm-power:Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal',
+                    footprint='mega-kvm-power:Phoenix_MKDS-5-2-9.52_1x02_P9.52mm_Horizontal',
                     fields={'MPN': 'Phoenix Contact 1714971 MKDS 5/2-9,5 2-pole PCB screw terminal, 9.5 mm, 30 A (UL), '
                                    '0.2-6 mm2 / AWG 24-10; pin 1 = +12 V (IN1), pin 2 = GND. The front-panel 4 mm '
                                    'banana sockets are wired to it (round 17g)',
@@ -52,10 +52,10 @@ def build(S, P, ox, oy, r502='47R', half=False):
         elif n == 2 and half:
             S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', 'PCIe 8-pin R/A', bx + 12.7, by + 25.4,
                     {'1': raw, '2': raw, '3': raw, '4': 'GND', '5': 'GND', '6': 'GND', '7': 'GND', '8': 'GND'},
-                    footprint='Connector_Molex:Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal',
+                    footprint='mega-kvm-power:Molex_PCIe_455860005_2x04_P4.20mm_Horizontal',
                     fields={'MPN': 'Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, '
                                    'board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). '
-                                   'Footprint = Mini-Fit Jr 5569-08A2 R/A with pegs: CHECK against Molex drawing 455860005',
+                                   'footprint from Molex drawing 455860000-SD rev A4',
                             'DigiKey': '0455860005-ND', 'Assembly': 'THT, hand-fitted'})
         elif n == 2:
             S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', 'PCIe 8-pin', bx + 12.7, by + 25.4,

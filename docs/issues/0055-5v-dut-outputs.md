@@ -572,3 +572,21 @@ Owner saved the Phoenix 1714971 (MKDS 5/2-9,5) and Molex 455860005 drawings for 
 these connectors at the rear, not the front, I think. IT's going to be bare, not in a box to begin with."
 So the three inputs (screw terminal, right-angle PCIe, drive-power header) move to the board's rear edge; outputs move
 as needed. The first boards run bare on the bench; the case follows later.
+
+### 2026-12-09 Progress: round 17h applied (agent, feature/power-halves)
+
+* Footprints from the owner's drawings: J50 = Phoenix MKDS 5/2-9,52 (drawing
+  00866522 rev 02, 03.03.2025: pitch 9.52, body 19.04 x 12.52 x 21.5 mm, pins
+  0.9 mm square, pin row 7.92 mm behind the wire-entry face; drill 1.4 mm vs
+  Phoenix's 1.3 mm "for information only"). J52 = Molex 455860005 (drawing
+  455860000-SD rev A4, 2024-05-24: pins 1.80 mm on a 4.20 x 4.20 mm grid,
+  circuits 1-4 in the row nearer the face, pegs 3.00 mm at 12.60 mm, 7.30 mm
+  from the circuit-1 row, mating face 13.9 mm from that row). KiCad's 5569
+  footprint (5.5 mm rows) was wrong for this part.
+* Owner: inputs at the rear (bare bench board first). The layout is turned
+  180 degrees: J50 / J52 / J53 / rocker J54 with the fuses, input FETs and
+  LTC4417 on the rear edge; CH0-3, 5VA/5VB, Mimas, GS105 on the front edge;
+  3V3 IN + 5V IN on the right edge, 3V3 OUT on the left (half 0 = right-hand
+  half). Mounting holes moved accordingly. Case list updated (positions
+  flipped; boards run bare first).
+* ERC 0, DRC 0 (unrouted); JLC CPL, THT BOM, renders regenerated.

@@ -371,3 +371,5 @@ with a TCA4307 per half because the MCP23017 clamps SDA/SCL to its VDD. ERC 0, D
 2026-12-09 (round 17f): JLC SMD-only BOM/CPL, hand-fitted THT BOM (DigiKey), resistors on JLC basic values, cost per board ~$146 (2) / ~$116 (5). ERC 0, DRC 0.
 
 2026-12-09 (round 17g): front-edge inputs: IN1 30 A screw terminal (panel banana sockets wired to it), right-angle PCIe-keyed Molex 0455860005, TE 350211-1 drive header (footprint from TE drawing). ERC 0, DRC 0.
+
+2026-12-09 (round 17h): inputs moved to the rear edge (layout turned 180 degrees), J50/J52 footprints from the Phoenix/Molex drawings. ERC 0, DRC 0.

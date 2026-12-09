@@ -8,7 +8,7 @@ not listed here but matched by THT_LIBS are THT too and must be added.
 
 THT_LIBS = ('Connector_JST:', 'Connector_Molex:', 'TerminalBlock_Phoenix:', 'Fuse:FuseHolder', 'Connector:Banana',
             'Connector:FanPinHeader', 'Connector_BarrelJack:', 'Connector_PinHeader_2.54mm:',
-            'mega-kvm-power:Molex_8981', 'mega-kvm-power:TE_MATE-N-LOK', 'mega-kvm-power:Phoenix_MKDS')
+            'mega-kvm-power:Molex_8981', 'mega-kvm-power:TE_MATE-N-LOK', 'mega-kvm-power:Phoenix_MKDS', 'mega-kvm-power:Molex_PCIe')
 
 
 def is_tht(footprint):
@@ -19,17 +19,17 @@ def is_tht(footprint):
 BOARD = {
     'FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165': ('ATO blade fuse holder, PCB, 30 A', 'Littelfuse', '178.6165.0002',
                                                     'WK6265-ND', 5.72, 4.379, 'footprint is drawn for this part; ATO fuses 25/15/10 A on the cable-side list'),
-    'Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal': ('IN1 input terminal, 2-pole PCB screw terminal 9.5 mm, 30 A (UL), '
+    'Phoenix_MKDS-5-2-9.52_1x02_P9.52mm_Horizontal': ('IN1 input terminal, 2-pole PCB screw terminal 9.5 mm, 30 A (UL), '
                                                      'AWG 24-10 / 0.2-6 mm2; the panel banana sockets are wired to it',
                                                      'Phoenix Contact', '1714971 (MKDS 5/ 2-9,5)', '277-1271-ND', 1.91, 1.323,
-                                                     'round 17g; footprint drill/outline assumed (Phoenix drawing not '
-                                                     'retrievable): check against the 1714971 drawing'),
-    'Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal': ('PCIe 8-pin input header, right angle, PCIe keyed, board lock',
+                                                     'footprint from Phoenix drawing 00866522/02 (9.52 mm, '
+                                                     'drill 1.4 mm); on the rear edge (round 17h)'),
+    'Molex_PCIe_455860005_2x04_P4.20mm_Horizontal': ('PCIe 8-pin input header, right angle, PCIe keyed, board lock',
                                                             'Molex', '0455860005 (Mini-Fit Jr PCI Express, 45586)',
                                                             '0455860005-ND', 4.94, 4.198,
-                                                            'round 17g; mating face on the front edge, latch up. Footprint '
-                                                            '= Mini-Fit Jr 5569-08A2 R/A with pegs: check against Molex '
-                                                            'drawing 455860005 (not retrievable here)'),
+                                                            'footprint from Molex drawing 455860000-SD rev A4 (4.2 x 4.2 '
+                                                            'mm grid, pegs 3.0 mm); mating face on the rear edge '
+                                                            '(round 17h), latch up'),
     'TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical': ('drive-power 4-pin header (mates a PC PSU 5.25-inch drive plug), 12 A',
                                                      'TE Connectivity', '350211-1 (Commercial MATE-N-LOK)', 'A1212-ND',
                                                      1.56, 1.327, 'footprint from TE drawing 350211 (1.78 mm holes, no '
