@@ -634,3 +634,12 @@ Owner request: route the power half-board for a JLC order tonight (2 layers,
   **4 layers** (F pours at 2 oz, In1/In2 GND, B signals), ~1.5-2 h more; or
   a 2-layer rework of the pours (several hours, uncertain). `out/fab/` is
   not committed.
+
+* Owner (2026-12-09, after the 2-layer report): "Q1: 4-layer probably makes sense. Q2: You do it." (Q2: the
+  footprint checks against the drawings; the lead does them.) Lead's check: the TI RPW0010A land pattern did not
+  match TI 4225183/A: bars now 0.30 x 2.40 mm, corner pins 1/4/7/10 L-shaped (pad + 0.25 mm arm to y +-1.2);
+  RPA0010A, J50 and J52 match; J53 still being checked.
+
+### 2026-12-09 Progress: 4-layer route (agent, feature/power-half-route)
+
+* 4 layers set up (JLC04161H-7628, 2 oz outer / 1 oz inner, In1/In2 solid GND); RPW0010A land pattern corrected to TI 4225183/A; LTC4417 turned 180 deg. GND fully connected (no islands; B.Cu GND fill 30 pieces, all via-stitched to the planes). 21 signal connections still open after Freerouting, being closed by hand; not orderable yet.

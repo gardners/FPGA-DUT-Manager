@@ -382,18 +382,18 @@ rear edge, and the outputs face the front.
 * Bare bench use: every connector is on an edge or plugged from above; the
   first boards run without a case.
 
-### Routing (round 18, 2026-12-09): 2 layers, 2 oz, JLCPCB
+### Routing (round 18, 2026-12-09): 4 layers, 2 oz outer, JLCPCB
 
-The half-board is routed for a JLCPCB order (2 layers, 1.6 mm, **2 oz outer
-copper**). **Status (2026-12-09, end of the agent's
-session): NOT orderable.** Signals route to within 9 open connections and the
-pours are intact, but with F.Cu given to the power pours every signal crosses
-on B.Cu, and the B.Cu GND plane ends up in 55 pieces (largest 2,061 of
-10,577 mm2) joined only through vias and small F.Cu GND islands: DRC still
-reports 38 GND disconnections, and the 25 A return path from the outputs
-(front) to the inputs (rear) runs through slotted copper. Recommendation:
-**4 layers** (F.Cu pours as now at 2 oz, In1 solid GND, In2 GND or a VBUS
-mirror, B.Cu signals); see "Result" at the end of this section.
+**Owner 2026-12-09: 4 layers** ("Q1: 4-layer probably makes sense."), after the
+2-layer attempt below cut the B.Cu GND plane into 55 pieces. Board: JLC 4-layer
+1.6 mm, stackup JLC04161H-7628 (7628 prepreg 0.2104 mm, core 1.065 mm),
+**2 oz outer, 1 oz inner**. Layers: F.Cu parts + all high-current pours (as
+designed for 2 layers); **In1.Cu solid GND; In2.Cu solid GND** (unbroken: no
+VBUS was needed there, the F.Cu VBUS pours stay under ~15 K at 25 A);
+B.Cu signals + a GND fill, stitched. Every through via and THT GND pad lands
+on both GND planes, so the GND fan-out vias of the SMD pads join them directly.
+
+**Status (2026-12-09 17:20): routing in progress, NOT orderable.** GND is now solid: no GND islands, the B.Cu GND fill (30 pieces) all lands on the inner planes through vias. Freerouting (keepout window 2.5 mm, inset 1.5 mm, LTC4417 turned 180 deg) leaves 21 signal connections open (LTC4417 sense V1/V2/V3/VS1/VS3, +3V3 x2, PG5VB x2, OVO5VA x2, EN5VA, ILI5VA, ILI5VB, DVI5VB, ID0, CH2_CTRL, IDLED, R613/R653 OUT5V pull-ups) plus 5 near-0.2 mm clearances and 7 dangling vias; these are being closed by hand-placed stored tracks. The RPW0010A land pattern follows TI 4225183/A (lead's check).
 
 **Flow (reproducible from the generator).** `tools/route.sh` builds the board
 without stored tracks, exports a Specctra DSN (`tools/route.py export`),
@@ -419,8 +419,10 @@ After a placement or netlist change run `tools/route.sh` again (DRC in
   dropped).
 
 **Rules (JLCPCB capabilities page, read 2026-12-09,
-jlcpcb.com/capabilities/pcb-capabilities)**: 2-layer, 2 oz outer: minimum
-track/space **0.16 / 0.16 mm**; PTH annular ring **>= 0.254 mm** for 2 oz;
+jlcpcb.com/capabilities/pcb-capabilities)**: multilayer, 2 oz outer: minimum
+track/space **0.15 / 0.15 mm** (2-layer 2 oz: 0.16); inner layers: **via hole
+to copper >= 0.2 mm, PTH hole to copper >= 0.3 mm** (in `.kicad_dru`; the GND
+planes keep 0.3 mm from all other-net copper anyway); PTH annular ring **>= 0.254 mm** for 2 oz;
 soldermask bridge needs >= 0.20 mm pad spacing (2 oz, any colour); copper
 >= 0.2 mm from a routed edge; legend >= 1.0 mm text, >= 0.15 mm line. The
 board rules (`gen_half.py` -> `.kicad_pro`, plus `.kicad_dru`): 0.2 mm
@@ -501,7 +503,7 @@ feed-forward cap (C609/C649) moved next to the FB divider, so the FB node
 is a few mm long and on the side away from SW. VIN5VB's B.Cu strip now runs
 behind column A (y 74-76) so the B.Cu under buck A's hot loop is GND.
 
-**Result (2026-12-09)**: placement, pours, fan-out, keepouts and the
+**2-layer attempt (2026-12-09, superseded by the 4-layer board above)**: placement, pours, fan-out, keepouts and the
 route/fab flow are done and reproducible; ERC 0. The last 2-layer routing
 (`tracks-half.json`, Freerouting 50 + 30 incremental passes) leaves 9 open
 signal connections (LTC4417 sense pins V1/V2/VS1/VS3, OVLO, ITI5VA,
