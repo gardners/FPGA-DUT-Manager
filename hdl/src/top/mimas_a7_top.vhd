@@ -379,11 +379,12 @@ begin
     type u16_arr is array (natural range <>) of unsigned(15 downto 0);
     type u32_arr is array (natural range <>) of unsigned(31 downto 0);
     constant CLKIN_BUFG : std_logic_vector(0 to 2) := "110";
-    -- IDELAYCTRL per clock region: HDMI1+HDMI2 share bank 16 (X0Y2) and
-    -- HDMI1's controller, HDMI3 has its own in bank 15 (X0Y1)
-    constant IDC_OWN : std_logic_vector(0 to 2) := "101";
+    -- IDELAYCTRL per clock region (shield pin plan v2, issue 0045): HDMI1
+    -- alone in bank 16 (X0Y2) with its own controller; HDMI2+HDMI3 share
+    -- bank 15 (X0Y1) and HDMI2's controller
+    constant IDC_OWN : std_logic_vector(0 to 2) := "110";
     type grp_arr is array (0 to 2) of string(1 to 10);
-    constant GRP : grp_arr := ("shd_b16_dg", "shd_b16_dg", "shd_b15_dg");
+    constant GRP : grp_arr := ("shd_b16_dg", "shd_b15_dg", "shd_b15_dg");
     signal s_pclk, s_de, s_hs, s_vs, s_lk, s_hd, s_is, s_pr : std_logic_vector(0 to SHIELD_RX - 1);
     signal s_ht, s_vt, s_ha, s_va : u16_arr(0 to SHIELD_RX - 1);
     signal s_hz : u32_arr(0 to SHIELD_RX - 1);
