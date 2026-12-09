@@ -179,6 +179,54 @@ Lead interpretation (defaults, veto-able):
 * Budget: 4 x 25 W = 100 W, about 9.3 A at 12 V on top of the DUT 12 V outputs. The input fuses and the LTC4417 path
   limit the sum, so check it against each input, especially the Molex 10 A input.
 
+### 2026-12-08 Progress: four 5 V buck outputs designed (agent, feature/power-5v-bucks)
+
+Generator `hardware/mega-kvm-power/tools/five_volt.py` (one `chain()` block
+used four times; `six_volt.py` removed) + `gen_main.py`, `input_stage.py`,
+`parts.py`, `placement.py`, `gen_footprints.py` (new RPA0010A land
+pattern), `lib/` (TPS56837 and TPS25970 symbols). Details, budget and
+thermal in `docs/hardware/power-board.md`, "5 V DUT outputs (issue 0055,
+owner round 16)".
+
+* **Chain per output** (J61-J63 = DUT5-7 via JP5-7 / CTRL5-7, J64 = K325T
+  via U11 P1.5): VBUS -> **TPS259470A** input eFuse (5 A, 14.8 V OVLO) ->
+  **TPS56837RPAR** buck (C22428366, 9,527 in stock, $2.49; 4.5-28 V, 8 A,
+  500 kHz, valley limit 6.0 A min) with **FXL1040-3R3-M** (C167229; stock
+  not shown by jlcsearch, Sunlord MWSA1004S-3R3MT C408483 as second source),
+  5.10 V -> **TPS25970ARPWR** output eFuse (C5219036, 2,986, $0.97; same
+  RPW package/pinout as the TPS259470; ILIM 6.03 A = 953 R, OVLO 5.90 V,
+  EN from the buck's PG) -> JST VH 2-pin (C160315, 167k).
+* **Ratings per output:** 5 A continuous, limit 5.5-6.4 A (below the
+  buck's 6.9 A minimum, so the eFuse trips and reports), 1.0 V/ms inrush,
+  ~5.0 V at the header at 5 A; ~1.75 W lost per chain (~93.5 %), 2.27 A
+  from VBUS at 12 V (2.6 A at 10.5 V); buck ~+32-40 K.
+* **Removed:** Molex pin 4 path (F4, SMBJ5.0A D600, C600/C601, 5V_PRESENT
+  divider R601/R602, D601 + R603, +5V strips); J53 pin 4 now NC. 6 V outlet
+  (U71-U73, L70, J70 Micro-Fit, D730, D740/D741). **U11 P1.1 now reads
+  /VALID1** (banana selected) for host power budgeting.
+* **Input budget (does not fit, reported):** 4 x 5 V at 5 A = 9.1 A at 12 V;
+  with the always-on group 13.2 A. Banana: fits (~6.8 A left for 12 V DUTs).
+  PCIe: 0.7 A over the 150 W spec (within the 15 A fuse). **Molex: 3.2 A
+  over**; with every output at full load on Molex, F3 (10 A) or the PSU's
+  OCP eventually opens and every output, the always-on group included,
+  goes off. Options in power-board.md: A host budget from P1.1 (rec.),
+  B banana for full racks, C second PCIe input, D lower ILIMs on DUT5-7.
+* **Board:** four 14.4 mm columns in the rear-right corner (x 170-228,
+  y 1-63), input eFuses on the VBUS pour with B.Cu strips to the columns;
+  fan rows moved 4 mm forward (y 64 + 17 k). Outline, holes, J10-J17,
+  J50-J54 unchanged; J61-J63 moved 1.6-2.2 mm left, J64 at x 216.5 (where
+  J70 was). Case rebuilt: rack "Conflicts / problems: none".
+* **Results:** ERC 0, DRC 0 (unconnected only), schematic parity clean;
+  BOM, CPL, PDF, renders regenerated.
+
+Defaults taken (veto-able): TPS56837 over TPS56637; input eFuse per buck;
+ILIM 6.03 A; 5.10 V; OVLO 5.90 V; output EN from PG; P1.1 = /VALID1; J64
+VH replaces J70; fan rows moved. Open (power-board.md "5 V DUT outputs:
+open questions"): input budget option, 5.1 vs 5.0 V, no reverse blocking on
+the TPS25970A, shunt default, case label `extra: ['6V']` -> `['K325T']`
+(case agent), corner heat (~7 W), large DUT input capacitance, inductor
+stock.
+
 ## 2026-12-09 owner round 17: split the power feed into two domains (logged before implementation)
 
 Round 16 (branch `feature/power-5v-bucks`, 4773bb6) put all four 5 A bucks on one VBUS: with the always-on
@@ -232,6 +280,46 @@ board; follow-up for the shield pin plan. Agent on feature/power-halves told.
   4.7 k LED + bleed on each 12 V output, green LED on each 5 V output; the agent keeps them on every output).
   Each half powers its own I2C logic and pull-ups; an unpowered half must not hold the bus low.
 
+### 2026-12-09 Progress: two identical half-boards designed (agent, feature/power-halves)
+
+Generator `tools/gen_half.py` + `tools/placement_half.py` (board
+`mega-kvm-power-half`, 115 x 138.5 mm); `five_volt.py` gained `half=True`,
+`input_stage.py` a master link (`link=True`); `build_all.sh` builds the half
+by default, the round-16 one board with `LEGACY=1` (the case still reads it).
+Details: `docs/hardware/power-board.md` "Two half-boards (round 17)".
+
+* **Per half:** own banana/PCIe/Molex inputs + LTC4417 + VBUS (no power link),
+  4 fixed 12 V channels CH0-3 (screw terminals), 2 fixed 5 V outlets 5VA/5VB
+  (JST VH, own buck + eFuses, 5 A), always-on eFuse with 1 Mimas outlet, the
+  GS105 jack, 4 fans (2 x EMC2302 behind a TCA9548A), TMP75. JP5-7/CSEL gone:
+  no output can change voltage. Every output has an output-fed live LED by its
+  connector (CH0-3 D101-D131, 5VA/B D602/D642, always-on D181).
+* **All outputs switched over I2C** (owner change, same day): U11 **TCA9539**
+  (0x74 + ID; not the TCA9535, whose 0x24-0x27 range collides with the front
+  panel's 0x25/0x26/0x27) drives the six enables, reads /FLT x 7, both 5 V PG
+  and /VALID1. Every EN has a 1 k + 20 k pull-down: off at power-up, in reset,
+  unpowered or while the pins are inputs. CTRL lines, J3, PRESENT gone.
+* **Chain = I2C + GND only** (owner refinement): J5 IN / J6 OUT, JST PH 3-pin
+  (GND, SDA, SCL), wired 1:1; no /INT, no supply. Each half pulls up from its
+  own 3.3 V through a Schottky; a TCA4307 (C880333) isolates the local
+  devices, so an unpowered half neither clamps nor back-feeds the bus. 3.3 V
+  bus: a 5 V Arduino needs a level shifter at its end.
+* **ID** JP3/JP4 (2 bits, up to 4 halves): TCA9539 0x74-0x77, TCA9548A
+  0x70-0x73, TMP75 0x48-0x4B, EMC2302 0x2E behind each switch.
+* **Master:** J54 rocker per half + optional J55 MASTER LINK (signal only:
+  one rocker switches both linked halves).
+* **Budget per half:** always-on ~2-2.5 A + 2 x 5 V full 4.54 A = ~7 A at
+  12 V; left for the four 12 V channels: PCIe ~5.5 A, Molex ~3 A, banana
+  ~13 A.
+* **Results:** ERC 0, DRC 0 (unrouted, parity clean), 302 parts; BOM, CPL,
+  PDF, renders in `hardware/mega-kvm-power/out/`.
+
+Open questions (numbered, rec + alt, in power-board.md "Round 17: open
+questions"): 1 one rocker + link vs rocker per half; 2 level shifter at a
+5 V controller vs on each half; 3 TCA9539 vs TCA9535; 4 STATUS header
+unfitted; 5 fan assignment spread over both halves. Case and shield changes
+listed in power-board.md "Changes needed elsewhere" (not done here).
+
 ### 2026-12-09 owner answers on the half-board questions (logged before implementation)
 
 Owner: "Q1. Rocker on each half. Q2: level shifter on each half-board. Or just use 5V I2C expanders? They don't need
@@ -258,6 +346,42 @@ Lead decisions (veto-able):
 * Q5: each half drives 4 of the 8 fans (the boards stay identical); which fans plug into which half is cabling:
   spread each area across both halves.
 
+### 2026-12-09 Progress: round 17b applied (agent, feature/power-halves)
+
+Implemented the owner answers / lead decisions above (details in
+power-board.md "Two half-boards (round 17)", rewritten):
+
+* Rocker on each half (J54); the J55 master link and its parts are gone.
+* Chain: JST PH 4-pin **GND, VIO, SDA, SCL** (B4B-PH-K-S C131334), IN = OUT
+  1:1. **Translator: TCA9517ADGKR** (C201698, 15k) instead of the PCA9306:
+  the PCA9306 datasheet requires VREF1 <= VREF2 - 0.6 V (VREF1 <= 3.3 V), so
+  with the local 3.3 V on VREF2/EN (needed to isolate an unpowered half) a
+  5 V controller fails, and with VIO on VREF2/EN 1.8/3.3 V controllers fail
+  and a dead half stays connected. The TCA9517A takes 0.9-5.5 V on the A side
+  and 2.7-5.5 V on the B side in either order, is high-Z when unpowered, and
+  puts its non-offset A side on the shared bus (halves in parallel), the
+  static-offset B side on the half's local 3.3 V bus. 10 k VIO pull-ups per
+  half (4 halves = 2.5 k, 2 mA at 5 V), 4.7 k local. 5 V Arduino, 3.3 V
+  Arduino and FPGA boards all connect directly (VIO from their I/O rail).
+  TCA4307 and the Schottky pull-ups removed.
+* **MCP23017-E/SP** (SPDIP-28, socket; C647352, only 97 in stock; SOIC
+  MCP23017-E/SO C47023, 2,836, as the same-chip fallback), local 3.3 V,
+  0x20 + ID, /RESET 10 k + 100 n. GPA0-5 = 6 enables, GPA7 (output-only) =
+  LOCATE LED, GPB7 unused; inputs /FLT0-3, /FLT_AON, /VALID1 and one OK line
+  per 5 V outlet (live and not faulted: /FLT on the PG divider, now
+  10 k / 15 k so it stays under VDD + 0.6 V at the 5.9 V OVLO).
+* STATUS header J4 removed. Fans: 4 per half; cabling spreads each area
+  over both halves (documented).
+* Address map (own bus): MCP23017 0x20-0x23, TCA9548A 0x70-0x73, TMP75
+  0x48-0x4B, EMC2302 0x2E behind each switch.
+* ERC 0, DRC 0 (unrouted), 298 parts. Case change list: two rocker holes,
+  new mounting holes, two halves, 5 V leads. Shield: no power-board
+  connection at all.
+
+Open (power-board.md "Round 17b: open questions"): 1 TCA9517A vs PCA9306,
+2 SPDIP socket vs SOIC, 3 combined 5 V OK line vs separate /FLT + PG,
+4 chain pull-ups on every half vs half 0 only.
+
 ### 2026-12-09 owner answers on round 17b (logged before implementation)
 
 Owner: "Q1: SOmething that works at 3.3V, so we dont have level converters on the I2C bus. If you need a level
@@ -275,6 +399,30 @@ Lead decisions:
   needed (agent confirms against the TPS259470/TPS25970 datasheets).
 * MCP23017 DIP-28 in a socket stays (1-5 boards, so low stock is fine). Q3: one OK line per 5 V outlet. Q4: 10 k
   chain pull-ups on every half.
+
+### 2026-12-09 Progress: round 17c applied (agent, feature/power-halves)
+
+* Chain = plain 3.3 V I2C: TCA9517A and VIO removed; J5/J6 JST PH 3-pin
+  GND/SDA/SCL (C131339), 1:1. 3.3 V controllers only; a 5 V Arduino needs its
+  own shifter at its end (documented, not on the board).
+* Datasheet check (quotes in power-board.md "Unpowered half"): **MCP23017
+  clamps** (DS20001952D abs max "-0.6V to (VDD + 0.6V)" on all pins, IIK for
+  VI > VDD); TCA9548A (SCPS207H: VI max 7 V, 5 V tolerant, hot insertion) and
+  TMP75 (SBOS288M: SDA/SCL abs max 6.5 V, not V+ + 0.3) do not. So each half
+  keeps a **TCA4307** (C880333; 3.3 V both sides; SCPS270B 7.3.5 high-Z below
+  UVLO) between the chain and its local devices, and the chain pull-ups (10 k
+  per half) are fed from the local 3.3 V through a BAT54WS. TI's common-node
+  caveat (8.2.1.2) concerns a controller that is itself behind a buffer; ours
+  sits on the shared node, one buffer per path (8.2.1.1 allows two).
+* EN drive: MCP23017 VOH >= VDD - 0.7 V -> EN >= 2.35 V worst case through
+  1 k / 20 k vs VUVLO(R) max 1.223 V (TPS25947) and VEN_ON max 1.26 V
+  (TPS56837); VOL 0.6 V -> EN <= 0.57 V vs falling minimum 1.0 V. No output
+  buffer needed.
+* Kept: MCP23017-E/SP in a DIP socket, one OK line per 5 V outlet, 10 k
+  chain pull-ups on every half. ERC 0, DRC 0 (unrouted), 298 parts.
+* Open: 1 TCA4307 per half (rec) vs MCP23017 behind a mux channel without a
+  buffer (alt).
+
 * Owner (same day): "So is it possible to have dual I2C headers, one for 5V arduino and one for 3.3V? For arduino it
   would go in to that one on the first board, then chain via 3.3V out to 3.3V in I2C on the 2nd board."
   Lead: yes. Each half gets three I2C headers: **3V3 IN** and **3V3 OUT** (the plain 3.3 V chain, PH 3-pin) and
@@ -284,6 +432,25 @@ Lead decisions:
   I2C pins high-impedance and 5.5 V tolerant when unpowered, so an unused 5V IN (no Arduino) and an unpowered half
   both stay off the bus. The B side's ~0.5 V buffered low is well below the ATmega's 0.3 x 5 V input low. Only one
   5V IN in a chain may be used (one controller).
+
+### 2026-12-09 Progress: round 17d applied (agent, feature/power-halves)
+
+* Each half has three I2C headers: J7 **5V IN** (JST PH 4-pin: GND, +5V from
+  the Arduino, SDA, SCL; C131334), J5 **3V3 IN** and J6 **3V3 OUT** (PH 3-pin,
+  plain 3.3 V chain, 1:1). TCA4307 isolation kept.
+* Behind 5V IN: **TCA9517ADGKR** U19 (C201698). B side (VCCB = Arduino 5 V,
+  ~0.5 V buffered low) to the Arduino; A side (VCCA = local 3.3 V, reference
+  only, hard low) on the shared chain beside the TCA4307 IN sides; EN tied to
+  VCCB; 10 k pull-ups to the Arduino 5 V. Checked in SCPS245E: any supply
+  order (9); I/Os 5.5 V tolerant and drivers off while VCCB < 2.5 V or
+  VCCA < 0.8 V (7.1, 9), so an unused 5V IN or an unpowered half stays off
+  the bus; "the A-side can be connected directly to any other buffer", only
+  the B side must not see rise-time accelerators (7.1); "VCCA is only used to
+  provide the 0.3 x VCCA reference" (the Arduino powers U19).
+* One controller per chain (one 5V IN or one 3.3 V controller). Limitation:
+  the Arduino reaches the chain through the half it plugs into, so that half
+  (half 0) must be powered.
+* ERC 0, DRC 0 (unrouted), 304 parts. Case list: three I2C headers per half.
 
 ### 2026-12-09 owner: JLC assembles; SMD except where THT makes sense mechanically
 
@@ -298,3 +465,27 @@ THT parts included where JLC can fit them.
   3.3V. There's no separate 3.3V supply. so add the regulator." So the TCA4307 stays, and each half gets a small
   3.3 V LDO fed from the 5V IN header's +5V that supplies the TCA9517A's VCCA (reference only), so a 5 V Arduino
   reaches every live half whichever half it is plugged into.
+
+### 2026-12-09 Progress: round 17e applied (agent, feature/power-halves)
+
+* MCP23017-E/SO (SOIC-28W, C47023, 2,836) replaces the DIP-28 + socket. Every
+  other part was already SMD except the mechanically justified THT ones
+  (banana sockets, ATO fuse holders, power/signal connectors, fan headers,
+  screw terminals, barrel jack, ID headers).
+* Every fitted part has an LCSC number except F1-F3: no ATO PCB fuse holder is
+  in the JLC catalogue, so they are consigned (or hand-soldered). New picks:
+  UNI-ROYAL/Samsung basic passives, 470 uF 25 V polymer 10x10 SMD (C5246547),
+  BCIHP1040SC-3R3M inductor (C2921228, 236), KT-0603G / 19-217 LEDs, L78L33
+  C14170, KF128 terminals C474952, Mini-Fit 2-pin C234186, PJ-102AH C3096093
+  (129; PJ-102A C20518877 second source), Mini-Fit 2x4 C293503 (PCIe keying
+  to check), TE 350211-1 C305826 for the Molex 8981 header.
+* 5V IN: U19's VCCA now comes from an XC6206P332MR-G LDO (U20, C5446, basic)
+  on the Arduino's 5 V, with A-side pull-ups via BAT54WS + 10 k, so a 5 V
+  Arduino plugged into any half reaches every live half even if its own half
+  is off; the dead half's TCA4307 is high-Z.
+* `tools/jlc_export.py` writes `out/mega-kvm-power-half-jlc-bom.csv` (79
+  lines) and `-jlc-cpl.csv` (302 placements). Rotations to check in JLC's
+  preview listed in power-board.md "Assembly at JLC". LTC4417 stock is 20.
+* Estimated parts cost per board: ~$156 for 2 boards, ~$105 for 5 (incl. $3
+  per extended line per order; excl. PCB/assembly fees).
+* ERC 0, DRC 0 (unrouted).

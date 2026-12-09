@@ -344,3 +344,26 @@ Switched by the TCA9535 U11 P1.5 (0x24), which is now fitted by default;
 Fan block moved another 20 mm forward (y 60-131); outline and holes
 unchanged. pcb_build now fills the zones deterministically. ERC 0, DRC 0,
 parity clean. See power-board.md "6 V outlet" and issue 0055.
+
+## 2026-12-09 Owner round 17: two identical half-boards (agent, feature/power-halves)
+
+The one board is split into two identical 115 x 138.5 mm half-boards
+(`hardware/mega-kvm-power/mega-kvm-power-half/`), each with its own inputs,
+LTC4417 and VBUS (no power link), 4 fixed 12 V channels, 2 fixed 5 V
+outlets, the always-on group (1 Mimas, GS105 jack, 4 fans) and an I2C
+expander (TCA9539, 0x74 + ID) that switches every output; the chain between
+halves is I2C + GND only (JST PH 3-pin IN/OUT). The round-16 one board
+(`mega-kvm-power-main`) is legacy (`LEGACY=1`). ERC 0, DRC 0. Details:
+issue 0055 progress note of 2026-12-09 and power-board.md "Two half-boards
+(round 17)".
+
+2026-12-09 (round 17b): rocker per half (no master link); every output on an MCP23017 (DIP socket, 0x20 + ID);
+chain JST PH 4-pin GND/VIO/SDA/SCL through a TCA9517A per half (any controller 1.8-5.5 V, unpowered half isolated);
+STATUS header removed; the shield no longer connects to the power board. ERC 0, DRC 0.
+
+2026-12-09 (round 17c): the chain is a plain 3.3 V I2C bus (JST PH 3-pin GND/SDA/SCL, 3.3 V controller only),
+with a TCA4307 per half because the MCP23017 clamps SDA/SCL to its VDD. ERC 0, DRC 0.
+
+2026-12-09 (round 17d): third I2C header per half, J7 "5V IN" (PH 4-pin) with a TCA9517A, so a 5 V Arduino joins the 3.3 V chain. ERC 0, DRC 0.
+
+2026-12-09 (round 17e): JLC-assembly ready: SMD MCP23017, LCSC numbers for every part (ATO fuse holders consigned), JLC BOM/CPL in out/; 5V IN reference LDO. ERC 0, DRC 0.

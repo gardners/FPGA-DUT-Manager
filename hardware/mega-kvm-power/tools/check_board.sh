@@ -1,6 +1,6 @@
 #!/bin/sh
 # Quick iteration helper: regenerate one board's schematic + PCB, run ERC and
-# DRC (with schematic parity) and summarise. Usage: tools/check_board.sh main|inputs
+# DRC (with schematic parity) and summarise. Usage: tools/check_board.sh half|main|inputs
 set -e
 cd "$(dirname "$0")/.."
 KICAD_CLI=${KICAD_CLI:-"flatpak run --command=kicad-cli org.kicad.KiCad"}

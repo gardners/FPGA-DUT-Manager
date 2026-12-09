@@ -13,7 +13,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kigen import Schematic, write_project  # noqa: E402
 import input_stage  # noqa: E402
 import five_volt  # noqa: E402
-import six_volt  # noqa: E402
 from parts import (B5819W, EFUSE_A, EFUSE_L, FAN_CTRL, FAN_HDR, FAN_SW, FP_C1206, FP_R1206,  # noqa: E402,F401
                    HOLE_M3, I2C_MUX, LDO, LED_G, NFET, SS34, TSENS, c, r)
 
@@ -201,11 +200,11 @@ P(r('4k7'), 'R1', bx + 10.16, by + 43.18, {'1': 'VBUS', '2': 'LEDVB'})
 P(LED_G, 'D1', bx + 17.78, by + 50.8, {'A': 'LEDVB', 'K': 'GND'}, rot=90)
 # shared OVLO divider: 1.2 V * (113k + 10k) / 10k = 14.8 V
 P(r('113k'), 'R2', bx + 35.56, by + 43.18, {'1': 'VBUS', '2': 'OVLO'},
-  fields={'Note': 'OVLO 14.8 V shared by the 10 VBUS eFuses (8 DUT, always-on, 6 V buck input U71)'})
+  fields={'Note': 'OVLO 14.8 V shared by the 13 VBUS eFuses (8 DUT, always-on, 4 x 5 V buck input U65-U68)'})
 P(r('10k'), 'R3', bx + 43.18, by + 43.18, {'1': 'OVLO', '2': 'GND'})
 P(c('100n'), 'C6', bx + 50.8, by + 43.18, {'1': 'OVLO', '2': 'GND'})
-S.text('VBUS 12 V nominal, 25 A max (input fuse). Sum of DUT limits (8 x 5 A + 5 A)\n'
-       'exceeds the input: the input fuse/PSU is the total limit.', bx + 2.54, by + 53.34, 1.27)
+S.text('VBUS 12 V nominal, 25 A max (input fuse). Sum of limits (8 x 5 A + 5 A + 4 x 5 A buck inputs)\n'
+       'exceeds every input: the input fuse/PSU is the total limit (see power-board.md budget).', bx + 2.54, by + 53.34, 1.27)
 
 # ---------------------------------------------------------------- control header + status
 bx, by = 302.26, 147.32
@@ -233,18 +232,18 @@ nets = {'VCC': '+3V3', 'GND': 'GND', 'SDA': 'SDA', 'SCL': 'SCL', '~{INT}': '~{I2
         'A0': 'EXA0', 'A1': 'EXA1', 'A2': 'EXA2', 'P10': '~{FLT_AON}'}
 for k in range(8):
     nets['P0%d' % k] = '~{FLT%d}' % k
-nets['P11'] = '5V_PRESENT'          # issue 0055: Molex +5 V present (divider R601/R602)
+nets['P11'] = '~{VALID1}'           # 0055 round 16: low = banana input valid = selected (full 12 V budget)
 for k, n in enumerate(five_volt.CHANNELS):   # 0055: 5 V eFuse EN = channel n on and set to 5 V
     nets['P1%d' % (2 + k)] = 'EN5V%d' % n
-# 0055 round 15: the dedicated 6 V outlet (six_volt.py) is switched and read back here
-nets['P15'] = '6V_CTRL'             # output: 6 V outlet on (via R700 1 k; R701 20 k pull-down)
-nets['P16'] = '~{FLT6V}'            # /FLT of the 6 V input and output eFuses (U71, U72)
-nets['P17'] = '6V_PG'               # OUT6V present (20 k / 20 k divider)
+# 0055 round 16: the K325T 5 V outlet (five_volt.py chain 3) is switched and read back here
+nets['P15'] = 'K5V_CTRL'            # output: K325T outlet on (via 1 k; 20 k pull-down)
+nets['P16'] = '~{FLTK}'             # /FLT of the K325T input and output eFuses
+nets['P17'] = 'K5V_PG'              # OUT5VK present (10 k / 20 k divider)
 S.place('Interface_Expansion:TCA9535PWR', 'U11', 'TCA9535PWR', ex, ey, nets,
         footprint='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm',
         fields={'LCSC': 'C130204', 'Note': 'fitted (0055 round 15); P00-07 /FLT0-7 (5-7: 12 V or 5 V output), '
-                                           'P10 /FLT_AON, P11 5V_PRESENT, P12-14 EN5V5-7, '
-                                           'P15 6V outlet enable (output), P16 /FLT6V, P17 6V_PG'})
+                                           'P10 /FLT_AON, P11 /VALID1 (banana selected), P12-14 EN5V5-7, '
+                                           'P15 K325T outlet enable (output), P16 /FLTK, P17 K5V_PG'})
 P(c('100n'), 'C7', bx + 83.82, by + 15.24, {'1': '+3V3', '2': 'GND'})
 for k, (net, to) in enumerate([('EXA0', 'GND'), ('EXA1', 'GND'), ('EXA2', '+3V3')]):
     a, b = ('1', '2') if to == 'GND' else ('2', '1')
@@ -268,8 +267,8 @@ for k in range(8):
             footprint=HOLE_M3['fp'])
 
 S.text('Notes\n'
-       '* eFuse = TPS259470A (auto-retry, owner 2026-11-27; the L latch-off part is unstocked).\n'
-       '  All 14 eFuses (DUT, 5 V, 6 V outlet, always-on) the same part. EN/UVLO threshold 1.2 V: 3.3 V logic drives it directly.\n'
+       '* eFuse = TPS259470A (auto-retry, owner 2026-11-27; the L latch-off part is unstocked): 13 on VBUS\n'
+       '  (8 DUT, always-on, 4 x 5 V buck input). The 4 x 5 V outputs use TPS25970A (7 A). EN/UVLO 1.2 V: 3.3 V logic drives it.\n'
        '* 20k pull-downs: everything off when the shield is unplugged, unpowered or in reset.\n'
        '* Reverse current blocked (back-to-back FETs inside the eFuse). OVLO 14.8 V cuts all outputs.\n'
        '* No quick-output-discharge in TPS25947: the LED + 4k7 (2.5 mA) bleeds an unloaded output.\n'
@@ -279,11 +278,8 @@ S.text('Notes\n'
 # ---------------------------------------------------------------- input stage (0047 round 12)
 input_stage.build(S, P, 609.6, 15.24)
 
-# ---------------------------------------------------------------- 5 V DUT outputs (issue 0055)
+# ---------------------------------------------------------------- 5 V DUT outputs (issue 0055 round 16)
 five_volt.build(S, P, 12.7, 419.1)
-
-# ---------------------------------------------------------------- dedicated 6 V outlet (0055 round 15)
-six_volt.build(S, P, 317.5, 419.1)
 
 if __name__ == '__main__':
     os.makedirs(OUTDIR, exist_ok=True)

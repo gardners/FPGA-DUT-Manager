@@ -1,10 +1,11 @@
 #!/bin/sh
-# Regenerate the power board (one board since 0047 owner round 12) and its
-# outputs: schematic (Python generator) -> ERC -> board (pcbnew Python) -> DRC
+# Regenerate the power HALF-BOARD (two identical halves per KVM since 0055
+# owner round 17, 2026-12-09) and its outputs: schematic (Python generator) -> ERC -> board (pcbnew Python) -> DRC
 # (with schematic parity) -> schematic PDF, BOM and CPL CSVs, 3D renders (PNG).
 #
-# The separate input boards (mega-kvm-power-inputs, -inputs-lm74700) are
-# legacy and no longer built; LEGACY=1 tools/build_all.sh rebuilds them too.
+# Legacy, not built by default: the round-16 one board (mega-kvm-power-main;
+# the case generator still reads it until the case follows round 17) and the
+# separate input boards (-inputs, -inputs-lm74700). LEGACY=1 rebuilds them too.
 # KiCad 10 runs as a flatpak; override KICAD_CLI / KICAD_PY if it is native.
 set -e
 cd "$(dirname "$0")/.."
@@ -12,13 +13,14 @@ KICAD_CLI=${KICAD_CLI:-"flatpak run --command=kicad-cli org.kicad.KiCad"}
 KICAD_PY=${KICAD_PY:-"flatpak run --command=python3 org.kicad.KiCad"}
 mkdir -p out
 
-BOARDS=main
+BOARDS=half
 python3 tools/gen_footprints.py
-python3 tools/gen_main.py
+python3 tools/gen_half.py
 if [ -n "$LEGACY" ]; then
+    python3 tools/gen_main.py
     python3 tools/gen_inputs.py
     python3 tools/gen_inputs_lm74700.py
-    BOARDS="main inputs"
+    BOARDS="half main inputs"
 fi
 $KICAD_PY tools/pcb_build.py $BOARDS 2>&1 | grep -v -i 'gtk-warning' || true
 
@@ -35,6 +37,8 @@ for b in $BOARDS; do
     # Placement only: the board is unrouted, so this is for review/costing.
     $KICAD_CLI pcb export pos --format csv --units mm --side both --exclude-dnp \
         -o out/$p-cpl.csv $p/$p.kicad_pcb >/dev/null
+    # JLC assembly BOM / CPL (0055 round 17e)
+    python3 tools/jlc_export.py $b
     $KICAD_CLI pcb render --side top --width 1600 --height 1000 -o out/$p-top.png $p/$p.kicad_pcb >/dev/null 2>&1 || true
     $KICAD_CLI pcb render --side bottom --width 1600 --height 1000 -o out/$p-bottom.png $p/$p.kicad_pcb >/dev/null 2>&1 || true
     echo "$b: $(grep 'ERC messages' out/$b-erc.rpt)"
