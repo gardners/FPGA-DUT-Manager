@@ -5,12 +5,11 @@ Issue 0045 (owner rounds 1-7), ADR 0007 (links between boards), pin plan
 `hardware/mega-kvm-shield/` (shield) and `hardware/mega-kvm-shield/kbd-sub/`
 (keyboard sub-board, two per Mimas).
 
-Status (2026-12-07, routing round 2): **both boards fully routed**,
-ERC 0/0 and DRC 0 errors / 0 warnings on both (silkscreen included), 0
-unconnected items. TMDS as generated 100 ohm pairs on the JLC04161H-7628
-stackup. `make fab` writes the JLCPCB package. Before ordering: see
-"Before fab" (Mimas measurements, the impedance check in JLC's calculator,
-rotation and stock checks) and "Open choices".
+Status (2026-12-09, pin plan v2): **both boards fully routed**, ERC 0/0
+and DRC 0 errors / 0 warnings on both (silkscreen included), 0 unconnected.
+TMDS as generated 100 ohm pairs, every pair straight on F.Cu with no via
+(pin plan v2, `shield-pinplan.md`). J11 DNF. `make fab` writes the JLCPCB
+package. Before ordering: see "Before fab" and "Open choices".
 
 ## How the projects are built
 

@@ -509,3 +509,42 @@ Done; details and how to re-run in `docs/hardware/shield.md` "Routing".
 Owner, verbatim: "So reorder the HDMI pairs on the FPGA side now, so that the routing is as simple and straight as possible. We are using FPGAs, it is one of the benefits :)" and "let me know when both boards are ready on main/master for me to look at and make any final requests for changes before I order them all."
 
 Plan: assign the P13 header pins to HDMI1/HDMI2 lanes (true LVDS/TMDS-capable P/N pairs, same banks, INVERT for P/N swaps where that straightens a pair) so every TMDS pair runs on one layer without vias; change the XDC/HDL pin plan, rerun make test + Vivado build (timing), re-route the shield, DRC/ERC 0, refresh the fab package. Main moves only with a hwtest-proven bitstream built from the new pin plan.
+
+## 2026-12-09 progress: pin plan v2, straight TMDS (branch feature/shield-pinplan)
+
+Owner 2026-12-09: "reorder the HDMI pairs on the FPGA side now, so that the
+routing is as simple and straight as possible"; also THT silk ("values by
+their THT footprints") and J11 no longer used (0055 round 17).
+
+* **Pin plan v2** (`boards/mimas_a7/shield_v1.xdc`,
+  `docs/hardware/shield-pinplan.md` "v2 changes"). Receptacle pin order
+  forces the clock east of its data on P13 and west of it on P12; with the
+  clock on a clock-capable pair, P13 holds one such port and P12 two:
+  HDMI1 P13 rows 11/12/13/16 (D2/D1/D0/CLK, clock B17/B18 SRCC), HDMI2 P12
+  rows 4/5/6/7 (CLK J20/J21 SRCC, D0, D1, D2), HDMI3 unchanged. Moved in
+  the shield build only: DUT0 JTAG/UART -> P12 rows 23/25/26, DUT1 KIO10/9
+  -> P13 row 10, neighbour UART -> P13 A13/B15, shield I2C -> P13 row 23,
+  PK TCK -> H14, DUT3 TDO -> H17, DUT3 keyboard -> P13 18A/18B/25B,
+  dut0_vio_sense -> B22. Normal build unchanged. No P/N swaps (INVERT 000).
+  IDELAYCTRL groups: HDMI1 own (bank 16), HDMI2+HDMI3 share bank 15.
+  **Cost**: the shield bitstream on a board without a shield no longer
+  reaches the bodge harness's DUT0 JTAG/UART or DUT1 keyboard (nothing on a
+  harness is ever driven).
+* `make test` green (45 HDL tests, 1014 dutctl, 52 relay_core). Vivado
+  `SHIELD_RX=3` build of b1590cb: **TIMING NOT MET, WNS -0.389 ns**, WHS
+  +0.013; failing paths are internal logic (mosaic in c0, core/ttap in
+  rx_c0), not the shield I/O. The unchanged base 2db2624 built the same way
+  fails worse (WNS -1.044 ns, core/nrx and core/krx paths): pre-existing on
+  feature/foundation, not caused by the pin move.
+  `build/vivado-shield/supervisor-b1590cbc.bit` (in the agent worktree).
+* **Shield**: every TMDS pair on F.Cu, no via, no crossing (HDMI2 jogs east
+  past the front cut-out); the In2 GND island is gone. Skew 0 in every pair.
+  Re-routed: ERC 0/0, DRC 0 violations (silk included), 0 unconnected on
+  both boards. `make fab` refreshed.
+* **J11 DNF**: DNP in design.py (out of BOM/CPL), silk "J11 POWER CTRL DNF".
+  Footprint kept, so PWR_CTL/PRESENT on expander A and HDL/dutctl stay.
+* **THT silk**: reference + function + pin 1 for the 2x40 sockets ("P1 P12
+  2x40 SOCKET (underside)"), J9/J10 ("2x6 11mm SOCKET (underside) to KBD
+  SUB-BOARD" + "1"), sub-board J1 ("2x6 to shield" + "1"); JB1/J13/J1/J12/
+  J14/HDMI already labelled; socket row/A/B texts now 1.0 mm. There are no
+  THT resistors on either board.
