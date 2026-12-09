@@ -528,3 +528,5 @@ Owner saved the Phoenix 1714971 (MKDS 5/2-9,5) and Molex 455860005 drawings for 
 these connectors at the rear, not the front, I think. IT's going to be bare, not in a box to begin with."
 So the three inputs (screw terminal, right-angle PCIe, drive-power header) move to the board's rear edge; outputs move
 as needed. The first boards run bare on the bench; the case follows later.
+* Owner (same day): "Q1. Tin is fine." The PCIe input J52 becomes the tin-plated Molex 455860105 (PCIe-CEM version,
+  same drawing 455860000-SD and footprint as 455860005).
