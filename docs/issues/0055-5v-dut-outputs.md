@@ -489,3 +489,19 @@ THT parts included where JLC can fit them.
 * Estimated parts cost per board: ~$156 for 2 boards, ~$105 for 5 (incl. $3
   per extended line per order; excl. PCB/assembly fees).
 * ERC 0, DRC 0 (unrouted).
+
+### 2026-12-09 merged; owner: all THT parts hand-fitted (logged before implementation)
+
+`feature/power-halves` merged into `feature/foundation` (5bca59b) on the owner's word ("mer power halves").
+
+Owner: "Any THT parts I can deal with myself. Prices in USD or AUD? If its cheaper for me to fit all the THT parts
+after buying them via digikey, that's what I want to do. q2: er, which PCIe header? Oh, the power connectors? Sounds
+like more THT parts for me to put on here. Q3: See above. But, yes, using more common resistor values is smart."
+
+Lead plan (round 17f, branch feature/power-halves):
+* JLC assembles the SMD parts only; **every THT part is left off the JLC BOM/CPL** and bought by the owner (DigiKey)
+  and hand-fitted: banana sockets, fuse holders, PCIe/Molex/Mini-Fit/VH/PH/XH connectors, screw terminals, fan
+  headers, barrel jack, ID headers. A separate THT BOM with DigiKey part numbers and prices.
+* PCIe input: the PCIe-keyed Molex 45558-0002 (bought by the owner) replaces the JLC-stocked 39-28-1083.
+* Resistors moved to JLC basic values where the circuit allows (re-check every divider and limit).
+* Prices were USD (jlcsearch); the report gives USD with an AUD estimate.
