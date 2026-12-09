@@ -41,6 +41,10 @@ architecture rtl of eth_mac_tx is
   signal tag   : std_logic := '0';
   signal tci   : unsigned(11 downto 0) := (others => '0');
   signal minl  : unsigned(LEN_W - 1 downto 0) := (others => '0');   -- 60 or 64
+  -- source of output byte cnt, decided a cycle ahead (issue 0073: no cnt
+  -- compares in front of the CRC): 0 mem_data, 1 x"81", 2 x"00" (tag byte
+  -- 13 or padding), 3 TCI high, 4 TCI low
+  signal bsel  : natural range 0 to 4 := 0;
 begin
   busy     <= '0' when state = S_IDLE else '1';
   mem_addr <= addr;
@@ -75,6 +79,7 @@ begin
           tx_en <= '1';
           if cnt = 7 then
             txd   <= x"D5";
+            if n /= 0 then bsel <= 0; else bsel <= 2; end if;   -- byte 0
             cnt   <= (others => '0');
             addr  <= addr + 1;          -- byte 0 is on mem_data next cycle
             state <= S_DATA;
@@ -86,18 +91,26 @@ begin
         when S_DATA =>
           -- tagged: output bytes 12..15 are the tag; the slot address holds
           -- at base + 12 from output byte 11 to 14 (one-cycle read latency)
-          if tag = '1' and cnt = 12 then
-            b := x"81";
+          case bsel is
+            when 1 => b := x"81";
+            when 2 => b := x"00";       -- tag byte 13, padding
+            when 3 => b := "0000" & std_logic_vector(tci(11 downto 8));
+            when 4 => b := std_logic_vector(tci(7 downto 0));
+            when others => b := mem_data;
+          end case;
+          -- byte cnt + 1
+          if tag = '1' and cnt = 11 then
+            bsel <= 1;
+          elsif tag = '1' and cnt = 12 then
+            bsel <= 2;
           elsif tag = '1' and cnt = 13 then
-            b := x"00";
+            bsel <= 3;
           elsif tag = '1' and cnt = 14 then
-            b := "0000" & std_logic_vector(tci(11 downto 8));
-          elsif tag = '1' and cnt = 15 then
-            b := std_logic_vector(tci(7 downto 0));
-          elsif cnt < n then
-            b := mem_data;
+            bsel <= 4;
+          elsif cnt + 1 < n then
+            bsel <= 0;
           else
-            b := x"00";                 -- padding
+            bsel <= 2;                  -- padding
           end if;
           txd  <= b;
           crc  <= crc32_byte(crc, b);

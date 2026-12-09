@@ -42,6 +42,9 @@ architecture rtl of text_rx_tap is
   signal left    : unsigned(15 downto 0) := (others => '0');
   signal cnt     : unsigned(15 downto 0) := (others => '0');
   signal m0, m1  : std_logic_vector(47 downto 0) := (others => '0');
+  -- the MACs, shifted one byte per destination byte (issue 0073: no
+  -- idx-indexed byte mux in the rx_c0 compare path)
+  signal ms0, ms1: std_logic_vector(47 downto 0) := (others => '0');
   signal vl      : unsigned(11 downto 0) := (others => '0');
   signal b12     : std_logic_vector(7 downto 0) := (others => '0');
   signal tagged  : std_logic := '0';
@@ -83,6 +86,7 @@ begin
             if rxd = x"D5" then st <= S_DATA; else st <= S_PRE; end if;
             idx <= (others => '0');
             ok0 <= '1'; ok1 <= '1'; ok <= '1';
+            ms0 <= m0; ms1 <= m1;
             tagged <= '0'; skip <= "00";
           end if;
         when S_PRE =>
@@ -107,8 +111,10 @@ begin
             i := to_integer(idx);
             idx <= idx + 1;
             if i < 6 then
-              if rxd /= m0(47 - 8 * i downto 40 - 8 * i) then ok0 <= '0'; end if;
-              if rxd /= m1(47 - 8 * i downto 40 - 8 * i) then ok1 <= '0'; end if;
+              if rxd /= ms0(47 downto 40) then ok0 <= '0'; end if;
+              if rxd /= ms1(47 downto 40) then ok1 <= '0'; end if;
+              ms0 <= ms0(39 downto 0) & x"00";
+              ms1 <= ms1(39 downto 0) & x"00";
             elsif i = 6 then
               if ok0 = '0' and ok1 = '0' then ok <= '0'; end if;
             end if;

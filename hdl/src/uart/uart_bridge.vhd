@@ -71,6 +71,9 @@ end entity;
 
 architecture rtl of uart_bridge is
   constant RING : natural := 2 ** TX_RING_AW;
+  -- RING - (tx_accepted - tx_emitted), kept as its own counter (issue 0073:
+  -- the admission compare no longer follows two 32-bit subtractions)
+  signal free_r : unsigned(31 downto 0) := to_unsigned(RING, 32);
 
   -- counters
   signal rx_seq, tx_accepted, tx_emitted, rx_seq_at_clear : unsigned(31 downto 0) := (others => '0');
@@ -140,7 +143,8 @@ begin
 
   ---------------------------------------------------------------- main
   process (clk)
-    variable used, free : unsigned(31 downto 0);
+    variable free       : unsigned(31 downto 0);
+    variable fi, fd     : boolean;
     variable vcount     : unsigned(9 downto 0);
     variable p          : unsigned(9 downto 0);
     variable want_snap  : boolean;
@@ -154,8 +158,12 @@ begin
       utx_valid <= '0';
       want_snap := false;
 
-      used := tx_accepted - tx_emitted;
-      free := to_unsigned(RING, 32) - used;
+      free := free_r;
+      fi := false; fd := false;
+      -- pragma translate_off
+      assert free_r = to_unsigned(RING, 32) - (tx_accepted - tx_emitted)
+        report "uart_bridge: free_r out of step" severity failure;
+      -- pragma translate_on
 
       -- admission ---------------------------------------------------------
       if adm_valid = '1' then
@@ -181,12 +189,13 @@ begin
         ring_wd     <= wr_data;
         wr_ptr      <= wr_ptr + 1;
         tx_accepted <= tx_accepted + 1;
+        fd := true;
       end if;
 
       -- TX drain ------------------------------------------------------------
       case tx_state is
         when T_IDLE =>
-          if used /= 0 and utx_ready = '1' and out_enable = '1' then
+          if free /= RING and utx_ready = '1' and out_enable = '1' then
             ring_ra  <= tx_emitted(TX_RING_AW - 1 downto 0);
             tx_state <= T_READ;
           end if;
@@ -199,11 +208,18 @@ begin
           txh_wa     <= tx_emitted(6 downto 0);
           txh_wd     <= ring_rd;
           tx_emitted <= tx_emitted + 1;
+          fi := true;
           tx_state   <= T_WAIT;
         when T_WAIT =>
           tx_state <= T_IDLE;           -- let utx_ready fall
       end case;
       -- utx_ready drops the cycle after utx_valid; T_IDLE checks it again.
+
+      if fi and not fd then
+        free_r <= free_r + 1;
+      elsif fd and not fi then
+        free_r <= free_r - 1;
+      end if;
 
       -- RX ------------------------------------------------------------------
       if urx_valid = '1' then
