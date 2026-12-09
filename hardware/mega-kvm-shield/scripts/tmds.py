@@ -44,7 +44,8 @@ PITCH = 2.54
 # HDMI receptacle pads (rear-edge slots, gen_pcb.py): x of the pad centres
 PAD_X = 111.495
 ESD_X = {'hi': 107.6, 'lo': 105.0}   # TPD4E05U06 centres (staggered: courtyards are 3.09 long)
-CONV_END = 102.5                    # spread buses are at receptacle pitch from here
+CONV_END = 102.5
+P12_XMIN = 26.5                     # P12 pair centrelines stay east of this (front cut-out step at x 23)                    # spread buses are at receptacle pitch from here
 SPREAD = 3.0                        # pitch of the long horizontals of HDMI1/2 (room for the via pairs)
 LANES = ('CLK', 'D0', 'D1', 'D2')   # bottom -> top at the receptacle (pin 1 = D2+ is the highest)
 
@@ -174,13 +175,26 @@ def build(hdmi_pads, plan):
         esd[port] = {'hi': (ESD_X['hi'], (y['D2'] + y['D1']) / 2), 'lo': (ESD_X['lo'], (y['D0'] + y['CLK']) / 2)}
 
     # long-run heights: HDMI3 at receptacle pitch, HDMI1/2 spread so the via pairs fit
+    p13 = sorted([p for p in pairs if p.hdr == 'P13'], key=lambda p: p.row)
+    # P13 horizontals run at the receptacle pitch unless some cross (pin plan
+    # v1 did: then B.Cu verticals with via pairs need the 3 mm spread)
+    for p in p13:
+        p.xc = rowx(p.row) - PITCH / 4
+    spread = any(q.xc < p.xc and tr[q.port][q.lane] < tr[p.port][p.lane] for p in p13 for q in p13)
+
     def run_y(p):
         k = LANES.index(p.lane)
-        if p.hdr == 'P12':
+        if p.hdr == 'P12' or not spread:
             return tr[p.port][p.lane]
         return tr[p.port]['CLK'] + k * SPREAD
 
-    p13 = sorted([p for p in pairs if p.hdr == 'P13'], key=lambda p: p.row)
+    # P12 ports whose verticals would pass the front cut-out (x < 23 at
+    # y 59-78) jog east together right after the escape
+    shift = {}
+    for p in pairs:
+        if p.hdr == 'P12':
+            xc = rowx(p.row) - PITCH / 4
+            shift[p.port] = max(shift.get(p.port, 0.0), P12_XMIN - xc)
     # which P13 verticals are crossed by a horizontal from the west -> B.Cu
     for p in p13:
         p.ty = run_y(p)
@@ -278,14 +292,22 @@ def build(hdmi_pads, plan):
             esc_p = [(xr, ay), (xr, 85.5), (xr - 0.46, 85.04)]
             esc_n = [(xr, by), (xr - 1.27, by - 1.27), (xr - 1.27, 85.5), (xr - 0.81, 85.04)]
             y0 = 85.04
-            body = [(xc, y0), (xc, ty + 1.0), (xc + 1.0, ty), (xw, trc)]
+            dx = shift.get(p.port, 0.0)
+            if dx > 0:
+                body = [(xc, y0), (xc, y0 - 0.4), (xc + dx, y0 - 0.4 - dx), (xc + dx, ty + 1.0),
+                        (xc + dx + 1.0, ty), (xw, trc)]
+            else:
+                body = [(xc, y0), (xc, ty + 1.0), (xc + 1.0, ty), (xw, trc)]
             Pp = esc_p + offset(body, D)[1:] + endp['P'][1:]
             Nn = esc_n + offset(body, -D)[1:] + endp['N'][1:]
             skew = L(Nn) - L(Pp)
-            x0 = xr - 0.46
-            bp, used = bumps(x0, 84.74, -1, skew)
-            assert abs(Pp[3][0] - x0) < 1e-6 and Pp[3][1] < 84.74 - used - 0.3, (p.net_p, Pp[3], used)
-            Pp = Pp[:3] + bp + Pp[3:]
+            # bumps on P (the shorter line) at the start of its first long vertical
+            x0 = xc + dx + D
+            k = [i for i in range(2, len(Pp) - 1) if abs(Pp[i][0] - x0) < 1e-6 and abs(Pp[i + 1][0] - x0) < 1e-6][0]
+            ys = Pp[k][1] - 0.3
+            bp, used = bumps(x0, ys, -1, skew)
+            assert Pp[k + 1][1] < ys - used - 0.3, (p.net_p, Pp[k + 1], used)
+            Pp = Pp[:k + 1] + bp + Pp[k + 1:]
             poly('F.Cu', p.net_p, Pp)
             poly('F.Cu', p.net_n, Nn)
             ry = 90.99

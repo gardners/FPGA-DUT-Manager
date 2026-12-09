@@ -174,6 +174,12 @@ for slot, yc in KBD_J5.items():
     j = only('KBD%sJ' % slot)
     j.Reference().SetVisible(False)      # in the label instead (it sat on the board edge)
     add_text('%s  KEYBOARD %s (J5)' % (j.GetReference(), slot), 102.7, yc, 1.2, 90)
+_h = only('B2B')
+_h.Reference().SetVisible(False)
+add_text('%s 2x6 to shield' % _h.GetReference(), KBD_B2B[0] + 3.6, KBD_B2B[1], 1.0, 90)
+_pp = {q.GetNumber(): q.GetPosition() for q in _h.Pads()}
+_dy = 1 if _pp['1'].y > _pp['3'].y else -1          # beyond pad 1, away from pad 3
+add_text('1', pcbnew.ToMM(_pp['1'].x) - X0, Y0 - pcbnew.ToMM(_pp['1'].y) - _dy * 2.2, 1.0, 0)
 B = pcbnew.B_SilkS
 add_text('A: DUT0 (P12) / DUT2 (P13)', 102.7, KBD_J5['A'], 1.0, 90, B)
 add_text('B: DUT3 (P12) / DUT1 (P13)', 102.7, KBD_J5['B'], 1.0, 90, B)

@@ -344,9 +344,12 @@ HAND_12V = [  # (layer, width, Mimas points)
     ('F', 1.0, [(20.0, -4.2), (21.5, -5.2), (25.5, -5.2)]),
     ('F', 1.0, [(25.5, -5.2), (24.6, -6.1), (24.6, -11.3), (25.5, -12.2)]),
     ('F', 0.6, [(24.6, -8.4), (25.5, -8.4)]),
-    # P12 rows 1-2 -> buck input capacitor (C18 pad 1)
-    ('F', 1.0, [(13.005, 88.646), (17.0, 92.641), (17.0, 120.0), (19.3, 122.3), (25.525, 122.3)]),
+    # P12 rows 1-2 -> buck input capacitor (C18 pad 1): on B.Cu between J13's
+    # pins and the HDMI2 termination stubs (pin plan v2), then up through two vias
+    ('B', 1.0, [(13.005, 88.646), (15.6, 91.241), (15.6, 121.0)]),
+    ('F', 1.0, [(15.6, 120.0), (15.6, 121.0), (16.9, 122.3), (25.525, 122.3)]),
 ]
+HAND_12V_VIAS = [(15.6, 120.0), (15.6, 121.0)]
 
 # ---------------------------------------------------------------- clusters
 occupied = []
@@ -523,17 +526,43 @@ _p1, _p2 = [tomimas(p.GetPosition()) for p in sorted(_j1.Pads(), key=lambda p: p
 SP.place('+12V', silk.grid(_p1[0] - 5.5, _p1[0] - 8.0, _p1[1], _p1[1] - 1.0, 0.25), 1.2, 0, bold=True)
 SP.place('GND', silk.grid(_p2[0] - 5.5, _p2[0] - 8.0, _p2[1], _p2[1] - 1.0, 0.25), 1.2, 0, bold=True)
 SP.place('J1 12V IN', silk.grid(_p1[0], _p1[0] + 4, _p2[1] - 6.0, _p2[1] - 9.0, 0.25), 1.0, 0)
+# Through-hole / hand-fitted parts (owner 2026-12-09): reference, what it is
+# and pin 1 on the top silk, so it is unambiguous what goes where
 for side, dy in (('P12', 0.0), ('P13', KBD_DY)):
-    SP.place('KBD SUB-BOARD (under)', silk.grid(KBD_B2B[0] - 5.0, KBD_B2B[0] - 9.0, KBD_B2B[1] + dy, KBD_B2B[1] + dy, 0.25), 1.0, 90)
+    j = only('B2B' + side)
+    j.Reference().SetVisible(False)
+    SP.place('%s 2x6 11mm SOCKET (underside) to KBD SUB-BOARD' % j.GetReference(),
+             silk.grid(KBD_B2B[0] - 5.0, KBD_B2B[0] - 9.0, KBD_B2B[1] + dy, KBD_B2B[1] + dy, 0.25), 1.0, 90)
+
+
+def pin1(fp, num='1', txt='1'):
+    p = [q for q in fp.Pads() if q.GetNumber() == num][0]
+    x, y = tomimas(p.GetPosition())
+    cands = [(x + dx, y + dy) for (dx, dy) in ((-1.9, 0), (0, 1.9), (0, -1.9), (1.9, 0), (-1.9, 1.9), (-1.9, -1.9),
+                                                (1.9, 1.9), (1.9, -1.9), (-2.6, 0), (0, 2.6), (0, -2.6))]
+    SP.place(txt, cands, 1.0, 0, bold=True)
+
+
+for side in ('P12', 'P13'):
+    pin1(only('B2B' + side))
+_j11 = only('RELAYJ')
+_j11.Reference().SetVisible(False)
+_c11 = crt(_j11)
+SP.place('J11 POWER CTRL  DNF (not fitted)', silk.grid((_c11[0] + _c11[2]) / 2 - X0, (_c11[0] + _c11[2]) / 2 - X0,
+                                                     Y0 - _c11[1] + 1.4, Y0 - _c11[1] + 4.0, 0.25), 1.0, 0, bold=True)
 SP.place('MEGA-KVM SHIELD rev A', silk.grid(80.0, 70.0, 80.5, 78.5, 0.25), 1.6, 0, bold=True)
 SP.place('2026-12  issue 0045', silk.grid(80.0, 70.0, 77.8, 76.0, 0.25), 1.0, 0)
 SP.place('Mimas RJ45 / USB / S12 / P2 / DC jack cut-out', silk.grid(9.0, 9.0, 45.0, 45.0), 1.0, 90, required=False)
-SP.place('P12', silk.grid(10.0, 14.0, 80.0, 81.0, 0.25), 1.5, 0, bold=True)
-SP.place('P13', silk.grid(ROW1_X - 5, ROW1_X - 7, P13_A_Y + 7.0, P13_A_Y + 9.5, 0.25), 1.5, 0, bold=True)
+for cl in ('P12', 'P13'):
+    only(cl).Reference().SetVisible(False)
+SP.place('%s P12  2x40 SOCKET (underside)' % only('P12').GetReference(),
+         silk.grid(24.0, 30.0, 80.0, 81.5, 0.25), 1.2, 0, bold=True)
+SP.place('%s P13  2x40 SOCKET (underside)' % only('P13').GetReference(),
+         silk.grid(ROW1_X + 22, ROW1_X + 28, P13_A_Y + 7.0, P13_A_Y + 9.5, 0.25), 1.2, 0, bold=True)
 _xnc = ROW1_X + 35.5 * 2.54
-SP.place('34-39 NC', silk.grid(_xnc, _xnc, P12_A_Y - 2.6, P12_A_Y - 5.0, 0.25), 0.8, 0)
+SP.place('34-39 NC', silk.grid(_xnc, _xnc, P12_A_Y - 2.6, P12_A_Y - 5.0, 0.25), 1.0, 0)
 SP.place('34-39 NC', silk.grid(_xnc, _xnc - 4, P13_A_Y + 2.54 + 2.4, P13_A_Y + 2.54 + 4.0, 0.25)
-         + silk.grid(_xnc, _xnc - 4, P13_A_Y - 2.4, P13_A_Y - 4.0, 0.25), 0.8, 0, required=False)
+         + silk.grid(_xnc, _xnc - 4, P13_A_Y - 2.4, P13_A_Y - 4.0, 0.25), 1.0, 0, required=False)
 if SP.misses:
     print('  silk: no room for', SP.misses)
 
@@ -634,6 +663,8 @@ def via_at(netname, mx, my, d=VIA_D_STD, drill=0.3):
 for (ly, w, pts) in HAND_12V:
     for a, b in zip(pts, pts[1:]):
         track(K(*a), K(*b), '+12V', w, pcbnew.F_Cu if ly == 'F' else pcbnew.B_Cu)
+for (mx, my) in HAND_12V_VIAS:
+    via_at('+12V', mx, my, 0.8, 0.4)
 for (layer, netname, w, a, b) in TM['tracks']:
     track(K(*a), K(*b), netname, w, LAYER[layer])
 for (netname, mx, my) in TM['vias']:

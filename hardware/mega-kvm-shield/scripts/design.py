@@ -15,17 +15,20 @@ HDMI_DUTS = [1, 2, 3]     # DUTs with a header HDMI receiver on the shield
 REVISION = 0x01           # shield revision strapped on TCA6424A port 0
 
 # --------------------------------------------------------------------------
-# Header pin plan, shield-pinplan.md v1. Keys: (row, column). Rows 1-2 VIN,
+# Header pin plan, shield-pinplan.md v2. Keys: (row, column). Rows 1-2 VIN,
 # 9/15/21 VADJ 3.3 V, 3/8/14/20/24/27/30/33/40 GND, 34-39 configuration pins
 # (never connected). Column A = P, column B = N of each pair. Spares are
 # left unconnected (no pad net).
 # --------------------------------------------------------------------------
 HEADER_PLAN = {
+    # Pin plan v2 (issue 0045, owner 2026-12-09): every TMDS pair straight
+    # and on one layer: HDMI2/HDMI3 on P12 (clock west of its data), HDMI1
+    # alone on P13 (clock east). boards/mimas_a7/shield_v1.xdc.
     'P12': {
-        (4, 'A'): 'DUT0_TCK', (4, 'B'): 'DUT0_UART_FROM',
-        (5, 'A'): 'DUT0_TDO', (5, 'B'): 'DUT0_UART_TO',
-        (6, 'A'): 'DUT0_TDI', (6, 'B'): 'DUT3_TDO',
-        (7, 'A'): 'DUT0_TMS', (7, 'B'): 'PK_TCK',
+        (4, 'A'): 'HDMI2_CLK_P', (4, 'B'): 'HDMI2_CLK_N',
+        (5, 'A'): 'HDMI2_D0_P', (5, 'B'): 'HDMI2_D0_N',
+        (6, 'A'): 'HDMI2_D1_P', (6, 'B'): 'HDMI2_D1_N',
+        (7, 'A'): 'HDMI2_D2_P', (7, 'B'): 'HDMI2_D2_N',
         (10, 'A'): 'PK_KIO10', (10, 'B'): 'PK_KIO9',
         (11, 'A'): 'PK_KIO8', (11, 'B'): 'PK_TDO',
         (12, 'A'): 'HDMI3_CLK_P', (12, 'B'): 'HDMI3_CLK_N',
@@ -34,31 +37,31 @@ HEADER_PLAN = {
         (17, 'A'): 'DUT0_KIO8', (17, 'B'): 'PK_TMS',
         (18, 'A'): 'HDMI3_D1_P', (18, 'B'): 'HDMI3_D1_N',
         (19, 'A'): 'HDMI3_D2_P', (19, 'B'): 'HDMI3_D2_N',
-        (22, 'A'): None, (22, 'B'): 'PK_TDI',          # 22A = SP_P12_H17
-        (23, 'A'): 'NB_UART_TX', (23, 'B'): 'NB_UART_RX',
-        (25, 'A'): 'I2C_SCL', (25, 'B'): 'I2C_SDA',
-        (26, 'A'): 'DUT3_KIO10', (26, 'B'): 'DUT3_KIO9',
+        (22, 'A'): 'DUT3_TDO', (22, 'B'): 'PK_TDI',
+        (23, 'A'): 'DUT0_TCK', (23, 'B'): 'DUT0_UART_FROM',
+        (25, 'A'): 'DUT0_TDO', (25, 'B'): 'DUT0_UART_TO',
+        (26, 'A'): 'DUT0_TDI', (26, 'B'): 'DUT0_TMS',
         (28, 'A'): 'DUT3_TCK', (28, 'B'): 'DUT3_UART_FROM',
         (29, 'A'): 'DUT3_TDI', (29, 'B'): 'DUT3_UART_TO',
-        (31, 'A'): 'DUT3_TMS', (31, 'B'): 'DUT3_KIO8',
+        (31, 'A'): 'DUT3_TMS', (31, 'B'): 'PK_TCK',
         (32, 'A'): 'HDMI3_SCL', (32, 'B'): 'HDMI3_SDA',
     },
     'P13': {
         (4, 'A'): 'DUT1_TCK', (4, 'B'): 'DUT1_UART_FROM',
         (5, 'A'): 'DUT1_TDO', (5, 'B'): 'DUT1_UART_TO',
         (6, 'A'): 'DUT1_TDI', (6, 'B'): 'DUT2_TDO',
-        (7, 'A'): 'DUT1_TMS', (7, 'B'): None,           # SP_P13_B22
-        (10, 'A'): 'HDMI1_D0_P', (10, 'B'): 'HDMI1_D0_N',
-        (11, 'A'): 'HDMI1_CLK_P', (11, 'B'): 'HDMI1_CLK_N',
-        (12, 'A'): 'HDMI2_CLK_P', (12, 'B'): 'HDMI2_CLK_N',
-        (13, 'A'): 'HDMI1_D1_P', (13, 'B'): 'HDMI1_D1_N',
-        (16, 'A'): 'DUT1_KIO10', (16, 'B'): 'DUT1_KIO9',
+        (7, 'A'): 'DUT1_TMS', (7, 'B'): None,           # FPGA: dut0_vio_sense (bodge fallback only)
+        (10, 'A'): 'DUT1_KIO10', (10, 'B'): 'DUT1_KIO9',
+        (11, 'A'): 'HDMI1_D2_P', (11, 'B'): 'HDMI1_D2_N',
+        (12, 'A'): 'HDMI1_D1_P', (12, 'B'): 'HDMI1_D1_N',
+        (13, 'A'): 'HDMI1_D0_P', (13, 'B'): 'HDMI1_D0_N',
+        (16, 'A'): 'HDMI1_CLK_P', (16, 'B'): 'HDMI1_CLK_N',
         (17, 'A'): 'DUT1_KIO8', (17, 'B'): None,         # SP_P13_A19
-        (18, 'A'): 'HDMI1_D2_P', (18, 'B'): 'HDMI1_D2_N',
-        (19, 'A'): 'HDMI2_D0_P', (19, 'B'): 'HDMI2_D0_N',
+        (18, 'A'): 'DUT3_KIO9', (18, 'B'): 'DUT3_KIO8',
+        (19, 'A'): 'NB_UART_RX', (19, 'B'): None,        # SP_P13_B16
         (22, 'A'): 'DUT2_KIO9', (22, 'B'): 'DUT2_KIO10',
-        (23, 'A'): 'HDMI2_D1_P', (23, 'B'): 'HDMI2_D1_N',
-        (25, 'A'): 'HDMI2_D2_P', (25, 'B'): 'HDMI2_D2_N',
+        (23, 'A'): 'I2C_SCL', (23, 'B'): 'I2C_SDA',
+        (25, 'A'): 'NB_UART_TX', (25, 'B'): 'DUT3_KIO10',
         (26, 'A'): 'HDMI1_SCL', (26, 'B'): 'HDMI1_SDA',
         (28, 'A'): 'HDMI2_SCL', (28, 'B'): 'HDMI2_SDA',
         (29, 'A'): 'DUT2_TCK', (29, 'B'): 'DUT2_UART_FROM',
@@ -359,7 +362,8 @@ for b in range(8):
     relay[str(3 + b)] = 'PWR_CTL%d' % b
 part('J', 'Connector_Generic:Conn_01x11', 'POWER CTRL (pin 2 = key)',
      'Connector_PinHeader_2.54mm:PinHeader_1x11_P2.54mm_Vertical', relay, S_EXP,
-     'RELAYJ', descr='1x11 pin header, pin 2 pulled for keying', lcsc='C42372503',
+     'RELAYJ', descr='1x11 pin header, pin 2 pulled for keying; DNF since 0055 round 17 '
+     '(the power board is switched over I2C from the Arduino)', lcsc='C42372503', dnp=True,
      mpn='hanxia HX PZ2.54-1x11P ZZ (pull pin 2 after assembly)', assembly='THT')
 # PRESENT: the power board pulls it to 3.3 V through 10 k; weak pull-down here
 R('100k', 'PWRB_PRESENT', 'GND', S_EXP, 'EXPA')

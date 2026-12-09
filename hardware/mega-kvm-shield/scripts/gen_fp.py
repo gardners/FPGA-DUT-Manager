@@ -56,9 +56,9 @@ def socket():
     s += line(x0, y0, x0, y1, 'F.SilkS')
     s += line(x1, y0, x1, y1, 'F.SilkS')
     for r in (1, 10, 20, 30, 40):
-        s += text(str(r), (r - 1) * P, -P - 2.3, 'F.SilkS', 0.8)
-    s += text('A', -2.2, 0, 'F.SilkS', 0.8)
-    s += text('B', -2.2, -P, 'F.SilkS', 0.8)
+        s += text(str(r), (r - 1) * P, -P - 2.3, 'F.SilkS', 1.0)
+    s += text('A', -2.2, 0, 'F.SilkS', 1.0)
+    s += text('B', -2.2, -P, 'F.SilkS', 1.0)
     s += rect(33 * P - P / 2 + 0.1, y0 + 0.1, 38 * P + P / 2 - 0.1, y1 - 0.1, 'F.Fab', 0.1)
     s += text('34-39 NC', 35.5 * P, 2.6, 'F.SilkS', 0.8)
     for r in range(1, n + 1):

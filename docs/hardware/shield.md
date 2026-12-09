@@ -89,9 +89,9 @@ JLCPCB 4-layer impedance-controlled stackup **JLC04161H-7628**, 1.6 mm
 | prepreg 7628, 0.2104 mm, er 4.4 | | |
 | In1.Cu | 0.5 oz | **GND**, solid |
 | core ~1.065 mm | | |
-| In2.Cu | 0.5 oz | **+3V3** plane, with a **GND island** under the B.Cu TMDS sections |
+| In2.Cu | 0.5 oz | **+3V3** plane |
 | prepreg 7628, 0.2104 mm, er 4.4 | | |
-| B.Cu | 1 oz | signals, TMDS verticals of HDMI1/2, 12 V |
+| B.Cu | 1 oz | signals, 12 V (no TMDS since pin plan v2) |
 
 **TMDS: W = 0.20 mm, S = 0.15 mm (edge to edge) -> 99.5 ohm differential**
 on either outer layer. Computed with `scripts/zdiff.py`, a 2D quasi-static
@@ -114,66 +114,51 @@ calculator for JLC04161H-7628, L1 and L4, differential, to confirm
 100 ohm +- 10 %; if it disagrees by more than a few ohm, change
 `tmds.W`/`tmds.S` and run `make route`.
 
-### TMDS layout (`scripts/tmds.py`)
+### TMDS layout (`scripts/tmds.py`; pin plan v2, 2026-12-09)
 
-* **Why two layers.** HDMI3 (P12 rows 12/13/18/19) leaves its header in the
-  same order as its receptacle's pins, so all four pairs run on F.Cu with
-  no via: down from P12, one turn, straight into the receptacle. HDMI1 and
-  HDMI2 share P13 rows 10-25, interleaved and in the **reverse** order of
-  their receptacle pins (pin 1 = D2+ is the highest), so they cannot be
-  routed on one layer: the longest run of the 8 pairs already in the right
-  order is 2 pairs. Every P13 pair is therefore an "L": a vertical from the
-  header up to its own height, then a horizontal into its receptacle. A
-  horizontal crosses exactly the verticals east of it that turn higher;
-  those verticals run on **B.Cu** (straight out of the through-hole socket
-  pin, so no via there) and change to F.Cu once, just before their corner,
-  through a via pair with a **GND stitching via on each side**. HDMI1 D0
-  and CLK (rows 10/11) are crossed by nothing and stay on F.Cu. That is
-  **6 via transitions**, the minimum for this pin order (8 pairs minus 2).
-* **Reference planes.** F.Cu pairs run over In1 GND everywhere. Under the
-  B.Cu verticals In2 is a GND island (zone priority 1 over the +3V3 plane,
-  covering the escapes and the verticals with >= 1.8 mm margin), so they
-  run over solid GND as well, and the stitching vias tie In1 and the island
-  together at every layer change. No pair crosses a plane split.
-* **Long runs.** HDMI3 runs at the receptacle pitch (1.5 mm between pair
-  centres); HDMI1/2 run at 3.0 mm so each via pair fits between the
-  horizontals, and converge to 1.5 mm with 45-degree jogs at x 98-102.5.
+* **Pin plan v2** (owner 2026-12-09: "reorder the HDMI pairs on the FPGA
+  side now, so that the routing is as simple and straight as possible";
+  `docs/hardware/shield-pinplan.md` "v2 changes"). Receptacle pins run D2,
+  D1, D0, CLK from the top. HDMI1 alone on P13 (rows 11/12/13 = D2/D1/D0,
+  clock on row 16), HDMI2 on P12 rows 4 (clock)/5/6/7 = CLK/D0/D1/D2,
+  HDMI3 on P12 rows 12/13/18/19 as before. Every pair is now an "L" on
+  **F.Cu only, with no via and no crossing**: out of the socket, one
+  45-degree jog where needed (HDMI2 shifts east past the front cut-out
+  step), one turn, straight into the receptacle, over the solid In1 GND
+  plane. (v1 needed 6 B.Cu/F.Cu transitions and an In2 GND island; both
+  are gone, In2 is one +3V3 plane again.)
 * **Escape.** At each socket pin pair the line on the outer pin (P13: A =
   P; P12: B = N) passes through the gap between the inner row's pads, the
-  other goes straight; they join at 0.35 mm pitch 1.5 mm past the pins.
-  The outer line is ~3 mm longer there; **accordion bumps on the shorter
-  line right after the escape** bring the in-pair skew to **0.000 mm**
-  (computed on the generated geometry, corners included).
+  other goes straight; they join at 0.35 mm pitch 1.5 mm past the pins. The
+  outer line is ~3 mm longer there; **accordion bumps on the shorter line**
+  at the start of its first long straight bring the in-pair skew to
+  **0.000 mm** (computed on the generated geometry, corners included).
 * **Receptacle end.** Each port passes two TPD4E05U06 **flow-through**: the
   pair runs over pins 1/2 -> 10/9 (and 4/5 -> 7/6) at 0.5 mm pitch, as in
-  TI's layout. The NC pins 6/7/9/10 therefore carry the line's net in
-  `design.py` (they are "free" pins in the symbol: ERC-clean). The two parts
-  are staggered in x (their courtyards are 3.09 mm long, the pair pitch is
-  1.5 mm). ESD GND: pin 3 <-> pin 8 under the part plus a via between the
-  pairs. Then a 0.25 mm jog to the receptacle's pads (P, GND, N at
-  0.5 mm); the receptacle GND pins 2/5/8/11 go to vias behind the pads
-  (under the body).
+  TI's layout; the NC pins 6/7/9/10 carry the line's net in `design.py`
+  ("free" pins in the symbol: ERC-clean). The two parts are staggered in x
+  (their courtyards are 3.09 mm long, the pair pitch is 1.5 mm). ESD GND:
+  pin 3 <-> pin 8 under the part plus a via between the pairs. Then a
+  0.25 mm jog to the receptacle's pads (P, GND, N at 0.5 mm); the
+  receptacle GND pins 2/5/8/11/17 go to vias behind the pads.
 * **Terminations at the receiver end.** The 8 x 49.9 ohm to +3V3 per port
-  now sit at the **header pins** (P13: south of the socket in the overhang;
-  P12: north of it) with 2-3 mm stubs, because the receiver is the FPGA a
-  few cm further on the Mimas; at the receptacle they left the whole shield
-  run as an unterminated stub. Their +3V3 vias land in the +3V3 plane
-  outside the GND island.
-* **Lengths** (mm, P = N in every pair):
+  sit at the **header pins** (P13: south of the socket in the overhang;
+  P12: north of it) with 2-3 mm stubs (one stub per pair on B.Cu with a via,
+  as the F.Cu escape uses the gap), because the receiver is the FPGA a few
+  cm further on the Mimas.
+* **Lengths** (mm, P = N in every pair; `python3 scripts/tmds.py`):
 
-  | Port | CLK | D0 | D1 | D2 | spread | layers |
-  |---|---|---|---|---|---|---|
-  | HDMI1 (P13) | 102.7 | 108.9 | 105.2 | 96.1 | 12.8 | CLK, D0 F.Cu; D1, D2 B->F |
-  | HDMI2 (P13) | 122.1 | 107.9 | 101.4 | 99.9 | 22.2 | all B->F |
-  | HDMI3 (P12) | 92.5 | 88.4 | 74.2 | 70.2 | 22.3 | all F.Cu |
+  | Port | CLK | D0 | D1 | D2 | spread |
+  |---|---|---|---|---|---|
+  | HDMI1 (P13) | 90.0 | 99.1 | 103.2 | 107.2 | 17.2 |
+  | HDMI2 (P12) | 129.1 | 125.1 | 121.0 | 117.0 | 12.1 |
+  | HDMI3 (P12) | 92.5 | 88.4 | 74.2 | 70.2 | 22.3 |
 
-  The pairs of a port are **not** length-matched to each other: the spread
-  comes from where the header pins are. HDMI allows 0.2 character + 1.78 ns
-  of inter-pair skew at the sink connector (4.5 ns at 742.5 Mbit/s); 22 mm
-  of FR4 is about 0.15 ns, and the receiver aligns each lane on its own
-  (IDELAY / bit slip) anyway. Matching to < 2 mm would need up to 22 mm of
-  pair meanders per port. See "Open choices".
-* No P/N swaps: `INVERT` stays all zero.
+  The pairs of a port are not length-matched to each other: HDMI allows
+  0.2 character + 1.78 ns of inter-pair skew at the sink connector (4.5 ns
+  at 742.5 Mbit/s); 22 mm of FR4 is about 0.15 ns, and the receiver aligns
+  each lane on its own (IDELAY / bit slip).
+* No P/N swaps: `INVERT` stays "000".
 
 ### Placement round 2 (owner 2026-12-07: "moving things around so that the HDMI routing is cleaner")
 
@@ -399,6 +384,10 @@ Also on this input: an SMBJ15A TVS, 2 x 10 uF, and the 5 V buck.
 
 ### Power control, 1x11 pin header, pin 2 removed (key): master shield only
 
+**DNF since 2026-12-09** (0055 round 17: the power board is now switched
+over I2C from the Arduino). The footprint stays (silk "J11 POWER CTRL DNF");
+it is marked DNP in the schematic and left out of the BOM and CPL.
+
 | Pin | Signal |
 |---|---|
 | 1 | GND |
@@ -468,7 +457,7 @@ the key afterwards.
 | J5-J8 | 2x6 box header, R/A | C19193821 | Lian Xin XDFH-0259-2*6P | Extended | 4029 | THT |
 | J13 | 2x5 box header, R/A (physical keyboard) | C19193820 | Lian Xin XDFH-0259-2*5P | Extended | 1580 | THT |
 | J1 | Mini-Fit Jr 2-pin vertical | C234186 | Molex 39-28-1023 (5566-02A, no pegs) | Extended | 17.5 k | THT |
-| J11 | 1x11 pin header | C42372503 | hanxia HX PZ2.54-1x11P ZZ | Extended | 959 | THT |
+| J11 | 1x11 pin header (**DNF** since 2026-12-09) | C42372503 | hanxia HX PZ2.54-1x11P ZZ | Extended | 959 | not fitted |
 | J12 | 1x6 pin header R/A | C32713265 | hanxia HX PZ2.54-1x6P WZ | Extended | 7663 | THT |
 | J14 | 1x3 pin header | C49257 | BOOMELE 2.54-1*3P | Extended | 393 k | THT |
 | P1, P2 | 2x40 socket 8.5 mm = **2 x 2x20** butted | C5124634 (x2 each) | BOOMELE 2.54-2*20P | Extended | 5413 | HAND |
@@ -598,18 +587,17 @@ shifting goes on the front-panel board.
    FH-00285 (C2685105, 2x6, 11 mm body, 3 mm tails) with a CJT A2541WV-2x6P
    (C225521, 2.54 mm plastic) on the sub-board: 13.54 mm board gap as in
    `geometry.py`. Only ~300 in stock: buy them with the first order.
-3. **In2 is no longer one +3V3 plane** (round 2): a GND island replaces it
-   under the B.Cu TMDS sections so those pairs have a GND reference. The
-   +3V3 plane goes round the island; nothing on 3.3 V lies inside it.
-   Recommended: keep. Alternative: a full +3V3 plane with the B.Cu pairs
-   referenced to it and stitching capacitors at the layer changes.
+3. ~~In2 GND island~~ **Gone 2026-12-09** with pin plan v2 (no B.Cu TMDS
+   any more): In2 is one +3V3 plane again.
 4. **TMDS inter-pair lengths are not matched** within a port (spread up to
    ~22 mm, about 0.15 ns; HDMI allows ~4.5 ns at 742.5 Mbit/s and the FPGA
    aligns each lane itself). Recommended: leave. Alternative: pair
    meanders on the short pairs (more board area near the receptacles).
-5. **A pin-plan change would avoid the 6 TMDS vias** in rev B: if the
-   HDMI1/HDMI2 lanes on P13 were assigned in the receptacle order (D2 at
-   the low rows) and the two ports not interleaved, every pair could run on
-   F.Cu. That needs the FPGA pin constraints (and the clock-capable pins for
-   CLK) to move, so it is not done here. Recommended: keep the rev A pin
-   plan; revisit only if the vias show up as a problem.
+5. ~~A pin-plan change would avoid the 6 TMDS vias~~ **Done 2026-12-09**
+   (owner): pin plan v2, every pair straight on F.Cu with no via. Cost: in
+   the shield bitstream, DUT0 JTAG/UART and the DUT1 keyboard no longer sit
+   on their bodge-harness pins (see `shield-pinplan.md` "v2 changes"); the
+   normal build is unchanged.
+6. **J11 (power-control header) is DNF** (2026-12-09, 0055 round 17: the
+   power board is switched over I2C from the Arduino). Footprint kept, so
+   expander A's PWR_CTL0-7/PRESENT and the HDL/dutctl stay as they are.
