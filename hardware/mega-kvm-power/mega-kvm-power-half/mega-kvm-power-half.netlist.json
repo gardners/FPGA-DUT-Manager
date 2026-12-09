@@ -2066,41 +2066,27 @@
  "J50": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "C7437321",
-   "MPN": "4 mm PCB-mount banana socket, red, 24 A (e.g. 24.243.1, THT; CHECK the footprint against the chosen part)"
+   "Assembly": "THT, hand-fitted",
+   "DigiKey": "277-1271-ND",
+   "MPN": "Phoenix Contact 1714971 MKDS 5/2-9,5 2-pole PCB screw terminal, 9.5 mm, 30 A (UL), 0.2-6 mm2 / AWG 24-10; pin 1 = +12 V (IN1), pin 2 = GND. The front-panel 4 mm banana sockets are wired to it (round 17g)"
   },
-  "footprint": "Connector:Banana_Jack_1Pin",
+  "footprint": "mega-kvm-power:Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal",
   "in_bom": true,
   "pads": {
-   "1": "IN1_RAW"
+   "1": "IN1_RAW",
+   "2": "GND"
   },
   "uuid": "6039cddc-73ea-56db-96b9-6ad781f253ab",
-  "value": "BANANA +12V (red)"
- },
- "J51": {
-  "dnp": false,
-  "fields": {
-   "Assembly": "THT",
-   "LCSC": "C7437322",
-   "MPN": "4 mm PCB-mount banana socket, black, 24 A (e.g. 24.243.2, THT; CHECK the footprint against the chosen part)"
-  },
-  "footprint": "Connector:Banana_Jack_1Pin",
-  "in_bom": true,
-  "pads": {
-   "1": "GND"
-  },
-  "uuid": "3d9329bf-1525-5f64-b209-0ba37e4dd22a",
-  "value": "BANANA GND (black)"
+  "value": "IN1 +12V | GND"
  },
  "J52": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed Molex 45558-0002, not in the JLC catalogue)",
-   "MPN": "Molex Mini-Fit Jr 8-pin vertical header with PCIe keying (45558-series or 39-28-1083 + check keying); pins 1-3 +12 V, 4-8 GND (sense pins grounded)"
+   "Assembly": "THT, hand-fitted",
+   "DigiKey": "0455860005-ND",
+   "MPN": "Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). Footprint = Mini-Fit Jr 5569-08A2 R/A with pegs: CHECK against Molex drawing 455860005"
   },
-  "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical",
+  "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal",
   "in_bom": true,
   "pads": {
    "1": "IN2_RAW",
@@ -2113,16 +2099,16 @@
    "8": "GND"
   },
   "uuid": "e1abb032-74bc-531d-99d6-6358782e0a92",
-  "value": "PCIe 8-pin"
+  "value": "PCIe 8-pin R/A"
  },
  "J53": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "C305826 (TE 350211-1 Mate-N-Lok 4-pin 5.08 mm PCB header, 958 in stock 2026-12-09; check its pins against this land pattern)",
-   "MPN": "Molex 8981 4-pin male PCB header, vertical (e.g. 15-24-4048); 1 +12 V, 2-3 GND, 4 +5 V not used (0055 round 16: the 5 V outputs have their own bucks)"
+   "Assembly": "THT, hand-fitted",
+   "DigiKey": "A1212-ND",
+   "MPN": "TE 350211-1 Commercial MATE-N-LOK 4-pin header (5.25-inch drive power, mates a PC PSU drive plug), 12 A; 1 +12 V (yellow), 2-3 GND (black), 4 +5 V (red) not connected"
   },
-  "footprint": "mega-kvm-power:Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical",
+  "footprint": "mega-kvm-power:TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical",
   "in_bom": true,
   "pads": {
    "1": "IN3_RAW",
@@ -2131,7 +2117,7 @@
    "4": "unconnected-(J53-Pin_4-Pad4)"
   },
   "uuid": "64a25e7c-e829-56ea-afc0-23646b314700",
-  "value": "Molex 4-pin"
+  "value": "Drive power 4-pin"
  },
  "J54": {
   "dnp": false,

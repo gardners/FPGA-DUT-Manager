@@ -540,3 +540,24 @@ They look pretty chonky."
 * Drive-power input J53 (owner's "q4" = Q3): the standard 5.25-inch drive power header (AMP/TE Mate-n-Lok
   350211-1, mates the Molex 8981 plug on PC PSUs). Rating: the 8981-series contacts are about 11 A per contact
   (18 AWG), and there is only one +12 V pin, so the 10 A fuse F3 stays the input limit.
+
+### 2026-12-09 Progress: round 17g applied (agent, feature/power-halves)
+
+* IN1: the PCB banana sockets J50/J51 are replaced by one Phoenix MKDS 5/2-9,5
+  screw terminal J50 (1714971, 277-1271-ND, 30 A UL, AWG 24-10, wire entry at
+  the front edge; +12V / GND on silk); the owner's panel-mount 4 mm sockets
+  (bought locally) are wired to it. IN1_RAW F.Cu polygon from J50 to F1. New
+  project footprint; Phoenix's drawing returned 403, so drill/outline are
+  assumed and flagged.
+* IN2: J52 = right-angle PCIe-keyed Molex 0455860005 (0455860005-ND), mating
+  face on the front edge (x 81.7-100.8), latch up; pins 1-3 +12 V, 4-8 GND.
+  Footprint = KiCad Mini-Fit Jr 5569-08A2 R/A with pegs (Molex drawing not
+  retrievable here: check). Rocker J54, JP2, H4 and the master passives moved.
+* IN3: J53 = TE 350211-1; new footprint from TE drawing 350211 rev U6 (5.08 mm,
+  holes 1.78 mm, no pegs, 23.24 x 8.26 mm). Pin 1 +12 V (yellow), 2-3 GND, 4
+  +5 V n.c.; rated 12 A (DigiKey) vs the 10 A fuse F3. DigiKey stock 0 today.
+* THT BOM and cable side updated (panel banana sockets, ferrules/ring lugs,
+  ATO fuses: local, owner). Case list: four panel banana holes, PCIe opening
+  ~22 x 14 mm per half at x 81.7-100.8 (or plug inside the case).
+* Cost per board: ~$138 / A$210 (2 boards), ~$108 / A$164 (5 boards).
+* ERC 0, DRC 0 (unrouted).

@@ -341,7 +341,7 @@ S.text('Notes (half-board, 0055 round 17)\n'
        213.36, 154.94, 1.5)
 
 # ---------------------------------------------------------------- input stage (0047 round 12)
-input_stage.build(S, P, 609.6, 15.24, r502='100R')
+input_stage.build(S, P, 609.6, 15.24, r502='100R', half=True)
 
 # ---------------------------------------------------------------- 5 V outlets (issue 0055 round 17)
 five_volt.build_half(S, P, 12.7, 228.6)

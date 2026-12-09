@@ -5354,135 +5354,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x01"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x01"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x01_1_1"
-				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -1.27)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:Fuse"
 			(pin_numbers
 				(hide yes)
@@ -27817,8 +27688,18 @@
 		)
 		(uuid "7f683c06-5018-548d-b287-3e980023e2ad")
 	)
+	(label "GND"
+		(at 617.22 33.02 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "360a9789-8521-5529-b35f-d9336a29160b")
+	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 622.3 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -27835,7 +27716,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BANANA +12V (red)"
+		(property "Value" "IN1 +12V | GND"
 			(at 624.84 31.75 0)
 			(effects
 				(font
@@ -27844,7 +27725,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector:Banana_Jack_1Pin"
+		(property "Footprint" "mega-kvm-power:Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal"
 			(at 622.3 30.48 0)
 			(effects
 				(font
@@ -27871,7 +27752,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "4 mm PCB-mount banana socket, red, 24 A (e.g. 24.243.1, THT; CHECK the footprint against the chosen part)"
+		(property "MPN" "Phoenix Contact 1714971 MKDS 5/2-9,5 2-pole PCB screw terminal, 9.5 mm, 30 A (UL), 0.2-6 mm2 / AWG 24-10; pin 1 = +12 V (IN1), pin 2 = GND. The front-panel 4 mm banana sockets are wired to it (round 17g)"
 			(at 622.3 30.48 0)
 			(effects
 				(font
@@ -27880,7 +27761,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C7437321"
+		(property "DigiKey" "277-1271-ND"
 			(at 622.3 30.48 0)
 			(effects
 				(font
@@ -27889,7 +27770,7 @@
 				(hide yes)
 			)
 		)
-		(property "Assembly" "THT"
+		(property "Assembly" "THT, hand-fitted"
 			(at 622.3 30.48 0)
 			(effects
 				(font
@@ -27901,113 +27782,13 @@
 		(pin "1"
 			(uuid "8c6146d2-2cc7-5377-9835-152529b70775")
 		)
+		(pin "2"
+			(uuid "b538c742-bd01-518c-b159-97ba05ad3222")
+		)
 		(instances
 			(project "mega-kvm-power-half"
 				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
 					(reference "J50")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "GND"
-		(at 617.22 48.26 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "37946911-45f0-56b1-8d87-af32fb6983b2")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 622.3 48.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3d9329bf-1525-5f64-b209-0ba37e4dd22a")
-		(property "Reference" "J51"
-			(at 624.84 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BANANA GND (black)"
-			(at 624.84 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector:Banana_Jack_1Pin"
-			(at 622.3 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 622.3 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 622.3 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "4 mm PCB-mount banana socket, black, 24 A (e.g. 24.243.2, THT; CHECK the footprint against the chosen part)"
-			(at 622.3 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C7437322"
-			(at 622.3 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Assembly" "THT"
-			(at 622.3 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "56e89ee1-db5b-5a93-9e18-b210a473f897")
-		)
-		(instances
-			(project "mega-kvm-power-half"
-				(path "/0cdedd0e-5bd7-5f83-8796-9eb37e8c2bee"
-					(reference "J51")
 					(unit 1)
 				)
 			)
@@ -30149,7 +29930,7 @@
 				)
 			)
 		)
-		(property "Value" "PCIe 8-pin"
+		(property "Value" "PCIe 8-pin R/A"
 			(at 622.3 92.71 0)
 			(effects
 				(font
@@ -30157,7 +29938,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal"
 			(at 622.3 99.06 0)
 			(effects
 				(font
@@ -30184,7 +29965,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Molex Mini-Fit Jr 8-pin vertical header with PCIe keying (45558-series or 39-28-1083 + check keying); pins 1-3 +12 V, 4-8 GND (sense pins grounded)"
+		(property "MPN" "Molex 0455860005 Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). Footprint = Mini-Fit Jr 5569-08A2 R/A with pegs: CHECK against Molex drawing 455860005"
 			(at 622.3 99.06 0)
 			(effects
 				(font
@@ -30193,7 +29974,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed Molex 45558-0002, not in the JLC catalogue)"
+		(property "DigiKey" "0455860005-ND"
 			(at 622.3 99.06 0)
 			(effects
 				(font
@@ -30202,7 +29983,7 @@
 				(hide yes)
 			)
 		)
-		(property "Assembly" "THT"
+		(property "Assembly" "THT, hand-fitted"
 			(at 622.3 99.06 0)
 			(effects
 				(font
@@ -31813,7 +31594,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Molex 4-pin"
+		(property "Value" "Drive power 4-pin"
 			(at 624.84 158.75 0)
 			(effects
 				(font
@@ -31822,7 +31603,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "mega-kvm-power:Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical"
+		(property "Footprint" "mega-kvm-power:TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical"
 			(at 622.3 157.48 0)
 			(effects
 				(font
@@ -31849,7 +31630,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Molex 8981 4-pin male PCB header, vertical (e.g. 15-24-4048); 1 +12 V, 2-3 GND, 4 +5 V not used (0055 round 16: the 5 V outputs have their own bucks)"
+		(property "MPN" "TE 350211-1 Commercial MATE-N-LOK 4-pin header (5.25-inch drive power, mates a PC PSU drive plug), 12 A; 1 +12 V (yellow), 2-3 GND (black), 4 +5 V (red) not connected"
 			(at 622.3 157.48 0)
 			(effects
 				(font
@@ -31858,7 +31639,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C305826 (TE 350211-1 Mate-N-Lok 4-pin 5.08 mm PCB header, 958 in stock 2026-12-09; check its pins against this land pattern)"
+		(property "DigiKey" "A1212-ND"
 			(at 622.3 157.48 0)
 			(effects
 				(font
@@ -31867,7 +31648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Assembly" "THT"
+		(property "Assembly" "THT, hand-fitted"
 			(at 622.3 157.48 0)
 			(effects
 				(font

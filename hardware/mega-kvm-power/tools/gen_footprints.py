@@ -103,6 +103,49 @@ def molex8981():
     return name, L
 
 
+def te350211():
+    """TE Commercial MATE-N-LOK 350211-1, the 4-pin 5.25-inch drive power header (round 17g), from TE customer
+    drawing 350211 rev U6: pitch 5.08 mm, PCB holes 1.78 +-0.08 mm (4 places, no pegs), housing 23.24 x 8.26 mm
+    (25.40 x 9.65 mm over the end and bottom tabs), height 9.53 mm, chamfered inner corners on one long side.
+    Pin 1 = +12 V (yellow), 2-3 GND, 4 = +5 V (red), as the drive-power standard."""
+    name = 'TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical'
+    L = head(name, 'TE 350211-1 Commercial MATE-N-LOK 4-pin PC drive power header, vertical, 5.08 mm, holes 1.78 mm '
+                   '(TE drawing 350211). 1=+12V 2=GND 3=GND 4=+5V', smd=False)
+    for i in range(4):
+        L.append(tht(str(i + 1), -i * 5.08, 0, 3.0, 1.8, 'rect' if i == 0 else 'circle'))
+    # body centred on the pin row: x from pin 1 (0) to pin 4 (-15.24)
+    xc = -7.62
+    x0, x1, y0, y1 = xc - 11.62, xc + 11.62, -4.13, 4.13
+    L.append(rect(x0, y0, x1, y1, 'F.Fab', 0.1))
+    L.append(rect(xc - 12.7 - 0.25, y0 - 0.25, xc + 12.7 + 0.25, y1 + 1.39 + 0.25, 'F.CrtYd'))
+    L += [line(x0 - 0.1, y0 - 0.1, x1 + 0.1, y0 - 0.1, 'F.SilkS'), line(x0 - 0.1, y1 + 0.1, x1 + 0.1, y1 + 0.1, 'F.SilkS'),
+          line(x0 - 0.1, y0 - 0.1, x0 - 0.1, y1 + 0.1, 'F.SilkS'), line(x1 + 0.1, y0 - 0.1, x1 + 0.1, y1 + 0.1, 'F.SilkS'),
+          # chamfered-corner (polarising) side
+          line(x0 + 1.2, y0 + 0.9, x0 + 2.4, y0 - 0.1, 'F.SilkS'), line(x1 - 1.2, y0 + 0.9, x1 - 2.4, y0 - 0.1, 'F.SilkS')]
+    L.append('\t(fp_text user "+12V" (at 0 5.9 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))')
+    L.append(')')
+    return name, L
+
+
+def mkds5_2():
+    """Phoenix Contact MKDS 5/ 2-9,5 (1714971) 2-pole screw terminal, 9.5 mm pitch, 30 A (UL) / 41 A (IEC),
+    0.2-6 mm2 (AWG 24-10), wire entry parallel to the board (round 17g: the panel banana sockets are wired to it).
+    Phoenix's drawing could not be fetched here (403): pitch 9.5 mm from the part name (DigiKey: 9.53 mm), drill
+    1.8 mm and the 19 x 12.5 mm body are assumed: CHECK AGAINST THE PHOENIX DRAWING BEFORE FAB."""
+    name = 'Phoenix_MKDS-5-2-9.5_1x02_P9.50mm_Horizontal'
+    L = head(name, 'Phoenix MKDS 5/2-9,5 (1714971) 2-pole PCB screw terminal, 9.5 mm, 30 A, wire entry at -y. '
+                   'Drill/outline ASSUMED: check against the Phoenix drawing', smd=False)
+    L.append(tht('1', 0, 0, 4.0, 1.8, 'rect'))
+    L.append(tht('2', 9.5, 0, 4.0, 1.8))
+    x0, x1, y0, y1 = -4.75, 14.25, -7.0, 5.5          # y0 = wire-entry face
+    L.append(rect(x0, y0, x1, y1, 'F.Fab', 0.1))
+    L.append(rect(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5, 'F.CrtYd'))
+    L += [line(x0 - 0.1, y1 + 0.1, x1 + 0.1, y1 + 0.1, 'F.SilkS'),        # silk stops 0.6 mm short of the entry face
+          line(x0 - 0.1, y0 + 0.6, x0 - 0.1, y1 + 0.1, 'F.SilkS'), line(x1 + 0.1, y0 + 0.6, x1 + 0.1, y1 + 0.1, 'F.SilkS')]
+    L.append(')')
+    return name, L
+
+
 SYSFP = os.environ.get(
     'KICAD_FOOTPRINT_DIR_HOST',
     '/var/lib/flatpak/runtime/org.kicad.KiCad.Library.Footprints/x86_64/stable/active/files/footprints')
@@ -123,7 +166,7 @@ def msop10_narrow():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for fn in (rpw, rpa, molex8981, msop10_narrow):
+    for fn in (rpw, rpa, molex8981, te350211, mkds5_2, msop10_narrow):
         name, lines = fn()
         with open(os.path.join(OUT, name + '.kicad_mod'), 'w') as f:
             f.write('\n'.join(lines) + '\n')

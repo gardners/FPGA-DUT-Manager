@@ -48,8 +48,8 @@ from `tools/five_volt.py` with `half=True`, the input stage from
 `tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
 rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
 which the case generator still reads until the case follows round 17.
-Results (2026-12-09, round 17f): **ERC 0, DRC 0** with schematic parity
-(unrouted: 499 unconnected pads, as in round 16), 310 footprints: 277 SMD parts on the JLC BOM/CPL (54 lines), 25 hand-fitted THT parts (`out/`).
+Results (2026-12-09, round 17g): **ERC 0, DRC 0** with schematic parity
+(unrouted: 499 unconnected pads, as in round 16), 309 footprints: 277 SMD parts on the JLC BOM/CPL (54 lines), 24 hand-fitted THT parts (`out/`).
 
 ### What changed and why
 
@@ -357,10 +357,13 @@ the fuses and eFuses remain the hard limit.
   J22 (x 76) | 5VA/5VB VH J61/J62 (pin 1 at x 86.9 / 101.6, 14.7 mm column
   pitch). The 5 V columns (buck, inductor, eFuses) run from the rear edge
   to y 63 at x 84-113.
-* **Front edge** (y 138.5): the round-12 input row unchanged: banana J50/J51
-  (x 8 / 27.05), PCIe J52 (x 35.3-54.4), Molex J53 (x 57.3-80.0), fuse
-  holders F1-F3 21 mm behind the edge, then rocker J54 (x 83-94).
-  Input-selected LEDs D507-D509 behind the connectors.
+* **Front edge** (y 138.5, round 17g): IN1 screw terminal J50 (x 2.2-22.3,
+  wire entry facing the front edge; pin 1 +12 V at x 17, pin 2 GND at
+  x 7.5), drive-power header J53 (x 55.6-81.6, pin 1 +12 V at x 76.2),
+  right-angle PCIe header J52 (x 81.7-100.8, mating face at the edge, 22 mm
+  deep), rocker J54 (x 100.8-111.8); fuse holders F1-F3 21 mm behind the
+  edge; master-switch passives behind J52 (y 114.6). Input-selected LEDs
+  D507-D509 behind the fuses.
 * **Logic pocket** on the left (x 1-27, y 40-81): ID jumpers JP3/JP4,
   5V IN J7 (pins at x 3.5, y 46.5-52.5), 3V3 IN J5 (pins at x 3.5, y 59-63), TCA9517A U19 and its LDO U20, TCA4307 U18 and D14, the MCP23017
   (x 11.4-22.2, y 41.4-77.7) and its passives, the LOCATE LED.
@@ -401,7 +404,7 @@ VREF2 - 0.6 V: no fixed orientation serves 1.8-5.5 V controllers and
 isolates a dead half), TCA9539/TCA9535 (owner prefers THT; MCP23017 is
 1.8-5.5 V and THT-available).
 
-### Assembly: JLC (SMD) + hand-fitted THT (rounds 17e/17f)
+### Assembly: JLC (SMD) + hand-fitted THT (rounds 17e-17g)
 
 Owner (round 17f): **JLC assembles the SMD parts only**; every THT part is
 left off the JLC files and hand-fitted by the owner, bought from DigiKey.
@@ -432,18 +435,35 @@ in `tools/tht_parts.py`):
 | J7 | 1 | JST PH 4-pin vertical | B4B-PH-K-S(LF)(SN) | 455-1706-ND | 0.20 / 0.166 | drawn for this part |
 | J54 | 1 | JST XH 3-pin vertical | B3B-XH-A(LF)(SN) | 455-2248-ND | 0.13 / 0.11 | drawn for this part |
 | J61, J62 | 2 | JST VH 2-pin vertical | B2P-VH(LF)(SN) | 455-1639-ND | 0.16 / 0.134 | drawn for this part |
-| J53 | 1 | 4-pin 5.08 mm PC drive-power header (mates a PSU "Molex" plug) | TE 350211-1 | to look up (DigiKey product 30127) | 1.56 | **check** against our project footprint `Molex_8981_PeripheralPower`: Molex 15-24-4048 is a free-hanging housing and obsolete (DigiKey), so it is not the PCB part; TE 350211-1 is the vertical PCB header |
-| J52 | 1 | PCIe 8-pin input | **open question** | - | - | see below |
-| J50, J51 | 2 | 4 mm PCB banana socket, 24 A | Staeubli 24.243.1 / 24.243.2 | not at DigiKey | - | **check** the drawing against `Connector:Banana_Jack_1Pin` (generic pad) |
+| J53 | 1 | drive-power header (mates a PC PSU 5.25-inch drive plug), 12 A | TE 350211-1 (Commercial MATE-N-LOK) | A1212-ND (stock 0 on 2026-12-09; 100 due 22-Jan-2027) | 1.56 / 1.327 | **new footprint from TE drawing 350211 rev U6** (`mega-kvm-power:TE_MATE-N-LOK_350211-1`): 5.08 mm, holes 1.78 +-0.08 mm (was 2.0), no pegs, housing 23.24 x 8.26 mm (25.40 x 9.65 over the tabs) |
+| J52 | 1 | PCIe 8-pin input, right angle, PCIe keyed, board lock | Molex 0455860005 (Mini-Fit Jr PCI Express, 45586) | 0455860005-ND | 4.94 / 4.198 | footprint = KiCad Mini-Fit Jr 5569-08A2 (R/A, 4.2 mm grid, pegs); Molex's 455860005 drawing could not be fetched here (molex.com timed out): **check pegs and row spacing against it** |
+| J50 | 1 | IN1 input terminal, 2-pole 9.5 mm, 30 A (UL), AWG 24-10 / 0.2-6 mm2 | Phoenix Contact 1714971 (MKDS 5/ 2-9,5) | 277-1271-ND (20k in stock) | 1.91 / 1.323 | new project footprint `Phoenix_MKDS-5-2-9.5`: pitch 9.5 mm; **drill 1.8 mm, pads 4.0 mm and the 19 x 12.5 mm body are assumed** (Phoenix's drawing returned 403): check before fab |
 | JP3, JP4 | 2 | 1x2 2.54 mm header + shunt | e.g. Sullins PEC02SAAN | to look up | ~0.10 | generic |
 
-**PCIe header (J52)**: the requested Molex 45558-0002 turns out to be a
-**6-pin right-angle** part, now obsolete (DigiKey 0455580002-ND). The
-PCIe-keyed 8-pin Molex header found at DigiKey is **right-angle**,
-0455860005 (0455860005-ND, $4.94 / $4.198, 3,406 in stock). I found no
-vertical PCIe-keyed 8-pin header. The board keeps the vertical generic
-5566-08A footprint (Molex 39-28-1083) until the owner decides (question 1
-below).
+#### Front-edge inputs (round 17g, owner answers)
+
+* **IN1 (bench supply)**: the two PCB banana sockets are gone. One 2-pole
+  Phoenix MKDS 5/2-9,5 screw terminal J50 (30 A UL, up to 6 mm2 / 10 AWG,
+  wire entry towards the front edge) takes leads from the owner's
+  **panel-mount 4 mm banana sockets** (bought locally, Jaycar or similar):
+  10-12 AWG (4-6 mm2), a ring lug on each socket stud and a bootlace ferrule
+  into the terminal. Silk marks **+12V** (pin 1, right) and **GND** (pin 2,
+  left). IN1 runs from J50 pin 1 to the F1 holder on a 5.5-6.5 mm wide F.Cu
+  polygon (`IN1_RAW`, 2 oz; about 20-25 K rise at 25 A on this short run;
+  widen or add B.Cu when routing).
+* **IN2 (PCIe)**: J52 is the right-angle PCIe-keyed Molex 0455860005, mating
+  face at the front edge, latch on top (reachable from above and from the
+  front); the PSU's PCIe 6+2 plug goes in from the front. PCIe numbering:
+  pins 1-3 +12 V, 4-8 GND (sense pins grounded), as the PCIe 8-pin
+  auxiliary-power pinout. Note: the requested 45558-0002 is a 6-pin
+  right-angle part (obsolete).
+* **IN3 (PC drive power)**: J53 = TE 350211-1, the standard 5.25-inch drive
+  header that mates PSU drive plugs. Pin order (drive-power standard, TE
+  numbering 1-4): **1 +12 V (yellow), 2 GND (black), 3 GND (black), 4 +5 V
+  (red, not connected)**. The chamfered (polarising) corners are on one long
+  side of the housing (silk shows them). Rating: **12 A** (DigiKey listing
+  for 350211-1; earlier notes said ~11 A per Molex 8981 contact), above the
+  **10 A ATO fuse F3**.
 
 Cable side (separate section of the CSV, for the owner's looms): JST VHR-2N
 + SVH-21T-P1.1 (5 V leads), PHR-3 / PHR-4 + SPH-002T-P0.5S (I2C chain /
@@ -493,15 +513,16 @@ polymer caps, inductor, LEDs, and 2 resistor values: 1M27 and 33k2).
 USD, parts only; excludes PCB fabrication, JLC assembly and setup fees,
 JLC's minimum-quantity buys of cheap passives, shipping and GST. JLC prices
 from jlcsearch at the order quantity, plus $3 per extended line per order;
-DigiKey THT prices as above, with ~$5 each assumed for the two banana
-sockets and the PCIe header that have no DigiKey price yet.
+DigiKey THT prices as above (round 17g: all board-side THT parts priced;
+the panel banana sockets, fuses and loom parts are bought locally and not
+included).
 
 | | 2 boards (per board) | 5 boards (per board) |
 |---|---|---|
 | JLC SMD parts | $71.3 | $65.6 |
 | JLC extended-part fees (21 x $3 per order) | $31.5 | $12.6 |
-| DigiKey THT (board side) | ~$43 | ~$38 |
-| **Total per board** | **~$146 USD = ~A$222** | **~$116 USD = ~A$177** |
+| DigiKey THT (board side; round 17g, panel banana sockets bought locally) | ~$35 | ~$30 |
+| **Total per board** | **~$138 USD = ~A$210** | **~$108 USD = ~A$164** |
 
 Exchange rate: 1 USD = 1.521 AUD (open.er-api.com, 2026-12-09).
 
@@ -529,22 +550,12 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
    5.0 V, no reverse blocking on the TPS25970A, buck corner heat (~3.5 W
    per half), large DUT input capacitance, inductor stock.
 
-### Round 17f: open questions
+### Round 17f/17g: questions answered
 
-1. **PCIe input header J52.** Molex 45558-0002 is a 6-pin right-angle part,
-   and the PCIe-keyed 8-pin Molex header (0455860005) is right-angle; no
-   vertical PCIe-keyed 8-pin was found. Rec: use the right-angle
-   0455860005 on the front edge, plugged from the front (new footprint, and
-   the case gets a cut-out or the board edge sits at the panel). Alt: keep
-   the vertical generic 5566-08A (Molex 39-28-1083) and try a PCIe 6+2 plug
-   in it before ordering (keying may not match). Reply "1 rec" or "1 alt".
-2. **Banana sockets J50/J51.** Staeubli 24.243.x are not at DigiKey. Rec:
-   buy them from Mouser/RS. Alt: choose a DigiKey 4 mm PCB socket and adapt
-   the footprint. Reply "2 rec" or "2 alt".
-3. **Molex drive-power header J53.** Rec: TE 350211-1 (vertical PCB header
-   that mates a PSU "Molex" plug), after checking its drawing against our
-   footprint. Alt: drop the Molex input (PCIe and banana remain). Reply
-   "3 rec" or "3 alt".
+17f Q1 (PCIe: right-angle 0455860005 from the front), Q2 (banana: bought
+locally, now on the panel, wired to a screw terminal), Q3 (TE 350211-1).
+Still to check before fab: the MKDS 5 footprint (drill/outline assumed),
+the 0455860005 pegs/row spacing (Molex drawing), and TE 350211-1 stock.
 
 ### Changes needed elsewhere (not done here)
 
@@ -566,11 +577,20 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
    but `'extra': ['6V']` becomes **four 5 V leads** (2 per half; e.g.
    `['5V', '5V', '5V', '5V']`, one of which feeds the K325T). The "6V"
    label is obsolete since round 16.
-5. **Input access**: each half has its own banana pair, PCIe and Molex
-   connectors on its front edge (two of each across the 230 mm), plugged
-   from the open top as before; banana positions x 8 / 27.05 and
-   123 / 142.05 from the left edge of the pair (if the panel-mount banana
-   sockets go through the panel, the panel needs two pairs of holes).
+5. **Inputs (round 17g)**:
+   * **Banana sockets move to the front panel**: two panel-mount 4 mm
+     sockets per half (red + black, bought locally), i.e. **four holes**
+     (about 8-12 mm each, per the chosen socket) in the panel, wired to each
+     half's J50 screw terminal (x 2-22 from the half's left edge, wire entry
+     at the front edge).
+   * **PCIe**: the PSU plug enters J52 from the front: J52's face is at the
+     board's front edge, at x 81.7-100.8 from each half's left edge (x 81.7
+     and 196.7 for the pair), height ~9.6 mm above the board top. Either
+     bring the board's front edge to the panel's inner face and cut a
+     **~22 x 14 mm opening** per half there (plug body ~20 x 12 mm plus
+     clearance; check against the plug), or keep the current 40 mm gap and
+     plug the lead inside the case (no cut-out). Rec: the opening.
+   * The drive-power header J53 stays vertical, plugged from the open top.
 6. Cables and connectors: **three I2C headers per half**, all vertical on
    the board, plugged from above: J7 "5V IN" (PH 4-pin) and J5 "3V3 IN"
    (PH 3-pin) on the left edge, J6 "3V3 OUT" (PH 3-pin) on the right edge.
