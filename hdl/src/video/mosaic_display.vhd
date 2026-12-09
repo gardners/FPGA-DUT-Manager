@@ -108,7 +108,12 @@ architecture rtl of mosaic_display is
   -- line setup for pend_ln, registered every cycle (timing): the geometry,
   -- tile modes and first address are ready one cycle after the request
   -- (gv) instead of being computed in the cycle the fetch starts
-  signal gv      : std_logic := '0';
+  -- (issue 0073: two stages, row position first, then the tiles; gv1/gv
+  -- follow pend through both)
+  signal gv1, gv : std_logic := '0';
+  signal y_in    : boolean := false;
+  signal y_j     : natural range 0 to 2 := 0;
+  signal y_v     : natural range 0 to 255 := 0;
   signal g_480, g_lt480 : boolean := false;
   signal g_h     : natural range 0 to 1 := 0;
   signal g_md    : mode4_t := (others => TM_OFF);
@@ -172,10 +177,11 @@ begin
   begin
     if rising_edge(clk_sys) then
       s_tog <= s_tog(1 downto 0) & p_tog;
-      gv <= pend;
+      gv1 <= pend;
+      gv  <= gv1 and pend;
       if s_tog(2) /= s_tog(1) then
         pend <= '1'; pend_ln <= p_line;     -- p_line is stable for a whole line
-        gv <= '0';
+        gv1 <= '0'; gv <= '0';
       end if;
 
       -- responses, in request order
@@ -213,14 +219,19 @@ begin
       if acc then o := o + 1; end if;
       if mem_rsp.rvalid = '1' then o := o - 1; end if;
       outst <= o;
-      if o = 0 then drop <= '0'; end if;
+      -- drop from registers only (issue 0073: not after the accept and the
+      -- counter): it may clear a cycle after the last response and be set
+      -- for a cycle with nothing outstanding; either way no response is
+      -- lost or wrongly kept, as a new fetch starts only once outst = 0
+      -- and its first response is many cycles away
+      if outst = 0 then drop <= '0'; end if;
 
       -- a new line request abandons an unfinished fetch
       startf := false;
       if pend = '1' then
         if req_v = '1' or outst /= 0 then
           req_v <= '0';
-          if o /= 0 then drop <= '1'; end if;
+          drop  <= '1';
         elsif not acc and gv = '1' then
           startf := true;
         end if;
@@ -228,7 +239,7 @@ begin
 
       if startf then
         pend <= '0';
-        gv   <= '0';                    -- f_* may change: set up afresh
+        gv1  <= '0'; gv <= '0';         -- f_* may change: set up afresh
         if g_480 then
           -- start of vertical blank: latch the next frame's state
           inuse := slots or seen(9 downto 0);
@@ -266,7 +277,8 @@ begin
         end if;
       end if;
 
-      -- line setup for pend_ln (used by startf from the next cycle on)
+      -- line setup for pend_ln (used by startf two cycles on)
+      -- stage 1: row position
       ny := to_integer(pend_ln);
       g_480 <= ny = 480;
       g_lt480 <= ny < 480;
@@ -285,6 +297,9 @@ begin
           v := rel - j * MOS_TH_D;
         end if;
       end if;
+      y_in <= inrow; y_j <= j; y_v <= v;
+      -- stage 2: tiles of the row
+      inrow := y_in; j := y_j; v := y_v;
       m4 := "0000";
       for i in 0 to 3 loop
         if f_quad = '1' then k := 2 * j + i; else k := 4 * j + i; end if;

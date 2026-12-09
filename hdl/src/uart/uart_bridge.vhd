@@ -71,6 +71,9 @@ end entity;
 
 architecture rtl of uart_bridge is
   constant RING : natural := 2 ** TX_RING_AW;
+  -- RING - (tx_accepted - tx_emitted), kept as its own counter (issue 0073:
+  -- the admission compare no longer follows two 32-bit subtractions)
+  signal free_r : unsigned(31 downto 0) := to_unsigned(RING, 32);
 
   -- counters
   signal rx_seq, tx_accepted, tx_emitted, rx_seq_at_clear : unsigned(31 downto 0) := (others => '0');
@@ -110,10 +113,16 @@ architecture rtl of uart_bridge is
   -- snapshot latches
   signal l_rx_seq, l_tx_emitted, l_rx_clear : unsigned(31 downto 0) := (others => '0');
   signal zero_rx, zero_tx, sel_tx : std_logic := '0';
+  -- 512 - min512(l_rx_seq - l_rx_clear), latched with them (issue 0073:
+  -- the readout compare no longer follows a 32-bit subtraction)
+  signal lim_rx : unsigned(9 downto 0) := to_unsigned(512, 10);
+  -- rx_seq - rx_seq_at_clear, kept in step as its own counter
+  signal rx_since_clear : unsigned(31 downto 0) := (others => '0');
 
   -- scheduler
   signal pending      : std_logic := '0';
   signal since_last   : unsigned(15 downto 0) := (others => '1');
+  signal spaced       : std_logic := '1';   -- since_last >= MIN_SPACING_US (issue 0073)
   signal since_period : unsigned(15 downto 0) := (others => '0');
 
   function min512(d : unsigned(31 downto 0)) return unsigned is
@@ -136,12 +145,13 @@ begin
   txd_oe        <= out_enable;
   rx_seq_o      <= rx_seq;
   tx_accepted_o <= tx_accepted;
-  snap_req      <= '1' when pending = '1' and since_last >= MIN_SPACING_US else '0';
+  snap_req      <= pending and spaced;
 
   ---------------------------------------------------------------- main
   process (clk)
-    variable used, free : unsigned(31 downto 0);
-    variable vcount     : unsigned(9 downto 0);
+    variable free       : unsigned(31 downto 0);
+    variable fi, fd     : boolean;
+    variable clr, rxi   : boolean;
     variable p          : unsigned(9 downto 0);
     variable want_snap  : boolean;
   begin
@@ -154,8 +164,15 @@ begin
       utx_valid <= '0';
       want_snap := false;
 
-      used := tx_accepted - tx_emitted;
-      free := to_unsigned(RING, 32) - used;
+      free := free_r;
+      fi := false; fd := false;
+      clr := false; rxi := false;
+      -- pragma translate_off
+      assert rx_since_clear = rx_seq - rx_seq_at_clear
+        report "uart_bridge: rx_since_clear out of step" severity failure;
+      assert free_r = to_unsigned(RING, 32) - (tx_accepted - tx_emitted)
+        report "uart_bridge: free_r out of step" severity failure;
+      -- pragma translate_on
 
       -- admission ---------------------------------------------------------
       if adm_valid = '1' then
@@ -164,6 +181,7 @@ begin
           last_clear_id   <= adm_cmd_id;
           clear_id_valid  <= '1';
           rx_seq_at_clear <= rx_seq;
+          clr := true;
           clear_gen       <= clear_gen + 1;
         end if;
         if adm_offset = tx_accepted and resize(adm_count, 32) <= free then
@@ -181,12 +199,13 @@ begin
         ring_wd     <= wr_data;
         wr_ptr      <= wr_ptr + 1;
         tx_accepted <= tx_accepted + 1;
+        fd := true;
       end if;
 
       -- TX drain ------------------------------------------------------------
       case tx_state is
         when T_IDLE =>
-          if used /= 0 and utx_ready = '1' and out_enable = '1' then
+          if free /= RING and utx_ready = '1' and out_enable = '1' then
             ring_ra  <= tx_emitted(TX_RING_AW - 1 downto 0);
             tx_state <= T_READ;
           end if;
@@ -199,11 +218,18 @@ begin
           txh_wa     <= tx_emitted(6 downto 0);
           txh_wd     <= ring_rd;
           tx_emitted <= tx_emitted + 1;
+          fi := true;
           tx_state   <= T_WAIT;
         when T_WAIT =>
           tx_state <= T_IDLE;           -- let utx_ready fall
       end case;
       -- utx_ready drops the cycle after utx_valid; T_IDLE checks it again.
+
+      if fi and not fd then
+        free_r <= free_r + 1;
+      elsif fd and not fi then
+        free_r <= free_r - 1;
+      end if;
 
       -- RX ------------------------------------------------------------------
       if urx_valid = '1' then
@@ -211,6 +237,7 @@ begin
         rxh_wa <= rx_seq(8 downto 0);
         rxh_wd <= urx_data;
         rx_seq <= rx_seq + 1;
+        rxi := true;
         if fast_mode = '1' then
           want_snap := true;
         end if;
@@ -218,11 +245,17 @@ begin
       if urx_ferr = '1' then
         framing_errs <= framing_errs + 1;
       end if;
+      if clr then
+        if rxi then rx_since_clear <= to_unsigned(1, 32); else rx_since_clear <= (others => '0'); end if;
+      elsif rxi then
+        rx_since_clear <= rx_since_clear + 1;
+      end if;
 
       -- scheduler -----------------------------------------------------------
       if tick_1us = '1' then
         if since_last /= x"FFFF" then
           since_last <= since_last + 1;
+          if since_last + 1 >= MIN_SPACING_US then spaced <= '1'; end if;
         end if;
         since_period <= since_period + 1;
       end if;
@@ -237,16 +270,19 @@ begin
         l_rx_seq     <= rx_seq;
         l_tx_emitted <= tx_emitted;
         l_rx_clear   <= rx_seq_at_clear;
+        lim_rx       <= 512 - min512(rx_since_clear);
       end if;
       if snap_ack = '1' then
         pending      <= '0';
         since_last   <= (others => '0');
+        spaced       <= '0';               -- MIN_SPACING_US >= 1
         since_period <= (others => '0');
         snap_count   <= snap_count + 1;
         -- latch counters
         l_rx_seq     <= rx_seq;
         l_tx_emitted <= tx_emitted;
         l_rx_clear   <= rx_seq_at_clear;
+        lim_rx       <= 512 - min512(rx_since_clear);
         snap_rx_seq       <= rx_seq;
         snap_tx_accepted  <= tx_accepted;
         snap_tx_emitted   <= tx_emitted;
@@ -262,8 +298,13 @@ begin
       -- history readout: flags registered alongside the RAM read
       p := hist_addr;
       sel_tx <= p(9);
-      vcount := min512(l_rx_seq - l_rx_clear);
-      if p(8 downto 0) < 512 - vcount then zero_rx <= '1'; else zero_rx <= '0'; end if;
+      -- pragma translate_off
+      assert (spaced = '1') = (since_last >= MIN_SPACING_US)
+        report "uart_bridge: spaced out of step" severity failure;
+      assert lim_rx = 512 - min512(l_rx_seq - l_rx_clear)
+        report "uart_bridge: lim_rx out of step" severity failure;
+      -- pragma translate_on
+      if p(8 downto 0) < lim_rx then zero_rx <= '1'; else zero_rx <= '0'; end if;
       if l_tx_emitted < 128 and p(6 downto 0) < 128 - l_tx_emitted(6 downto 0) then
         zero_tx <= '1';
       else

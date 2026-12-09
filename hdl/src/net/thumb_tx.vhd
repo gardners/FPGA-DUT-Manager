@@ -120,7 +120,10 @@ architecture rtl of thumb_tx is
   signal pbf, pq : std_logic := '0';
   signal prows : unsigned(7 downto 0) := (others => '0');
   -- sending
-  type st_t is (S_IDLE, S_FETCH, S_SCAN, S_SIZE, S_DECIDE, S_EMIT, S_CLOSE, S_WAIT);
+  type st_t is (S_IDLE, S_FETCH, S_SCAN, S_SIZE, S_FIT, S_DECIDE, S_EMIT, S_CLOSE, S_WAIT);
+  -- packet budget check, registered every cycle (issue 0073: S_FIT gives
+  -- it a cycle after lsize is set, so S_DECIDE starts from a flop)
+  signal over : boolean := false;
   signal st : st_t := S_IDLE;
   signal sm : unsigned(4 downto 0) := (others => '0');
   signal sb, sq : std_logic := '0';
@@ -308,6 +311,8 @@ begin
       end if;
       if strm = '0' then pend <= '0'; nos_due <= "00"; end if;
 
+      over <= resize(pb_ptr, 14) + lsize > TH_PKT_BUDGET;
+
       -- frame store reads for one tile row
       if mreq.valid = '1' and mem_rsp.ready = '1' then
         if ra_w + 1 = nw then
@@ -460,11 +465,14 @@ begin
             enc_line <= '0';
             lsize <= rawb;
           end if;
-          st <= S_DECIDE;
+          st <= S_FIT;
+
+        when S_FIT =>
+          st <= S_DECIDE;                  -- over: lsize and pb_ptr settled
 
         when S_DECIDE =>
-          if pk_open = '1' and (enc_line /= pk_enc or
-                                resize(pb_ptr, 14) + lsize > TH_PKT_BUDGET) then
+          -- (from S_WAIT pk_open = '0', so over is not needed there)
+          if pk_open = '1' and (enc_line /= pk_enc or over) then
             last_pkt <= '0';
             st <= S_CLOSE;
           else

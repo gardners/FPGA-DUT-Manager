@@ -1,7 +1,9 @@
 -- jtag_engine: bounded, sequenced JTAG shift engine for one DUT (ADR 0010).
 --
--- Admission (from the packet dispatcher), one cycle req_valid; decision one
--- cycle later on dec_valid/dec_code:
+-- Admission (from the packet dispatcher), one cycle req_valid with the
+-- req_* fields; decision two cycles later on
+-- dec_valid/dec_code (issue 0073: the sequence and format checks are
+-- registered first, timing):
 --   DEC_ACCEPT     : dispatcher must now write TMS bytes to vec addr
 --                    0..nbytes-1 and TDI bytes to 1024..1024+nbytes-1, then
 --                    pulse go.  The previous cached result is discarded.
@@ -100,6 +102,11 @@ architecture rtl of jtag_engine is
   signal tdo_h           : std_logic_vector(3 downto 0) := (others => '0');  -- tdo_s(1) history
   signal vote_r          : unsigned(1 downto 0) := "00";
   signal abort_r         : std_logic := '0';
+  -- admission checks, registered (issue 0073)
+  signal rv              : std_logic := '0';
+  signal eq_cur, ne_next, fmt_bad : boolean := false;
+  signal q_seq, q_bits, q_half : unsigned(31 downto 0) := (others => '0');
+  signal q_abort         : std_logic := '0';
 
   signal vec_ra  : unsigned(10 downto 0) := (others => '0');
   signal vec_rd  : std_logic_vector(7 downto 0);
@@ -134,25 +141,34 @@ begin
       tdo_h <= tdo_h(2 downto 0) & tdo_s(1);
 
       -- admission -----------------------------------------------------------
-      if req_valid = '1' then
+      -- the request is registered (q_*) with its checks; nseq/cur_seq only
+      -- change at an admission, so the compares (one cycle old when rv is
+      -- set) see the same values as a direct compare would
+      rv      <= req_valid;
+      q_seq   <= req_seq;  q_bits <= req_bits;
+      q_half  <= req_half; q_abort <= req_abort;
+      eq_cur  <= req_seq = cur_seq;
+      ne_next <= req_seq /= nseq;
+      fmt_bad <= req_bits = 0 or req_bits > MAX_BITS or req_half < 2 or req_half > 65535;
+      if rv = '1' then
         dec_valid <= '1';
-        if req_abort = '1' then
+        if q_abort = '1' then
           -- explicit session reset: only legal when idle
           if in_flight = '0' then
-            nseq <= req_seq; have_result <= '0'; abort_r <= '0';
+            nseq <= q_seq; have_result <= '0'; abort_r <= '0';
             dec_code <= DEC_CACHED;     -- acknowledged, nothing clocked
           else
             dec_code <= DEC_BUSY;
           end if;
-        elsif in_flight = '1' and req_seq = cur_seq then
+        elsif in_flight = '1' and eq_cur then
           dec_code <= DEC_BUSY;
-        elsif have_result = '1' and req_seq = cur_seq then
+        elsif have_result = '1' and eq_cur then
           dec_code <= DEC_CACHED;
         elsif in_flight = '1' then
           dec_code <= DEC_BUSY;
-        elsif req_seq /= nseq then
+        elsif ne_next then
           dec_code <= DEC_BAD_SEQ;
-        elsif req_bits = 0 or req_bits > MAX_BITS or req_half < 2 or req_half > 65535 then
+        elsif fmt_bad then
           dec_code <= DEC_BAD_FORMAT;
         elsif powered = '0' then
           dec_code <= DEC_UNPOWERED;
@@ -161,16 +177,16 @@ begin
           in_flight   <= '1';
           have_result <= '0';
           abort_r     <= '0';
-          cur_seq     <= req_seq;
-          nseq        <= req_seq + 1;
-          bits32      <= req_bits;
-          nbits       <= req_bits(13 downto 0);
-          half        <= req_half(15 downto 0);
+          cur_seq     <= q_seq;
+          nseq        <= q_seq + 1;
+          bits32      <= q_bits;
+          nbits       <= q_bits(13 downto 0);
+          half        <= q_half(15 downto 0);
           state       <= S_LOADED;
           vote_r      <= "00";
-          if vote = 2 and req_half >= 6 then
+          if vote = 2 and q_half >= 6 then
             vote_r <= "10";
-          elsif vote /= 0 and req_half >= 4 then
+          elsif vote /= 0 and q_half >= 4 then
             vote_r <= "01";
           end if;
         end if;

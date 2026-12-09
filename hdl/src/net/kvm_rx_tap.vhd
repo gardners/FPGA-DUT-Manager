@@ -68,6 +68,9 @@ architecture rtl of kvm_rx_tap is
   signal idx : unsigned(12 downto 0) := (others => '0');
   signal crc : std_logic_vector(31 downto 0) := (others => '1');
   signal m0, m1 : std_logic_vector(47 downto 0) := (others => '0');
+  -- the MACs, shifted one byte per destination byte (issue 0073: no
+  -- idx-indexed byte mux in the rx_c0 compare path)
+  signal ms0, ms1 : std_logic_vector(47 downto 0) := (others => '0');
   signal vl : unsigned(11 downto 0) := (others => '0');
   signal en, w_on : std_logic := '0';
   signal w_m : unsigned(4 downto 0) := (others => '0');
@@ -123,6 +126,7 @@ begin
             idx <= (others => '0');
             crc <= (others => '1');
             okd0 <= '1'; okd1 <= '1'; okb <= '1'; hdr_ok <= '1';
+            ms0 <= m0; ms1 <= m1;
             tagged <= '0'; skip <= "00"; vok <= '0'; take <= '0'; sane <= '0';
           end if;
 
@@ -143,8 +147,10 @@ begin
             if idx /= 8191 then idx <= idx + 1; end if;
             i := to_integer(idx);
             if i <= 5 then
-              if b /= m0(47 - 8 * i downto 40 - 8 * i) then okd0 <= '0'; end if;
-              if b /= m1(47 - 8 * i downto 40 - 8 * i) then okd1 <= '0'; end if;
+              if b /= ms0(47 downto 40) then okd0 <= '0'; end if;
+              if b /= ms1(47 downto 40) then okd1 <= '0'; end if;
+              ms0 <= ms0(39 downto 0) & x"00";
+              ms1 <= ms1(39 downto 0) & x"00";
               if b /= x"FF" then okb <= '0'; end if;
             elsif i <= 11 then
               src <= src(39 downto 0) & b;

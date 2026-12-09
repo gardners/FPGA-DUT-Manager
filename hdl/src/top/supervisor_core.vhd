@@ -282,7 +282,8 @@ architecture rtl of supervisor_core is
   signal pk_stb, pk_present : std_logic;
   signal pk_type : std_logic_vector(1 downto 0);
   signal pk_commit : std_logic_vector(31 downto 0);
-  signal pk_leds, pk_leds_o : std_logic_vector(95 downto 0);
+  signal pk_leds : std_logic_vector(95 downto 0);
+  signal pk_leds_o : std_logic_vector(95 downto 0) := (others => '0');
   signal vid_ok : boolean;
   signal vid_b0, vid_b1 : std_logic;
   signal hk_sel, hk_cho, hk_can : std_logic;
@@ -1082,9 +1083,16 @@ begin
     port map (clk => clk_sys, dut_leds => pk_dleds,
               connected => pk_conn,
               machine => pk_machine, selecting => hk_sel, leds => pk_leds);
-  pk_leds_o <= pk_dleds when bcfg.pk_led_mode = x"01" else
-               bcfg.pk_led_host when bcfg.pk_led_mode = x"02" else
-               pk_leds;
+  -- registered (issue 0073, timing: the selection chain ran straight into
+  -- the keyboard host's shift register); LEDs are a slow, level interface
+  process (clk_sys)
+  begin
+    if rising_edge(clk_sys) then
+      if bcfg.pk_led_mode = x"01" then pk_leds_o <= pk_dleds;
+      elsif bcfg.pk_led_mode = x"02" then pk_leds_o <= bcfg.pk_led_host;
+      else pk_leds_o <= pk_leds; end if;
+    end if;
+  end process;
   pkh : entity work.kbd_phys_host
     generic map (MK1_HALF_CYCLES => CLK_HZ / 625_000,          -- 1.6 us
                  MK2_QUARTER_CYCLES => CLK_HZ / 1_000_000,     -- 250 kHz SCL

@@ -98,6 +98,10 @@ end entity;
 architecture rtl of thumb_rx_writer is
   type u8_arr is array (0 to 31) of unsigned(7 downto 0);
   signal rframe, rrows : u8_arr := (others => (others => '0'));
+  -- one write port each (issue 0073): distributed RAM instead of 2 x 256
+  -- flip-flops with per-entry write logic spread over the die
+  attribute ram_style : string;
+  attribute ram_style of rframe, rrows : signal is "distributed";
   signal tag : std_logic_vector(1 downto 0);
   signal ign : std_logic := '1';            -- current line not stored
   signal lfull : std_logic := '0';          -- current line is a 1/1 line
@@ -109,6 +113,9 @@ architecture rtl of thumb_rx_writer is
   signal pos : unsigned(2 downto 0) := (others => '0');
   signal wbuf : std_logic_vector(127 downto 0) := (others => '0');
   signal rcnt : unsigned(7 downto 0) := (others => '0');
+  -- registered rcnt /= 0 and w + 1 = nw (issue 0073, timing)
+  signal rnz : std_logic := '0';
+  signal wl  : std_logic := '0';
   signal rpx : std_logic_vector(23 downto 0) := (others => '0');
   -- finished words (address & data) on their way to the memory port
   constant WF_AW : natural := 9;
@@ -131,6 +138,7 @@ architecture rtl of thumb_rx_writer is
   signal npic : unsigned(31 downto 0) := (others => '0');
   signal fin : std_logic := '0';
   signal fin_rows : unsigned(9 downto 0) := (others => '0');
+  signal fin_rf   : unsigned(7 downto 0) := (others => '0');   -- rframe(pm) + 1, taken with END (issue 0073)
   signal fin_w : unsigned(10 downto 0) := (others => '0');
   -- full-resolution picture
   signal fr_valid : std_logic := '0';       -- a picture is being received
@@ -184,7 +192,7 @@ begin
   -- being finished, no partial word is waiting and (a RUN, which may finish
   -- a word) there is room for a word; the FIFO is popped into e_d when it
   -- is empty or taken
-  take_e <= '1' when e_v = '1' and rcnt = 0 and fin = '0' and flush = '0' and
+  take_e <= '1' when e_v = '1' and rnz = '0' and fin = '0' and flush = '0' and
                      (tag /= "01" or wf_room = '1') else '0';
   pop_i <= f_valid and (not e_v or take_e);
   f_pop <= pop_i;
@@ -202,7 +210,7 @@ begin
   process (clk)
   begin
     if rising_edge(clk) then
-      if wf_room = '0' and (rcnt /= 0 or flush = '1' or
+      if wf_room = '0' and (rnz = '1' or flush = '1' or
                             (e_v = '1' and fin = '0' and tag = "01")) then
         st_c <= st_c + 1;
       end if;
@@ -227,6 +235,9 @@ begin
     variable ex : boolean;
     variable xc : unsigned(7 downto 0);
     variable xp : std_logic_vector(23 downto 0);
+    variable rr_we, rf_we : boolean;
+    variable rr_a, rf_a : natural range 0 to 31;
+    variable rr_d, rf_d : unsigned(7 downto 0);
 
     -- push the word wd at the current address (w) and move to the next word
     procedure push(wd : std_logic_vector(127 downto 0)) is
@@ -238,13 +249,16 @@ begin
         wf_din <= std_logic_vector(thumb_addr(lm, lbuf, lrow(7 downto 0), w(6 downto 0))) & wd;
       end if;
       w <= w + 1;
-      if w + 1 = nw then
+      if w + 2 = nw then wl <= '1'; else wl <= '0'; end if;
+      if wl = '1' then
         if lfull = '0' then plines <= plines + 1; end if;   -- thumbnail line complete
         ign <= '1';                                        -- (1/1: width cap)
       end if;
     end procedure;
   begin
     if rising_edge(clk) then
+      rr_we := false; rr_a := 0; rr_d := (others => '0');
+      rf_we := false; rf_a := 0; rf_d := (others => '0');
       ev <= '0';
       seen_ev <= '0';
       fr_ev <= '0';
@@ -292,20 +306,23 @@ begin
           if fin_rows(7 downto 0) >= pheight(7 downto 0) then
             ev <= '1'; ev_machine <= pm; ev_buf <= pbuf; ev_quarter <= pq;
             npic <= npic + 1;
-            rrows(to_integer(pm)) <= (others => '0');
-            rframe(to_integer(pm)) <= rframe(to_integer(pm)) + 1;   -- duplicates do not re-complete
+            rr_we := true; rr_a := to_integer(pm); rr_d := (others => '0');
+            rf_we := true; rf_a := to_integer(pm); rf_d := fin_rf;   -- + 1: duplicates do not re-complete
           else
-            rrows(to_integer(pm)) <= fin_rows(7 downto 0);
+            rr_we := true; rr_a := to_integer(pm); rr_d := fin_rows(7 downto 0);
           end if;
         end if;
       else
         -- expand a run: the one being expanded, else a RUN entry being taken
-        ex := false;
-        if rcnt /= 0 then
-          if wf_room = '1' then ex := true; xc := rcnt; xp := rpx; end if;
-        elsif take_e = '1' and tag = "01" then
-          ex := true; xc := unsigned(e_d(31 downto 24)); xp := e_d(23 downto 0);
-          rpx <= e_d(23 downto 0);
+        -- (the run's length and pixel do not depend on take_e, only ex
+        -- does: shorter paths, issue 0073)
+        if rnz = '1' then
+          xc := rcnt; xp := rpx;
+          ex := wf_room = '1';
+        else
+          xc := unsigned(e_d(31 downto 24)); xp := e_d(23 downto 0);
+          ex := take_e = '1' and tag = "01";
+          if ex then rpx <= e_d(23 downto 0); end if;
         end if;
         if ex then
           c := to_integer(xc);
@@ -319,6 +336,7 @@ begin
           end loop;
           wbuf <= wb;
           rcnt <= xc - take;
+          if xc - take /= 0 then rnz <= '1'; else rnz <= '0'; end if;
           np := resize(pos, 4) + take;
           if np = 4 then
             pos <= (others => '0');
@@ -348,6 +366,7 @@ begin
             lm   <= m;
             lrow <= unsigned(e_d(26 downto 17));
             w    <= (others => '0');
+            wl   <= '0';                    -- nw >= 40: word 0 is never the last
             pos  <= (others => '0');
             if isfull then
               lfull <= '1';
@@ -384,8 +403,8 @@ begin
                   pfull <= '0';
                   plines <= (others => '0');
                   if ('0' & f7) /= rframe(to_integer(m)) then
-                    rframe(to_integer(m)) <= '0' & f7;
-                    rrows(to_integer(m)) <= (others => '0');
+                    rf_we := true; rf_a := to_integer(m); rf_d := '0' & f7;
+                    rr_we := true; rr_a := to_integer(m); rr_d := (others => '0');
                   end if;
                 end if;
               elsif isfull then
@@ -399,6 +418,7 @@ begin
             if pk = '1' and e_d(0) = '1' then
               fin <= '1';
               fin_w <= unsigned(e_d(11 downto 1));
+              fin_rf <= rframe(to_integer(pm)) + 1;   -- rframe(pm) cannot change before fin
               if pfull = '1' then
                 fin_rows <= fr_rows + plines;
               else
@@ -416,6 +436,8 @@ begin
             end if;
         end case;
       end if;
+      if rr_we then rrows(rr_a) <= rr_d; end if;
+      if rf_we then rframe(rf_a) <= rf_d; end if;
     end if;
   end process;
 end architecture;

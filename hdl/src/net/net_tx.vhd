@@ -185,12 +185,20 @@ architecture rtl of net_tx is
   signal rr      : std_logic := '0';      -- round robin between DUTs
   signal jtg     : integer range 0 to 2 := 0;   -- JTAG target of a K_JRESP
   signal jr_nb   : unsigned(31 downto 0) := (others => '0');  -- JRESP TDO bytes (S_LATCH)
+  signal jr_plen : natural range 0 to 65535 := 0;              -- JRESP_FIXED_LEN + those (issue 0073)
 
   -- raster
   type hist_t is array (0 to 15) of byte_t;
   signal hist_sr : hist_t := (others => (others => '0'));
   signal hcnt    : integer range 0 to 16 := 0;
   signal rast_nb : unsigned(11 downto 0) := (others => '0');   -- pixel bytes = 3 * count
+  -- RASTER_FIXED_LEN + rast_nb, registered every cycle (issue 0073); rast_nb
+  -- is set in S_LATCH, at least 17 cycles (S_HIST) before S_PREP reads this
+  signal rast_plen : natural range 0 to 65535 := 0;
+  -- the custom payload length of the frame S_PREP builds, registered before
+  -- it (issue 0073: kind -> plen mux -> IP/UDP lengths was the shield
+  -- build's worst path); set in S_LATCH, for K_RAST in S_HIST
+  signal plen_r : natural range 0 to 65535 := 0;
   signal rast_rxseq : unsigned(31 downto 0) := (others => '0');
   signal raddr   : unsigned(15 downto 0) := (others => '0');
   signal pix_sr  : std_logic_vector(23 downto 0) := (others => '0');
@@ -317,6 +325,7 @@ begin
     variable sport   : natural;
     variable typ     : byte_t;
     variable plen    : natural;     -- custom payload length (excl. 8-byte hdr)
+    variable jnb     : unsigned(31 downto 0);
     variable tl      : natural;     -- tail bytes
     variable iplen   : unsigned(15 downto 0);
     variable proto   : byte_t;
@@ -337,6 +346,7 @@ begin
       mem_we     <= '0';
       rast_pop   <= '0';
       hist_latch <= "00";
+      rast_plen  <= RASTER_FIXED_LEN + to_integer(rast_nb);
       th_taken   <= '0';
       treq_taken <= '0';
       kvm_taken  <= '0';
@@ -442,9 +452,20 @@ begin
           -- snap_ack; wait for them before using snap(d). Also precompute
           -- the JTAG response byte count (timing, issue 0019).
           jr_nb <= (others => '0');
+          jr_plen <= JRESP_FIXED_LEN;
+          jnb := (others => '0');
           if jr_status(jtg) = JS_DONE then
-            jr_nb <= shift_right(j_bits(jtg) + 7, 3);
+            jnb := shift_right(j_bits(jtg) + 7, 3);
+            jr_nb <= jnb;
+            jr_plen <= JRESP_FIXED_LEN + to_integer(jnb(11 downto 0));
           end if;
+          case kind is
+            when K_ACK   => plen_r <= ACK_PAYLOAD_LEN;
+            when K_JRESP => plen_r <= JRESP_FIXED_LEN + to_integer(jnb(11 downto 0));
+            when K_SNAP  => plen_r <= SNAP_PAYLOAD_LEN;
+            when K_HB    => plen_r <= HB_PAYLOAD_LEN;
+            when others  => plen_r <= 0;      -- K_RAST: set in S_HIST
+          end case;
           state <= S_PREP;
           if kind = K_RAST then
             -- uart_bridge latched its RX history on this edge (hist_latch)
@@ -458,6 +479,7 @@ begin
         when S_HIST =>
           -- 16 RX history bytes, oldest first, one-cycle read latency
           tail_addr <= tail_addr + 1;
+          plen_r <= rast_plen;
           if hcnt /= 0 then
             for i in 0 to 14 loop hist_sr(i) <= hist_sr(i + 1); end loop;
             if d = 0 then hist_sr(15) <= hist_data0; else hist_sr(15) <= hist_data1; end if;
@@ -506,7 +528,7 @@ begin
               dmac := jr(jtg).mac; dip := jr(jtg).ip; dport := jr(jtg).port_n; sport := PORT_JTAG;
               typ := T_JTAG_RESP;
               nbytes := jr_nb;
-              plen := JRESP_FIXED_LEN + to_integer(nbytes(11 downto 0));
+              plen := jr_plen;              -- = JRESP_FIXED_LEN + nbytes(11 downto 0)
               tl   := to_integer(nbytes(11 downto 0));
               for i in 0 to 3 loop
                 pf(8 + i)  <= bu(jr_seq(jtg), i);
@@ -542,7 +564,7 @@ begin
             when K_RAST =>
               sport := PORT_RAST; dport := std_logic_vector(to_unsigned(PORT_RAST, 16));
               typ := T_RASTER;
-              plen := RASTER_FIXED_LEN + to_integer(rast_nb);
+              plen := rast_plen;            -- = RASTER_FIXED_LEN + rast_nb
               tl   := to_integer(rast_nb);
               rv(8) := RASTER_VERSION; rv(9) := x"00";       -- raw RGB888
               rv(10) := rast_desc.flags; rv(11) := x"00";
@@ -716,6 +738,12 @@ begin
               if th_pkt.tag = '1' then fvid <= bcfg.vlan; else fvid <= bcfg.host_vlan; end if;
             when others  => fvid <= bcfg.host_vlan;
           end case;
+
+          -- the lengths below come from plen_r (registered), equal to plen
+          -- pragma translate_off
+          assert plen = plen_r report "net_tx: plen_r out of step" severity failure;
+          -- pragma translate_on
+          plen := plen_r;
 
           -- common custom header
           if kind /= K_ARP and kind /= K_ICMP and kind /= K_DHCP and kind /= K_THUMB and kind /= K_TREQ and
