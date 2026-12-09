@@ -3243,7 +3243,7 @@
 		)
 		(uuid "ee027525-5fe4-5794-9f01-06702535769a")
 	)
-	(global_label "DUT0_TCK"
+	(global_label "HDMI2_CLK_P"
 		(shape bidirectional)
 		(at 38.1 40.64 180)
 		(fields_autoplaced yes)
@@ -3275,7 +3275,7 @@
 		)
 		(uuid "af781219-5891-5c91-a8d1-83ccc51792fa")
 	)
-	(global_label "DUT0_UART_FROM"
+	(global_label "HDMI2_CLK_N"
 		(shape bidirectional)
 		(at 73.66 40.64 0)
 		(fields_autoplaced yes)
@@ -3307,7 +3307,7 @@
 		)
 		(uuid "d00b2f92-0f2e-5c2f-97f3-9e8573ae22a7")
 	)
-	(global_label "DUT0_TDO"
+	(global_label "HDMI2_D0_P"
 		(shape bidirectional)
 		(at 38.1 43.18 180)
 		(fields_autoplaced yes)
@@ -3339,7 +3339,7 @@
 		)
 		(uuid "c1d1c730-0288-5039-a558-11f212bdabcb")
 	)
-	(global_label "DUT0_UART_TO"
+	(global_label "HDMI2_D0_N"
 		(shape bidirectional)
 		(at 73.66 43.18 0)
 		(fields_autoplaced yes)
@@ -3371,7 +3371,7 @@
 		)
 		(uuid "150ef477-c798-50b8-89e3-4ab370043795")
 	)
-	(global_label "DUT0_TDI"
+	(global_label "HDMI2_D1_P"
 		(shape bidirectional)
 		(at 38.1 45.72 180)
 		(fields_autoplaced yes)
@@ -3403,7 +3403,7 @@
 		)
 		(uuid "520824f6-8452-5431-bf5e-ecce8112d604")
 	)
-	(global_label "DUT3_TDO"
+	(global_label "HDMI2_D1_N"
 		(shape bidirectional)
 		(at 73.66 45.72 0)
 		(fields_autoplaced yes)
@@ -3435,7 +3435,7 @@
 		)
 		(uuid "aa4137cf-c7ed-5977-9938-6fcd2b60019b")
 	)
-	(global_label "DUT0_TMS"
+	(global_label "HDMI2_D2_P"
 		(shape bidirectional)
 		(at 38.1 48.26 180)
 		(fields_autoplaced yes)
@@ -3467,7 +3467,7 @@
 		)
 		(uuid "1bdb0763-cbab-537c-bb81-8398a1606f71")
 	)
-	(global_label "PK_TCK"
+	(global_label "HDMI2_D2_N"
 		(shape bidirectional)
 		(at 73.66 48.26 0)
 		(fields_autoplaced yes)
@@ -4804,9 +4804,37 @@
 			)
 		)
 	)
-	(no_connect
-		(at 43.18 86.36)
-		(uuid "a7a38361-b045-5a80-a869-c9a1f958db87")
+	(wire
+		(pts
+			(xy 43.18 86.36)
+			(xy 38.1 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10e5cc98-78ee-509d-8d92-eaefee709443")
+	)
+	(global_label "DUT3_TDO"
+		(shape bidirectional)
+		(at 38.1 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "504e80a8-709b-5b9c-a518-372e083a1688")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 38.1 86.36 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -4851,7 +4879,7 @@
 		)
 		(uuid "f2e304cf-702a-5e65-a9d2-36597c72cbbd")
 	)
-	(global_label "NB_UART_TX"
+	(global_label "DUT0_TCK"
 		(shape bidirectional)
 		(at 38.1 88.9 180)
 		(fields_autoplaced yes)
@@ -4883,7 +4911,7 @@
 		)
 		(uuid "7911fb63-89b0-560c-8cad-43a60fac12b3")
 	)
-	(global_label "NB_UART_RX"
+	(global_label "DUT0_UART_FROM"
 		(shape bidirectional)
 		(at 73.66 88.9 0)
 		(fields_autoplaced yes)
@@ -5049,7 +5077,7 @@
 		)
 		(uuid "48bcfd4e-2c88-5da2-ad51-a2213e9a1645")
 	)
-	(global_label "I2C_SCL"
+	(global_label "DUT0_TDO"
 		(shape bidirectional)
 		(at 38.1 93.98 180)
 		(fields_autoplaced yes)
@@ -5081,7 +5109,7 @@
 		)
 		(uuid "e84f3357-4800-52b1-b6c1-95275d044ab9")
 	)
-	(global_label "I2C_SDA"
+	(global_label "DUT0_UART_TO"
 		(shape bidirectional)
 		(at 73.66 93.98 0)
 		(fields_autoplaced yes)
@@ -5113,7 +5141,7 @@
 		)
 		(uuid "f2ec59fe-d4d3-51d2-9371-2c878e97f0d5")
 	)
-	(global_label "DUT3_KIO10"
+	(global_label "DUT0_TDI"
 		(shape bidirectional)
 		(at 38.1 96.52 180)
 		(fields_autoplaced yes)
@@ -5145,7 +5173,7 @@
 		)
 		(uuid "50a5497b-9fe3-5efc-88eb-c92a3759ba1f")
 	)
-	(global_label "DUT3_KIO9"
+	(global_label "DUT0_TMS"
 		(shape bidirectional)
 		(at 73.66 96.52 0)
 		(fields_autoplaced yes)
@@ -5605,7 +5633,7 @@
 		)
 		(uuid "e34e28ff-cb9f-56e4-8630-fb79031e6bb8")
 	)
-	(global_label "DUT3_KIO8"
+	(global_label "PK_TCK"
 		(shape bidirectional)
 		(at 73.66 109.22 0)
 		(fields_autoplaced yes)
@@ -7234,7 +7262,7 @@
 		)
 		(uuid "e0e1cce8-9038-54a1-92d6-2616a702453f")
 	)
-	(global_label "HDMI1_D0_P"
+	(global_label "DUT1_KIO10"
 		(shape bidirectional)
 		(at 116.84 55.88 180)
 		(fields_autoplaced yes)
@@ -7266,7 +7294,7 @@
 		)
 		(uuid "90bab572-961d-5b54-a643-527be7e63c75")
 	)
-	(global_label "HDMI1_D0_N"
+	(global_label "DUT1_KIO9"
 		(shape bidirectional)
 		(at 152.4 55.88 0)
 		(fields_autoplaced yes)
@@ -7298,7 +7326,7 @@
 		)
 		(uuid "286ca271-a166-5d71-bbcc-a18f4bc3f26f")
 	)
-	(global_label "HDMI1_CLK_P"
+	(global_label "HDMI1_D2_P"
 		(shape bidirectional)
 		(at 116.84 58.42 180)
 		(fields_autoplaced yes)
@@ -7330,7 +7358,7 @@
 		)
 		(uuid "a0171c2f-bdf8-5506-9f7e-177498614aae")
 	)
-	(global_label "HDMI1_CLK_N"
+	(global_label "HDMI1_D2_N"
 		(shape bidirectional)
 		(at 152.4 58.42 0)
 		(fields_autoplaced yes)
@@ -7362,7 +7390,7 @@
 		)
 		(uuid "13e00698-4f61-5ac4-981a-e1cc2490df63")
 	)
-	(global_label "HDMI2_CLK_P"
+	(global_label "HDMI1_D1_P"
 		(shape bidirectional)
 		(at 116.84 60.96 180)
 		(fields_autoplaced yes)
@@ -7394,7 +7422,7 @@
 		)
 		(uuid "602799a8-f474-5f85-b44f-2e125c073f97")
 	)
-	(global_label "HDMI2_CLK_N"
+	(global_label "HDMI1_D1_N"
 		(shape bidirectional)
 		(at 152.4 60.96 0)
 		(fields_autoplaced yes)
@@ -7426,7 +7454,7 @@
 		)
 		(uuid "2fc0ef0e-7050-54ed-be11-2a022583293e")
 	)
-	(global_label "HDMI1_D1_P"
+	(global_label "HDMI1_D0_P"
 		(shape bidirectional)
 		(at 116.84 63.5 180)
 		(fields_autoplaced yes)
@@ -7458,7 +7486,7 @@
 		)
 		(uuid "cdef032f-2819-598a-9212-7a475141557d")
 	)
-	(global_label "HDMI1_D1_N"
+	(global_label "HDMI1_D0_N"
 		(shape bidirectional)
 		(at 152.4 63.5 0)
 		(fields_autoplaced yes)
@@ -7758,7 +7786,7 @@
 		)
 		(uuid "b32d33dc-40f5-5cbb-90ea-e71472d6060e")
 	)
-	(global_label "DUT1_KIO10"
+	(global_label "HDMI1_CLK_P"
 		(shape bidirectional)
 		(at 116.84 71.12 180)
 		(fields_autoplaced yes)
@@ -7790,7 +7818,7 @@
 		)
 		(uuid "ddef87ec-8176-5287-9983-d3a657bf9706")
 	)
-	(global_label "DUT1_KIO9"
+	(global_label "HDMI1_CLK_N"
 		(shape bidirectional)
 		(at 152.4 71.12 0)
 		(fields_autoplaced yes)
@@ -7858,7 +7886,7 @@
 		)
 		(uuid "8a3d2865-55e4-5c48-b374-7d72106c1560")
 	)
-	(global_label "HDMI1_D2_P"
+	(global_label "DUT3_KIO9"
 		(shape bidirectional)
 		(at 116.84 76.2 180)
 		(fields_autoplaced yes)
@@ -7890,7 +7918,7 @@
 		)
 		(uuid "5e759879-84ba-5798-8291-bf56dfea2912")
 	)
-	(global_label "HDMI1_D2_N"
+	(global_label "DUT3_KIO8"
 		(shape bidirectional)
 		(at 152.4 76.2 0)
 		(fields_autoplaced yes)
@@ -7922,7 +7950,7 @@
 		)
 		(uuid "0804cc85-8139-597f-958a-888681fd1606")
 	)
-	(global_label "HDMI2_D0_P"
+	(global_label "NB_UART_RX"
 		(shape bidirectional)
 		(at 116.84 78.74 180)
 		(fields_autoplaced yes)
@@ -7943,37 +7971,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 147.32 78.74)
-			(xy 152.4 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d00d2f27-593b-5c24-8d9b-054f2578e5cc")
-	)
-	(global_label "HDMI2_D0_N"
-		(shape bidirectional)
-		(at 152.4 78.74 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d88067cf-52e7-5a79-a332-4e56afbcf1d2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 147.32 78.74)
+		(uuid "4101bfba-a528-5a08-9b44-0cb65d57e05f")
 	)
 	(wire
 		(pts
@@ -8318,7 +8318,7 @@
 		)
 		(uuid "df676726-e314-5dc1-80e0-fa5b5ae4d2a9")
 	)
-	(global_label "HDMI2_D1_P"
+	(global_label "I2C_SCL"
 		(shape bidirectional)
 		(at 116.84 88.9 180)
 		(fields_autoplaced yes)
@@ -8350,7 +8350,7 @@
 		)
 		(uuid "eb4ff88a-d25c-5840-9056-d4517720555e")
 	)
-	(global_label "HDMI2_D1_N"
+	(global_label "I2C_SDA"
 		(shape bidirectional)
 		(at 152.4 88.9 0)
 		(fields_autoplaced yes)
@@ -8516,7 +8516,7 @@
 		)
 		(uuid "64bce44c-6260-5f20-b50c-7c864fe7dcd9")
 	)
-	(global_label "HDMI2_D2_P"
+	(global_label "NB_UART_TX"
 		(shape bidirectional)
 		(at 116.84 93.98 180)
 		(fields_autoplaced yes)
@@ -8548,7 +8548,7 @@
 		)
 		(uuid "c99272e1-a0d3-53a8-964f-1ab81cebb3fd")
 	)
-	(global_label "HDMI2_D2_N"
+	(global_label "DUT3_KIO10"
 		(shape bidirectional)
 		(at 152.4 93.98 0)
 		(fields_autoplaced yes)

@@ -7,7 +7,6 @@ SMBJ15A,D1,D_SMB,C113988,MDD SMBJ15A,1,SMT
 0.5A,F1,Fuse_1206_3216Metric,C70077,"TECHFUSE nSMD050-33V (0.5 A hold, 1 A trip)",1,SMT
 12V IN,J1,Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical,C234186,"Molex 39-28-1023 (5566-02A, no pegs)",1,THT
 KBD SUB P13 (B2B),J10,PinSocket_2x06_P2.54mm_Vertical,C2685105,"Liansheng FH-00285 (2x6 female, 11 mm body)",1,HAND
-POWER CTRL (pin 2 = key),J11,PinHeader_1x11_P2.54mm_Vertical,C42372503,hanxia HX PZ2.54-1x11P ZZ (pull pin 2 after assembly),1,THT
 I2C (front panel),J12,PinHeader_1x06_P2.54mm_Horizontal_EdgeMount,C32713265,hanxia HX PZ2.54-1x6P WZ,1,THT
 "PHYSICAL KEYBOARD (J5, with JTAG)",J13,IDC-Header_2x05_P2.54mm_Horizontal,C19193820,Lian Xin XDFH-0259-2*5P,1,THT
 NEIGHBOUR UART,J14,PinHeader_1x03_P2.54mm_Vertical,C49257,BOOMELE 2.54-1*3P,1,THT

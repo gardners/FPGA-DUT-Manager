@@ -6,7 +6,6 @@ Comment,Designator,Footprint,LCSC Part #
 SMBJ15A,D1,D_SMB,C113988
 0.5A,F1,Fuse_1206_3216Metric,C70077
 12V IN,J1,Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical,C234186
-POWER CTRL (pin 2 = key),J11,PinHeader_1x11_P2.54mm_Vertical,C42372503
 I2C (front panel),J12,PinHeader_1x06_P2.54mm_Horizontal_EdgeMount,C32713265
 "PHYSICAL KEYBOARD (J5, with JTAG)",J13,IDC-Header_2x05_P2.54mm_Horizontal,C19193820
 NEIGHBOUR UART,J14,PinHeader_1x03_P2.54mm_Vertical,C49257

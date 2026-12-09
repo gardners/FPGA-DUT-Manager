@@ -12103,7 +12103,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b081cfd8-dd04-502b-9db6-ec42f186b9dc")
 		(property "Reference" "J11"
 			(at 373.38 144.78 0)
@@ -12139,7 +12139,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "1x11 pin header, pin 2 pulled for keying"
+		(property "Description" "1x11 pin header, pin 2 pulled for keying; DNF since 0055 round 17 (the power board is switched over I2C from the Arduino)"
 			(at 373.38 160.02 0)
 			(effects
 				(font
