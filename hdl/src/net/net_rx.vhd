@@ -162,6 +162,9 @@ architecture rtl of net_rx is
   signal last_cmd_v : std_logic_vector(1 downto 0) := "00";
   signal mgmt_arm : std_logic := '0';
   signal mgmt_dup : boolean := false;     -- registered: request id = last applied
+  -- registered value-length compares for S_MGMT (issue 0073, timing; h is
+  -- stable from the S_MGMT arm cycle on)
+  signal vl1, vl2, vl4, vl6, vl8, vl12, vl18 : boolean := false;
 
   signal arp_r, icmp_r, ack_r : reply_t := REPLY_NONE;
   signal jr_r    : jreply_arr_t := (others => REPLY_NONE);
@@ -263,7 +266,6 @@ begin
     variable matched  : boolean;
     variable bcast    : boolean;
     variable key      : natural;
-    variable vlen     : unsigned(15 downto 0);
     variable st       : std_logic_vector(7 downto 0);
     variable code     : unsigned(2 downto 0);
     variable bits     : unsigned(31 downto 0);
@@ -281,6 +283,9 @@ begin
       adm_valid  <= "00";
       uwr_valid  <= "00";
       mgmt_dup   <= last_cmd_v(d) = '1' and last_cmd(d) = be16(h, 50);
+      vl1 <= be16(h, 54) = 1;  vl2 <= be16(h, 54) = 2;  vl4 <= be16(h, 54) = 4;
+      vl6 <= be16(h, 54) = 6;  vl8 <= be16(h, 54) = 8;  vl12 <= be16(h, 54) = 12;
+      vl18 <= be16(h, 54) = 18;
       jreq_valid <= "000";
       jvec_we    <= "000";
       jgo        <= "000";
@@ -550,26 +555,25 @@ begin
             mgmt_arm <= '1';
           elsif ack_r.pend = '0' then
             key  := to_integer(be16(h, 52));
-            vlen := be16(h, 54);
             st   := ST_OK;
             if mgmt_dup and key /= K_IDENTITY then
               st := ST_DUPLICATE;
             else
               case key is
                 when K_MAC =>
-                  if vlen = 6 then cfg_r(d).mac <= slv48(h, 56); else st := ST_BAD_LEN; end if;
+                  if vl6 then cfg_r(d).mac <= slv48(h, 56); else st := ST_BAD_LEN; end if;
                 when K_IP =>
                   -- a static address also stops DHCP for this endpoint
-                  if vlen = 4 then cfg_r(d).ip <= slv32(h, 56); cfg_r(d).dhcp_en <= '0';
+                  if vl4 then cfg_r(d).ip <= slv32(h, 56); cfg_r(d).dhcp_en <= '0';
                   else st := ST_BAD_LEN; end if;
                 when K_DHCP_EN =>
-                  if vlen = 1 then cfg_r(d).dhcp_en <= h(56)(0); else st := ST_BAD_LEN; end if;
+                  if vl1 then cfg_r(d).dhcp_en <= h(56)(0); else st := ST_BAD_LEN; end if;
                 when K_DEST_IP =>
-                  if vlen = 4 then cfg_r(d).dest_ip <= slv32(h, 56); else st := ST_BAD_LEN; end if;
+                  if vl4 then cfg_r(d).dest_ip <= slv32(h, 56); else st := ST_BAD_LEN; end if;
                 when K_DEST_MAC =>
-                  if vlen = 6 then cfg_r(d).dest_mac <= slv48(h, 56); else st := ST_BAD_LEN; end if;
+                  if vl6 then cfg_r(d).dest_mac <= slv48(h, 56); else st := ST_BAD_LEN; end if;
                 when K_IDENTITY =>
-                  if vlen = 18 then
+                  if vl18 then
                     cfg_r(d).mac <= slv48(h, 64);
                     cfg_r(d).ip  <= slv32(h, 70);
                     cfg_r(d).dhcp_en <= '0';
@@ -577,43 +581,43 @@ begin
                     st := ST_BAD_LEN;
                   end if;
                 when K_UART_BAUD =>
-                  if vlen = 4 then cfg_r(d).baud_inc <= be32(h, 56); else st := ST_BAD_LEN; end if;
+                  if vl4 then cfg_r(d).baud_inc <= be32(h, 56); else st := ST_BAD_LEN; end if;
                 when K_UART_FAST =>
-                  if vlen = 1 then cfg_r(d).uart_fast <= h(56)(0); else st := ST_BAD_LEN; end if;
+                  if vl1 then cfg_r(d).uart_fast <= h(56)(0); else st := ST_BAD_LEN; end if;
                 when K_UART_SNAP_EN =>
-                  if vlen = 1 then cfg_r(d).uart_snap_en <= h(56)(0); else st := ST_BAD_LEN; end if;
+                  if vl1 then cfg_r(d).uart_snap_en <= h(56)(0); else st := ST_BAD_LEN; end if;
                 when K_UART_PERIOD =>
-                  if vlen = 2 and be16(h, 56) >= 100 then cfg_r(d).uart_period <= be16(h, 56);
-                  elsif vlen = 2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl2 and be16(h, 56) >= 100 then cfg_r(d).uart_period <= be16(h, 56);
+                  elsif vl2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_KBD_POLICY =>
-                  if vlen = 1 and unsigned(h(56)) <= 1 then cfg_r(d).kbd_policy <= h(56);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 1 then cfg_r(d).kbd_policy <= h(56);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_KBD_OVERRIDE =>
-                  if vlen = 1 and unsigned(h(56)) <= 3 then cfg_r(d).kbd_override <= h(56);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 3 then cfg_r(d).kbd_override <= h(56);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_KBD_TARGET =>
-                  if vlen = 1 then bcfg_r.kbd_target <= h(56); else st := ST_BAD_LEN; end if;
+                  if vl1 then bcfg_r.kbd_target <= h(56); else st := ST_BAD_LEN; end if;
                 when K_VID_TARGET =>
-                  if vlen = 1 then bcfg_r.vid_target <= h(56); else st := ST_BAD_LEN; end if;
+                  if vl1 then bcfg_r.vid_target <= h(56); else st := ST_BAD_LEN; end if;
                 when K_COUPLED =>
-                  if vlen = 1 then bcfg_r.coupled <= h(56)(0); else st := ST_BAD_LEN; end if;
+                  if vl1 then bcfg_r.coupled <= h(56)(0); else st := ST_BAD_LEN; end if;
                 when K_PK_LED_MODE =>
-                  if vlen = 1 and unsigned(h(56)) <= 2 then bcfg_r.pk_led_mode <= h(56);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 2 then bcfg_r.pk_led_mode <= h(56);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_CON_SCREEN =>
-                  if vlen = 1 and unsigned(h(56)) <= 3 then bcfg_r.con_screen <= h(56);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 3 then bcfg_r.con_screen <= h(56);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_PK_LED_HOST =>
-                  if vlen = 12 then
+                  if vl12 then
                     for i in 0 to 11 loop
                       bcfg_r.pk_led_host(8 * i + 7 downto 8 * i) <= h(56 + i);
                     end loop;
                   else st := ST_BAD_LEN; end if;
                 when K_CAPTURE_EN =>
-                  if vlen = 1 then bcfg_r.capture_en(d) <= h(56)(0); else st := ST_BAD_LEN; end if;
+                  if vl1 then bcfg_r.capture_en(d) <= h(56)(0); else st := ST_BAD_LEN; end if;
                 when K_THUMB_FORCE =>
                   -- MAC (unicast, or 0 = off), scale 1/2 or 1/4, divisor 1..15
-                  if vlen /= 8 then
+                  if not vl8 then
                     st := ST_BAD_LEN;
                   elsif (h(56)(0) = '1') or (h(62) /= x"01" and h(62) /= x"02") or
                         unsigned(h(63)) = 0 or unsigned(h(63)) > 15 then
@@ -624,42 +628,42 @@ begin
                     bcfg_r.thumb_div   <= h(63);
                   end if;
                 when K_VLAN =>
-                  if vlen = 2 and be16(h, 56) <= 4094 then bcfg_r.vlan <= resize(be16(h, 56), 12);
-                  elsif vlen = 2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl2 and be16(h, 56) <= 4094 then bcfg_r.vlan <= resize(be16(h, 56), 12);
+                  elsif vl2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_HOST_VLAN =>
-                  if vlen = 2 and be16(h, 56) <= 4094 then bcfg_r.host_vlan <= resize(be16(h, 56), 12);
-                  elsif vlen = 2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl2 and be16(h, 56) <= 4094 then bcfg_r.host_vlan <= resize(be16(h, 56), 12);
+                  elsif vl2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_VLAN_BASE =>
                   -- /24 subnet base of the VLAN identity (issue 0063)
-                  if vlen = 4 and h(59) = x"00" then bcfg_r.vlan_base <= slv32(h, 56);
-                  elsif vlen = 4 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl4 and h(59) = x"00" then bcfg_r.vlan_base <= slv32(h, 56);
+                  elsif vl4 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_HDMI_OWNER =>
-                  if vlen = 1 and unsigned(h(56)) <= 3 then bcfg_r.hdmi_own <= h(56)(1 downto 0);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 3 then bcfg_r.hdmi_own <= h(56)(1 downto 0);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_KVM =>
-                  if vlen = 1 and unsigned(h(56)) <= 1 then bcfg_r.kvm_en <= h(56)(0);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 1 then bcfg_r.kvm_en <= h(56)(0);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_RELAY_VIEW =>
-                  if vlen = 1 and unsigned(h(56)) <= 1 then bcfg_r.relay_live <= h(56)(0);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 1 then bcfg_r.relay_live <= h(56)(0);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_PK_JTAG =>
-                  if vlen = 1 and unsigned(h(56)) <= 3 then bcfg_r.pk_jtag <= h(56);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 3 then bcfg_r.pk_jtag <= h(56);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_PWR_CTL =>
-                  if vlen = 1 then bcfg_r.pwr_ctl <= h(56); bcfg_r.pwr_set <= '1';
+                  if vl1 then bcfg_r.pwr_ctl <= h(56); bcfg_r.pwr_set <= '1';
                   else st := ST_BAD_LEN; end if;
                 when K_KJ_QUIET =>
-                  if vlen = 1 and unsigned(h(56)) <= 2 then bcfg_r.kj_quiet <= h(56)(1 downto 0);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 2 then bcfg_r.kj_quiet <= h(56)(1 downto 0);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_TDO_VOTE =>
-                  if vlen = 1 and unsigned(h(56)) <= 2 then bcfg_r.tdo_vote <= h(56)(1 downto 0);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 2 then bcfg_r.tdo_vote <= h(56)(1 downto 0);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_HB_PERIOD =>
-                  if vlen = 2 and be16(h, 56) >= 1 then cfg_r(d).hb_period_ms <= be16(h, 56);
-                  elsif vlen = 2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl2 and be16(h, 56) >= 1 then cfg_r(d).hb_period_ms <= be16(h, 56);
+                  elsif vl2 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when K_OUT_POLICY =>
-                  if vlen = 1 and unsigned(h(56)) <= 2 then cfg_r(d).out_policy <= h(56);
-                  elsif vlen = 1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
+                  if vl1 and unsigned(h(56)) <= 2 then cfg_r(d).out_policy <= h(56);
+                  elsif vl1 then st := ST_BAD_VALUE; else st := ST_BAD_LEN; end if;
                 when others =>
                   st := ST_BAD_KEY;
               end case;
