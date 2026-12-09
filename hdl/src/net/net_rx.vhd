@@ -145,6 +145,11 @@ architecture rtl of net_rx is
   signal f_vtag, f_varp, f_vdst : boolean := false;
   signal ra, ca  : unsigned(11 downto 0) := (others => '0');
   signal rd_on   : std_logic := '0';
+  -- header bytes go through one register after the RX slot RAM before they
+  -- fan out into h (issue 0073: RAM output -> ~100 h registers was a
+  -- route-only path at +0.05 ns)
+  signal rd_on2  : std_logic := '0';
+  signal md_r    : std_logic_vector(7 downto 0) := (others => '0');
   signal csum    : unsigned(15 downto 0) := (others => '0');
   signal cidx    : integer range 0 to 11 := 0;
   signal cw      : unsigned(15 downto 0) := (others => '0');  -- checksum word (pipelined)
@@ -330,10 +335,12 @@ begin
       end loop;
 
       -- header read pipeline: data for address presented at cycle n is
-      -- valid at n+1
-      rd_on <= '0';
-      if rd_on = '1' and ca < HDR_BYTES then
-        h(to_integer(ca)) <= mem_data;
+      -- valid at n+1, registered (md_r) at n+2
+      rd_on  <= '0';
+      rd_on2 <= rd_on;
+      md_r   <= mem_data;
+      if rd_on2 = '1' and ca < HDR_BYTES then
+        h(to_integer(ca)) <= md_r;
         ca <= ca + 1;
       end if;
 
@@ -351,7 +358,7 @@ begin
           if ra(10 downto 0) < HDR_BYTES and ra(10 downto 0) < flen then
             rd_on <= '1';
             ra    <= ra + 1;
-          elsif rd_on = '0' then
+          elsif rd_on = '0' and rd_on2 = '0' then
             csum  <= (others => '0');
             cidx  <= 0;
             state <= S_CSUM;
