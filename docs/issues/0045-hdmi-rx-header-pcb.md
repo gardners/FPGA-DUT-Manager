@@ -548,3 +548,7 @@ their THT footprints") and J11 no longer used (0055 round 17).
   SUB-BOARD" + "1"), sub-board J1 ("2x6 to shield" + "1"); JB1/J13/J1/J12/
   J14/HDMI already labelled; socket row/A/B texts now 1.0 mm. There are no
   THT resistors on either board.
+
+### 2026-12-09: owner: no shield bitstream on B0 until the boards arrive
+
+Owner, verbatim: "Note: Don't update the KVM bitstream on the board to require the new shield board, until I say it's arrived." B0 keeps running the normal build (default generics, mimas_a7.xdc); shield builds (SHIELD_RX=3, pin plan v2) are built and timing-checked only.
