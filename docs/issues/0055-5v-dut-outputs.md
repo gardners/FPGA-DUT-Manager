@@ -521,3 +521,10 @@ They look pretty chonky."
 * Owner (same day): "just put some big fat screw terminal block on the board for the banana leads to connect to."
   So the PCB banana sockets go: a 2-pole high-current screw terminal (>= 30 A, takes 10-12 AWG) replaces them; the
   panel-mount banana sockets (bought locally) are wired to it.
+
+### 2026-12-09 owner: drawings supplied; input connectors to the rear edge
+
+Owner saved the Phoenix 1714971 (MKDS 5/2-9,5) and Molex 455860005 drawings for the footprint checks, and: "Put
+these connectors at the rear, not the front, I think. IT's going to be bare, not in a box to begin with."
+So the three inputs (screw terminal, right-angle PCIe, drive-power header) move to the board's rear edge; outputs move
+as needed. The first boards run bare on the bench; the case follows later.
