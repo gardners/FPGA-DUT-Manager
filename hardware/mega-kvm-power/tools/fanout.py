@@ -221,6 +221,56 @@ def stitch(board, gnd, frame, vd, vdr, pitch):
     return added
 
 
+def power_stitch(board, net, frame, vd, vdr, pitch, region):
+    """Vias joining a power net's F.Cu and B.Cu copper inside region (x0, y0, x1, y1, board frame): a via goes
+    wherever it sits fully inside the net's fill on both outer layers, clear of other vias, holes and In2 tracks."""
+    ox, oy, w, h = frame
+    fills = {}
+    for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+        ps = pcbnew.SHAPE_POLY_SET()
+        for z in board.Zones():
+            if z.GetNetCode() == net.GetNetCode() and z.IsOnLayer(lay) and not z.GetIsRuleArea():
+                ps.Append(z.GetFilledPolysList(lay))
+        fills[lay] = ps
+    vias = [(T(t.GetPosition().x), T(t.GetPosition().y)) for t in board.GetTracks() if t.GetClass() == 'PCB_VIA']
+    in2 = [t for t in board.GetTracks() if t.GetClass() != 'PCB_VIA' and t.GetLayer() == pcbnew.In2_Cu
+           and t.GetNetCode() != net.GetNetCode()]
+    holes = []
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.HasHole():
+                holes.append(_rect(p.GetBoundingBox()))
+    rv = vd / 2 + 0.32           # the whole via plus the pour's clearance ring inside the fill
+    added = []
+    x0, y0, x1, y1 = region
+    y = oy + y0
+    while y <= oy + y1:
+        x = ox + x0
+        while x <= ox + x1:
+            pts = [(x, y)] + [(x + rv * math.cos(a * math.pi / 4), y + rv * math.sin(a * math.pi / 4)) for a in range(8)]
+            ok = all(fills[l].Contains(pcbnew.VECTOR2I(MM(px), MM(py))) for l in fills for px, py in pts) \
+                and all(math.hypot(x - a, y - b) > max(pitch * 0.9, vd + 0.25) for a, b in vias) \
+                and all(_dist_rect(x, y, r) > vd / 2 + 0.35 for r in holes)
+            c = pcbnew.VECTOR2I(MM(x), MM(y))
+            if ok:
+                for t in in2:
+                    if t.GetEffectiveShape(pcbnew.In2_Cu).Collide(c, MM(vd / 2 + 0.25 + T(t.GetWidth()) / 2)):
+                        ok = False
+                        break
+            if ok:
+                v = pcbnew.PCB_VIA(board)
+                v.SetPosition(c)
+                v.SetWidth(MM(vd))
+                v.SetDrill(MM(vdr))
+                v.SetNet(net)
+                board.Add(v)
+                vias.append((x, y))
+                added.append(v)
+            x += pitch
+        y += pitch
+    return added
+
+
 def _fragments(board, gnd, lay):
     """GND fill pieces on one layer: (SHAPE_POLY_SET of the outline, area)."""
     out = []

@@ -36,15 +36,16 @@ b = pcbnew.LoadBoard(PCB)
 LAYERS = {'F.Cu': pcbnew.F_Cu, 'In2.Cu': pcbnew.In2_Cu, 'B.Cu': pcbnew.B_Cu}
 
 
-def obstacles(net, lay, grow, escape=None):
+def obstacles(net, lay, grow, escape=None, skip=(), only=None):
+    """only: just these nets' zone fills (the 'soft' pours a job may cross at a cost); skip: leave them out"""
     ps = pcbnew.SHAPE_POLY_SET()
-    for fp in b.GetFootprints():
+    for fp in (b.GetFootprints() if only is None else []):
         for p in fp.Pads():
             if p.GetNetname().lstrip('/') != net and p.IsOnLayer(lay):
                 p.TransformShapeToPolygon(ps, lay, MM(grow), MM(0.01), pcbnew.ERROR_OUTSIDE)
             if p.HasHole() and p.GetNetname().lstrip('/') != net:    # holes on every layer
                 p.TransformHoleToPolygon(ps, MM(grow + 0.05), MM(0.01), pcbnew.ERROR_OUTSIDE)
-    for t in b.GetTracks():
+    for t in (b.GetTracks() if only is None else []):
         if t.GetNetname().lstrip('/') == net:
             continue
         if t.GetClass() == 'PCB_VIA' or t.GetLayer() == lay:
@@ -53,14 +54,14 @@ def obstacles(net, lay, grow, escape=None):
         if z.GetIsRuleArea() or not z.IsOnLayer(lay):
             continue
         n = z.GetNetname().lstrip('/')
-        if n == net or n == 'GND':
+        if n == net or n == 'GND' or n in skip or (only is not None and n not in only):
             continue
         f = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(lay))
         f.Inflate(MM(grow), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, MM(0.01))
         if escape is not None:      # a pour may re-flow around a short stub / via next to the end pads
             f.BooleanSubtract(escape)
         ps.BooleanAdd(f)
-    if lay == pcbnew.In2_Cu:
+    if lay == pcbnew.In2_Cu and only is None:
         for fp in b.GetFootprints():
             if fp.GetReference() in IN2_KEEP_REFS:
                 bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
@@ -174,15 +175,19 @@ def route(job):
             e.Inflate(MM(job['escape']), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, MM(0.01))
             esc.BooleanAdd(e)
     blocked, viab = {}, None
+    soft = set(job.get('soft', ()))     # pours this job may cut through, at soft_cost per step
+    SC = job.get('soft_cost', 20)
+    softg = {}
     for ln in lays:
-        blocked[ln] = grid(obstacles(net, LAYERS[ln], CLR + TW / 2, esc))
+        blocked[ln] = grid(obstacles(net, LAYERS[ln], CLR + TW / 2, esc, skip=soft))
+        softg[ln] = grid(obstacles(net, LAYERS[ln], CLR + TW / 2, esc, only=soft)) if soft else bytearray(nx * ny)
         for i in range(nx):       # the window's own border is not inside the clipped obstacles: keep off it
             blocked[ln][i] = blocked[ln][(ny - 1) * nx + i] = 1
         for j in range(ny):
             blocked[ln][j * nx] = blocked[ln][j * nx + nx - 1] = 1
     vb = bytearray(nx * ny)
     for ln in ('F.Cu', 'In2.Cu', 'B.Cu'):
-        g = grid(obstacles(net, LAYERS[ln], CLR + VD / 2, esc))
+        g = grid(obstacles(net, LAYERS[ln], CLR + VD / 2, esc, skip=soft))
         for k in range(nx * ny):
             vb[k] |= g[k]
     goal = {ln: bytearray(nx * ny) for ln in lays}
@@ -227,7 +232,7 @@ def route(job):
                 kk = jj * nx + ii
                 if blocked[ln][kk] and not goal[ln][kk]:
                     continue
-                nd = d + c
+                nd = d + c + (SC * c if softg[ln][kk] else 0)
                 if nd < dist.get((ln, kk), 1e18):
                     dist[(ln, kk)] = nd
                     prev[(ln, kk)] = (ln, k)
@@ -235,7 +240,7 @@ def route(job):
         if not vb[k]:
             for l2 in lays:
                 if l2 != ln and not blocked[l2][k]:
-                    nd = d + VIA_COST
+                    nd = d + VIA_COST + (SC * 3 if any(softg[x][k] for x in lays) else 0)
                     if nd < dist.get((l2, k), 1e18):
                         dist[(l2, k)] = nd
                         prev[(l2, k)] = (ln, k)

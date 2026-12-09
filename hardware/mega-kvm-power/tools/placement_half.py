@@ -159,7 +159,10 @@ def build(MAIN):
         'origin': (100, 100),
         'size': (115, 138.5),
         'fab_refs': ['J5', 'J6', 'J7', 'J50', 'U18', 'U19', 'JP3', 'JP4', 'U71', 'U72',
-                     'J10', 'J11', 'J12', 'J13', 'J61', 'J62', 'U50'],   # crowded or edge refs: fab layer (silk labels instead)
+                     'J10', 'J11', 'J12', 'J13', 'J61', 'J62', 'U50',
+                     # round 19: every hand-fitted THT part gets a "REF function" silk label instead
+                     'F1', 'F2', 'F3', 'J20', 'J22', 'J30', 'J31', 'J32', 'J33', 'J52', 'J53', 'J54',
+                     'H1', 'H2', 'H3', 'H4', 'H5'],   # crowded or edge refs: fab layer (silk labels instead)
         'place': H,
         'zones': [
             ('GND', 'B', [(0.5, 0.5), (114.5, 0.5), (114.5, 138), (0.5, 138)]),
@@ -376,7 +379,7 @@ def routing_fixes(cfg):
         # (round 18: each V pour also reaches up beside its fuse holder to y 22.9, so the fused current has a
         # second way round the input TVS, whose GND pad sits in the path)
         ('V1', 'F', [(114.0, 40.5), (81.0, 40.5), (81.0, 33.7), (89.5, 33.7), (89.5, 25.0), (101.6, 25.0),
-                     (101.6, 22.9), (104.0, 22.9), (104.0, 16.6), (111.2, 16.6), (111.2, 25.0), (114.0, 25.0)], 2),
+                     (101.6, 22.9), (104.0, 22.9), (104.0, 16.6), (114.0, 16.6)], 2),   # round 19: full width beside F1
         ('V2', 'F', [(80.5, 40.5), (66.0, 40.5), (66.0, 33.7), (64.5, 33.7), (64.5, 25.0), (76.7, 25.0),
                      (76.7, 22.9), (79.2, 22.9),
                      (79.2, 16.6), (86.2, 16.6), (86.2, 25.0), (89.0, 25.0), (89.0, 33.3), (80.5, 33.3)], 2),
@@ -396,10 +399,10 @@ def routing_fixes(cfg):
     for x in (67.3, 68.5, 69.7):
         for y in (84.35, 85.15):
             vias.append(('VIN5VA', x, y))
-    for x in (28.1, 29.3):
+    for x in (28.1, 29.3, 30.4):
         for y in (84.35, 85.15):
             vias.append(('VIN5VA', x, y))
-    for x in (57.3, 58.6):
+    for x in (57.0, 58.0, 59.0):      # round 19: 6 vias (>= 1 A each) at each strip end
         for y in (74.5, 75.5):
             vias.append(('VIN5VB', x, y))
     for x in (12.9, 14.15, 15.4):
@@ -412,12 +415,13 @@ def routing_fixes(cfg):
         top = 73.7 if t == 'B' else 75.8
         vin = [(21.7, 75.8), (30.7, 75.8), (30.7, 85.75), (24.45, 85.75), (24.45, 81.0), (21.7, 81.0)]
         if t == 'B':        # strip B lands at the top of column B: the pour reaches up over the strip's vias
-            vin = [(21.7, 75.8), (26.9, 75.8), (26.9, top), (30.7, top)] + vin[2:]
+            # round 19: its current comes down the right-hand edge past the input caps' GND pads: 0.6 mm wider
+            vin = [(21.7, 75.8), (26.9, 75.8), (26.9, top), (31.3, top), (31.3, 85.75)] + vin[3:]
         zones.append(('VIN5V' + t, 'F', sh(vin), 3))
         # PGND: input caps' GND, the HF cap and pin 9 joined on F.Cu, with a via farm to the B.Cu plane
-        zones.append(('GND', 'F', sh([(16.6, 76.1), (21.65, 76.1), (21.65, 79.15), (29.3, 79.15), (29.3, 80.95),
+        zones.append(('GND', 'F', sh([(16.9, 75.3), (22.4, 75.3), (22.4, 75.45), (21.65, 75.45), (21.65, 79.15), (29.3, 79.15), (29.3, 80.95),
                                       (24.3, 80.95), (24.3, 83.6), (23.35, 83.6), (23.35, 80.95), (21.65, 80.95),
-                                      (21.65, 81.4), (16.6, 81.4)]), 4))
+                                      (21.65, 81.4), (16.9, 81.4)]), 4))
         for vx in (17.4, 18.65, 19.9):
             for vy in (77.0, 78.3, 79.6):
                 vias.append(('GND', round(vx + dx, 3), vy))
@@ -431,17 +435,62 @@ def routing_fixes(cfg):
     for i, t in enumerate(('A', 'B')):
         dx = _col5(i)
         late_zones.append(('B5V' + t, 'B', [(round(x + dx, 3), y) for x, y in (
-            (18.2, 98.0), (30.4, 98.0), (30.4, 108.6), (25.9, 108.6), (25.9, 111.3), (23.1, 111.3), (23.1, 108.6),
+            (18.2, 98.0), (30.4, 98.0), (30.4, 108.6), (25.9, 108.6), (25.9, 111.7), (22.3, 111.7), (22.3, 108.6),
             (18.2, 108.6))], 2))
+        # round 19: 10 vias above the caps, 6 in the spine (>= 1 A each: 5 A on B.Cu)
         for vx, vy in ((19.0, 102.4), (20.4, 102.4), (27.4, 102.4), (28.8, 102.4), (30.0, 102.4),
-                       (25.1, 109.5), (24.5, 110.7)):
+                       (19.0, 101.2), (20.4, 101.2), (27.4, 101.2), (28.8, 101.2), (30.0, 101.2),
+                       (23.55, 109.75), (24.6, 109.75), (25.65, 109.75), (23.55, 110.9), (24.6, 110.9), (25.65, 110.9)):
             late_vias.append(('B5V' + t, round(vx + dx, 3), vy))
     # VIN5V B.Cu strips 0.3 mm wider on their free side (a signal track/via beside each strip trims its fill)
     late_zones += [('VIN5VA', 'B', [(27.6, 83.6), (71.1, 83.6), (71.1, 84.1), (27.6, 84.1)], 3),
                    ('VIN5VB', 'B', [(12.2, 75.9), (59.6, 75.9), (59.6, 76.4), (12.2, 76.4)], 3)]
+    # round 19 (owner 2026-12-09): every hand-fitted THT part labelled "REF function" on the silkscreen, with
+    # polarity / pin names where orientation matters (texts: text, x, y, side, size[, rotation])
+    relabel = {'IN1 25A': 'J50 IN1 12V 25A', '+12V': '+12V', 'GND': '- GND', 'IN3 DRIVE 10A': 'J53 DRIVE PWR',
+               'ROCKER': 'J54 ROCKER', 'MIMAS (always on)': 'J20 MIMAS 12V',
+               '5VA 5V ONLY': 'J61 5VA 5V ONLY', '5VB 5V ONLY': 'J62 5VB 5V ONLY', '3V3 OUT': 'J6 3V3 OUT',
+               'FAN0': 'J30 FAN0', 'FAN1': 'J31 FAN1', 'FAN2': 'J32 FAN2', 'FAN3': 'J33 FAN3'}
+    relabel.update({'CH%d 12V' % n: 'J1%d CH%d 12V' % (n, n) for n in range(4)})
+    gone = {'3V3 IN', '5V IN', 'ID1 ID0', '3V3: 1GND 2SDA 3SCL', '5V: 1GND 2+5V 3SDA 4SCL'}
+    texts = [(relabel.get(t[0], t[0]),) + tuple(t[1:]) for t in texts if t[0] not in gone]
+    texts = [t if t[0] != 'J53 DRIVE PWR' else (t[0], 46.75, 1.6) + tuple(t[3:]) for t in texts]
+    texts += [('F1 25A', 102.6, 24.4, 'F', 1.0), ('F2 15A', 77.6, 24.4, 'F', 1.0), ('F3 10A', 52.6, 24.4, 'F', 1.0),
+              ('J52 PCIe 8-pin', 23.8, 21.1, 'F', 1.0),
+              ('+5V', 54.0, 1.6, 'F', 1.0), ('chamfers this side', 46.4, 12.9, 'F', 1.0),
+              ('J22 GS105 12V', 32.4, 130.2, 'F', 1.0, 90), ('+', 36.6, 124.0, 'F', 1.0),
+              ('+', 55.5, 130.0, 'F', 1.0),
+              ('+', 28.1, 128.2, 'F', 1.0), ('+', 13.4, 128.2, 'F', 1.0),
+              # the 2 mm JST PH headers have no room for a name per pin: a pin legend beside them
+              ('J5 3V3 IN', 112.0, 69.2, 'F', 1.0, 90), ('J7 5V IN', 108.9, 88.5, 'F', 1.0, 90),
+              ('J5 J6 3V3: 1GND 2SDA 3SCL', 97.5, 59.3, 'F', 1.0), ('J7 5V: 1GND 2+5V 3SDA 4SCL', 97.5, 61.0, 'F', 1.0),
+              ('1GND 2SDA 3SCL', 7.2, 65.25, 'F', 1.0),
+              ('JP4 ID1', 88.2, 69.2, 'F', 1.0, 90), ('JP3 ID0', 88.2, 75.7, 'F', 1.0, 90)]
+    texts += [('+', round(106.4 - 13.5 * n, 2), 127.6, 'F', 1.0) for n in range(4)]
+    # round 19 (owner: widen every power neck): B.Cu copies of the high-current pours, stitched to F.Cu at both
+    # ends (power_stitch below), so F + B together carry the fuse current at <= 10 K rise
+    for z in list(zones):
+        if z[0] in ('V1', 'V2', 'VBUS') and z[1] == 'F':
+            late_zones.append((z[0], 'B', z[2], 1))
+    # IN2: the band past J52's GND pin 4 is only 3.7 mm (pin 4 below, J52's peg above); a second F.Cu path over
+    # the peg, along the rear edge, to the band
+    late_zones.append(('IN2_RAW', 'F', [(15.4, 0.8), (36.9, 0.8), (36.9, 9.5), (45.0, 9.5), (45.0, 16.0), (31.6, 16.0),
+                                        (31.6, 12.1), (15.4, 12.1)], 3))
+    late_zones.append(('IN2_RAW', 'F', [(36.9, 9.3), (69.6, 9.3), (69.6, 16.3), (36.9, 16.3)], 4))   # band 9.3-16.3
+    for lx in (61.75, 68.25):     # the 5 V input eFuses' 1 mm VBUS lanes, widened where the neighbours allow
+        late_zones.append(('VBUS', 'F', [(lx - 0.75, 90.6), (lx + 0.75, 90.6), (lx + 0.75, 98.2), (lx - 0.75, 98.2)], 4))
+    late_zones.append(('VIN5VB', 'F', [(56.6, 80.8), (59.8, 80.8), (59.8, 84.0), (56.6, 84.0)], 4))
+    late_zones.append(('IN2_RAW', 'B', [(15.4, 0.8), (35.6, 0.8), (35.6, 12.1), (15.4, 12.1)], 3))
+    power_stitch = [
+        ('IN2_RAW', (15.6, 0.9, 35.5, 12.0), 1.5),           # B.Cu copy's end, back up to the F.Cu band
+        ('V1', (82.0, 23.0, 114.0, 33.5), 2.0), ('V1', (82.0, 33.5, 114.0, 40.6), 1.6),
+        ('V2', (64.5, 23.0, 89.0, 33.5), 2.0), ('V2', (64.5, 33.5, 81.0, 40.6), 1.6),
+        ('VBUS', (52.5, 52.9, 114.0, 60.0), 2.5), ('VBUS', (52.5, 96.0, 114.0, 110.5), 2.5),
+        ('VBUS', (59.0, 60.0, 88.0, 96.0), 3.0),
+    ]
     out = dict(cfg)
     out.update(place=place, zones=zones, vias=vias, texts=texts,
-               late_zones=late_zones, late_vias=late_vias,
+               late_zones=late_zones, late_vias=late_vias, power_stitch=power_stitch,
                layers=4,                    # owner 2026-12-09: JLC 4-layer (In1/In2 GND planes)
                gnd_fill=True,               # F.Cu GND fill under all other pours
                gnd_fanout=True,             # a via per F.Cu GND pad (tools/fanout.py)

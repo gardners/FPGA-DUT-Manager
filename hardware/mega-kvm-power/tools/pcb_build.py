@@ -73,10 +73,12 @@ def add_zone(board, nets, net, layer, pts, prio=0, name=None):
     return z
 
 
-def add_text(board, text, x, y, layer=pcbnew.F_SilkS, size=1.5, mirror=False):
+def add_text(board, text, x, y, layer=pcbnew.F_SilkS, size=1.5, mirror=False, rot=0):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(text)
     t.SetPosition(vec(x, y))
+    if rot:
+        t.SetTextAngleDegrees(rot)
     t.SetLayer(layer)
     t.SetTextSize(vec(size, size))
     t.SetTextThickness(MM(max(size * 0.15, 0.15)))
@@ -218,7 +220,7 @@ def build(which):
         if cfg.get('silk_min'):
             size = max(size, cfg['silk_min'][0])
         add_text(board, txt, ox + x, oy + y, pcbnew.F_SilkS if side == 'F' else pcbnew.B_SilkS,
-                 size, mirror=(side == 'B'))
+                 size, mirror=(side == 'B'), rot=t[5] if len(t) > 5 else 0)
 
     for net, layer, pts, prio in cfg.get('late_zones', []):
         add_zone(board, nets, net, {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu}[layer], [(ox + a, oy + b_) for a, b_ in pts], prio)
@@ -244,6 +246,15 @@ def build(which):
     board.BuildConnectivity()   # island removal needs it; without it the fill varies run to run
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
+    if cfg.get('power_stitch') and n_tracks and not os.environ.get('NO_PSTITCH'):
+        import fanout
+        np_ = 0
+        for pnet, region, pitch in cfg['power_stitch']:
+            np_ += len(fanout.power_stitch(board, nets[pnet], (ox, oy, w, h), vd, vdr, pitch, region))
+        board.BuildConnectivity()
+        filler = pcbnew.ZONE_FILLER(board)
+        filler.Fill(board.Zones())
+        print('power stitching (F.Cu <-> B.Cu copies): %d vias' % np_)
     if cfg.get('stitch') and n_tracks:
         import fanout
         added = fanout.stitch(board, nets['GND'], (ox, oy, w, h), vd, vdr, cfg['stitch'])

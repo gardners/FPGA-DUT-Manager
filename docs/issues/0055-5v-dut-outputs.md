@@ -674,3 +674,19 @@ Owner, verbatim: "Q1. So how much effort to rework it to avoid this problem? If 
 * Q1: widen the three power-pour necks (V2 2.2 mm beside D502, VBUS 4.2 mm, V1/V3 5.9 mm) so that no point of a power path is below its IPC-2221 width for a modest rise at the fuse current; ordering may slip a day.
 * Q2: b1122e1 merged into feature/foundation (fast-forward); main once both boards are ready and the known-good rule is met (see 0045 note on the HDMI pin plan).
 * Q3: J53 silkscreen "+12V" / "+5V" at the two ends (plus "chamfers this side"); J53 is already hand-fitted by the owner (THT BOM), not JLC.
+
+### 2026-12-09 late: round 19, power necks widened + THT silkscreen (agent, feature/power-half-widen)
+
+* Owner: "So how much effort to rework it to avoid this problem? If we need to defer ordering a day or so, that's
+  okay, compared with things bursting into flames." / "Put silkscreen to mark the 5v and 12v sides." / "In general,
+  when we have THT parts I like to have silkscreen to make it unambiguous what goes where."
+* New measure `tools/pour_cut.py` (minimum cut over F.Cu + B.Cu, vias 1 A each). B.Cu copies of V1, V2 and VBUS
+  stitched at both ends (238 vias), B.Cu signals moved off them (mostly to In2), IN2 second path over J52's peg and
+  a wider band, VIN5V/B5V stitching and corners fixed. Before -> after (mm of 2 oz, 10 K need): V1 6.8 -> 18.9
+  (12.7), V2 4.1 -> 11.3 (6.3), VBUS 7.9 -> 20.1 (12.7), IN2 4.8 -> 6.3 (6.3), VIN5VA/B 1.1/0.9 -> 1.6/1.5 (1.4),
+  B5V 0.9 -> 2.0 (1.4); IN1 15.7, IN3 5.0, V3 6.4 unchanged. Only the U66 VBUS lane end (1.3 mm at the IN bar) is
+  below its 10 K width (above 20 K). Table in power-board.md.
+* Silkscreen: "REF function" for every THT part, J53 +12V/+5V and "chamfers this side", + at the outlets, pin
+  legends at the JST PH headers.
+* DRC 0 / unconnected 0 / ERC 0 with parity from a clean build_all.sh; thermal reliefs unchanged; In1 one piece,
+  GND islands 0. Still NOT ORDERABLE until the lead verifies.
