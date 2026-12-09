@@ -98,13 +98,16 @@ def keepout_polys(b):
 KO_GRID = 0.5      # keepout raster (mm)
 # smaller windows where a pour is narrow between parts: the B5V spines to the 5 V output eFuses, the fan block,
 # the fused-input pours (a wide window there let tracks cut them)
-WINDOW_BY_NET = {'B5VA': 1.2, 'B5VB': 1.2, 'AON12': 1.6, 'V1': 1.6, 'V2': 1.6, 'V3': 1.6,
-                 'OUT5VA': 1.6, 'OUT5VB': 1.6}
+WINDOW_BY_NET = {'B5VA': 1.2, 'B5VB': 1.2, 'AON12': 1.6, 'V1': 1.2, 'V2': 1.2, 'V3': 1.2,
+                 'OUT5VA': 1.6, 'OUT5VB': 1.6, 'VIN5VA': 0.0, 'VIN5VB': 0.0, 'SW5VA': 1.0, 'SW5VB': 1.0}
+# hard F.Cu keepouts (no windows), board-local mm: the B5V spines from the 5 V output caps down to the output
+# eFuses' IN bars (U61 / U62), which the signals to the eFuses' left pins must not cross
+HARD_F = [(23.3, 108.3, 25.9, 115.0), (23.3 - 14.7, 108.3, 25.9 - 14.7, 115.0)]
 # Passages (board-local mm, F.Cu): places where signals must cross a pour on F.Cu because B.Cu is taken there
 # too. The fan block's AON12 bottom edge sits over the VIN5VB strip (B.Cu, y 73.9-76.1): the EMC2302 PWM / tach
 # lines (U14/U15, below) reach the fan cells (above) through this gap, which only trims the edge of the pour.
 PASSAGES = [(36.0, 71.0, 55.5, 76.5)]
-KO_INSET = float(os.environ.get('KO_INSET', 1.0))     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
+KO_INSET = float(os.environ.get('KO_INSET', 1.5))     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
 KO_WINDOW = float(os.environ.get('KO_WINDOW', 2.5))    # around every other-net pad inside a pour: room for its escape stub and via
 
 
@@ -154,6 +157,11 @@ def power_keepouts(b):
                         cells.add((gx, gy))
                     gy += 1
                 gx += 1
+        if lay == pcbnew.F_Cu:
+            for xa, ya, xb, yb in HARD_F:
+                for gx in range(int((xa + 100) / KO_GRID), int((xb + 100) / KO_GRID)):
+                    for gy in range(int((ya + 100) / KO_GRID), int((yb + 100) / KO_GRID)):
+                        cells.add((gx, gy))
         # rows of runs -> rectangles, merged down while the run repeats
         rows = {}
         for gx, gy in cells:
@@ -192,6 +200,15 @@ def export(which):
         json.dump({'tracks': base_tracks, 'vias': base_vias},
                   open(os.path.join(RDIR, which + '-base.json'), 'w'), indent=0)
     kos = keepout_polys(b) + power_keepouts(b)
+    in2_keep = []        # buck SW pours, inductors and buck ICs (board mm), expanded 0.5 mm
+    for fp in b.GetFootprints():
+        if fp.GetReference() in ('L61', 'L62', 'U71', 'U72'):
+            bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+            in2_keep.append((mm(bb.GetX()) - 0.5, mm(bb.GetY()) - 0.5, mm(bb.GetRight()) + 0.5, mm(bb.GetBottom()) + 0.5))
+    for z in b.Zones():
+        if z.GetNetname().lstrip('/').startswith('SW5V'):
+            bb = z.Outline().BBox()
+            in2_keep.append((mm(bb.GetX()) - 0.5, mm(bb.GetY()) - 0.5, mm(bb.GetRight()) + 0.5, mm(bb.GetBottom()) + 0.5))
     fine_nets = set()        # (the SWIG objects are unusable after ExportSpecctraDSN: collect this first)
     for fp in b.GetFootprints():
         if any(k in fp.GetFPID().GetLibItemName().wx_str() for k in FINE_FP):
@@ -213,12 +230,15 @@ def export(which):
         raise SystemExit('DSN export failed')
     txt = open(dsn).read()
     txt = txt.replace('(type route))', '(type protect))')      # generator tracks/vias stay
-    # 4 layers: In1/In2 are GND planes, not for routing. Freerouting routes on "power" layers too and a
-    # keepout there would also block every via, so the router gets a 2-layer board: the inner layer
-    # definitions and every pad/keepout shape on them are taken out (vias go through anyway)
-    txt = drop_sexprs(txt, r'\((?:layer In\d\.Cu|plane \S+ \(\w+ In\d\.Cu|(?:shape|keepout "[^"]*"|via_keepout "[^"]*") \(\w+ In\d\.Cu)')
+    # 4 layers: In1 is the solid GND plane, not for routing (Freerouting routes on "power" layers too, and a
+    # keepout there would block every via), so its layer definition and every pad / keepout shape on it are
+    # taken out; In2 is a signal layer (GND fill around the signals, lead 2026-12-09): F.Cu 0, In2 1, B.Cu 2
+    txt = drop_sexprs(txt, r'\((?:layer In1\.Cu|plane \S+ \(\w+ In1\.Cu|(?:shape|keepout "[^"]*"|via_keepout "[^"]*") \(\w+ In1\.Cu)')
     inner = []
-    txt = re.sub(r'(\(layer B\.Cu\s*\(type \w+\)\s*\(property\s*\(index )\d+', r'\g<1>1', txt)
+    txt = re.sub(r'(\(layer In2\.Cu\s*\(type \w+\)\s*\(property\s*\(index )\d+', r'\g<1>1', txt)
+    txt = re.sub(r'(\(layer B\.Cu\s*\(type \w+\)\s*\(property\s*\(index )\d+', r'\g<1>2', txt)
+    txt = re.sub(r'\(layer In2\.Cu\s*\(type \w+\)', '(layer In2.Cu\n      (type signal)', txt)
+    has_in2 = '(layer In2.Cu' in txt
     txt = re.sub(r'\(clearance \d+\)', '(clearance %d)' % ROUTE_CLEARANCE_UM, txt)
     txt = re.sub(r'\(clearance \d+ \(type smd_smd\)\)', '(clearance %d (type smd_smd))' % ROUTE_CLEARANCE_UM, txt)
     txt = re.sub(r'(\(rule\s*\(width )\d+', r'\g<1>%d' % round(SIG_W * 1000), txt, count=1)
@@ -227,13 +247,16 @@ def export(which):
     for name, d, dr in ((VIA, 820, 300), (VIA_PWR, 1000, 450)):
         if '(padstack "%s"' % name in txt:
             continue
-        pads += ('    (padstack "%s"\n      (shape (circle F.Cu %d))\n      (shape (circle B.Cu %d))\n'
-                 '      (attach off)\n    )\n' % (name, d, d))
+        pads += ('    (padstack "%s"\n      (shape (circle F.Cu %d))\n%s      (shape (circle B.Cu %d))\n'
+                 '      (attach off)\n    )\n' % (name, d, ('      (shape (circle In2.Cu %d))\n' % d) if has_in2 else '', d))
     txt = txt.replace('  (library\n', '  (library\n' + pads, 1)
     txt = re.sub(r'\(via "Via[^)]*\)', '(via "%s" "%s")' % (VIA, VIA_PWR), txt, count=1)
     # keepouts (corridors): wires and vias on the listed layers
     ko = ''
-    layers = [b.GetLayerName(l) for l in (pcbnew.F_Cu, pcbnew.B_Cu)]
+    layers = ['F.Cu', 'In2.Cu', 'B.Cu'] if has_in2 else ['F.Cu', 'B.Cu']
+    for i, (xa, ya, xb, yb) in enumerate(in2_keep if has_in2 else []):   # In2: nothing under the bucks' SW / inductors
+        ko += '    (keepout "in2sw%d" (rect In2.Cu %d %d %d %d))\n' % (i, round(xa * 1000), round(-yb * 1000),
+                                                                       round(xb * 1000), round(-ya * 1000))
     for i, (lays, p) in enumerate(kos):
         pts = ' '.join('%d %d' % (round(x * 1000), round(-y * 1000)) for x, y in p + [p[0]])
         for ln in lays:

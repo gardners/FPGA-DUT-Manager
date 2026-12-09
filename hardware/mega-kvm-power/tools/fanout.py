@@ -157,7 +157,8 @@ def gnd_fanout(board, gnd, frame, vd, vdr):
 def stitch(board, gnd, frame, vd, vdr, pitch):
     ox, oy, w, h = frame
     fills = {}
-    for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+    lays = (pcbnew.F_Cu, pcbnew.B_Cu) + ((pcbnew.In2_Cu,) if board.GetCopperLayerCount() >= 4 else ())
+    for lay in lays:     # a stitching via must sit in GND copper on every routed layer it passes
         ps = pcbnew.SHAPE_POLY_SET()
         for z in board.Zones():
             if z.GetNetCode() == gnd.GetNetCode() and z.IsOnLayer(lay) and not z.GetIsRuleArea():

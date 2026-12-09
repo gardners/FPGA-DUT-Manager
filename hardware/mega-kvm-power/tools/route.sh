@@ -1,8 +1,8 @@
 #!/bin/sh
 # Route the power half-board (issue 0055): board without stored tracks -> Specctra DSN (tools/route.py export:
 # GND and the high-current pours taken out, keepouts over the pours) -> Freerouting -> SES ->
-# mega-kvm-power-half/tracks-half.json; then a second, incremental Freerouting run on the routed board (its
-# wiring fixed) for whatever the first left open; then tools/build_all.sh (board with the tracks, GND
+# mega-kvm-power-half/tracks-half.json; tools/drc_fix.py and the hand-placed tracks (manual_tracks.json) are applied
+# by pcb_build.py; then tools/build_all.sh (board with the tracks, GND
 # stitching, ERC/DRC, outputs, JLC package).
 # Usage: tools/route.sh [passes] [incremental passes]   (FREEROUTING_JAR overrides the jar; Java 21+)
 set -e
@@ -25,14 +25,5 @@ $FR -mp "$PASSES" -de route/half.dsn -do route/half.ses > route/half.log 2>&1 ||
 grep -E 'Auto-routing stage completed' route/half.log | cut -c60-220 || true
 test -s route/half.ses || { echo "Freerouting wrote no route/half.ses"; exit 1; }
 $KICAD_PY tools/route.py import half 2>&1 | filt
-# incremental pass: the first routing fixed, only the open connections routed
-$KICAD_PY tools/pcb_build.py half 2>&1 | filt
-INCREMENTAL=1 ROUTE_TAG=inc KO_WINDOW=2.5 KO_INSET=1.0 $KICAD_PY tools/route.py export half 2>&1 | filt
-rm -f route/halfinc.ses
-$FR -mp "$PASSES2" -de route/halfinc.dsn -do route/halfinc.ses > route/halfinc.log 2>&1 || true
-grep -E 'Auto-routing stage completed' route/halfinc.log | cut -c60-220 || true
-if [ -s route/halfinc.ses ]; then
-    NO_TRACKS=1 $KICAD_PY tools/pcb_build.py half 2>&1 | filt     # the import starts from the unrouted board
-    ROUTE_TAG=inc $KICAD_PY tools/route.py import half 2>&1 | filt
-fi
+# (tools/route_inc.sh: an incremental pass on the stored routing, if ever needed; it did not help here)
 sh tools/build_all.sh

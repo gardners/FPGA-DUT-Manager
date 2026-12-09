@@ -214,6 +214,11 @@ def build(which):
         n = n_tracks = route.apply_tracks(board, {k.lstrip('/'): v for k, v in nets.items()}, os.path.join(pdir, cfg['tracks']))
         if n:
             print('applied %d stored tracks from %s' % (n, cfg['tracks']))
+            # hand-placed tracks for what the router left open (same format, board mm); only with a routing
+            nm = route.apply_tracks(board, {k.lstrip('/'): v for k, v in nets.items()},
+                                    os.path.join(pdir, cfg.get('manual_tracks', 'manual-tracks.json')))
+            if nm:
+                print('applied %d hand-placed tracks' % nm)
     board.BuildConnectivity()   # island removal needs it; without it the fill varies run to run
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())

@@ -46,6 +46,26 @@ for b in blocks:
             break
     if not fixed:
         left.append(' | '.join(l.strip() for l in b.split('\n')[:4]))
+# dangling router vias / track stubs (a via the router left with one connection or none): removed
+removed = 0
+for b in blocks:
+    if b.startswith('[via_dangling]'):
+        for x, y, net in re.findall(r'@\(([0-9.]+) mm, ([0-9.]+) mm\): Via \[/?([^\]]*)\]', b):
+            x, y = float(x), float(y)
+            n0 = len(data['vias'])
+            data['vias'] = [v for v in data['vias'] if not (v['net'] == net and abs(v['at'][0] - x) < 0.002
+                                                            and abs(v['at'][1] - y) < 0.002)]
+            removed += n0 - len(data['vias'])
+    elif b.startswith('[track_dangling]'):
+        for x, y, net, layer, length in re.findall(
+                r'@\(([0-9.]+) mm, ([0-9.]+) mm\): Track \[/?([^\]]*)\] on (\S+), length ([0-9.]+) mm', b):
+            length = float(length)
+            n0 = len(data['tracks'])
+            data['tracks'] = [t for t in data['tracks'] if not (
+                t['net'] == net and t['layer'] == layer and abs(((t['a'][0] - t['b'][0]) ** 2 +
+                                                                 (t['a'][1] - t['b'][1]) ** 2) ** 0.5 - length) < 0.002)]
+            removed += n0 - len(data['tracks'])
+print('removed %d dangling vias / stubs' % removed)
 json.dump(data, open(path, 'w'), indent=0)
 print('narrowed %d tracks; %d violations need another fix' % (changed, len(left)))
 for l in left:

@@ -23,17 +23,17 @@ boards (two per KVM); no panel.
 
 | Option | Value |
 |---|---|
-| Layers | **4** (F.Cu: parts + power pours; In1.Cu: GND plane; In2.Cu: GND plane; B.Cu: signals + GND fill) |
+| Layers | **4** (F.Cu: parts + power pours; In1.Cu: GND plane; In2.Cu: signals + GND fill; B.Cu: signals + GND fill; the GND fills are stitched to In1) |
 | Stackup | JLC's default 4-layer 1.6 mm **JLC04161H-7628** (L1-L2 7628 prepreg 0.2104 mm, core 1.065 mm, L3-L4 7628 prepreg); layer order F, In1, In2, B as in the Gerber names |
 | Dimensions | 115 x 138.5 mm |
-| Thickness | **1.6 mm** |
+| Thickness | **1.6 mm** nominal: with 2 oz outer / 1 oz inner the JLC04161H-7628 build comes to ~1.7 mm on paper; JLC's stackup selector sets the final thickness, and 1.6 mm nominal is fine |
 | Outer copper weight | **2 oz** (polygons sized for 2 oz, DRC rules set to JLC's 2 oz limits) |
-| Inner copper weight | **1 oz** (JLC default is 0.5 oz: change it; the inner layers are GND planes carrying the return current) |
+| Inner copper weight | **1 oz** (JLC default is 0.5 oz: change it; In1 is the GND plane carrying the return current) |
 | Material | FR-4, TG135 or better (TG155 if offered at no cost: the input FETs and bucks run warm) |
 | Surface finish | **HASL lead-free** (default) or **ENIG**. ENIG gives flatter pads for the 0.45 mm-pitch QFN eFuses (TPS259470A / TPS25970A, 2 x 2 mm) and the 3 x 3 mm bucks; pick ENIG if the price difference is acceptable |
 | Solder mask | any colour (green is cheapest); vias are tented |
 | Silkscreen | white |
-| Min. track / space used | 0.2 / 0.2 mm (JLC multilayer 2 oz outer: 0.15 / 0.15 mm); inner: GND planes only, >= 0.3 mm from every other-net hole (JLC inner: via hole to copper 0.2, PTH hole to copper 0.3) |
+| Min. track / space used | 0.2 / 0.2 mm (JLC multilayer 2 oz outer: 0.15 / 0.15 mm); inner (1 oz): 0.2 / 0.2 mm on In2 (JLC multilayer 1 oz: 0.09 / 0.09 mm), via hole to copper >= 0.2 mm, PTH hole to copper >= 0.3 mm (JLC's inner-layer limits) |
 | Min. via | 0.82 / 0.30 mm (signals), 0.9 / 0.38 (GND fan-out), 1.0 / 0.45 (power, stitching); annular ring >= 0.26 mm (JLC 2 oz: >= 0.254) |
 | Board edge | routed outline, copper >= 0.3 mm from the edge |
 | Remove order number | "Specify a location" is not prepared: choose "No" (paid) or accept JLC's number on the bottom |
