@@ -889,8 +889,8 @@
  "C609": {
   "dnp": false,
   "fields": {
-   "LCSC": "C1643",
-   "MPN": "0603CG121J500NT 120 pF 50 V C0G",
+   "LCSC": "C14858",
+   "MPN": "0603 100 pF 50 V C0G (JLC basic)",
    "Note": "feed-forward, 100-200 pF for 5 V (TPS5683x table 7-2)",
    "Voltage": "50V"
   },
@@ -901,7 +901,7 @@
    "2": "FB5VA"
   },
   "uuid": "d2c540e4-d865-5409-9482-faa2ac7b559a",
-  "value": "120p"
+  "value": "100p"
  },
  "C610": {
   "dnp": false,
@@ -1158,8 +1158,8 @@
  "C649": {
   "dnp": false,
   "fields": {
-   "LCSC": "C1643",
-   "MPN": "0603CG121J500NT 120 pF 50 V C0G",
+   "LCSC": "C14858",
+   "MPN": "0603 100 pF 50 V C0G (JLC basic)",
    "Note": "feed-forward, 100-200 pF for 5 V (TPS5683x table 7-2)",
    "Voltage": "50V"
   },
@@ -1170,7 +1170,7 @@
    "2": "FB5VB"
   },
   "uuid": "a914d3d5-11f3-523b-a8b1-5301c3ebe690",
-  "value": "120p"
+  "value": "100p"
  },
  "C650": {
   "dnp": false,
@@ -2066,41 +2066,27 @@
  "J50": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "C7437321",
-   "MPN": "4 mm PCB-mount banana socket, red, 24 A (e.g. 24.243.1, THT; CHECK the footprint against the chosen part)"
+   "Assembly": "THT, hand-fitted",
+   "DigiKey": "277-1271-ND",
+   "MPN": "Phoenix Contact 1714971 MKDS 5/2-9,5 2-pole PCB screw terminal, 9.5 mm, 30 A (UL), 0.2-6 mm2 / AWG 24-10; pin 1 = +12 V (IN1), pin 2 = GND. The front-panel 4 mm banana sockets are wired to it (round 17g)"
   },
-  "footprint": "Connector:Banana_Jack_1Pin",
+  "footprint": "mega-kvm-power:Phoenix_MKDS-5-2-9.52_1x02_P9.52mm_Horizontal",
   "in_bom": true,
   "pads": {
-   "1": "IN1_RAW"
+   "1": "IN1_RAW",
+   "2": "GND"
   },
   "uuid": "6039cddc-73ea-56db-96b9-6ad781f253ab",
-  "value": "BANANA +12V (red)"
- },
- "J51": {
-  "dnp": false,
-  "fields": {
-   "Assembly": "THT",
-   "LCSC": "C7437322",
-   "MPN": "4 mm PCB-mount banana socket, black, 24 A (e.g. 24.243.2, THT; CHECK the footprint against the chosen part)"
-  },
-  "footprint": "Connector:Banana_Jack_1Pin",
-  "in_bom": true,
-  "pads": {
-   "1": "GND"
-  },
-  "uuid": "3d9329bf-1525-5f64-b209-0ba37e4dd22a",
-  "value": "BANANA GND (black)"
+  "value": "IN1 +12V | GND"
  },
  "J52": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed Molex 45558-0002, not in the JLC catalogue)",
-   "MPN": "Molex Mini-Fit Jr 8-pin vertical header with PCIe keying (45558-series or 39-28-1083 + check keying); pins 1-3 +12 V, 4-8 GND (sense pins grounded)"
+   "Assembly": "THT, hand-fitted",
+   "DigiKey": "0455860005-ND",
+   "MPN": "Molex 0455860005 (gold flash; owner 2026-12-09, tin 455860105 not stocked) Mini-Fit Jr PCI Express 8-pin right-angle header (PCIe keyed, board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). footprint from Molex drawing 455860000-SD rev A4"
   },
-  "footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical",
+  "footprint": "mega-kvm-power:Molex_PCIe_455860005_2x04_P4.20mm_Horizontal",
   "in_bom": true,
   "pads": {
    "1": "IN2_RAW",
@@ -2113,16 +2099,16 @@
    "8": "GND"
   },
   "uuid": "e1abb032-74bc-531d-99d6-6358782e0a92",
-  "value": "PCIe 8-pin"
+  "value": "455860005 PCIe 8-pin R/A"
  },
  "J53": {
   "dnp": false,
   "fields": {
-   "Assembly": "THT",
-   "LCSC": "C305826 (TE 350211-1 Mate-N-Lok 4-pin 5.08 mm PCB header, 958 in stock 2026-12-09; check its pins against this land pattern)",
-   "MPN": "Molex 8981 4-pin male PCB header, vertical (e.g. 15-24-4048); 1 +12 V, 2-3 GND, 4 +5 V not used (0055 round 16: the 5 V outputs have their own bucks)"
+   "Assembly": "THT, hand-fitted",
+   "DigiKey": "A1212-ND",
+   "MPN": "TE 350211-1 Commercial MATE-N-LOK 4-pin header (5.25-inch drive power, mates a PC PSU drive plug), 12 A; 1 +12 V (yellow), 2-3 GND (black), 4 +5 V (red) not connected"
   },
-  "footprint": "mega-kvm-power:Molex_8981_PeripheralPower_1x04_P5.08mm_Vertical",
+  "footprint": "mega-kvm-power:TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical",
   "in_bom": true,
   "pads": {
    "1": "IN3_RAW",
@@ -2131,7 +2117,7 @@
    "4": "unconnected-(J53-Pin_4-Pad4)"
   },
   "uuid": "64a25e7c-e829-56ea-afc0-23646b314700",
-  "value": "Molex 4-pin"
+  "value": "Drive power 4-pin"
  },
  "J54": {
   "dnp": false,
@@ -2634,8 +2620,8 @@
  "R102": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "LCSC": "C23228",
+   "Note": "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2645,7 +2631,7 @@
    "2": "GND"
   },
   "uuid": "cf3ae223-1945-51f6-bb1a-c2c4d1713765",
-  "value": "665"
+  "value": "680"
  },
  "R103": {
   "dnp": false,
@@ -2712,8 +2698,8 @@
  "R112": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "LCSC": "C23228",
+   "Note": "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2723,7 +2709,7 @@
    "2": "GND"
   },
   "uuid": "12d9a38b-1e26-58b7-99a5-23e95498bad3",
-  "value": "665"
+  "value": "680"
  },
  "R113": {
   "dnp": false,
@@ -2790,8 +2776,8 @@
  "R122": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "LCSC": "C23228",
+   "Note": "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2801,7 +2787,7 @@
    "2": "GND"
   },
   "uuid": "91422277-813b-5a2e-912b-b41eee78cc02",
-  "value": "665"
+  "value": "680"
  },
  "R123": {
   "dnp": false,
@@ -2884,8 +2870,8 @@
  "R132": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "LCSC": "C23228",
+   "Note": "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -2895,7 +2881,7 @@
    "2": "GND"
   },
   "uuid": "0726c917-1f23-5876-bd0b-2c15a8bd8d94",
-  "value": "665"
+  "value": "680"
  },
  "R133": {
   "dnp": false,
@@ -3009,7 +2995,8 @@
  "R181": {
   "dnp": false,
   "fields": {
-   "LCSC": "C22874",
+   "LCSC": "C22809",
+   "Note": "UVLO 1.2 V x 115/15 = 9.2 V rising (round 17f, basic; was 14k7 = 9.36 V)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3019,13 +3006,13 @@
    "2": "GND"
   },
   "uuid": "71ad8ea9-4b2b-5cc9-a46b-1d905e81f47e",
-  "value": "14k7"
+  "value": "15k"
  },
  "R182": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367",
+   "LCSC": "C23228",
+   "Note": "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3035,7 +3022,7 @@
    "2": "GND"
   },
   "uuid": "6d781daa-36fe-5bb9-ab55-6f1dee059bb7",
-  "value": "665"
+  "value": "680"
  },
  "R183": {
   "dnp": false,
@@ -3070,7 +3057,7 @@
  "R2": {
   "dnp": false,
   "fields": {
-   "LCSC": "C22862",
+   "LCSC": "C23206",
    "Note": "OVLO 14.8 V shared by the 7 VBUS eFuses (4 x 12 V, always-on, 2 x 5 V buck input U65/U66)",
    "Tolerance": "1%"
   },
@@ -3081,7 +3068,7 @@
    "2": "OVLO"
   },
   "uuid": "8276a38b-94f4-50cf-80f9-2e2ef90d8a38",
-  "value": "113k"
+  "value": "56k"
  },
  "R20": {
   "dnp": false,
@@ -3150,7 +3137,8 @@
  "R3": {
   "dnp": false,
   "fields": {
-   "LCSC": "C25804",
+   "LCSC": "C23046",
+   "Note": "OVLO 1.2 V x 60.99/4.99 = 14.67 V (14.46-14.95 V); round 17f basic values (was 113k/10k = 14.76 V)",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3160,7 +3148,7 @@
    "2": "GND"
   },
   "uuid": "01cd2957-59e5-527b-9cb3-56311f1db882",
-  "value": "10k"
+  "value": "4k99"
  },
  "R300": {
   "dnp": false,
@@ -3608,7 +3596,7 @@
  "R502": {
   "dnp": false,
   "fields": {
-   "LCSC": "C17969",
+   "LCSC": "C17901",
    "Note": "limits lamp/short current on the front-panel cable",
    "Tolerance": "1%"
   },
@@ -3619,7 +3607,7 @@
    "2": "SW_SUP"
   },
   "uuid": "ddd8007a-fdf1-53b8-9fb6-32ddb309f076",
-  "value": "47R"
+  "value": "100R"
  },
  "R503": {
   "dnp": false,
@@ -3974,8 +3962,8 @@
  "R601": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R)",
+   "LCSC": "C23228",
+   "Note": "ILIM 3334/R: 4.90 A",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -3985,7 +3973,7 @@
    "2": "GND"
   },
   "uuid": "bf215168-e692-5b26-9c7d-aa520f6f6502",
-  "value": "665"
+  "value": "680"
  },
  "R602": {
   "dnp": false,
@@ -4053,8 +4041,8 @@
  "R606": {
   "dnp": false,
   "fields": {
-   "LCSC": "C2933268",
-   "Note": "ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit",
+   "LCSC": "C21190",
+   "Note": "ILIM 5747 / 1000 = 5.75 A (about 5.3-6.2 A): above 5 A continuous, below the buck limit",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4064,12 +4052,12 @@
    "2": "GND"
   },
   "uuid": "50bff379-c080-54dc-abd6-4287c1969284",
-  "value": "953"
+  "value": "1k"
  },
  "R607": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23152",
+   "LCSC": "C23178",
    "Note": "OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling",
    "Tolerance": "1%"
   },
@@ -4080,12 +4068,12 @@
    "2": "OVO5VA"
   },
   "uuid": "070e7eb1-fcd6-5f92-af0c-d88d1e706f39",
-  "value": "392k"
+  "value": "470k"
  },
  "R608": {
   "dnp": false,
   "fields": {
-   "LCSC": "C25803",
+   "LCSC": "C25808",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4095,7 +4083,7 @@
    "2": "GND"
   },
   "uuid": "032fdb36-3ebf-5ad0-9b98-0cfa334bc241",
-  "value": "100k"
+  "value": "120k"
  },
  "R609": {
   "dnp": false,
@@ -4194,8 +4182,8 @@
  "R641": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23096",
-   "Note": "ILIM 5.0 A (3334/R)",
+   "LCSC": "C23228",
+   "Note": "ILIM 3334/R: 4.90 A",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4205,7 +4193,7 @@
    "2": "GND"
   },
   "uuid": "9556ba9d-ffb2-5855-b87d-89b2a60619c9",
-  "value": "665"
+  "value": "680"
  },
  "R642": {
   "dnp": false,
@@ -4273,8 +4261,8 @@
  "R646": {
   "dnp": false,
   "fields": {
-   "LCSC": "C2933268",
-   "Note": "ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit",
+   "LCSC": "C21190",
+   "Note": "ILIM 5747 / 1000 = 5.75 A (about 5.3-6.2 A): above 5 A continuous, below the buck limit",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4284,12 +4272,12 @@
    "2": "GND"
   },
   "uuid": "644a07c9-01b8-5a91-9c67-21a2c08f756f",
-  "value": "953"
+  "value": "1k"
  },
  "R647": {
   "dnp": false,
   "fields": {
-   "LCSC": "C23152",
+   "LCSC": "C23178",
    "Note": "OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling",
    "Tolerance": "1%"
   },
@@ -4300,12 +4288,12 @@
    "2": "OVO5VB"
   },
   "uuid": "cdd04189-1b47-58f4-b084-db7644ed61c6",
-  "value": "392k"
+  "value": "470k"
  },
  "R648": {
   "dnp": false,
   "fields": {
-   "LCSC": "C25803",
+   "LCSC": "C25808",
    "Tolerance": "1%"
   },
   "footprint": "Resistor_SMD:R_0603_1608Metric",
@@ -4315,7 +4303,7 @@
    "2": "GND"
   },
   "uuid": "b5bb9520-f74f-56a1-81ac-0945fe82e5cf",
-  "value": "100k"
+  "value": "120k"
  },
  "R649": {
   "dnp": false,

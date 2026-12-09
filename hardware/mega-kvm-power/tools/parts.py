@@ -16,7 +16,9 @@ LCSC_R = {'0R': 'C21189', '100R': 'C22775', '10k': 'C25804', '100k': 'C25803', '
           # 0055 round 17e (JLC assembly), jlcsearch 2026-12-09: UNI-ROYAL 0603WAF / 1206W4F series (C4216, C22809
           # basic; the rest extended). jlcsearch shows no stock figure for these standard parts.
           '665': 'C23096', '14k7': 'C22874', '113k': 'C22862', '33k': 'C4216', '1M27': 'C166902',
-          '33k2': 'C23003', '392k': 'C23152', '15k': 'C22809', '47R': 'C17969'}
+          '33k2': 'C23003', '392k': 'C23152', '15k': 'C22809', '47R': 'C17969',
+          # round 17f: JLC basic values (UNI-ROYAL 0603WAF / 1206W4F)
+          '680': 'C23228', '4k99': 'C23046', '56k': 'C23206', '120k': 'C25808', '470k': 'C23178', '100R1206': 'C17901'}
 # capacitors by value, or (value, footprint) where the package changes the part (all JLC basic, 50 V X7R/X5R)
 LCSC_C = {'100n': 'C14663', '2n2': 'C1604', '4n7': 'C53987', '1n': 'C1588', '10n': 'C57112', '22n': 'C21122',
           '3n3': 'C1613', ('1u', FP_C): 'C15849', ('1u', FP_C1206): 'C1848', ('10u', FP_C1206): 'C13585'}
@@ -53,6 +55,8 @@ C10U50 = dict(lib='Device:C', fp=FP_C1206, value='10u',
               fields={'LCSC': 'C13585', 'Voltage': '50V', 'MPN': 'Samsung CL31A106KBHNNNE 10 uF 50 V X5R 1206'})
 C22U25 = dict(lib='Device:C', fp=FP_C1206, value='22u',
               fields={'LCSC': 'C12891', 'Voltage': '25V', 'MPN': 'Samsung CL31A226KAHNNNE 22 uF 25 V X5R 1206'})
+C100P = dict(lib='Device:C', fp=FP_C, value='100p',
+             fields={'LCSC': 'C14858', 'Voltage': '50V', 'MPN': '0603 100 pF 50 V C0G (JLC basic)'})
 C120P = dict(lib='Device:C', fp=FP_C, value='120p',
              fields={'LCSC': 'C1643', 'Voltage': '50V', 'MPN': '0603CG121J500NT 120 pF 50 V C0G'})
 LED_G = dict(lib='Device:LED', fp=FP_LED, value='green', fields={'LCSC': 'C12624', 'MPN': 'KT-0603G 0603 green'})

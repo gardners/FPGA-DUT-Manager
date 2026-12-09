@@ -25,13 +25,45 @@ CHECK_ROT = ('VQFN-HR', 'PG-TDSON-8', 'SOT-223', 'SOT-89', 'SOT-23', 'D_SMA', 'D
              'CP_Elec', 'LED_0603', 'MSOP-10', 'MSOP-8', 'SOIC-28W', 'SOIC-8', 'TSSOP-24', 'SSOP-24', 'FXL1040')
 
 
+def write_tht_bom(path, tht):
+    """Hand-fitted THT parts (board side), then the cable-side mating parts."""
+    import tht_parts  # noqa: PLC0415
+    groups = {}
+    for r, p in tht.items():
+        fp = p['footprint'].split(':')[1]
+        if fp not in tht_parts.BOARD:
+            raise SystemExit('THT footprint without a tht_parts.BOARD entry: %s (%s)' % (fp, r))
+        groups.setdefault(fp, []).append(r)
+
+    def price(p1, p10, n):
+        u = p10 if (n >= 10 and p10) else p1
+        return '' if u is None else '%.3f' % u
+
+    with open(path, 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['Section', 'Ref', 'Qty per board', 'Description', 'Manufacturer', 'MPN', 'DigiKey part number',
+                    'Unit USD (2 boards)', 'Unit USD (5 boards)', 'Notes'])
+        for fp, refs in sorted(groups.items(), key=lambda kv: sorted(kv[1])[0]):
+            d, m, mpn, dk, p1, p10, note = tht_parts.BOARD[fp]
+            n = len(refs)
+            w.writerow(['board', ' '.join(sorted(refs)), n, d, m, mpn, dk or 'to look up', price(p1, p10, 2 * n),
+                        price(p1, p10, 5 * n), note])
+        for d, m, mpn, dk, n, note in tht_parts.CABLE:
+            w.writerow(['cable side', '', n, d, m, mpn, dk, '', '', note])
+
+
 def main(which):
     import placement  # noqa: PLC0415  (the board name)
+    import tht_parts  # noqa: PLC0415
     name = placement.BOARDS[which]['name']
     base = os.path.join(HERE, '..')
     parts = json.load(open(os.path.join(base, name, name + '.netlist.json')))
-    keep = {r: p for r, p in parts.items()
-            if p['footprint'] and p.get('in_bom', True) and not p.get('dnp')}
+    fitted = {r: p for r, p in parts.items()
+              if p['footprint'] and p.get('in_bom', True) and not p.get('dnp')}
+    # round 17f: JLC assembles SMD only; THT parts are hand-fitted (tht_parts.py, -tht-bom.csv)
+    keep = {r: p for r, p in fitted.items() if not tht_parts.is_tht(p['footprint'])}
+    tht = {r: p for r, p in fitted.items() if tht_parts.is_tht(p['footprint'])}
+    write_tht_bom(os.path.join(base, 'out', name + '-tht-bom.csv'), tht)
 
     def lcsc(p):
         m = re.match(r'(C\d+)', p.get('fields', {}).get('LCSC', ''))

@@ -25,13 +25,23 @@ FETS = {1: (['Q501', 'Q502', 'Q512'], ['Q503', 'Q504', 'Q513']),
 FET_DNP = ('Q512', 'Q513')
 
 
-def build(S, P, ox, oy):
+def build(S, P, ox, oy, r502='47R', half=False):
+    """half=True (0055 round 17g): J50 = one 2-pole 30 A screw terminal (the panel banana sockets are wired to
+    it, no J51), J52 = right-angle PCIe-keyed Molex 0455860005 (gold flash) on the rear edge (17h), J53 = TE 350211-1 drive header."""
     for n, label, fuse in INPUTS:
         bx, by = ox, oy + (n - 1) * 58.42
         S.box(bx, by, bx + 193.04, by + 53.34, 'Input V%d: %s, fuse %s, priority %d' % (n, label, fuse, n))
         raw = 'IN%d_RAW' % n
         vn = 'V%d' % n
-        if n == 1:
+        if n == 1 and half:
+            S.place('Connector_Generic:Conn_01x02', 'J50', 'IN1 +12V | GND', bx + 12.7, by + 15.24,
+                    {'1': raw, '2': 'GND'},
+                    footprint='mega-kvm-power:Phoenix_MKDS-5-2-9.52_1x02_P9.52mm_Horizontal',
+                    fields={'MPN': 'Phoenix Contact 1714971 MKDS 5/2-9,5 2-pole PCB screw terminal, 9.5 mm, 30 A (UL), '
+                                   '0.2-6 mm2 / AWG 24-10; pin 1 = +12 V (IN1), pin 2 = GND. The front-panel 4 mm '
+                                   'banana sockets are wired to it (round 17g)',
+                            'DigiKey': '277-1271-ND', 'Assembly': 'THT, hand-fitted'})
+        elif n == 1:
             for ref, net, col, colour in (('J50', raw, 'red', '+12V'), ('J51', 'GND', 'black', 'GND')):
                 S.place('Connector_Generic:Conn_01x01', ref, 'BANANA %s (%s)' % (colour, col),
                         bx + 12.7, by + (15.24 if ref == 'J50' else 33.02), {'1': net},
@@ -39,6 +49,15 @@ def build(S, P, ox, oy):
                         fields={'MPN': '4 mm PCB-mount banana socket, %s, 24 A (e.g. 24.243.%d, THT; '
                                        'CHECK the footprint against the chosen part)' % (col, 1 if col == 'red' else 2),
                                 'LCSC': 'C7437321' if col == 'red' else 'C7437322', 'Assembly': 'THT'})
+        elif n == 2 and half:
+            S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', '455860005 PCIe 8-pin R/A', bx + 12.7, by + 25.4,
+                    {'1': raw, '2': raw, '3': raw, '4': 'GND', '5': 'GND', '6': 'GND', '7': 'GND', '8': 'GND'},
+                    footprint='mega-kvm-power:Molex_PCIe_455860005_2x04_P4.20mm_Horizontal',
+                    fields={'MPN': 'Molex 0455860005 (gold flash; owner 2026-12-09, tin 455860105 not stocked) Mini-Fit Jr PCI Express '
+                                   '8-pin right-angle header (PCIe keyed, '
+                                   'board lock); PCIe numbering: 1-3 +12 V, 4-8 GND (sense pins 4/6 grounded). '
+                                   'footprint from Molex drawing 455860000-SD rev A4',
+                            'DigiKey': '0455860005-ND', 'Assembly': 'THT, hand-fitted'})
         elif n == 2:
             S.place('Connector_Generic:Conn_02x04_Counter_Clockwise', 'J52', 'PCIe 8-pin', bx + 12.7, by + 25.4,
                     {'1': raw, '2': raw, '3': raw, '4': 'GND', '5': 'GND', '6': 'GND', '7': 'GND', '8': 'GND'},
@@ -48,6 +67,13 @@ def build(S, P, ox, oy):
                             'LCSC': 'C293503 (Molex 39-28-1083 = 5566-08A, 10.9k in stock 2026-12-09; standard '
                                     'Mini-Fit keying: CHECK a PCIe 6+2 plug fits, else consign a PCIe-keyed '
                                     'Molex 45558-0002, not in the JLC catalogue)', 'Assembly': 'THT'})
+        elif half:
+            S.place('Connector_Generic:Conn_01x04', 'J53', 'Drive power 4-pin', bx + 12.7, by + 25.4,
+                    {'1': raw, '2': 'GND', '3': 'GND', '4': None},
+                    footprint='mega-kvm-power:TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical',
+                    fields={'MPN': 'TE 350211-1 Commercial MATE-N-LOK 4-pin header (5.25-inch drive power, mates a PC '
+                                   'PSU drive plug), 12 A; 1 +12 V (yellow), 2-3 GND (black), 4 +5 V (red) not connected',
+                            'DigiKey': 'A1212-ND', 'Assembly': 'THT, hand-fitted'})
         else:
             S.place('Connector_Generic:Conn_01x04', 'J53', 'Molex 4-pin', bx + 12.7, by + 25.4,
                     {'1': raw, '2': 'GND', '3': 'GND', '4': None},
@@ -122,7 +148,10 @@ def build(S, P, ox, oy):
            'wired to J54. Cable unplugged or switch off -> EN low -> VBUS off -> every output off,\n'
            'including the always-on Mimas/switch/fan group. JP2 bridges the switch for bench use.',
            bx + 2.54, by + 76.2, 1.27)
-    P(r('47R'), 'R502', bx + 101.6, by + 50.8, {'1': 'VIN_OR', '2': 'SW_SUP'}, fp=FP_R1206,
+    rr = r(r502)
+    if r502 == '100R':      # round 17f: JLC basic 1206 100R (lamp current ~20 mA drops 2 V)
+        rr['fields'] = dict(rr['fields'], LCSC='C17901')
+    P(rr, 'R502', bx + 101.6, by + 50.8, {'1': 'VIN_OR', '2': 'SW_SUP'}, fp=FP_R1206,
       fields={'Note': 'limits lamp/short current on the front-panel cable'})
     S.place('Connector_Generic:Conn_01x03', 'J54', 'MASTER SW', bx + 129.54, by + 53.34,
             {'1': 'SW_SUP', '2': 'EN_SW', '3': 'GND'},

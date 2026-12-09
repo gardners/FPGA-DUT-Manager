@@ -30,7 +30,7 @@ One chain per output (the generic block `chain()` below, used four times):
 * Faults: both eFuses' /FLT wire-OR onto /FLTn of channel n (pull-up in the
   12 V cell; only one output of a channel can be enabled) or onto ~FLTK.
 """
-from parts import (BUCK5, C10U50, C120P, C22U25, EFUSE_A, EFUSE_HI, FP_C1206, L_BUCK5, LED_G, SS34, c, r)
+from parts import (BUCK5, C10U50, C100P, C120P, C22U25, EFUSE_A, EFUSE_HI, FP_C1206, L_BUCK5, LED_G, SS34, c, r)
 
 CHANNELS = (5, 6, 7)
 TAGS = ('5', '6', '7', 'K')          # chain index 0..3 (legacy one-board design, round 16)
@@ -40,6 +40,8 @@ FP_VH2 = 'Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical'
 RILM_IN = '665'      # input eFuse ILIM 3334 / 665 = 5.0 A (TPS25947 eq. 5)
 CDVDT_IN = '1n'      # input eFuse ~2 V/ms: VIN5V up in ~6 ms (only the buck's ~20 uF input caps)
 RILM_OUT = '953'     # output eFuse ILIM 5747 / 953 = 6.03 A (TPS2597 eq. 5), about 5.5-6.4 A
+# 0055 round 17f: JLC basic values on the half-board (set points in power-board.md "Resistor values")
+HALF_VALUES = dict(rilm_i='680', rilm_o='1k', rovt='470k', rovb='120k', cff='100p')
 CDVDT_OUT = '3n3'    # output eFuse 3300 / 3300 pF = 1.0 V/ms: 1 A into a 1000 uF DUT input capacitor
 CITIMER = '4n7'      # ~4 ms (TPS25947) / ~3.6 ms (TPS2597) overcurrent blanking
 
@@ -113,7 +115,9 @@ def chain(S, P, i, bx, by, half=False):
        'OUT': N['vin'], '~{FLT}': N['flt'], 'ILM': 'ILI5V' + t, 'GND': 'GND'}, nc=('AUXOFF',),
       fields={'Note': 'buck input eFuse: isolates a failed buck from VBUS; off = buck unpowered'})
     y, x = by + g(21), bx + g(3)
-    P(r(RILM_IN), R['rilm_i'], x, y, {'1': 'ILI5V' + t, '2': 'GND'}, fields={'Note': 'ILIM 5.0 A (3334/R)'})
+    V = HALF_VALUES if half else dict(rilm_i=RILM_IN, rilm_o=RILM_OUT, rovt='392k', rovb='100k', cff='120p')
+    P(r(V['rilm_i']), R['rilm_i'], x, y, {'1': 'ILI5V' + t, '2': 'GND'},
+      fields={'Note': 'ILIM 3334/R: %.2f A' % (3334 / float(V['rilm_i']))})
     P(c(CDVDT_IN, '50V'), R['cdv_i'], x + g(3), y, {'1': 'DVI5V' + t, '2': 'GND'},
       fields={'Note': '~2 V/ms (TPS25947: 2000 pF / C)'})
     P(c(CITIMER, '50V'), R['cit_i'], x + g(6), y, {'1': 'ITI5V' + t, '2': 'GND'})
@@ -153,7 +157,7 @@ def chain(S, P, i, bx, by, half=False):
     P(r('75k'), R['rfbt'], x, y, {'1': N['b'], '2': 'FB5V' + t},
       fields={'Note': 'VOUT = 0.6 V x (1 + 75k / 10k) = 5.10 V (FB +-1.5 % over temperature)'})
     P(r('10k'), R['rfbb'], x + g(3), y, {'1': 'FB5V' + t, '2': 'GND'})
-    P(C120P, R['cff'], x + g(6), y, {'1': N['b'], '2': 'FB5V' + t},
+    P(C120P if not half else C100P, R['cff'], x + g(6), y, {'1': N['b'], '2': 'FB5V' + t},
       fields={'Note': 'feed-forward, 100-200 pF for 5 V (TPS5683x table 7-2)'})
     for k in range(4):
         P(C22U25, R['cout%d' % (k + 1)], x + g(9 + 3 * k), y, {'1': N['b'], '2': 'GND'},
@@ -166,13 +170,13 @@ def chain(S, P, i, bx, by, half=False):
        'OUT': N['out'], '~{FLT}': N['flt'], 'ILM': 'ILO5V' + t, 'GND': 'GND'}, nc=('DNC',),
       fields={'Note': 'closes only on buck power good; OVLO 5.9 V opens within 1.2 us (shorted buck high-side FET)'})
     y, x = by + g(21), bx + g(73)
-    P(r(RILM_OUT), R['rilm_o'], x, y, {'1': 'ILO5V' + t, '2': 'GND'},
-      fields={'Note': 'ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit'})
+    P(r(V['rilm_o']), R['rilm_o'], x, y, {'1': 'ILO5V' + t, '2': 'GND'},
+      fields={'Note': ('ILIM 5747 / 1000 = 5.75 A (about 5.3-6.2 A): above 5 A continuous, below the buck limit' if half else 'ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit')})
     P(c(CDVDT_OUT, '50V'), R['cdv_o'], x + g(3), y, {'1': 'DVO5V' + t, '2': 'GND'}, fields={'Note': '1.0 V/ms'})
     P(c(CITIMER, '50V'), R['cit_o'], x + g(6), y, {'1': 'ITO5V' + t, '2': 'GND'})
-    P(r('392k'), R['rovt'], x + g(9), y, {'1': N['b'], '2': 'OVO5V' + t},
+    P(r(V['rovt']), R['rovt'], x + g(9), y, {'1': N['b'], '2': 'OVO5V' + t},
       fields={'Note': 'OVLO 1.20 V x 4.92 = 5.90 V rising, 5.36 V falling'})
-    P(r('100k'), R['rovb'], x + g(12), y, {'1': 'OVO5V' + t, '2': 'GND'})
+    P(r(V['rovb']), R['rovb'], x + g(12), y, {'1': 'OVO5V' + t, '2': 'GND'})
     P(c('100n'), R['cov'], x + g(15), y, {'1': 'OVO5V' + t, '2': 'GND'})
     P(r('100k'), R['rpgt'], x + g(18), y, {'1': N['b'], '2': 'PG5V' + t},
       fields={'Note': 'buck PG pull-up and output eFuse EN divider: EN = 1.63 V at 5.1 V; UVLO 3.7 V'})

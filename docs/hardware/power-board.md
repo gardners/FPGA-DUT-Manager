@@ -48,8 +48,8 @@ from `tools/five_volt.py` with `half=True`, the input stage from
 `tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
 rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
 which the case generator still reads until the case follows round 17.
-Results (2026-12-09, round 17e): **ERC 0, DRC 0** with schematic parity
-(unrouted: 499 unconnected pads, as in round 16), 310 footprints (302 placed parts, 79 BOM lines; JLC BOM/CPL in `out/`).
+Results (2026-12-09, round 17h): **ERC 0, DRC 0** with schematic parity
+(unrouted: 499 unconnected pads, as in round 16), 309 footprints: 277 SMD parts on the JLC BOM/CPL (54 lines), 24 hand-fitted THT parts (`out/`).
 
 ### What changed and why
 
@@ -94,9 +94,9 @@ Results (2026-12-09, round 17e): **ERC 0, DRC 0** with schematic parity
 
 | Ref | Connector | Pins |
 |---|---|---|
-| J5 "3V3 IN" (left edge) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
-| J6 "3V3 OUT" (right edge) | same part | same pins, wired 1:1 to J5 (pass-through) |
-| J7 "5V IN" (left edge, above J5; round 17d) | JST PH 4-pin vertical, B4B-PH-K-S (C131334, 132k, $0.05) | 1 GND, 2 +5V (from the Arduino), 3 SDA, 4 SCL: for a 5 V Arduino, see "5V IN" below |
+| J5 "3V3 IN" (right edge since round 17h) | JST PH 3-pin vertical, B3B-PH-K-S (C131339, 63.9k in stock, $0.05) | 1 GND, 2 SDA, 3 SCL |
+| J6 "3V3 OUT" (left edge since round 17h) | same part | same pins, wired 1:1 to J5 (pass-through) |
+| J7 "5V IN" (right edge, next to J5; round 17d) | JST PH 4-pin vertical, B4B-PH-K-S (C131334, 132k, $0.05) | 1 GND, 2 +5V (from the Arduino), 3 SDA, 4 SCL: for a 5 V Arduino, see "5V IN" below |
 
 * **Owner (round 17c): no level translator on the bus.** The chain is a
   plain **3.3 V** I2C bus and the controller must be a 3.3 V device (a
@@ -104,8 +104,8 @@ Results (2026-12-09, round 17e): **ERC 0, DRC 0** with schematic parity
   PRESENT on the chain; the host polls.
 * **One connector type, identical cables**: a PH 3-pin to PH 3-pin cable
   (pin 1 to 1) goes from the controller to the first half's IN and from each
-  OUT to the next IN. IN is on the left edge and OUT on the right edge, so
-  the left half's OUT is next to the right half's IN. PH 2.0 mm is used for
+  OUT to the next IN. IN is on the right edge and OUT on the left edge (round 17h), so
+  the right half's OUT is next to the left half's IN. PH 2.0 mm is used for
   nothing else on the board (rocker XH, fans KK-style), so a chain cable
   cannot land on 12 V.
 
@@ -350,28 +350,37 @@ channels. The host can read GPA6 (/VALID1) to know whether a half runs from
 the banana input (full budget) and budget the 12 V channels accordingly;
 the fuses and eFuses remain the hard limit.
 
-### Placement (115 x 138.5 mm, origin rear-left)
+### Placement (115 x 138.5 mm, origin rear-left; round 17h: inputs at the rear)
 
-* **Rear edge** (y 0), left to right: CH0-3 screw terminals (x 4.4-56.2,
-  13.5 mm pitch, LED beside each) | Mimas Mini-Fit J20 (x 59.5) + GS105 jack
-  J22 (x 76) | 5VA/5VB VH J61/J62 (pin 1 at x 86.9 / 101.6, 14.7 mm column
-  pitch). The 5 V columns (buck, inductor, eFuses) run from the rear edge
-  to y 63 at x 84-113.
-* **Front edge** (y 138.5): the round-12 input row unchanged: banana J50/J51
-  (x 8 / 27.05), PCIe J52 (x 35.3-54.4), Molex J53 (x 57.3-80.0), fuse
-  holders F1-F3 21 mm behind the edge, then rocker J54 (x 83-94).
-  Input-selected LEDs D507-D509 behind the connectors.
-* **Logic pocket** on the left (x 1-27, y 40-81): ID jumpers JP3/JP4,
-  5V IN J7 (pins at x 3.5, y 46.5-52.5), 3V3 IN J5 (pins at x 3.5, y 59-63), TCA9517A U19 and its LDO U20, TCA4307 U18 and D14, the MCP23017
-  (x 11.4-22.2, y 41.4-77.7) and its passives, the LOCATE LED.
-  **Right edge**: 3V3 OUT J6 (pins at x 112.5, y 64.5-68.5).
-* Middle: VBUS pour (bulk caps, LDO, the two buck input eFuses with B.Cu
-  strips to the 5 V columns); the mux / fan-controller column (U12, U14,
-  U15) at x 57-79; the always-on corridor (x 80-84) down to the 2 x 2 fan
-  block (x 60-110, y 63-98); LTC4417 and LED logic at x 62-110, y 98-125.
-* **Mounting holes (M3)**: H1 (3.5, 40), H2 (3.5, 77), H3 (111.7, 8),
-  H5 (111.5, 99.5), H4 (111.5, 135) in board coordinates (x from the left
-  edge, y from the rear edge).
+Owner (round 17h): "Put these connectors at the rear, not the front ... It's
+going to be bare, not in a box to begin with." The whole layout was turned
+180 degrees (`placement_half.rotate180()`), so the high-current input path
+(connectors, fuses, input FETs, LTC4417) stays short and wide, now along the
+rear edge, and the outputs face the front.
+
+* **Rear edge** (y 0), left to right: rocker J54 (x 3.2-14.2), PCIe J52
+  (right-angle, mating face at the rear edge, x 14.3-33.3, 20 mm deep),
+  drive-power header J53 (x 33.4-59.4, pin 1 +12 V at x 38.8), IN1 screw
+  terminal J50 (x 92.7-112.8, wire entry at the rear edge; pin 1 +12 V at
+  x 98.0, pin 2 GND at x 107.5; silk +12V / GND). Behind them the fuse
+  holders F1-F3, the input FETs and the LTC4417.
+* **Front edge** (y 138.5), left to right: 5VB/5VA JST VH J62/J61, GS105
+  jack J22, Mimas Mini-Fit J20, CH3..CH0 screw terminals J13..J10 (CH0 at
+  the right), each with its output-live LED.
+* **Right edge**: 3V3 IN J5 (pins at x 111.5, y 75.5-79.5) and 5V IN J7
+  (y 86-92), next to the logic pocket (MCP23017, TCA4307, TCA9517A, ID
+  jumpers). **Left edge**: 3V3 OUT J6 (pins at x 2.5, y 70-74). Two halves
+  side by side therefore chain right-to-left: the controller goes to the
+  right half's 3V3 IN (or 5V IN), the right half's 3V3 OUT (on its left
+  edge) to the left half's 3V3 IN (on its right edge), so **half 0 is now
+  the right-hand half**.
+* Middle: VBUS pour, the mux / fan-controller column, the always-on
+  corridor and the 2 x 2 fan block (fan headers reachable from above).
+* **Mounting holes (M3)**: H1 (111.5, 98.5), H2 (111.5, 61.5), H3 (3.3,
+  130.5), H4 (3.5, 18.0), H5 (3.5, 39.0) (x from the left edge, y from the
+  rear edge).
+* Bare bench use: every connector is on an edge or plugged from above; the
+  first boards run without a case.
 
 ### New parts (JLC stock checked with jlcsearch, 2026-12-09)
 
@@ -401,72 +410,148 @@ VREF2 - 0.6 V: no fixed orientation serves 1.8-5.5 V controllers and
 isolates a dead half), TCA9539/TCA9535 (owner prefers THT; MCP23017 is
 1.8-5.5 V and THT-available).
 
-### Assembly at JLC (round 17e)
+### Assembly: JLC (SMD) + hand-fitted THT (rounds 17e-17h)
 
-Owner: "make it all SMD except where THT makes sense mechanically, and we
-get JLC to assemble." Everything is SMD except the parts that are THT for
-mechanical reasons: the banana sockets J50/J51, the ATO fuse holders F1-F3,
-the PCIe/Molex/Mini-Fit/VH/XH/PH connectors, the fan headers J30-J33, the
-screw terminals J10-J13, the barrel jack J22 and the ID jumper headers
-JP3/JP4. Not fitted: the mounting holes and the JP2 solder jumper (no
-part).
+Owner (round 17f): **JLC assembles the SMD parts only**; every THT part is
+left off the JLC files and hand-fitted by the owner, bought from DigiKey.
 
-Files (written by `tools/build_all.sh` via `tools/jlc_export.py`):
+Files (written by `tools/build_all.sh` via `tools/jlc_export.py`, THT data
+in `tools/tht_parts.py`):
 
 * `out/mega-kvm-power-half-jlc-bom.csv`: Comment, Designator, Footprint,
-  LCSC (79 lines, 302 placed parts per board).
+  LCSC (54 lines, SMD only). Every line has an LCSC number.
 * `out/mega-kvm-power-half-jlc-cpl.csv`: Designator, Mid X, Mid Y, Layer,
-  Rotation (KiCad page coordinates, the same as the Gerbers; no auxiliary
-  origin). THT parts are included; JLC wave/hand-solders stocked THT parts.
+  Rotation (277 SMD placements; KiCad page coordinates, the same as the
+  Gerbers).
+* `out/mega-kvm-power-half-tht-bom.csv`: the hand-fitted THT parts (Ref,
+  Qty per board, Description, Manufacturer, MPN, DigiKey part number, unit
+  USD at the quantity for 2 and for 5 boards, notes), then a separate
+  "cable side" section with the mating housings and crimps for the looms.
 
-Every fitted part has an LCSC number except **F1-F3**: an ATO PCB fuse
-holder (Littelfuse 178.6165.0002) is **not in the JLC/LCSC catalogue**
-(jlcsearch, 2026-12-09: no blade-fuse holder at all), so they are
-**consigned** (send them to JLC as customer parts) or hand-soldered (three
-THT parts). Their CPL rows stay in; their BOM LCSC cell is empty.
+#### Hand-fitted THT parts (DigiKey, looked up 2026-12-09)
 
-Stock and sourcing notes (jlcsearch 2026-12-09; it shows no stock figure
-for many standard parts, including the JLC basic passives, so recheck in
-JLC's BOM tool when ordering):
+| Ref | Qty/board | Part | MPN | DigiKey | USD qty 1 / 10 | Footprint check |
+|---|---|---|---|---|---|---|
+| F1-F3 | 3 | ATO blade fuse holder, PCB, 30 A | Littelfuse 178.6165.0002 | WK6265-ND | 5.72 / 4.379 | KiCad footprint is drawn for this part |
+| J10-J13 | 4 | 2-pole 5.08 mm screw terminal, 13.5 A | Phoenix Contact 1715721 (MKDS 1,5/2-5,08) | 277-1263-ND | 1.16 / 0.955 | footprint drawn for this part (the JLC clone KF128 is no longer needed) |
+| J20 | 1 | Mini-Fit Jr 2-pin vertical | Molex 0039281023 (5566-02A) | WM3800-ND | 0.63 / 0.539 | drawn for 5566-02A |
+| J22 | 1 | barrel jack 2.0/5.5 mm | Same Sky (CUI) PJ-102AH | CP-102AH-ND | 0.83 / 0.702 | drawn for this part |
+| J30-J33 | 4 | 4-pin fan header | Molex 0470531000 (47053-1000) | WM4330-ND | 0.56 / 0.479 | KiCad FanPinHeader is the 47053 pattern |
+| J5, J6 | 2 | JST PH 3-pin vertical | B3B-PH-K-S(LF)(SN) | 455-1705-ND | 0.16 / 0.136 | drawn for this part |
+| J7 | 1 | JST PH 4-pin vertical | B4B-PH-K-S(LF)(SN) | 455-1706-ND | 0.20 / 0.166 | drawn for this part |
+| J54 | 1 | JST XH 3-pin vertical | B3B-XH-A(LF)(SN) | 455-2248-ND | 0.13 / 0.11 | drawn for this part |
+| J61, J62 | 2 | JST VH 2-pin vertical | B2P-VH(LF)(SN) | 455-1639-ND | 0.16 / 0.134 | drawn for this part |
+| J53 | 1 | drive-power header (mates a PC PSU 5.25-inch drive plug), 12 A | TE 350211-1 (Commercial MATE-N-LOK) | A1212-ND (stock 0 on 2026-12-09; 100 due 22-Jan-2027) | 1.56 / 1.327 | **new footprint from TE drawing 350211 rev U6** (`mega-kvm-power:TE_MATE-N-LOK_350211-1`): 5.08 mm, holes 1.78 +-0.08 mm (was 2.0), no pegs, housing 23.24 x 8.26 mm (25.40 x 9.65 over the tabs) |
+| J52 | 1 | PCIe 8-pin input, right angle, PCIe keyed, board lock | **Molex 0455860005** (Mini-Fit Jr PCI Express, 45586, gold flash; owner: live with gold flash, the tin 455860105 is not stocked) | 0455860005-ND, 3,406 in stock on 2026-12-09 | 4.94 / 4.198 | footprint from Molex drawing 455860000-SD rev A4 (`Molex_PCIe_455860005`, 4.20 x 4.20 mm grid, pegs dia 3.0) |
+| J50 | 1 | IN1 input terminal, 2-pole 9.52 mm, 30 A (UL), AWG 24-10 / 0.2-6 mm2 | Phoenix Contact 1714971 (MKDS 5/ 2-9,52) | 277-1271-ND (20k in stock) | 1.91 / 1.323 | footprint from Phoenix drawing 00866522/02 (`Phoenix_MKDS-5-2-9.52`, drill 1.4 mm, pads 4.0 mm) |
+| JP3, JP4 | 2 | 1x2 2.54 mm header + shunt | e.g. Sullins PEC02SAAN | to look up | ~0.10 | generic |
 
-| Part | LCSC | Stock | Note |
-|---|---|---|---|
-| LTC4417CGN U50 | C688500 | **20** | 10 boards need 10; thin: buy the reel early or use JLC global sourcing |
-| BCIHP1040SC-3R3M L61/L62 | C2921228 | 236 | 11.6 x 10 mm, 12 A sat; replaces FXL1040-3R3-M (no stock figure). Check its pads against the FXL1040 land pattern (`Inductor_SMD:L_Changjiang_FXL1040`) in JLC's preview |
-| PJ-102AH J22 | C3096093 | **129** | second source CUI PJ-102A C20518877 (1,465), same land pattern, 2.5 A (enough for the GS105) |
-| Molex 39281023 J20 | C234186 | 17.5k | Mini-Fit Jr 2-pin vertical |
-| Molex 39281083 J52 | C293503 | 10.9k | LCSC calls it "right angle": **check it is the vertical 5566-08A**; it has standard Mini-Fit keying, **check that a PCIe 6+2 plug mates** (else consign a PCIe-keyed Molex 45558-0002, not at JLC) |
-| TE 350211-1 J53 | C305826 | 958 | Mate-N-Lok 4-pin 5.08 mm PCB header in place of a Molex 8981; check pins vs our land pattern |
-| KF128-5.08-2P-AA J10-J13 | C474952 | 27.8k | screw terminals, 24 A |
-| Banana 24.243.1/.2 J50/J51 | C7437321/2 | not shown | Staeubli PCB-mount 4 mm, extended; recheck, else consign |
-| 470 uF 25 V polymer C1/C2 | C5246547 | 16.7k | D10 x L10 SMD; aluminium alternative VZL471M1ETE-1010L C2902802 (319) |
-| MCP23017-E/SO U11 | C47023 | 2,836 | |
-| Fuse holders F1-F3 | none | - | consigned (see above) |
+#### Inputs on the rear edge (rounds 17g/17h)
+
+* **IN1 (bench supply)**: one 2-pole **Phoenix MKDS 5/2-9,52** (1714971) screw
+  terminal J50 (30 A UL, 0.2-6 mm2 / AWG 24-10), wire entry at the rear
+  edge. The owner's panel-mount 4 mm banana sockets (bought locally) are
+  wired to it with 10-12 AWG, ring lugs on the socket studs and bootlace
+  ferrules into the terminal; on the bare board, bench leads go straight
+  into it. Silk **+12V** (pin 1) / **GND** (pin 2). IN1 runs from J50 pin 1
+  to F1 on a 5.5-6.5 mm F.Cu polygon (2 oz; ~20-25 K rise at 25 A on this
+  short run; widen or add B.Cu when routing).
+  **Footprint checked** against Phoenix drawing **00866522 rev 02
+  (03.03.2025, "MKDS 5/..-9.52")**: pitch 9.52 +-0.15 mm; first pin 4.76 mm
+  from the body end; body 19.04 x 12.52 mm, 21.5 mm high; pins 0.9 mm
+  square; pin row 7.92 mm behind the wire-entry face (4.60 mm from the
+  back). Phoenix's footprint hole is 1.3 mm "for information only"; we use
+  **1.4 mm** (0.9 mm square pin = 1.27 mm diagonal) with 4.0 mm pads. The
+  wire-entry side was read from the drawing's views (first-angle
+  projection): confirm on the first part.
+* **IN2 (PCIe)**: **Molex 455860005**, right-angle PCIe-keyed 8-pin
+  (Mini-Fit Jr PCI Express), mating face at the rear board edge (flush, no
+  overhang), latch on top. **Footprint checked** against Molex drawing
+  **455860000-SD rev A4 (2024-05-24)**, "recommended hole layout ... viewed
+  from component side": pins dia 1.80 +-0.05 mm (8), pitch 4.20, row spacing
+  **4.20** +-0.10 (KiCad's 5569-08A2, 5.5 mm, did not fit), circuits 1-4 in
+  the row nearer the mating face, circuit 1 at the left when looking from
+  above with the face away from you, circuit 5 behind circuit 1;
+  board-lock pegs dia 3.00 +-0.05 mm, 12.60 mm apart, 7.30 +-0.08 mm from the
+  circuit-1 row towards the face; mating face 6.6 mm beyond the pegs
+  (13.9 mm from the circuit-1 row); housing 18.0 wide, 12.8 deep, 9.6 high.
+  Pin functions follow the PCIe 8-pin standard: 1-3 +12 V, 4-8 GND (sense
+  pins grounded). Drawing notes: "part is not designed for current
+  sharing"; "the tin plated version complies with PCIe-CEM spec". **Part:
+  455860005** (gold flash). The owner first chose tin 455860105 ("Tin is
+  fine"), then, as no distributor lists it, "we'll live with goldflash". The drawing's part table
+  lists 455860005 (plating GS = select gold) and 455860105 (MS = matte tin)
+  with the same third-generation polarisation, nylon housing, tray packing
+  and standard pins on all 8 circuits, and one hole layout for the
+  family ("455860*0*"): the plating suffix is the only difference, so the
+  footprint is shared. DigiKey has no listing for 455860105 (2026-12-09);
+  455860005 is stocked (0455860005-ND).
+* **IN3 (PC drive power)**: J53 = TE 350211-1 (footprint from TE drawing
+  350211 rev U6: 5.08 mm, holes 1.78 +-0.08 mm, no pegs, 23.24 x 8.26 mm),
+  vertical, plugged from above. Pin order (drive-power standard): **1 +12 V
+  (yellow), 2-3 GND (black), 4 +5 V (red, not connected)**. Rating **12 A**
+  (DigiKey), above the 10 A ATO fuse F3.
+
+Cable side (separate section of the CSV, for the owner's looms): JST VHR-2N
++ SVH-21T-P1.1 (5 V leads), PHR-3 / PHR-4 + SPH-002T-P0.5S (I2C chain /
+5V IN), XHP-3 + SXH-001T-P0.6 (rocker), Molex 5557-02R 0039012020 +
+0039000039 crimps (Mimas lead), a male-male 2.1/5.5 mm barrel lead (GS105),
+4 mm banana plugs and ATO fuses (25/15/10 A). DigiKey numbers for these are
+"to look up".
+
+#### JLC SMD side
+
+Every SMD part has an LCSC number. Stock notes (jlcsearch, 2026-12-09; it
+shows no stock figure for many standard parts, so recheck in JLC's BOM
+tool): **LTC4417 C688500: 20** (buy early / global sourcing); inductor
+BCIHP1040SC-3R3M C2921228: 236 (check its pads against the FXL1040 land
+pattern); MCP23017-E/SO C47023: 2,836; polymer 470 uF C5246547: 16.7k.
 
 Rotations: `tools/jlc_export.py` writes KiCad's rotation unchanged
-(`ROT_OFFSET` is empty). JLC's convention differs for some packages, so
-check these in JLC's placement preview and put any correction into
-`ROT_OFFSET`: the TI VQFN-HR (RPW0010A eFuses, RPA0010A bucks; project
-footprints), Infineon TDSON-8 (input FETs), SOT-223 (BSP452), SOT-89
-(L78L33), SOT-23 / SOT-23-3 (2N7002, XC6206), diodes (SMA, SMC, SOD-123,
-SOD-323: cathode bar), the polymer electrolytics, the 0603 LEDs (cathode),
-MSOP-10 (EMC2302, project footprint), MSOP-8, SOIC-8, SOIC-28W, TSSOP-24,
-SSOP-24 and the inductor.
+(`ROT_OFFSET` is empty). Check these in JLC's placement preview: TI
+VQFN-HR (project footprints), Infineon TDSON-8, SOT-223, SOT-89, SOT-23 /
+SOT-23-3, the diodes (SMA, SMC, SOD-123, SOD-323), the polymer caps, the
+0603 LEDs, MSOP-10 (project footprint), MSOP-8, SOIC-8, SOIC-28W,
+TSSOP-24, SSOP-24 and the inductor.
 
-**Estimated parts cost** (jlcsearch unit prices at the order quantity;
-excludes the PCB, assembly and setup fees, JLC's minimum-quantity buys of
-cheap passives, shipping and the three consigned fuse holders at ~$1.50
-each, which are included):
+#### Resistor values moved to JLC basic parts (round 17f)
 
-| Boards | Parts per board | Extended-part loading fees (50 extended lines x $3 per order) | Total per board |
-|---|---|---|---|
-| 2 | ~$81 | $150 per order = $75 per board | **~$156** |
-| 5 | ~$75 | $150 per order = $30 per board | **~$105** |
+Checked against the datasheet equations (TPS25947 SLVSFC9C: ILIM = 3334 /
+RILM, VUVLO(R) / VOV(R) 1.183-1.223 V; TPS2597 SLVSGG5D: ILIM = 5747 /
+RILM, VOV(R) 1.183-1.228 V; TPS56837: VOUT = 0.6 x (1 + Rt/Rb)):
 
-The biggest items per board: LTC4417 (~$15), 8 input FETs, 7 TPS259470A,
-the bucks and output eFuses, the connectors. Extended-part fees dominate
-small orders; a few lines (e.g. the 1 % values with no basic equivalent)
-could be swapped for basic values to trim them.
+| Ref(s) | Function | Old | New | Old set point | New set point (min-max) | Verdict |
+|---|---|---|---|---|---|---|
+| R102/112/122/132/182 (+ R601/R641 5 V input eFuses) | eFuse ILIM | 665 | **680** | 5.01 A | **4.90 A** (about 4.4-5.4 A at the datasheet's +-10 %) | moved; 5 A outputs, limit 2 % lower |
+| R606/R646 | 5 V output eFuse ILIM | 953 | **1 k** | 6.03 A | **5.75 A** (about 5.3-6.2 A, from the 1.65 k / 750 R rows) | moved; still above 5 A continuous and below the buck's limit |
+| R607/R647 + R608/R648 | 5 V output OVLO | 392 k / 100 k | **470 k / 120 k** | 5.90 V | **5.90 V** (5.82-6.01 V) | moved, unchanged |
+| R181 | always-on UVLO | 100 k / 14.7 k | 100 k / **15 k** | 9.36 V | **9.20 V** (9.07-9.40 V) | moved; LTC4417 UV (10.53 V) still governs |
+| R2/R3 | shared OVLO, 7 VBUS eFuses | 113 k / 10 k | **56 k / 4.99 k** | 14.76 V | **14.67 V** (14.46-14.95 V) | moved; still above the LTC4417 OV (14.03 V) |
+| R502 | rocker supply limiter, 1206 | 47 R | **100 R** | 0.25 A short / 1 V at 20 mA | 0.12 A short / 2 V at 20 mA lamp | moved |
+| C609/C649 (cap) | buck feed-forward | 120 pF | **100 pF** (C0G, basic) | in TI's 100-200 pF range | same range | moved |
+| R510/520/530, R511/521/531 | LTC4417 UV/OV dividers (1M27 / 33k2 / 100k) | 1M27, 33k2 | **kept** | UV 10.53 V, OV 14.03 V | - | kept extended: the basic values nearest (e.g. 1 M / 27 k / 75 k) move OV to 14.7 V (above the eFuse OVLO) or UV to 10.2 V; not worth it |
+| all other resistors | | basic already | | | | |
+
+Remaining extended lines on the JLC BOM: **21 of 54** (ICs, FETs, the TVS,
+polymer caps, inductor, LEDs, and 2 resistor values: 1M27 and 33k2).
+
+#### Cost estimate (2026-12-09)
+
+USD, parts only; excludes PCB fabrication, JLC assembly and setup fees,
+JLC's minimum-quantity buys of cheap passives, shipping and GST. JLC prices
+from jlcsearch at the order quantity, plus $3 per extended line per order;
+DigiKey THT prices as above (round 17g: all board-side THT parts priced;
+the panel banana sockets, fuses and loom parts are bought locally and not
+included).
+
+| | 2 boards (per board) | 5 boards (per board) |
+|---|---|---|
+| JLC SMD parts | $71.3 | $65.6 |
+| JLC extended-part fees (21 x $3 per order) | $31.5 | $12.6 |
+| DigiKey THT (board side; round 17g, panel banana sockets bought locally) | ~$35 | ~$30 |
+| **Total per board** | **~$138 USD = ~A$210** | **~$108 USD = ~A$164** |
+
+Exchange rate: 1 USD = 1.521 AUD (open.er-api.com, 2026-12-09).
 
 ### Fans
 
@@ -492,6 +577,15 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
    5.0 V, no reverse blocking on the TPS25970A, buck corner heat (~3.5 W
    per half), large DUT input capacitance, inductor stock.
 
+### Round 17f/17g: questions answered
+
+17f Q1 (PCIe: right-angle 0455860005 from the front), Q2 (banana: bought
+locally, now on the panel, wired to a screw terminal), Q3 (TE 350211-1).
+Round 17h: the MKDS 5 and 455860105/455860005 footprints are now drawn from the
+manufacturer drawings (see "Inputs on the rear edge"). Still open before
+fab: TE 350211-1 stock (0 at DigiKey on 2026-12-09), the MKDS 5 wire-entry
+side on the first part.
+
 ### Changes needed elsewhere (not done here)
 
 **Case** (`hardware/mega-kvm-case/config.py`, case agent):
@@ -501,10 +595,12 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
    placed twice side by side (x offset 115 mm, or 115 + gap if a gap is
    wanted between them); fallback size 115 x 138.5 each. Until then the case
    reads the legacy round-16 board, whose outline is the same 230 x 138.5.
-2. **Mounting holes**: per half H1 (3.5, 40), H2 (3.5, 77), H3 (111.7, 8),
-   H5 (111.5, 99.5), H4 (111.5, 135) (board-local, x from the left edge,
-   y from the rear edge); the round-16 holes no longer exist. The standoffs
-   under the deck need moving to match.
+2. **Mounting holes (round 17h)**: per half H1 (111.5, 98.5), H2 (111.5,
+   61.5), H3 (3.3, 130.5), H4 (3.5, 18.0), H5 (3.5, 39.0) (board-local, x from
+   the left edge, y from the rear edge); the round-16 holes no longer exist.
+   **Round 17h: the first boards run bare (no case); the case comes later,
+   and every connector position below is flipped front-to-rear compared with
+   round 17g.**
 3. **Two rocker holes** on the front panel (`FRONT['rocker']`, and the 0050
    front-panel layout / `panel-holes.json`): one master rocker per half,
    each on a 3-wire lead to that half's J54.
@@ -512,14 +608,25 @@ boards), Q3 (one OK line per 5 V outlet), Q4 (10 k pull-ups on every half).
    but `'extra': ['6V']` becomes **four 5 V leads** (2 per half; e.g.
    `['5V', '5V', '5V', '5V']`, one of which feeds the K325T). The "6V"
    label is obsolete since round 16.
-5. **Input access**: each half has its own banana pair, PCIe and Molex
-   connectors on its front edge (two of each across the 230 mm), plugged
-   from the open top as before; banana positions x 8 / 27.05 and
-   123 / 142.05 from the left edge of the pair (if the panel-mount banana
-   sockets go through the panel, the panel needs two pairs of holes).
+5. **Inputs (round 17h: on the REAR edge)**:
+   * **Banana sockets** stay panel-mount (bought locally), wired to each
+     half's J50 screw terminal, now at x 92.7-112.8 on the rear edge, so the
+     sockets belong on the **rear panel** (four holes, about 8-12 mm each),
+     or the leads run from the front panel to the rear of the board.
+   * **PCIe**: J52's mating face is on the rear edge at x 14.3-33.3 from each
+     half's left edge, ~9.6 mm above the board: the PSU lead plugs in from the
+     rear (a ~22 x 14 mm rear-panel opening per half if the board edge sits
+     at the rear panel, else inside the case).
+   * **Drive power J53** (x 33.4-59.4, rear edge) and the **rocker J54**
+     (x 3.2-14.2, rear edge) are plugged from above; the rocker lead runs to
+     the front panel's two rocker holes.
+   * **Outputs now face the front**: CH0-3 screw terminals, 5VA/5VB VH, Mimas
+     Mini-Fit and GS105 jack on the front edge, so the DUT leads leave
+     towards the front/side of the deck.
 6. Cables and connectors: **three I2C headers per half**, all vertical on
    the board, plugged from above: J7 "5V IN" (PH 4-pin) and J5 "3V3 IN"
-   (PH 3-pin) on the left edge, J6 "3V3 OUT" (PH 3-pin) on the right edge.
+   (PH 3-pin) on the **right** edge, J6 "3V3 OUT" (PH 3-pin) on the **left**
+   edge (round 17h; half 0 is the right-hand half).
    A cable from the controller (PH 4-pin to J7 for a 5 V Arduino, or PH
    3-pin to J5 for a 3.3 V controller) and a short PH 3-pin from half 0's J6
    to half 1's J5; room for the controller near the halves.

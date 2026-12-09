@@ -506,6 +506,28 @@ Lead plan (round 17f, branch feature/power-halves):
 * Resistors moved to JLC basic values where the circuit allows (re-check every divider and limit).
 * Prices were USD (jlcsearch); the report gives USD with an AUD estimate.
 
+### 2026-12-09 Progress: round 17f applied (agent, feature/power-halves)
+
+* JLC files are SMD only (54 BOM lines, 277 placements, every line with an
+  LCSC number). The 25 THT parts per board are hand-fitted:
+  `out/mega-kvm-power-half-tht-bom.csv` (board side with Molex/JST/Littelfuse/
+  Phoenix/CUI MPNs, DigiKey numbers and prices from digikey.com, then the
+  cable-side housings and crimps). Data in `tools/tht_parts.py`.
+* PCIe: Molex 45558-0002 is a 6-pin right-angle part (obsolete); the
+  PCIe-keyed 8-pin Molex header is right-angle 0455860005. No vertical
+  PCIe-keyed 8-pin found: owner question (power-board.md "Round 17f: open
+  questions"). Molex 15-24-4048 is a free-hanging housing (obsolete); TE
+  350211-1 is the PCB header (check vs footprint). Banana sockets: not at
+  DigiKey.
+* Resistors moved to JLC basic values with set points re-checked: eFuse
+  ILIM 665 -> 680 (4.90 A), 5 V output ILIM 953 -> 1 k (5.75 A), 5 V OVLO
+  470 k / 120 k (5.90 V), AON UVLO 15 k (9.2 V), shared OVLO 56 k / 4.99 k
+  (14.67 V), R502 100 R, feed-forward 100 pF. LTC4417 dividers (1M27, 33k2)
+  kept. Extended JLC lines: 21 of 54.
+* Cost per board (parts; excl. PCB/assembly fees): ~$146 USD / ~A$222 for 2
+  boards, ~$116 / ~A$177 for 5 (1 USD = 1.521 AUD, 2026-12-09).
+* ERC 0, DRC 0 (unrouted).
+
 ### 2026-12-09 owner answers on round 17f (logged before implementation)
 
 Owner: "Q1. right angle is fine. q2. I'll buy them from jaycar or somewhere local if I need them. q4. the one used on
@@ -518,6 +540,28 @@ They look pretty chonky."
 * Drive-power input J53 (owner's "q4" = Q3): the standard 5.25-inch drive power header (AMP/TE Mate-n-Lok
   350211-1, mates the Molex 8981 plug on PC PSUs). Rating: the 8981-series contacts are about 11 A per contact
   (18 AWG), and there is only one +12 V pin, so the 10 A fuse F3 stays the input limit.
+
+### 2026-12-09 Progress: round 17g applied (agent, feature/power-halves)
+
+* IN1: the PCB banana sockets J50/J51 are replaced by one Phoenix MKDS 5/2-9,5
+  screw terminal J50 (1714971, 277-1271-ND, 30 A UL, AWG 24-10, wire entry at
+  the front edge; +12V / GND on silk); the owner's panel-mount 4 mm sockets
+  (bought locally) are wired to it. IN1_RAW F.Cu polygon from J50 to F1. New
+  project footprint; Phoenix's drawing returned 403, so drill/outline are
+  assumed and flagged.
+* IN2: J52 = right-angle PCIe-keyed Molex 0455860005 (0455860005-ND), mating
+  face on the front edge (x 81.7-100.8), latch up; pins 1-3 +12 V, 4-8 GND.
+  Footprint = KiCad Mini-Fit Jr 5569-08A2 R/A with pegs (Molex drawing not
+  retrievable here: check). Rocker J54, JP2, H4 and the master passives moved.
+* IN3: J53 = TE 350211-1; new footprint from TE drawing 350211 rev U6 (5.08 mm,
+  holes 1.78 mm, no pegs, 23.24 x 8.26 mm). Pin 1 +12 V (yellow), 2-3 GND, 4
+  +5 V n.c.; rated 12 A (DigiKey) vs the 10 A fuse F3. DigiKey stock 0 today.
+* THT BOM and cable side updated (panel banana sockets, ferrules/ring lugs,
+  ATO fuses: local, owner). Case list: four panel banana holes, PCIe opening
+  ~22 x 14 mm per half at x 81.7-100.8 (or plug inside the case).
+* Cost per board: ~$138 / A$210 (2 boards), ~$108 / A$164 (5 boards).
+* ERC 0, DRC 0 (unrouted).
+
 * Owner (same day): "just put some big fat screw terminal block on the board for the banana leads to connect to."
   So the PCB banana sockets go: a 2-pole high-current screw terminal (>= 30 A, takes 10-12 AWG) replaces them; the
   panel-mount banana sockets (bought locally) are wired to it.
@@ -528,5 +572,30 @@ Owner saved the Phoenix 1714971 (MKDS 5/2-9,5) and Molex 455860005 drawings for 
 these connectors at the rear, not the front, I think. IT's going to be bare, not in a box to begin with."
 So the three inputs (screw terminal, right-angle PCIe, drive-power header) move to the board's rear edge; outputs move
 as needed. The first boards run bare on the bench; the case follows later.
+
+### 2026-12-09 Progress: round 17h applied (agent, feature/power-halves)
+
+* Footprints from the owner's drawings: J50 = Phoenix MKDS 5/2-9,52 (drawing
+  00866522 rev 02, 03.03.2025: pitch 9.52, body 19.04 x 12.52 x 21.5 mm, pins
+  0.9 mm square, pin row 7.92 mm behind the wire-entry face; drill 1.4 mm vs
+  Phoenix's 1.3 mm "for information only"). J52 = Molex 455860005 (drawing
+  455860000-SD rev A4, 2024-05-24: pins 1.80 mm on a 4.20 x 4.20 mm grid,
+  circuits 1-4 in the row nearer the face, pegs 3.00 mm at 12.60 mm, 7.30 mm
+  from the circuit-1 row, mating face 13.9 mm from that row). KiCad's 5569
+  footprint (5.5 mm rows) was wrong for this part.
+* Owner: inputs at the rear (bare bench board first). The layout is turned
+  180 degrees: J50 / J52 / J53 / rocker J54 with the fuses, input FETs and
+  LTC4417 on the rear edge; CH0-3, 5VA/5VB, Mimas, GS105 on the front edge;
+  3V3 IN + 5V IN on the right edge, 3V3 OUT on the left (half 0 = right-hand
+  half). Mounting holes moved accordingly. Case list updated (positions
+  flipped; boards run bare first).
+* ERC 0, DRC 0 (unrouted); JLC CPL, THT BOM, renders regenerated.
+
 * Owner (same day): "Q1. Tin is fine." The PCIe input J52 becomes the tin-plated Molex 455860105 (PCIe-CEM version,
   same drawing 455860000-SD and footprint as 455860005).
+
+### 2026-12-09 Progress: J52 = tin 455860105 (agent)
+
+J52 changed to Molex 455860105 (matte tin, PCIe-CEM compliant); drawing 455860000-SD rev A4 lists it with 455860005 as plating options of one part (same housing, pins, hole layout), so the footprint is unchanged. Not listed at DigiKey or LCSC (2026-12-09); Mouser could not be reached from here. Fallback: 455860005 (gold), 0455860005-ND, 3,406 in stock, $4.94 / $4.198. ERC 0, DRC 0.
+* Owner (same day): "we'll live with goldflahs. merge the stuff in." J52 back to Molex 455860005 (gold flash,
+  0455860005-ND, stocked); merged.
