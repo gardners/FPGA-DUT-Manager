@@ -98,6 +98,10 @@ end entity;
 architecture rtl of thumb_rx_writer is
   type u8_arr is array (0 to 31) of unsigned(7 downto 0);
   signal rframe, rrows : u8_arr := (others => (others => '0'));
+  -- one write port each (issue 0073): distributed RAM instead of 2 x 256
+  -- flip-flops with per-entry write logic spread over the die
+  attribute ram_style : string;
+  attribute ram_style of rframe, rrows : signal is "distributed";
   signal tag : std_logic_vector(1 downto 0);
   signal ign : std_logic := '1';            -- current line not stored
   signal lfull : std_logic := '0';          -- current line is a 1/1 line
@@ -231,6 +235,9 @@ begin
     variable ex : boolean;
     variable xc : unsigned(7 downto 0);
     variable xp : std_logic_vector(23 downto 0);
+    variable rr_we, rf_we : boolean;
+    variable rr_a, rf_a : natural range 0 to 31;
+    variable rr_d, rf_d : unsigned(7 downto 0);
 
     -- push the word wd at the current address (w) and move to the next word
     procedure push(wd : std_logic_vector(127 downto 0)) is
@@ -250,6 +257,8 @@ begin
     end procedure;
   begin
     if rising_edge(clk) then
+      rr_we := false; rr_a := 0; rr_d := (others => '0');
+      rf_we := false; rf_a := 0; rf_d := (others => '0');
       ev <= '0';
       seen_ev <= '0';
       fr_ev <= '0';
@@ -297,10 +306,10 @@ begin
           if fin_rows(7 downto 0) >= pheight(7 downto 0) then
             ev <= '1'; ev_machine <= pm; ev_buf <= pbuf; ev_quarter <= pq;
             npic <= npic + 1;
-            rrows(to_integer(pm)) <= (others => '0');
-            rframe(to_integer(pm)) <= fin_rf;   -- + 1: duplicates do not re-complete
+            rr_we := true; rr_a := to_integer(pm); rr_d := (others => '0');
+            rf_we := true; rf_a := to_integer(pm); rf_d := fin_rf;   -- + 1: duplicates do not re-complete
           else
-            rrows(to_integer(pm)) <= fin_rows(7 downto 0);
+            rr_we := true; rr_a := to_integer(pm); rr_d := fin_rows(7 downto 0);
           end if;
         end if;
       else
@@ -394,8 +403,8 @@ begin
                   pfull <= '0';
                   plines <= (others => '0');
                   if ('0' & f7) /= rframe(to_integer(m)) then
-                    rframe(to_integer(m)) <= '0' & f7;
-                    rrows(to_integer(m)) <= (others => '0');
+                    rf_we := true; rf_a := to_integer(m); rf_d := '0' & f7;
+                    rr_we := true; rr_a := to_integer(m); rr_d := (others => '0');
                   end if;
                 end if;
               elsif isfull then
@@ -427,6 +436,8 @@ begin
             end if;
         end case;
       end if;
+      if rr_we then rrows(rr_a) <= rr_d; end if;
+      if rf_we then rframe(rf_a) <= rf_d; end if;
     end if;
   end process;
 end architecture;
