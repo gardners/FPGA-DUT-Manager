@@ -116,6 +116,8 @@ architecture rtl of uart_bridge is
   -- 512 - min512(l_rx_seq - l_rx_clear), latched with them (issue 0073:
   -- the readout compare no longer follows a 32-bit subtraction)
   signal lim_rx : unsigned(9 downto 0) := to_unsigned(512, 10);
+  -- rx_seq - rx_seq_at_clear, kept in step as its own counter
+  signal rx_since_clear : unsigned(31 downto 0) := (others => '0');
 
   -- scheduler
   signal pending      : std_logic := '0';
@@ -149,6 +151,7 @@ begin
   process (clk)
     variable free       : unsigned(31 downto 0);
     variable fi, fd     : boolean;
+    variable clr, rxi   : boolean;
     variable p          : unsigned(9 downto 0);
     variable want_snap  : boolean;
   begin
@@ -163,7 +166,10 @@ begin
 
       free := free_r;
       fi := false; fd := false;
+      clr := false; rxi := false;
       -- pragma translate_off
+      assert rx_since_clear = rx_seq - rx_seq_at_clear
+        report "uart_bridge: rx_since_clear out of step" severity failure;
       assert free_r = to_unsigned(RING, 32) - (tx_accepted - tx_emitted)
         report "uart_bridge: free_r out of step" severity failure;
       -- pragma translate_on
@@ -175,6 +181,7 @@ begin
           last_clear_id   <= adm_cmd_id;
           clear_id_valid  <= '1';
           rx_seq_at_clear <= rx_seq;
+          clr := true;
           clear_gen       <= clear_gen + 1;
         end if;
         if adm_offset = tx_accepted and resize(adm_count, 32) <= free then
@@ -230,12 +237,18 @@ begin
         rxh_wa <= rx_seq(8 downto 0);
         rxh_wd <= urx_data;
         rx_seq <= rx_seq + 1;
+        rxi := true;
         if fast_mode = '1' then
           want_snap := true;
         end if;
       end if;
       if urx_ferr = '1' then
         framing_errs <= framing_errs + 1;
+      end if;
+      if clr then
+        if rxi then rx_since_clear <= to_unsigned(1, 32); else rx_since_clear <= (others => '0'); end if;
+      elsif rxi then
+        rx_since_clear <= rx_since_clear + 1;
       end if;
 
       -- scheduler -----------------------------------------------------------
@@ -257,7 +270,7 @@ begin
         l_rx_seq     <= rx_seq;
         l_tx_emitted <= tx_emitted;
         l_rx_clear   <= rx_seq_at_clear;
-        lim_rx       <= 512 - min512(rx_seq - rx_seq_at_clear);
+        lim_rx       <= 512 - min512(rx_since_clear);
       end if;
       if snap_ack = '1' then
         pending      <= '0';
@@ -269,7 +282,7 @@ begin
         l_rx_seq     <= rx_seq;
         l_tx_emitted <= tx_emitted;
         l_rx_clear   <= rx_seq_at_clear;
-        lim_rx       <= 512 - min512(rx_seq - rx_seq_at_clear);
+        lim_rx       <= 512 - min512(rx_since_clear);
         snap_rx_seq       <= rx_seq;
         snap_tx_accepted  <= tx_accepted;
         snap_tx_emitted   <= tx_emitted;

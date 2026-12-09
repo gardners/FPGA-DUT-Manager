@@ -61,6 +61,7 @@ architecture rtl of video_pt_ctrl is
   signal cnt    : natural range 0 to RST_CYC := 0;
   signal stab   : natural range 0 to ENTER_CYC := 0;
   signal hold   : natural range 0 to HOLDOFF_CYC * 2 ** MAX_BACKOFF := 0;
+  signal hz     : boolean := true;       -- hold = 0, registered (issue 0073)
   signal pt_t   : natural range 0 to STABLE_CYC := 0;
   signal fails  : natural range 0 to MAX_BACKOFF := 0;
   signal failed : boolean := false;
@@ -80,13 +81,16 @@ begin
         when S_CON =>
           sel_r <= '0';
           rst_r <= '0';
-          if hold /= 0 then hold <= hold - 1; end if;
+          if not hz then
+            hold <= hold - 1;
+            hz   <= hold = 1;
+          end if;
           if req = '1' and src_ok then
             if stab /= ENTER_CYC then stab <= stab + 1; end if;
           else
             stab <= 0;
           end if;
-          if stab = ENTER_CYC and hold = 0 and req = '1' and src_ok then
+          if stab = ENTER_CYC and hz and req = '1' and src_ok then
             st <= S_ENTER;
             rst_r <= '1';
             cnt <= 0;
@@ -128,14 +132,20 @@ begin
             rst_r <= '0';
             if failed then
               hold <= to_integer(shift_left(to_unsigned(HOLDOFF_CYC, 31), fails));
+              hz   <= to_integer(shift_left(to_unsigned(HOLDOFF_CYC, 31), fails)) = 0;
               if fails /= MAX_BACKOFF then fails <= fails + 1; end if;
             else
               hold <= 0;
+              hz   <= true;
             end if;
           else
             cnt <= cnt + 1;
           end if;
       end case;
+
+      -- pragma translate_off
+      assert hz = (hold = 0) report "video_pt_ctrl: hz out of step" severity failure;
+      -- pragma translate_on
 
       -- PLL watchdog
       if prst /= 0 then
