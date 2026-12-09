@@ -65,6 +65,7 @@ architecture rtl of mem_app_bridge is
   signal push     : std_logic;
   signal ready    : std_logic;
   signal credit   : natural range 0 to RD_DEPTH := 0;   -- reads in flight
+  signal cred_ok  : std_logic := '1';                   -- credit < RD_DEPTH
   signal rd_empty : std_logic;
   signal rd_q     : std_logic_vector(127 downto 0);
   signal rv       : std_logic := '0';
@@ -82,23 +83,31 @@ begin
   ---------------------------------------------------------------- clk_sys
   process (clk)
     variable inc, dec : boolean;
+    variable c : natural range 0 to RD_DEPTH;
   begin
     if rising_edge(clk) then
       cal_s <= cal_s(1 downto 0) & calib_done;
       inc := push = '1' and req.we = '0';
       dec := rd_empty = '0';
+      c := credit;
       if inc and not dec then
-        credit <= credit + 1;
+        c := credit + 1;
       elsif dec and not inc then
-        credit <= credit - 1;
+        c := credit - 1;
       end if;
+      credit <= c;
+      -- registered (issue 0073): exact for the next cycle, as the count
+      -- after this cycle's push/pop is known now
+      if c < RD_DEPTH then cred_ok <= '1'; else cred_ok <= '0'; end if;
       -- read data: pop whenever present (clients must take rvalid)
       rv <= not rd_empty;
       rdat <= rd_q;
     end if;
   end process;
   calibrated <= cal_s(2);
-  ready <= '1' when cal_s(2) = '1' and cmd_full = '0' and credit < RD_DEPTH else '0';
+  -- ready is a function of three registers only (issue 0073: it feeds the
+  -- arbiter's accept and every client's request logic in the same cycle)
+  ready <= cal_s(2) and not cmd_full and cred_ok;
   push  <= req.valid and ready;
   cmd_w <= req.we & std_logic_vector(req.addr) & req.wdata & req.wmask;
   rsp.ready  <= ready;

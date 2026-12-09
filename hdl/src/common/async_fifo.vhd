@@ -53,20 +53,28 @@ architecture rtl of async_fifo is
   signal wgray_r1, wgray_r2 : ptr_t := (others => '0'); -- wgray in rclk
   attribute ASYNC_REG : string;
   attribute ASYNC_REG of rgray_w1, rgray_w2, wgray_r1, wgray_r2 : signal is "TRUE";
-  signal full, empty : std_logic;
+  signal full : std_logic := '0';           -- registered
+  signal empty : std_logic;
 begin
   -- write side
-  full  <= '1' when wptr - from_gray(rgray_w2) = 2 ** ADDR_W else '0';
   wfull <= full;
   process (wclk)
+    variable wp : ptr_t;
   begin
     if rising_edge(wclk) then
       rgray_w1 <= rgray;
       rgray_w2 <= rgray_w1;
+      wp := wptr;
       if wen = '1' and full = '0' then
         mem(to_integer(wptr(ADDR_W - 1 downto 0))) <= wdata;
-        wptr  <= wptr + 1;
-        wgray <= to_gray(wptr + 1);
+        wp := wptr + 1;
+      end if;
+      wptr  <= wp;
+      wgray <= to_gray(wp);
+      if wp - from_gray(rgray_w2) = 2 ** ADDR_W then
+        full <= '1';
+      else
+        full <= '0';
       end if;
     end if;
   end process;
