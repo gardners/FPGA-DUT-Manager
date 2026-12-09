@@ -505,3 +505,25 @@ Lead plan (round 17f, branch feature/power-halves):
 * PCIe input: the PCIe-keyed Molex 45558-0002 (bought by the owner) replaces the JLC-stocked 39-28-1083.
 * Resistors moved to JLC basic values where the circuit allows (re-check every divider and limit).
 * Prices were USD (jlcsearch); the report gives USD with an AUD estimate.
+
+### 2026-12-09 Progress: round 17f applied (agent, feature/power-halves)
+
+* JLC files are SMD only (54 BOM lines, 277 placements, every line with an
+  LCSC number). The 25 THT parts per board are hand-fitted:
+  `out/mega-kvm-power-half-tht-bom.csv` (board side with Molex/JST/Littelfuse/
+  Phoenix/CUI MPNs, DigiKey numbers and prices from digikey.com, then the
+  cable-side housings and crimps). Data in `tools/tht_parts.py`.
+* PCIe: Molex 45558-0002 is a 6-pin right-angle part (obsolete); the
+  PCIe-keyed 8-pin Molex header is right-angle 0455860005. No vertical
+  PCIe-keyed 8-pin found: owner question (power-board.md "Round 17f: open
+  questions"). Molex 15-24-4048 is a free-hanging housing (obsolete); TE
+  350211-1 is the PCB header (check vs footprint). Banana sockets: not at
+  DigiKey.
+* Resistors moved to JLC basic values with set points re-checked: eFuse
+  ILIM 665 -> 680 (4.90 A), 5 V output ILIM 953 -> 1 k (5.75 A), 5 V OVLO
+  470 k / 120 k (5.90 V), AON UVLO 15 k (9.2 V), shared OVLO 56 k / 4.99 k
+  (14.67 V), R502 100 R, feed-forward 100 pF. LTC4417 dividers (1M27, 33k2)
+  kept. Extended JLC lines: 21 of 54.
+* Cost per board (parts; excl. PCB/assembly fees): ~$146 USD / ~A$222 for 2
+  boards, ~$116 / ~A$177 for 5 (1 USD = 1.521 AUD, 2026-12-09).
+* ERC 0, DRC 0 (unrouted).

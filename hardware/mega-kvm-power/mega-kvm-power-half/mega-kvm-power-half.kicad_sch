@@ -8274,7 +8274,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 38.1 62.23 0)
 			(effects
 				(font
@@ -8310,7 +8310,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 35.56 60.96 0)
 			(effects
 				(font
@@ -8328,7 +8328,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367"
+		(property "Note" "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367"
 			(at 35.56 60.96 0)
 			(effects
 				(font
@@ -9829,7 +9829,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 134.62 62.23 0)
 			(effects
 				(font
@@ -9865,7 +9865,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 132.08 60.96 0)
 			(effects
 				(font
@@ -9883,7 +9883,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367"
+		(property "Note" "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367"
 			(at 132.08 60.96 0)
 			(effects
 				(font
@@ -11384,7 +11384,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 231.14 62.23 0)
 			(effects
 				(font
@@ -11420,7 +11420,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 228.6 60.96 0)
 			(effects
 				(font
@@ -11438,7 +11438,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367"
+		(property "Note" "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367"
 			(at 228.6 60.96 0)
 			(effects
 				(font
@@ -12939,7 +12939,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 327.66 62.23 0)
 			(effects
 				(font
@@ -12975,7 +12975,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 325.12 60.96 0)
 			(effects
 				(font
@@ -12993,7 +12993,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367"
+		(property "Note" "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367"
 			(at 325.12 60.96 0)
 			(effects
 				(font
@@ -14369,7 +14369,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "14k7"
+		(property "Value" "15k"
 			(at 30.48 128.27 0)
 			(effects
 				(font
@@ -14405,7 +14405,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22874"
+		(property "LCSC" "C22809"
 			(at 27.94 127 0)
 			(effects
 				(font
@@ -14415,6 +14415,15 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 27.94 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "UVLO 1.2 V x 115/15 = 9.2 V rising (round 17f, basic; was 14k7 = 9.36 V)"
 			(at 27.94 127 0)
 			(effects
 				(font
@@ -14476,7 +14485,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 38.1 128.27 0)
 			(effects
 				(font
@@ -14512,7 +14521,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 35.56 127 0)
 			(effects
 				(font
@@ -14530,7 +14539,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367"
+		(property "Note" "ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367"
 			(at 35.56 127 0)
 			(effects
 				(font
@@ -22969,7 +22978,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "113k"
+		(property "Value" "56k"
 			(at 243.84 125.73 0)
 			(effects
 				(font
@@ -23005,7 +23014,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22862"
+		(property "LCSC" "C23206"
 			(at 241.3 124.46 0)
 			(effects
 				(font
@@ -23085,7 +23094,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4k99"
 			(at 251.46 125.73 0)
 			(effects
 				(font
@@ -23121,7 +23130,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23046"
 			(at 248.92 124.46 0)
 			(effects
 				(font
@@ -23131,6 +23140,15 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 248.92 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "OVLO 1.2 V x 60.99/4.99 = 14.67 V (14.46-14.95 V); round 17f basic values (was 113k/10k = 14.76 V)"
 			(at 248.92 124.46 0)
 			(effects
 				(font
@@ -34546,7 +34564,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47R"
+		(property "Value" "100R"
 			(at 713.74 242.57 0)
 			(effects
 				(font
@@ -34582,7 +34600,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17969"
+		(property "LCSC" "C17901"
 			(at 711.2 241.3 0)
 			(effects
 				(font
@@ -37123,7 +37141,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 22.86 283.21 0)
 			(effects
 				(font
@@ -37159,7 +37177,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 20.32 281.94 0)
 			(effects
 				(font
@@ -37177,7 +37195,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R)"
+		(property "Note" "ILIM 3334/R: 4.90 A"
 			(at 20.32 281.94 0)
 			(effects
 				(font
@@ -39116,7 +39134,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120p"
+		(property "Value" "100p"
 			(at 162.56 283.21 0)
 			(effects
 				(font
@@ -39152,7 +39170,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1643"
+		(property "LCSC" "C14858"
 			(at 160.02 281.94 0)
 			(effects
 				(font
@@ -39170,7 +39188,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603CG121J500NT 120 pF 50 V C0G"
+		(property "MPN" "0603 100 pF 50 V C0G (JLC basic)"
 			(at 160.02 281.94 0)
 			(effects
 				(font
@@ -39926,7 +39944,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "953"
+		(property "Value" "1k"
 			(at 200.66 283.21 0)
 			(effects
 				(font
@@ -39962,7 +39980,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2933268"
+		(property "LCSC" "C21190"
 			(at 198.12 281.94 0)
 			(effects
 				(font
@@ -39980,7 +39998,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit"
+		(property "Note" "ILIM 5747 / 1000 = 5.75 A (about 5.3-6.2 A): above 5 A continuous, below the buck limit"
 			(at 198.12 281.94 0)
 			(effects
 				(font
@@ -40265,7 +40283,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "392k"
+		(property "Value" "470k"
 			(at 223.52 283.21 0)
 			(effects
 				(font
@@ -40301,7 +40319,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23152"
+		(property "LCSC" "C23178"
 			(at 220.98 281.94 0)
 			(effects
 				(font
@@ -40381,7 +40399,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "120k"
 			(at 231.14 283.21 0)
 			(effects
 				(font
@@ -40417,7 +40435,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25808"
 			(at 228.6 281.94 0)
 			(effects
 				(font
@@ -41847,7 +41865,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "665"
+		(property "Value" "680"
 			(at 317.5 283.21 0)
 			(effects
 				(font
@@ -41883,7 +41901,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23096"
+		(property "LCSC" "C23228"
 			(at 314.96 281.94 0)
 			(effects
 				(font
@@ -41901,7 +41919,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5.0 A (3334/R)"
+		(property "Note" "ILIM 3334/R: 4.90 A"
 			(at 314.96 281.94 0)
 			(effects
 				(font
@@ -43840,7 +43858,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120p"
+		(property "Value" "100p"
 			(at 457.2 283.21 0)
 			(effects
 				(font
@@ -43876,7 +43894,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1643"
+		(property "LCSC" "C14858"
 			(at 454.66 281.94 0)
 			(effects
 				(font
@@ -43894,7 +43912,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603CG121J500NT 120 pF 50 V C0G"
+		(property "MPN" "0603 100 pF 50 V C0G (JLC basic)"
 			(at 454.66 281.94 0)
 			(effects
 				(font
@@ -44650,7 +44668,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "953"
+		(property "Value" "1k"
 			(at 495.3 283.21 0)
 			(effects
 				(font
@@ -44686,7 +44704,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2933268"
+		(property "LCSC" "C21190"
 			(at 492.76 281.94 0)
 			(effects
 				(font
@@ -44704,7 +44722,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "ILIM 5747 / 953 = 6.03 A (5.5-6.4 A): above 5 A continuous, below the buck limit"
+		(property "Note" "ILIM 5747 / 1000 = 5.75 A (about 5.3-6.2 A): above 5 A continuous, below the buck limit"
 			(at 492.76 281.94 0)
 			(effects
 				(font
@@ -44989,7 +45007,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "392k"
+		(property "Value" "470k"
 			(at 518.16 283.21 0)
 			(effects
 				(font
@@ -45025,7 +45043,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23152"
+		(property "LCSC" "C23178"
 			(at 515.62 281.94 0)
 			(effects
 				(font
@@ -45105,7 +45123,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "120k"
 			(at 525.78 283.21 0)
 			(effects
 				(font
@@ -45141,7 +45159,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25808"
 			(at 523.24 281.94 0)
 			(effects
 				(font

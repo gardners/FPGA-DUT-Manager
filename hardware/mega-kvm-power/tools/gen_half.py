@@ -73,7 +73,7 @@ def conn(n, ref, x, y, nets, value, fp, fields=None):
 
 
 # ---------------------------------------------------------------- eFuse cells (as round 16)
-RILM = '665'     # ILIM = 3334 / RILM = 5.0 A   (TPS25947 eq. 5)
+RILM = '680'     # ILIM = 3334 / RILM = 4.90 A (TPS25947 eq. 5); round 17f: JLC basic (was 665 = 5.01 A)
 CDVDT = '2n2'    # SR = 2000 pF / C = ~0.9 V/ms -> 0.45 A into 470 uF
 CITIMER = '4n7'  # blanking = C * 1.51 V / 1.8 uA = ~4 ms
 
@@ -97,9 +97,10 @@ def efuse_cell(i, bx, by, part, en, out, flt, term):
           fields={'Note': 'off while U11 is unpowered, in reset or its pin is an input (power-on default)'})
     else:                            # always-on: UVLO divider from VBUS (~9.4 V rising)
         P(r('100k'), 'R%d' % (base + 0), x, y, {'1': 'VBUS', '2': en[1]})
-        P(r('14k7'), 'R%d' % (base + 1), x + step, y, {'1': en[1], '2': 'GND'})
+        P(r('15k'), 'R%d' % (base + 1), x + step, y, {'1': en[1], '2': 'GND'},
+          fields={'Note': 'UVLO 1.2 V x 115/15 = 9.2 V rising (round 17f, basic; was 14k7 = 9.36 V)'})
     P(r(RILM), 'R%d' % (base + 2), x + 2 * step, y, {'1': 'ILM%d' % i, '2': 'GND'},
-      fields={'Note': 'ILIM 5.0 A (3334/R); 750R = 4.45 A for UL 2367'})
+      fields={'Note': 'ILIM 4.90 A (3334/R, 680R); 750R = 4.45 A for UL 2367'})
     P(c(CDVDT, '50V'), 'C%d' % (base + 0), x + 3 * step, y, {'1': 'DVDT%d' % i, '2': 'GND'})
     P(c(CITIMER, '50V'), 'C%d' % (base + 1), x + 4 * step, y, {'1': 'ITMR%d' % i, '2': 'GND'})
     P(r('10k'), 'R%d' % (base + 3), x + 5 * step, y, {'1': '+3V3', '2': flt})
@@ -226,9 +227,10 @@ P(c('1u', '50V'), 'C4', bx + 55.88, by + 27.94, {'1': 'VBUS', '2': 'GND'})
 P(c('1u', '16V'), 'C5', bx + 78.74, by + 27.94, {'1': '+3V3', '2': 'GND'})
 P(r('4k7'), 'R1', bx + 10.16, by + 43.18, {'1': 'VBUS', '2': 'LEDVB'})
 P(LED_G, 'D1', bx + 17.78, by + 50.8, {'A': 'LEDVB', 'K': 'GND'}, rot=90)
-P(r('113k'), 'R2', bx + 35.56, by + 43.18, {'1': 'VBUS', '2': 'OVLO'},
+P(r('56k'), 'R2', bx + 35.56, by + 43.18, {'1': 'VBUS', '2': 'OVLO'},
   fields={'Note': 'OVLO 14.8 V shared by the 7 VBUS eFuses (4 x 12 V, always-on, 2 x 5 V buck input U65/U66)'})
-P(r('10k'), 'R3', bx + 43.18, by + 43.18, {'1': 'OVLO', '2': 'GND'})
+P(r('4k99'), 'R3', bx + 43.18, by + 43.18, {'1': 'OVLO', '2': 'GND'},
+  fields={'Note': 'OVLO 1.2 V x 60.99/4.99 = 14.67 V (14.46-14.95 V); round 17f basic values (was 113k/10k = 14.76 V)'})
 P(c('100n'), 'C6', bx + 50.8, by + 43.18, {'1': 'OVLO', '2': 'GND'})
 S.text('VBUS 12 V of THIS half only (no link to the other half). Sum of limits\n'
        '4 x 5 A + 5 A + 2 x 5 A exceeds the PCIe/Molex inputs: see the per-half budget.', bx + 2.54, by + 53.34, 1.27)
@@ -339,7 +341,7 @@ S.text('Notes (half-board, 0055 round 17)\n'
        213.36, 154.94, 1.5)
 
 # ---------------------------------------------------------------- input stage (0047 round 12)
-input_stage.build(S, P, 609.6, 15.24)
+input_stage.build(S, P, 609.6, 15.24, r502='100R')
 
 # ---------------------------------------------------------------- 5 V outlets (issue 0055 round 17)
 five_volt.build_half(S, P, 12.7, 228.6)

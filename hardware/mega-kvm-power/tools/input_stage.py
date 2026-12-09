@@ -25,7 +25,7 @@ FETS = {1: (['Q501', 'Q502', 'Q512'], ['Q503', 'Q504', 'Q513']),
 FET_DNP = ('Q512', 'Q513')
 
 
-def build(S, P, ox, oy):
+def build(S, P, ox, oy, r502='47R'):
     for n, label, fuse in INPUTS:
         bx, by = ox, oy + (n - 1) * 58.42
         S.box(bx, by, bx + 193.04, by + 53.34, 'Input V%d: %s, fuse %s, priority %d' % (n, label, fuse, n))
@@ -122,7 +122,10 @@ def build(S, P, ox, oy):
            'wired to J54. Cable unplugged or switch off -> EN low -> VBUS off -> every output off,\n'
            'including the always-on Mimas/switch/fan group. JP2 bridges the switch for bench use.',
            bx + 2.54, by + 76.2, 1.27)
-    P(r('47R'), 'R502', bx + 101.6, by + 50.8, {'1': 'VIN_OR', '2': 'SW_SUP'}, fp=FP_R1206,
+    rr = r(r502)
+    if r502 == '100R':      # round 17f: JLC basic 1206 100R (lamp current ~20 mA drops 2 V)
+        rr['fields'] = dict(rr['fields'], LCSC='C17901')
+    P(rr, 'R502', bx + 101.6, by + 50.8, {'1': 'VIN_OR', '2': 'SW_SUP'}, fp=FP_R1206,
       fields={'Note': 'limits lamp/short current on the front-panel cable'})
     S.place('Connector_Generic:Conn_01x03', 'J54', 'MASTER SW', bx + 129.54, by + 53.34,
             {'1': 'SW_SUP', '2': 'EN_SW', '3': 'GND'},
