@@ -382,6 +382,87 @@ rear edge, and the outputs face the front.
 * Bare bench use: every connector is on an edge or plugged from above; the
   first boards run without a case.
 
+### Power-path widths (round 19, 2026-12-09): every neck widened
+
+Owner 2026-12-09: "So how much effort to rework it to avoid this problem? If we need to defer ordering a day or so,
+that's okay, compared with things bursting into flames." Target: no point of a power path narrower than the IPC-2221
+external-layer width for its fuse / current limit.
+
+**Target widths** (IPC-2221 external, I = 0.048 dT^0.44 A^0.725, A in mil^2, 2 oz = 70 um):
+
+| Current | 10 K rise | 20 K rise |
+|---|---|---|
+| 25 A (IN1, V1, VBUS trunk) | 12.7 mm | 8.4 mm |
+| 15 A (IN2, V2) | 6.3 mm | 4.1 mm |
+| 10 A (IN3, V3) | 3.6 mm | 2.4 mm |
+| 5 A (eFuse feeds, VIN5V, B5V, OUT5V, CH0-3, AON12) | 1.4 mm | 0.9 mm |
+
+(The lead's approximate figures, 12 / 6 / 3.5 / 1.2 mm, are the 10 K column; the board is held to that.)
+
+**How it is measured**: `tools/pour_export.py` (KiCad Python) exports each power net's copper on F.Cu and B.Cu,
+its vias and plated holes; `tools/pour_cut.py` (host numpy/scipy) rasterises it at 0.1 mm and computes the
+**minimum cut** between the path's terminals as a maximum flow: the smallest total copper width any line separating
+source and sink has to cross, summed over F.Cu and B.Cu, with each via limited to 1 A (and each plated hole in
+proportion to its circumference). Grid edges carry Cauchy-Crofton weights, so a cut's capacity is its Euclidean
+length in any direction (a few per cent). Terminals are pads, or circles at the eFuse bar feeds, so the 0.3 mm
+bar tracks themselves are not counted (they are the eFuse's own pins). The old `tools/pour_widths.py` (widest
+single path, one layer) is kept for reference; it under-reports pours with parallel paths.
+
+**What changed** (all added after the GND fan-out as `late_zones` / `late_vias`, so the fan-out and the stored
+routing stay valid; In1.Cu stays one unbroken GND plane):
+
+* **B.Cu copies of V1, V2 and VBUS** under their F.Cu pours, joined to F.Cu at both ends by
+  `fanout.power_stitch()` (238 vias in total: V1/V2 near the fuses and above the FETs, VBUS below the output FETs
+  and along the eFuse row, sparse in the corridor). The B.Cu signal tracks that would have cut them (LTC4417 sense
+  lines, ~VALID1, OVLO, LSDA/LSCL, the 5 V eFuse control nets) were ripped and re-routed by `tools/hand_route.py`,
+  mostly on In2.Cu; the router may cross a power pour on B.Cu only in short hops (`soft` pours, cost per step), so
+  no copy is cut through.
+* **V1**: the F.Cu pour now runs full width (to x 114) beside F1.
+* **IN2**: a second F.Cu path along the rear edge over J52's peg, the band past J53 widened to y 9.3-16.3, and a
+  B.Cu copy under J52 with 1.5 mm-pitch vias back to F.Cu.
+* **VBUS lanes to the 5 V input eFuses**: 1.5 mm pours over the 1 mm lanes.
+* **VIN5V**: 6 vias at each end of both B.Cu strips (was 4); VIN5VB's F.Cu island joined over 3 mm (was a 0.6 mm
+  corner); buck B's VIN column 0.6 mm wider down its right-hand edge (buck A's PGND pour starts 0.3 mm further right).
+* **B5V bridge** (B.Cu, under the output caps): 10 vias above the caps (was 5), 6 in the spine (was 2), spine
+  widened to x 22.3-25.9.
+
+**Result: minimum cut, F.Cu only / F.Cu + B.Cu (mm of 2 oz copper), before (b1122e1) and after:**
+
+| Path | A | need 10 K | before F / F+B | after F / F+B |
+|---|---|---|---|---|
+| IN1: J50 -> F1 | 25 | 12.7 | 7.8 / 15.7 | 7.8 / **15.7** |
+| IN2: J52 -> F2 | 15 | 6.3 | 3.5 / 4.8 | 6.1 / **6.3** |
+| IN3: J53 -> F3 (B.Cu) | 10 | 3.6 | 0 / 5.0 | 0 / **5.0** |
+| V1: F1 -> FET drains | 25 | 12.7 | 6.8 / 6.8 | 9.4 / **18.9** |
+| V2: F2 -> FET drain | 15 | 6.3 | 4.1 / 4.1 | 4.1 / **11.3** |
+| V3: F3 -> FET drain | 10 | 3.6 | 6.4 / 6.4 | 6.4 / **6.4** |
+| VBUS trunk: output FETs -> all eFuse feeds | 25 | 12.7 | 7.9 / 7.9 | 7.9 / **20.1** |
+| VBUS -> each 12 V / AON eFuse feed | 5 | 1.4 | 2.2-2.6 | **2.4-2.6** |
+| VBUS -> U65 / U66 IN (lanes) | 5 | 1.4 | 1.7 / 1.3 | **1.7 / 1.3** (1.3 = at U66's IN bar end) |
+| VIN5VA: U65 OUT -> buck A VIN | 5 | 1.4 | 0 / 1.1 | 0 / **1.6** |
+| VIN5VB: U66 OUT -> buck B VIN | 5 | 1.4 | 0 / 0.9 | 0 / **1.5** |
+| B5VA / B5VB: inductor -> output eFuse IN | 5 | 1.4 | 0.3 / 0.9 | 0.3 / **2.0** |
+| OUT5VA / OUT5VB -> J61 / J62 | 5 | 1.4 | 2.5 | **2.5** |
+| CH0-CH3: eFuse OUT -> J10-J13 | 5 | 1.4 | 2.0-2.5 | **2.0-2.5** |
+| AON12: U9 OUT -> J20 / J22 / fans | 5 | 1.4 | 2.5 | **2.5** |
+
+Every path now meets the 10 K width except the U66 VBUS lane at 1.3 mm, measured right where it meets the eFuse's
+IN bar (pins at 0.45 mm pitch around it; 1.3 mm is still above the 20 K width, 0.9 mm). IN2 sits exactly at its
+10 K width. The before column of this table replaces the round-18 "Narrowest width" estimates below, which were read
+off the pour outlines. GND after the change: F.Cu 128, In1 1, In2 36, B.Cu 56 fill pieces (B.Cu now shares its area
+with the power copies), every In2 / B.Cu piece holding a GND via, KiCad islands 0; In1 one piece.
+
+### Silkscreen (round 19, owner 2026-12-09)
+
+"In general, when we have THT parts I like to have silkscreen to make it unambiguous what goes where." Every
+hand-fitted THT part carries "REF function" (1.0 mm, outside its courtyard where there is room; the references
+themselves moved to F.Fab): F1 25A / F2 15A / F3 10A, J50 IN1 12V 25A (+12V / - GND at the pins), J52 PCIe 8-pin,
+J53 DRIVE PWR with +12V at pin 1, +5V at pin 4 and "chamfers this side" on the chamfered edge, J54 ROCKER, J20
+MIMAS 12V, J22 GS105 12V, J10-J13 CH0-CH3 12V and J61/J62 5VA/5VB 5V ONLY with "+" at pin 1, J30-J33 FAN0-FAN3
+(the fans' net numbering), JP4 ID1 / JP3 ID0, J5 3V3 IN, J6 3V3 OUT, J7 5V IN. The 2 mm JST PH headers have no room
+for a name at each pin: their pin legend ("J5 J6 3V3: 1GND 2SDA 3SCL", "J7 5V: 1GND 2+5V 3SDA 4SCL", and one under
+J6) sits beside them, pin 1 is the square pad. DRC: no silk-to-pad or silk-over-edge warnings.
+
 ### Routing (round 18, 2026-12-09): 4 layers, 2 oz outer, JLCPCB
 
 **Owner 2026-12-09: 4 layers** ("Q1: 4-layer probably makes sense."), after the

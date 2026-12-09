@@ -47,6 +47,9 @@ boards (two per KVM); no panel.
 * Upload `mega-kvm-power-half-jlc-bom.csv` and `-jlc-cpl.csv`. Every line has
   an LCSC number. **Stock check**: LTC4417 (C688500) had only 20 in stock on
   2026-12-09 (one per board); buy early.
+* **Silkscreen**: every hand-fitted THT part is labelled "REF function" (fuse ratings, outlet channels with "+" at pin 1,
+  J53 +12V / +5V and its chamfered side, I2C pin legends). Round 19 widened every power path to its IPC-2221 10 K
+  width (B.Cu copies of V1/V2/VBUS; table in docs/hardware/power-board.md).
 * **THT parts are hand-fitted** by the owner (fuse holders F1-F3, screw
   terminals J10-J13 and J50, J20, J22, J30-J33, J52, J53, J54, J5-J7, J61/J62,
   JP3/JP4 headers): see `mega-kvm-power-half-tht-bom.csv`. They are not in the
