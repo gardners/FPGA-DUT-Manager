@@ -79,3 +79,24 @@ argument is given.
 
 `make test` green with these: 46 HDL tests (+tb_async_fifo), dutctl 1014,
 relay 52.
+
+### 2026-12-10: directives, remaining paths, results
+
+* **Implementation directives** (`vivado/build.tcl`): `place_design
+  -directive AltSpreadLogic_high`, `phys_opt_design` and `route_design
+  -directive AggressiveExplore`. On the same shield netlist (post-synth
+  checkpoint of d93a43c) default directives gave -0.641 ns, these +0.027
+  ns (ExtraTimingOpt placement failed to place; Explore was slower and not
+  better). Costs ~5 min (normal) to ~20 min (shield) more per build.
+* Further paths fixed as they surfaced (same behaviour): net_rx JTAG
+  length check a cycle after the registered byte count (`f_jlen`, still
+  before S_JTAG_ADM); net_tx JRESP/raster payload lengths registered
+  (`jr_plen`, `rast_plen`); keyboard LED vector into the physical keyboard
+  host registered; `video_pt_ctrl` hold = 0 flag; `uart_bridge`
+  RX-since-clear counter (asserted in sim); `thumb_rx_writer`
+  rframe(pm) + 1 taken with END; `video_meas` present registered; net_rx
+  header byte registered once after the RX slot RAM before it fans out
+  into `h` (one more cycle per frame).
+* `make test` green at b49a27b: 46 HDL tests, dutctl 1014, relay 52.
+* **Normal build b49a27b**: TIMING MET, **WNS +0.166 ns, WHS +0.009 ns**
+  (worst: net_rx md_r -> h, routing only; RGMII TX outputs +0.28).

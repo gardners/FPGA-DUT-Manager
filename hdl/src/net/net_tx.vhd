@@ -195,6 +195,10 @@ architecture rtl of net_tx is
   -- RASTER_FIXED_LEN + rast_nb, registered every cycle (issue 0073); rast_nb
   -- is set in S_LATCH, at least 17 cycles (S_HIST) before S_PREP reads this
   signal rast_plen : natural range 0 to 65535 := 0;
+  -- the custom payload length of the frame S_PREP builds, registered before
+  -- it (issue 0073: kind -> plen mux -> IP/UDP lengths was the shield
+  -- build's worst path); set in S_LATCH, for K_RAST in S_HIST
+  signal plen_r : natural range 0 to 65535 := 0;
   signal rast_rxseq : unsigned(31 downto 0) := (others => '0');
   signal raddr   : unsigned(15 downto 0) := (others => '0');
   signal pix_sr  : std_logic_vector(23 downto 0) := (others => '0');
@@ -449,11 +453,19 @@ begin
           -- the JTAG response byte count (timing, issue 0019).
           jr_nb <= (others => '0');
           jr_plen <= JRESP_FIXED_LEN;
+          jnb := (others => '0');
           if jr_status(jtg) = JS_DONE then
             jnb := shift_right(j_bits(jtg) + 7, 3);
             jr_nb <= jnb;
             jr_plen <= JRESP_FIXED_LEN + to_integer(jnb(11 downto 0));
           end if;
+          case kind is
+            when K_ACK   => plen_r <= ACK_PAYLOAD_LEN;
+            when K_JRESP => plen_r <= JRESP_FIXED_LEN + to_integer(jnb(11 downto 0));
+            when K_SNAP  => plen_r <= SNAP_PAYLOAD_LEN;
+            when K_HB    => plen_r <= HB_PAYLOAD_LEN;
+            when others  => plen_r <= 0;      -- K_RAST: set in S_HIST
+          end case;
           state <= S_PREP;
           if kind = K_RAST then
             -- uart_bridge latched its RX history on this edge (hist_latch)
@@ -467,6 +479,7 @@ begin
         when S_HIST =>
           -- 16 RX history bytes, oldest first, one-cycle read latency
           tail_addr <= tail_addr + 1;
+          plen_r <= rast_plen;
           if hcnt /= 0 then
             for i in 0 to 14 loop hist_sr(i) <= hist_sr(i + 1); end loop;
             if d = 0 then hist_sr(15) <= hist_data0; else hist_sr(15) <= hist_data1; end if;
@@ -725,6 +738,12 @@ begin
               if th_pkt.tag = '1' then fvid <= bcfg.vlan; else fvid <= bcfg.host_vlan; end if;
             when others  => fvid <= bcfg.host_vlan;
           end case;
+
+          -- the lengths below come from plen_r (registered), equal to plen
+          -- pragma translate_off
+          assert plen = plen_r report "net_tx: plen_r out of step" severity failure;
+          -- pragma translate_on
+          plen := plen_r;
 
           -- common custom header
           if kind /= K_ARP and kind /= K_ICMP and kind /= K_DHCP and kind /= K_THUMB and kind /= K_TREQ and
