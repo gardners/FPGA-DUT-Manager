@@ -382,6 +382,130 @@ rear edge, and the outputs face the front.
 * Bare bench use: every connector is on an edge or plugged from above; the
   first boards run without a case.
 
+### Routing (round 18, 2026-12-09): 2 layers, 2 oz, JLCPCB
+
+The half-board is routed for a JLCPCB order (2 layers, 1.6 mm, **2 oz outer
+copper**). Status: see "Result" at the end of this section.
+
+**Flow (reproducible from the generator).** `tools/route.sh` builds the board
+without stored tracks, exports a Specctra DSN (`tools/route.py export`),
+runs Freerouting 2.5.0 headless, imports the SES and stores the tracks and
+vias in `mega-kvm-power-half/tracks-half.json`; `tools/pcb_build.py` adds
+them to the generated board, so `tools/build_all.sh` keeps the routing.
+After a placement or netlist change run `tools/route.sh` again (DRC in
+`build_all.sh` reports anything the stored tracks no longer fit).
+`tools/fab.sh` (run by `build_all.sh`) writes the JLC package to
+`out/fab/` and copper-only PNGs per layer (`out/*-f-cu.png`, `*-b-cu.png`).
+
+* **High-current copper is polygons, not routed tracks**: they go to
+  Freerouting as planes (so their pads count as connected) and are covered
+  by keepouts (0.5 mm raster, 1 mm inside the outline, with 1.6 mm windows
+  around every other-net pad), so signals never cut a pour; they cross on
+  B.Cu. Freerouting routes the signals (0.25 mm, 0.82/0.30 mm vias) and short
+  power stubs (VBUS/AON12 0.8 mm, +3V3 0.4 mm, other power pads 0.4 mm).
+* **GND is not routed**: B.Cu is a GND pour over the whole board, F.Cu a GND
+  fill under every other pour; each F.Cu GND pad gets its own fan-out via
+  (`tools/fanout.py`, 0.9/0.38 mm), and after routing a 3 mm grid of
+  stitching vias (1.0/0.45 mm) goes wherever a via fits inside both GND
+  fills (vias that would only join two otherwise empty fill islands are
+  dropped).
+
+**Rules (JLCPCB capabilities page, read 2026-12-09,
+jlcpcb.com/capabilities/pcb-capabilities)**: 2-layer, 2 oz outer: minimum
+track/space **0.16 / 0.16 mm**; PTH annular ring **>= 0.254 mm** for 2 oz;
+soldermask bridge needs >= 0.20 mm pad spacing (2 oz, any colour); copper
+>= 0.2 mm from a routed edge; legend >= 1.0 mm text, >= 0.15 mm line. The
+board rules (`gen_half.py` -> `.kicad_pro`, plus `.kicad_dru`): 0.2 mm
+clearance and track, 0.25 mm minimum ring on vias and PTH pads (all vias are
+0.26-0.275 mm), 0.3 mm copper to edge, 1.0 mm / 0.15 mm legend. The JST PH
+headers (J5-J7) use copies of KiCad's footprints with pads widened to a
+0.26 mm ring (`tools/ring_footprints.py`, `*_R26`). Pours keep 0.3 mm.
+
+**The 0.45 mm-pitch eFuses (TI RPW0010A)**: pads 0.25 mm, gaps exactly
+0.20 mm (also between the 0.30 mm IN/OUT bars). That meets JLC's 2 oz
+track/space (0.16) with margin and our 0.2 mm rule exactly, and sits at the
+2 oz mask-bridge limit (0.20): JLC may open the mask across a pin row, the
+copper clearance is unaffected. No 4-layer or 1 oz change needed.
+The bars can only be reached at their ends (a pour with 0.3 mm clearance
+cannot touch a bar 0.2 mm from the other one): `pcb_build.efuse_bars()`
+runs a 0.3 mm track from the IN bar's end into the IN pour and from the OUT
+bar's opposite end into the OUT pour (1.1 mm, into solid copper). All nine
+RPW0010A eFuses were turned so the bars point at the pours (IN behind, OUT
+in front) and the signal pins face sideways into a pour-free channel (rule
+area: no pour, tracks allowed). **The eFuse cells were rebuilt around the
+current path**: in the 12 V and always-on cells the passives used to sit
+between the VBUS strip and the eFuse, i.e. in the IN current path, and the
+router's escapes cut that copper; now the eFuse sits in the middle of its
+column with its six passives in two stacks beside it (EN / FLT side left,
+DVDT / ILM / ITIMER side right, signal pads facing the pins) inside a
+12 x 5 mm channel, so VBUS comes down to the IN bar through solid copper
+and OUT leaves to the front the same way (the output cap's OUT pad sits
+right under the OUT bar). The 5 V output eFuses (U61/U62) got the same
+treatment (a 2 mm B5V spine from the output caps to the IN bar, passives
+beside it); the 5 V input eFuses (U65/U66) get a 1 mm VBUS lane from each
+IN bar over its input cap's VBUS pad into the VBUS strip.
+
+**Pours, current and temperature rise** (IPC-2221 external, 2 oz = 70 um;
+width needed for a 10 K / 20 K rise: 25 A 12.7 / 8.4 mm, 15 A 6.3 / 4.1,
+10 A 3.6 / 2.4, 5 A 1.4 / 0.9, 3 A 0.7 / 0.4):
+
+| Path | Current | Copper | Narrowest width | Rise (IPC, long-trace) |
+|---|---|---|---|---|
+| IN1: J50 pin 1 -> F1 | 25 A (fuse) | F.Cu + B.Cu, straight down (fuse holders turned 180 deg) | 8.3 mm each layer | ~4 K (one layer alone ~20 K) |
+| IN2: J52 pins 1-3 -> F2 | 15 A (fuse) | F.Cu band over the drive header's pins; B.Cu copy at J52 (4 vias back to F) | 6.4 mm band; 3.7 mm neck above J52 pin 4 (GND) for ~5 mm, both layers | band ~10 K, neck ~5 K per layer |
+| IN3: J53 pin 1 -> F3 | 10 A (fuse) | **B.Cu** (crosses under the IN2 band) | 5.3 mm | ~5 K |
+| V1 / V2 / V3: fuse -> TVS, input caps -> input FETs | 25 / 15 / 10 A | F.Cu, from the fuse holders' output pads | ~14 mm | < 9 K |
+| VS1-3 (between the back-to-back FETs) | 25 / 15 / 10 A | F.Cu, FET source pads | 33 / 14 / 10 mm | < 3 K |
+| VBUS: output FETs -> eFuse row | 25 A | F.Cu: the banana FETs' drains feed a strip behind the logic pocket (widened from 4.7 to 11.7 mm: the pocket's rear edge moved from y 57.6 to 64.6), then a 28 mm corridor beside the pocket, then the eFuse strip (y 98-111, now free of parts) | 11.7 mm behind the pocket; 28 mm corridor; strip 13 mm | ~15 K / ~3 K / ~3 K |
+| eFuse IN/OUT bars | 5 A | 0.3 mm track from each bar end, through the pour-free channel, 0.6 mm into the pour (1.1-3 mm long; the bars themselves are 0.3 mm) | 0.3 mm, short, both ends in solid copper | ~1-3 K from its own I2R (conduction to both ends); the eFuse's own 0.7-1.1 W dominates |
+| 5 V input eFuse VBUS lanes (U65/U66) | 2.3-2.6 A (5 A limit) | 1 mm F.Cu track from the IN bar over the input cap's VBUS pad into the VBUS strip | 1.0 mm | ~4 K at 2.6 A |
+| OUT0-3 -> screw terminals | 5 A | F.Cu columns | 12.8 mm | < 1 K |
+| AON12 (always-on: Mimas, GS105, fans) | 5 A (eFuse) | F.Cu; fan corridor 3.8 mm (fans only) | 3.8 mm | ~2 K |
+| 5 V input eFuse -> buck column (VIN5VA/B) | 2.3-2.6 A (5 A eFuse limit) | B.Cu strips 1.7 / 2.2 mm with 4-6 vias per end | 1.7 mm | ~2 K |
+| Buck VIN corridor to the input caps | ~2.6 A + ripple | F.Cu | 1.1 mm | ~4 K at 2.6 A |
+| B5VA/B (inductor -> output caps -> output eFuse) | 5 A | F.Cu | 14 mm | < 1 K |
+| OUT5VA/B -> JST VH | 5 A | F.Cu | 14 mm | < 1 K |
+| GND return | 25 A | B.Cu pour (whole board) + F.Cu fill + ~340 vias | > 40 mm | < 1 K |
+
+**Thermal reasoning.** The heat sources are the input FETs (up to ~0.9 W
+each at 25 A on IN1, ~1.3 W for the single PCIe pair at 15 A), the 12 V
+eFuses (0.7-1.1 W at 5 A), the bucks (~0.8 W each) and inductors (~0.4 W).
+All of them sit on large 2 oz pours of their own nets on F.Cu: the FET
+drains on the V/VBUS pours, the sources on the VS pours, the eFuses between
+the VBUS strip and their OUT column, so the copper next to each part is
+10-30 mm wide. B.Cu stays one GND plane (the only B.Cu cuts are the IN1/IN2
+copies at the rear-right/left corners, IN3 under the IN2 band and the two
+VIN5V strips), which spreads heat and carries the return current. The
+copper itself is a small contributor (rises above are all < 10 K except the
+short IN2 neck); the parts' own junction rises are as estimated in "Ratings
+and sizing" and "Efficiency, heat". **Measure on the bench**: F1-F3 and the
+input FETs at the fuse current, the eFuse row at 4 x 5 A, the buck corner at
+2 x 5 A.
+
+**5 V bucks (TPS56837, TI layout guidance)**: the 100 nF HF input cap
+(C607/C647) now straddles VIN (pin 8) and PGND (pin 9) directly above the
+IC; the 22 uF input caps' GND pads join PGND on F.Cu through a GND pour
+(priority above VIN) with a 9-via farm to the B.Cu plane beside them; the
+analog GND pin 3 joins pin 9 on F.Cu; the BST cap (C608/C648) sits at pins
+6/7 with its SW pad in the SW pour; the SW pour is only pin 6 (0.25 mm
+track), the BST cap's SW pad and the inductor pad (~6 x 5 mm); the
+feed-forward cap (C609/C649) moved next to the FB divider, so the FB node
+is a few mm long and on the side away from SW. VIN5VB's B.Cu strip now runs
+behind column A (y 74-76) so the B.Cu under buck A's hot loop is GND.
+
+**Placement changes for routing** (all in `placement_half.routing_fixes()`,
+final frame): fuse holders F1-F3 turned 180 deg (input pads left); input LEDs
+D508/D509 moved next to D507 (labelled IN3 IN2 IN1); the eFuse cells as
+above (the output-live LEDs of CH0-3 1.3 mm further to the front); buck
+passives as above; legend at 1.0 mm, long lines split or moved off pads.
+
+**Keepouts for the router** (`tools/route.py`): besides the pours, one
+passage: the fan block's AON12 bottom edge lies over the VIN5VB strip, so
+the EMC2302 PWM / tach lines cross it on F.Cu through a gap at x 36-55.5
+(it only trims the edge of the pour). Narrow copper (B.Cu strips, pours
+under 6 mm) is kept out right up to its outline; windows apply per layer
+(an F.Cu pad opens no window in a B.Cu strip).
+
 ### New parts (JLC stock checked with jlcsearch, 2026-12-09)
 
 | Part | Use | LCSC | Stock / price |

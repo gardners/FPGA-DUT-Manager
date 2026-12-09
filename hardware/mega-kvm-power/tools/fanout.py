@@ -68,12 +68,17 @@ def gnd_fanout(board, gnd, frame, vd, vdr):
     pads, vias, zones = _obstacles(board, gnd)
     rv = vd / 2
     placed, miss = 0, []
+    # pads inside a GND pour of their own (the bucks' PGND pours, with their via farms) need no fan-out
+    gpours = [z.Outline() for z in board.Zones() if z.GetNetCode() == gnd.GetNetCode() and not z.GetIsRuleArea()
+              and z.IsOnLayer(pcbnew.F_Cu) and z.GetAssignedPriority() > 0]
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         fx, fy = T(fp.GetPosition().x), T(fp.GetPosition().y)
         for p in fp.Pads():
             if p.GetNetCode() != gnd.GetNetCode() or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
                 continue
             if not p.IsOnLayer(pcbnew.F_Cu):
+                continue
+            if any(g.Contains(p.GetPosition()) for g in gpours):
                 continue
             cx, cy = T(p.GetPosition().x), T(p.GetPosition().y)
             own = _rect(p.GetBoundingBox())

@@ -338,6 +338,20 @@ def routing_fixes(cfg):
     # VBUS reaches down beside the always-on eFuse (U9's IN bar now points into it)
     zones = [(z[0], z[1], [(x, 103.0) if (z[0] == 'VBUS' and y == 111.2) else (x, y) for x, y in z[2]]) + tuple(z[3:])
              for z in zones]
+    # VBUS behind the logic pocket: the banana FETs' drains (Q503/Q504, up to 25 A) feed the corridor through
+    # this strip; 4.7 mm was too thin (IPC ~50 K at 25 A), so the pocket's rear edge moves from y 57.6 to 64.6
+    # (11.7 mm: ~15 K) up to H2
+    def vbus_fix(pts):
+        out = []
+        for x, y in pts:
+            if (x, y) == (114.0, 57.6):
+                out += [(114.0, 57.6), (107.2, 57.6), (107.2, 64.6)]
+            elif (x, y) == (87.6, 57.6):
+                out.append((87.6, 64.6))
+            else:
+                out.append((x, y))
+        return out
+    zones = [(z[0], z[1], vbus_fix(z[2])) + tuple(z[3:]) if (z[0], z[1]) == ('VBUS', 'F') else z for z in zones]
     vias = [v for v in vias if not v[0].startswith('VIN5V')]
 
     zones += [

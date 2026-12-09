@@ -49,12 +49,10 @@ BOARDS = {
 # Power nets carried by polygons only need short stubs from a pad to their
 # polygon or between small parts; the widths cover the stub's current.
 WIDE = {
-    'GND': 0.5, '+3V3': 0.4, 'VBUS': 0.8, 'AON12': 0.8, 'ARD5V': 0.4, 'A3V3': 0.3,
-    'VPU': 0.3, 'VPUA': 0.3, 'VIN_OR': 0.4, 'SW_SUP': 0.3,
-    'FANPWR0': 0.6, 'FANPWR1': 0.6, 'FANPWR2': 0.6, 'FANPWR3': 0.6,
-    'OUT0': 0.4, 'OUT1': 0.4, 'OUT2': 0.4, 'OUT3': 0.4, 'OUT5VA': 0.4, 'OUT5VB': 0.4,
-    'V1': 0.4, 'V2': 0.4, 'V3': 0.4, 'VS1': 0.4, 'VS2': 0.4, 'VS3': 0.4,
-    'B5VA': 0.4, 'B5VB': 0.4, 'VIN5VA': 0.4, 'VIN5VB': 0.4,
+    'VBUS': 0.5, 'AON12': 0.5, '+3V3': 0.3, 'ARD5V': 0.3, 'VIN_OR': 0.3,
+    'FANPWR0': 0.5, 'FANPWR1': 0.5, 'FANPWR2': 0.5, 'FANPWR3': 0.5,
+    'OUT0': 0.3, 'OUT1': 0.3, 'OUT2': 0.3, 'OUT3': 0.3, 'OUT5VA': 0.3, 'OUT5VB': 0.3,
+    'B5VA': 0.3, 'B5VB': 0.3,
 }
 SIG_W = 0.25
 MIN_W = 0.2                 # Freerouting necks tracks at pads; never below this (JLC 2 oz: 0.16)
@@ -102,7 +100,7 @@ KO_GRID = 0.5      # keepout raster (mm)
 # too. The fan block's AON12 bottom edge sits over the VIN5VB strip (B.Cu, y 73.9-76.1): the EMC2302 PWM / tach
 # lines (U14/U15, below) reach the fan cells (above) through this gap, which only trims the edge of the pour.
 PASSAGES = [(36.0, 71.0, 55.5, 76.5)]
-KO_INSET = 1.0     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
+KO_INSET = float(os.environ.get('KO_INSET', 0.5))     # keepouts stop this far inside a pour's outline: wires may attach to the pour there
 KO_WINDOW = float(os.environ.get('KO_WINDOW', 1.6))    # around every other-net pad inside a pour: room for its escape stub and via
 
 
@@ -115,7 +113,8 @@ def power_keepouts(b):
             n = p.GetNetname().lstrip('/')
             if n and n != 'GND' and not n.startswith('unconnected'):
                 bb = p.GetBoundingBox()
-                pads.append((n, mm(bb.GetX()), mm(bb.GetY()), mm(bb.GetRight()), mm(bb.GetBottom())))
+                pads.append((n, mm(bb.GetX()), mm(bb.GetY()), mm(bb.GetRight()), mm(bb.GetBottom()),
+                             p.IsOnLayer(pcbnew.F_Cu), p.IsOnLayer(pcbnew.B_Cu)))
     out = []
     for lay, lname in ((pcbnew.F_Cu, 'F.Cu'), (pcbnew.B_Cu, 'B.Cu')):
         chans = [(x0 + 100, y0 + 100, x1 + 100, y1 + 100) for x0, y0, x1, y1 in PASSAGES] if lay == pcbnew.F_Cu else []
@@ -132,14 +131,18 @@ def power_keepouts(b):
             ol = z.Outline()
             bb = ol.BBox()
             x0, y0, x1, y1 = mm(bb.GetX()), mm(bb.GetY()), mm(bb.GetRight()), mm(bb.GetBottom())
-            wins = [(a - KO_WINDOW, c - KO_WINDOW, d + KO_WINDOW, e + KO_WINDOW) for n, a, c, d, e in pads
-                    if n != net and a < x1 + 2 and d > x0 - 2 and c < y1 + 2 and e > y0 - 2] + chans
+            # narrow copper (B.Cu strips, small islands): keep out right up to the outline
+            inset = 0.0 if (lay == pcbnew.B_Cu or min(x1 - x0, y1 - y0) < 6.0
+                            or net.startswith(('VIN5V', 'SW5V', 'IN1_', 'IN2_', 'IN3_'))) else KO_INSET
+            wins = [(a - KO_WINDOW, c - KO_WINDOW, d + KO_WINDOW, e + KO_WINDOW) for n, a, c, d, e, onf, onb in pads
+                    if n != net and (onf if lay == pcbnew.F_Cu else onb)
+                    and a < x1 + 2 and d > x0 - 2 and c < y1 + 2 and e > y0 - 2] + chans
             gx = round(x0 / KO_GRID)
             while gx * KO_GRID < x1:
                 gy = round(y0 / KO_GRID)
                 while gy * KO_GRID < y1:
                     cx, cy = (gx + 0.5) * KO_GRID, (gy + 0.5) * KO_GRID
-                    pts = [(cx, cy)] + [(cx + KO_INSET * dx, cy + KO_INSET * dy)
+                    pts = [(cx, cy)] + [(cx + inset * dx, cy + inset * dy)
                                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7))]
                     if all(ol.Contains(pcbnew.VECTOR2I(MM(px), MM(py))) for px, py in pts) and \
                             not any(w[0] <= cx <= w[2] and w[1] <= cy <= w[3] for w in wins):
@@ -178,8 +181,11 @@ def export(which):
     os.makedirs(RDIR, exist_ok=True)
     b = pcbnew.LoadBoard(cfg['pcb'])
     base_tracks, base_vias = board_items(b)
-    json.dump({'tracks': base_tracks, 'vias': base_vias},
-              open(os.path.join(RDIR, which + '-base.json'), 'w'), indent=0)
+    if not os.environ.get('INCREMENTAL'):
+        # INCREMENTAL=1: the board carries a previous routing; it goes to the router as fixed wiring and the
+        # router only adds what is missing (the generator-only base list from the first export is kept)
+        json.dump({'tracks': base_tracks, 'vias': base_vias},
+                  open(os.path.join(RDIR, which + '-base.json'), 'w'), indent=0)
     kos = keepout_polys(b) + power_keepouts(b)
     fine_nets = set()        # (the SWIG objects are unusable after ExportSpecctraDSN: collect this first)
     for fp in b.GetFootprints():
@@ -296,7 +302,7 @@ def imp(which):
     b = pcbnew.LoadBoard(cfg['pcb'])
     for t in list(b.GetTracks()):
         b.Remove(t)
-    ses = os.path.join(RDIR, which + '.ses')
+    ses = os.path.join(RDIR, which + os.environ.get('ROUTE_TAG', '') + '.ses')
     if not pcbnew.ImportSpecctraSES(b, ses):
         raise SystemExit('SES import failed')
     # SWIG objects are unusable after ImportSpecctraSES (KiCad 10): save and
