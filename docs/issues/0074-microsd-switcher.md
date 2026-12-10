@@ -30,3 +30,10 @@ Owner, verbatim: "https://forums.raspberrypi.com/viewtopic.php?t=197880.  Can we
 * Route A, network boot: an internal card holding only `bootcode.bin` makes the Pi fetch everything else by TFTP (DHCP + TFTP on the bench host), root over NFS. Pi 2 v1.1 / 3: expected to work (to test). Pi 3B+: in ROM. Pi 1: Model B/B+ has Ethernet via USB, untested here; Model A has no Ethernet.
 * Route B, external card on GPIO: internal card keeps the boot files (firmware, kernel, config.txt); `dtoverlay=sdio` puts a second SD host on GPIO 22-27 and the root filesystem comes from that card (`root=/dev/mmcblk1p2`). The switcher then sits on a normal 1.6 mm board on the header: no 0.8 mm tongue. Changing the kernel still needs the internal card.
 * Bare-metal applications: the internal card holds a chain-loader as kernel.img that fetches the real program (serial or network).
+
+## 2026-12-10: owner: bare metal; would a Pi Zero do?
+Owner, verbatim: "For the accelerator, would a Pi Zero work? Only 512MB RAM, but who cares, right? I guess we need ethernet ntough, so no cheese there... Q1: Bare metal to boot super fast into a small custom application."
+
+* Q1 answered: bare metal, small custom application, fast boot.
+* Pi Zero / Zero W / Zero 2 W need no Ethernet and no SD card: with no card, the boot ROM falls back to USB device boot, and the host runs `rpiboot -d <dir>` (raspberrypi/usbboot), which serves bootcode.bin, start.elf, config.txt and the bare-metal kernel.img over the OTG port. ClusterHAT uses this for its Zeros. A power cycle of the Zero reboots it into the same path; `rpiboot -l` keeps serving.
+* So for the Zero: no card switching and no switcher board, only a USB data cable to the host (plus power control). Proposed next step: test with one Zero on the bench host.
