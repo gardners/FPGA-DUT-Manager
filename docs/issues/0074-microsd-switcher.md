@@ -12,3 +12,13 @@ Owner, 2026-12-10, verbatim: "Ok, add to your list: Designing a cheap and minima
 * Shape (proposal): a microSD "edge" plug goes into the Pi's slot; the card sits in a socket on the switcher. A 2:1 analog switch made for SD (e.g. TI TS3A27518E, 6 channels, handles the Pi's 1.8 V UHS signalling) routes CLK/CMD/D0-D3 to the Pi or to the micro. A load switch power-cycles the card on every hand-over (card state is lost otherwise). Select line driven by the micro (from the host over USB).
 * Micro: RP2040 / RP2350 (Pi Pico) or the XIAO ESP32-S3 (Jaycar XC5104, AUD 24.95). Both are USB full speed (12 Mbit/s): expect ~1 MB/s, fine for editing the boot partition, slow for writing whole images (8 GB ~ 2-3 h).
 * Open for the owner: whole-image writes needed (then a USB 2.0 high-speed reader chip, as in SDWire) or boot-partition edits only.
+
+## 2026-12-10: owner: design our own board, DigiKey parts, hand-solderable
+Owner, verbatim: "Correction, this board, since the other one's not in stock: https://www.jaycar.com.au/duinotech-esp32-main-board-with-wi-fi-and-bluetooth/p/XC3800. Actually, if we need to design the board, anyway, let's just bite the bullet and use an ESP32 or whatever else you can find cheaply from Digikey, and ideally that can be hand soldered, e.g., castellated module. Similarly for the bus-switch. PCB needs to be 0.8mm thick. Unless we can find a suitable microSD breakout thing to connect to a standard 1.6mm thick PCB. Or can a Pi boot from a microSD that's on a header, so we don't even need to deal with the crazy 0.8mm thick pcb thing?"
+
+Lead's answers:
+* A Pi boots only from its own SD slot (plus USB mass storage, network, NVMe on Pi 4/5); an SD card wired to the GPIO header is not a boot device. So something has to plug into the slot.
+* That plug is a 0.8 mm PCB tongue (the SDWire design uses 0.8 mm, ENIG). JLC 2-layer 0.8 mm is a standard option, so the whole switcher can be one 0.8 mm board: tongue, Pico 2, switch, card socket. Off-the-shelf flex extenders (Adafruit 4395) still end in a socket, so they don't remove the 0.8 mm tongue.
+* Micro: Raspberry Pi Pico 2 (SC1631, castellated, ~USD 6 at DigiKey, native USB, PIO for 4-bit SD). Simpler than an ESP32-S3 module (which needs its own USB connector, regulator and boot circuitry on our board). The XC3800 (classic ESP32, USB via a serial chip) is fine for a breadboard trial only.
+* Switch: TI TS3A27518EPWR, TSSOP-24 (hand-solderable), 6 x 2:1, 1.65-3.6 V, SD/SDIO mux in its datasheet.
+* Question for the owner: which Pi models are the DUTs? On a Pi 4/5, network boot (TFTP + NFS root from the bench server) removes the card switching altogether.
