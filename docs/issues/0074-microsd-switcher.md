@@ -22,3 +22,11 @@ Lead's answers:
 * Micro: Raspberry Pi Pico 2 (SC1631, castellated, ~USD 6 at DigiKey, native USB, PIO for 4-bit SD). Simpler than an ESP32-S3 module (which needs its own USB connector, regulator and boot circuitry on our board). The XC3800 (classic ESP32, USB via a serial chip) is fine for a breadboard trial only.
 * Switch: TI TS3A27518EPWR, TSSOP-24 (hand-solderable), 6 x 2:1, 1.65-3.6 V, SD/SDIO mux in its datasheet.
 * Question for the owner: which Pi models are the DUTs? On a Pi 4/5, network boot (TFTP + NFS root from the bench server) removes the card switching altogether.
+
+## 2026-12-10: owner: bootloader on the internal card, application from elsewhere; old Pis
+Owner, verbatim: "https://forums.raspberrypi.com/viewtopic.php?t=197880.  Can we put the _bootloader_ on the internal SD, and then load the application from an external SD? Or can we put the Pi into a "network boot" mode, and supply the application to the helper when it tries to boot (again, possibly via a funky bootloader).  Assume I'm using whatever crappy old Pis I have floating around. Proabably 1s or 2s nor maybe 3s."
+
+* The forum thread (Pi 3, 2017, locked) only asks; no working setup or staff answer. The ROM "secondary SD on GPIO 22-27" boot is not a usable route.
+* Route A, network boot: an internal card holding only `bootcode.bin` makes the Pi fetch everything else by TFTP (DHCP + TFTP on the bench host), root over NFS. Pi 2 v1.1 / 3: expected to work (to test). Pi 3B+: in ROM. Pi 1: Model B/B+ has Ethernet via USB, untested here; Model A has no Ethernet.
+* Route B, external card on GPIO: internal card keeps the boot files (firmware, kernel, config.txt); `dtoverlay=sdio` puts a second SD host on GPIO 22-27 and the root filesystem comes from that card (`root=/dev/mmcblk1p2`). The switcher then sits on a normal 1.6 mm board on the header: no 0.8 mm tongue. Changing the kernel still needs the internal card.
+* Bare-metal applications: the internal card holds a chain-loader as kernel.img that fetches the real program (serial or network).
