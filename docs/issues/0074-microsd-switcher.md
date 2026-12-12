@@ -1,6 +1,6 @@
 # 0074: cheap microSD switcher (Pi DUT card <-> USB-attached micro)
 
-Status: open (design not started; owner added it to the list 2026-12-10).
+Status: handed over (owner 2026-12-13: "ignore all that, it's another minion's job"); not worked on in this session.
 
 ## Request
 
