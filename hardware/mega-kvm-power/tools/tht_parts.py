@@ -55,13 +55,13 @@ BOARD = {
     'BarrelJack_CUI_PJ-102AH_Horizontal': ('GS105 12 V barrel jack 2.0/5.5 mm', 'Same Sky (CUI)', 'PJ-102AH',
                                            'CP-102AH-ND', 0.83, 0.702, 'footprint drawn for this part'),
     'PinHeader_1x02_P2.54mm_Vertical': ('ID jumper header 1x2 2.54 mm (+ shunt)', 'Sullins',
-                                        'PRPC002SAAN-RC (breakaway 1x2, gold)', 'S1011EC-02-ND', 0.10, None,
+                                        'PRPC002SAAN-RC (breakaway 1x2, gold)', '35-PRPC002SAAN-RC-ND', 0.10, None,
                                         'shunt per header: Sullins QPC02SXGN-RC, DigiKey S9337-ND'),
 }
 
 # cable side (the owner's looms; not on the board)
 CABLE = [
-    ('JST VH 2-pin housing (5 V outlets)', 'JST', 'VHR-2N', '455-1183-ND', 2, 'per 5 V lead; crimps SVH-21T-P1.1 (18-22 AWG)'),
+    ('JST VH 2-pin housing (5 V outlets)', 'JST', 'VHR-2N', '455-VHR-2N-ND', 2, 'per 5 V lead; crimps SVH-21T-P1.1 (18-22 AWG)'),
     ('JST VH crimp', 'JST', 'SVH-21T-P1.1', '455-1133-1-ND (cut tape)', 4, ''),
     ('JST PH 3-pin housing (3.3 V chain)', 'JST', 'PHR-3', '455-1126-ND', 2, 'both ends of each chain cable; crimps SPH-002T-P0.5S'),
     ('JST PH 4-pin housing (5V IN)', 'JST', 'PHR-4', '455-1164-ND', 1, 'Arduino end is Dupont/whatever the Arduino needs'),

@@ -11,8 +11,8 @@ board,J53,1,"drive-power 4-pin header (mates a PC PSU 5.25-inch drive plug), 12 
 board,J54,1,"master rocker, JST XH 3-pin vertical",JST,B3B-XH-A(LF)(SN),455-2248-ND,0.130,0.130,
 board,J61 J62,2,"5 V outlet, JST VH 2-pin vertical",JST,B2P-VH(LF)(SN),455-1639-ND,0.160,0.134,footprint drawn for this part
 board,J7,1,"5V IN I2C, JST PH 4-pin vertical",JST,B4B-PH-K-S(LF)(SN),455-1706-ND,0.200,0.200,
-board,JP3 JP4,2,ID jumper header 1x2 2.54 mm (+ shunt),Sullins,"PRPC002SAAN-RC (breakaway 1x2, gold)",S1011EC-02-ND,0.100,0.100,"shunt per header: Sullins QPC02SXGN-RC, DigiKey S9337-ND"
-cable side,,2,JST VH 2-pin housing (5 V outlets),JST,VHR-2N,455-1183-ND,,,per 5 V lead; crimps SVH-21T-P1.1 (18-22 AWG)
+board,JP3 JP4,2,ID jumper header 1x2 2.54 mm (+ shunt),Sullins,"PRPC002SAAN-RC (breakaway 1x2, gold)",35-PRPC002SAAN-RC-ND,0.100,0.100,"shunt per header: Sullins QPC02SXGN-RC, DigiKey S9337-ND"
+cable side,,2,JST VH 2-pin housing (5 V outlets),JST,VHR-2N,455-VHR-2N-ND,,,per 5 V lead; crimps SVH-21T-P1.1 (18-22 AWG)
 cable side,,4,JST VH crimp,JST,SVH-21T-P1.1,455-1133-1-ND (cut tape),,,
 cable side,,2,JST PH 3-pin housing (3.3 V chain),JST,PHR-3,455-1126-ND,,,both ends of each chain cable; crimps SPH-002T-P0.5S
 cable side,,1,JST PH 4-pin housing (5V IN),JST,PHR-4,455-1164-ND,,,Arduino end is Dupont/whatever the Arduino needs

@@ -27,7 +27,7 @@ One design. Order N identical boards: a KVM uses **two**. JLC's minimum is
 | **Inner copper weight** | **1 oz**: JLC defaults to 0.5 oz, change it |
 | Specify stackup | **JLC04161H-7628** (the default 4-layer 1.6 mm build) |
 | Via covering | Tented |
-| Min via hole / diameter | 0.3 mm / (0.4/0.45 mm) -- no change; the board's smallest via is 0.30 mm hole |
+| Min via hole size / diameter | leave JLC's default (0.3 mm / 0.4-0.45 mm): the board's smallest via is 0.30 mm hole / 0.82 mm pad |
 | Board outline tolerance | default |
 | Confirm production file | optional (yes if you want a human check) |
 | Mark on PCB / order number | "Remove mark" costs extra; otherwise JLC prints the number somewhere |

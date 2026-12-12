@@ -703,3 +703,11 @@ Owner, verbatim: "So you've got a digikey shopping list of part numbers for me? 
 * `hardware/ORDERING.md`: the three orders (JLC power, JLC shield + kbdsub + LCSC sockets, DigiKey).
 * `hardware/digikey-cart.csv`: DigiKey upload file for one KVM (two half-boards and their leads). The remaining "to look up" DigiKey numbers in `tools/tht_parts.py` were filled in (VH/PH/XH housings and crimps, Mini-Fit WM3700-ND / WM2501-ND, header S1011EC-02-ND, shunt S9337-ND).
 * `INSTRUCTIONS.md` in `hardware/mega-kvm-power/out/fab/` and `hardware/mega-kvm-shield/fab/`: JLC settings field by field, assembly, preview checks. Sources `tools/fab_instructions.md` / `scripts/fab_instructions.md`, copied by `fab.sh` / `make fab`, so a regenerated fab folder keeps them.
+
+### 2026-12-13: pre-order re-verification (lead)
+Owner: "Your focus needs to be on the PCB for the KVM. ... I want to order PCBs tonight."
+* DRC with schematic parity, all three boards: 0 violations, 0 unconnected. Power: 0 parity issues. Shield/kbdsub parity "errors" checked one by one: 185 sheet-path prefix only, 56 unused pins, BOM-exclusion flags on H1-H8/J11/DNP straps (correctly absent from the JLC BOM/CPL). No real net mismatch.
+* Gerber zips re-exported fresh and diffed: identical apart from creation dates (all three). Drill files identical.
+* BOM vs CPL: every designator in both, no duplicates, every line has an LCSC number, all top side (power 277, shield 188, kbdsub 11).
+* LCSC codes for the 20 riskiest parts map to the intended MPNs (stock not readable without the API; JLC's BOM upload shows it).
+* DigiKey cart: all 23 lines map to the intended part; S1011EC-02-ND -> 35-PRPC002SAAN-RC-ND and 455-1183-ND -> 455-VHR-2N-ND (DigiKey's new numbers); MPN column added.

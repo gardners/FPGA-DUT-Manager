@@ -12,8 +12,9 @@ half-boards, one shield, two keyboard sub-boards); multiply for more.
 ## DigiKey: how to use the cart file
 
 DigiKey "BOM Manager" or "Cart > Upload a file": upload
-`digikey-cart.csv` (columns Quantity, Digi-Key Part Number, Customer
-Reference). Quantities are for two power half-boards and their leads, with
+`digikey-cart.csv` (columns Quantity, Digi-Key Part Number, Manufacturer
+Part Number, Customer Reference; if a DigiKey number doesn't resolve,
+map the manufacturer number instead). Quantities are for two power half-boards and their leads, with
 a few spare crimps.
 
 * **J53 drive-power header (A1212-ND)** was out of stock on 2026-12-09,
@@ -23,8 +24,9 @@ a few spare crimps.
   each per board), red + black 4 mm panel banana sockets, 4-6 mm2 ferrules
   and ring lugs, a 5.5/2.1 mm barrel lead for the GS105.
 * Crimp tools are not in the cart (JST PH/XH/VH and Mini-Fit Jr).
-* Part numbers looked up on digikey.com on 2026-12-09/10; stock and price
-  change: check the "available" column after uploading.
+* Every line was checked against digikey.com on 2026-12-13: each number maps
+  to the intended part, none obsolete. Stock was not visible for every line:
+  check the "available" column after uploading.
 
 ## Things that can't be undone once you click "order"
 
