@@ -5,6 +5,9 @@ Issue 0050. Everything here except this README is written by `make pcb-fab`
 committed KiCad files, which it only reads. Regenerate after any board change;
 the target fails if DRC or ERC finds a problem.
 
+**Ordering steps: [`INSTRUCTIONS.md`](INSTRUCTIONS.md)** (copied by `make pcb-fab`
+from `tools/fab_instructions.md`; pre-order check 2026-12-14, issue 0075).
+
 ## Board
 
 | | |

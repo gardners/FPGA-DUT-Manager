@@ -45,3 +45,8 @@ Scope:
 * What gets merged to main: everything stays on `feature/foundation` until
   the next hardware-proven bitstream, as usual; the attic just keeps the
   dead boards out of the way.
+* Front-panel pre-order check done (sub-agent, branch
+  `feature/front-panel-check`): all checks pass, no defects; details in
+  0050's 2026-12-14 note. `out/fab/INSTRUCTIONS.md` added (source
+  `tools/fab_instructions.md`), `hardware/ORDERING.md` has the front panel
+  as optional line item 2b. Switch C136679 is the stock risk (363 at JLC).
