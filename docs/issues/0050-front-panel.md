@@ -209,3 +209,45 @@ Questions for the owner when ordering:
 4. **R21/R22 10 k (C25804) stock.** If JLC shows it out of stock at order
    time, recommended: substitute any JLC basic 10 k 0603 1 % in their part
    picker (nothing else depends on the part). Alternative: wait.
+
+## 2026-12-14 pre-order check (agent, branch feature/front-panel-check, issue 0075)
+
+Board and fab package unchanged since 2026-11-28 (no source edits in this
+check; KiCad 10.0.9, the package was made with 10.0.8).
+
+* **DRC + schematic parity:** 0 violations, 0 unconnected, 0 footprint
+  errors, **0 parity issues** (nothing to explain). ERC 0 errors 0 warnings.
+  DRC with `--refill-zones` (not saved): still exactly the one known starved
+  thermal on J2 pin 1 (B.Cu GND island, pad also on F.Cu GND); the board
+  was not refilled or saved.
+* **Gerbers/drill:** a fresh export with fab.sh's options into a scratch
+  dir is identical to all 11 files in `mega-kvm-front-gerbers.zip` once
+  G04/`;`/TF comment lines are dropped (only the KiCad version/date lines
+  differ). BOM/CPL/hand-fit/fab-summary regenerated via `jlc_fab.py`:
+  byte-identical.
+* **BOM vs CPL:** SMT 33 refs / 8 lines, same 33 in the CPL, no duplicates,
+  LCSC on every line, all Top. With-THT 57/57 (J1, J2, JP1 Bottom). The
+  58 schematic refs = 33 SMT + 25 hand-fit (incl. DNP J3), no overlap; LCSC
+  numbers agree with the schematic.
+* **Shield interface:** front J1 (GND, +5V, +3V3, SDA, SCL, /INT) = shield
+  J12 "I2C (front panel)" (GND, +5V, +3V3, I2C_SDA, I2C_SCL, EXPB_INT_N),
+  checked on both PCBs' pad nets. Pull-ups only on the shield (2.2 k
+  SDA/SCL, 10 k INT), none on the front-panel 3.3 V side; U2 /INT and
+  TCA6416A INT are both open drain (wired-OR). Addresses from the pad nets
+  (TCA9535 PW: A1 pin 2, A2 pin 3, A0 pin 21): U1 0x25, U2 0x26; shield
+  TCA6416A 0x20 (ADDR = GND), TCA6424A 0x22; LCD 0x27/0x3F. Nothing else
+  on I2C_SDA/SCL (the power half-boards' MCP23017 0x20-0x23 chain is a
+  separate bus, J11 is DNF). J2 = XC3706 order (GND VCC SDA SCL).
+* **panel-holes.json:** regenerated read-only from the board with
+  `pcb_build.write_panel` (board loaded, not rebuilt or saved): identical.
+* **LCSC numbers** (JLC parts API, 2026-12-14): all 15 exist with the
+  expected MPNs; stock TCA9535PWR 6721, PCA9306DCUR 29628, **C136679 switch
+  363** (5 per board, low), C25804 now 45.6 M (the earlier 0 is gone).
+  Jumper shunt for JP1 added to the instructions: C100114 (BOOMELE closed
+  shunt, 476565).
+* Added `tools/fab_instructions.md`, copied to `out/fab/INSTRUCTIONS.md` by
+  `fab.sh`; front panel added to `hardware/ORDERING.md` as optional line
+  item 2b in the shield's JLC cart.
+* Side note for the case (not this board): the round-17 power design wants
+  two rocker holes (one per half); the rocker stays off-board, placed by
+  the case generator.

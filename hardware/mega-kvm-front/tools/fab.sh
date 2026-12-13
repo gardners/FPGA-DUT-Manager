@@ -33,6 +33,8 @@ quiet() { "$@" 2>&1 | grep -v -i -e 'gtk-warning' -e '^$' || true; }
 # README.md in out/fab is hand-written: only remove generated files
 rm -rf $F/gerbers $F/drill-map $F/tmp $F/*.csv $F/*.rpt $F/*.zip $F/fab-summary.txt
 mkdir -p $F/gerbers $F/tmp
+# Ordering steps for the owner (source kept with the generator)
+cp tools/fab_instructions.md $F/INSTRUCTIONS.md
 
 # --- checks: ERC and DRC (with schematic parity) on the current sources
 $KICAD_CLI sch erc --severity-all --exit-code-violations -o $F/erc.rpt $P.kicad_sch >/dev/null 2>&1 || true

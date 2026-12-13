@@ -21,3 +21,8 @@ Scope:
 ## 2026-12-14 progress
 
 * Logged; front-panel check handed to a sub-agent; attic move by the lead.
+* Front-panel pre-order check done (sub-agent, branch
+  `feature/front-panel-check`): all checks pass, no defects; details in
+  0050's 2026-12-14 note. `out/fab/INSTRUCTIONS.md` added (source
+  `tools/fab_instructions.md`), `hardware/ORDERING.md` has the front panel
+  as optional line item 2b. Switch C136679 is the stock risk (363 at JLC).
