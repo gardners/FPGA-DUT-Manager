@@ -20,7 +20,8 @@ from kigen import Schematic, write_project  # noqa: E402
 from parts import B5819W, FP_C1206, FP_R1206, HOLE_M3, LED_G, LUG_M4, NFET, PFET, TSENS, TVS, XH5, c, r  # noqa: E402
 
 NAME = 'mega-kvm-power-inputs-lm74700'
-OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', NAME)
+# legacy (0075): kept in attic/, not built by default
+OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'attic', NAME)
 S = Schematic(NAME, 'MEGA-KVM power inputs - fallback: LM74700 ideal diodes + priority logic', paper='A3')
 
 NFET_PWR = dict(lib='mega-kvm-power:NMOS_TDSON8', fp='Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm',
@@ -160,5 +161,5 @@ S.pwr_flag('3V3_EXT', bx + 99.06, by + 12.7)
 if __name__ == '__main__':
     os.makedirs(OUTDIR, exist_ok=True)
     S.write(OUTDIR)
-    write_project(OUTDIR, NAME)
+    write_project(OUTDIR, NAME, libdir='${KIPRJMOD}/../../lib')
     print('wrote', OUTDIR)

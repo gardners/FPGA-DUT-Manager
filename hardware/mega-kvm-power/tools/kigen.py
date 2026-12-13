@@ -243,7 +243,7 @@ class Schematic:
             json.dump(self.parts, f, indent=1, sort_keys=True)
 
 
-def write_project(outdir, name, rules=None, default_class=None):
+def write_project(outdir, name, rules=None, default_class=None, libdir='${KIPRJMOD}/../lib'):
     pro = {
         "board": {"design_settings": {"defaults": {"copper_line_width": 0.2},
                                        "rules": {"min_clearance": 0.2, "min_track_width": 0.2,
@@ -266,7 +266,7 @@ def write_project(outdir, name, rules=None, default_class=None):
         json.dump(pro, f, indent=2)
     with open(os.path.join(outdir, 'sym-lib-table'), 'w') as f:
         f.write('(sym_lib_table\n  (version 7)\n  (lib (name "mega-kvm-power")(type "KiCad")'
-                '(uri "${KIPRJMOD}/../lib/mega-kvm-power.kicad_sym")(options "")(descr "MEGA-KVM power board parts"))\n)\n')
+                '(uri "' + libdir + '/mega-kvm-power.kicad_sym")(options "")(descr "MEGA-KVM power board parts"))\n)\n')
     with open(os.path.join(outdir, 'fp-lib-table'), 'w') as f:
         f.write('(fp_lib_table\n  (version 7)\n  (lib (name "mega-kvm-power")(type "KiCad")'
-                '(uri "${KIPRJMOD}/../lib/mega-kvm-power.pretty")(options "")(descr "MEGA-KVM power board footprints"))\n)\n')
+                '(uri "' + libdir + '/mega-kvm-power.pretty")(options "")(descr "MEGA-KVM power board footprints"))\n)\n')

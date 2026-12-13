@@ -17,7 +17,8 @@ from parts import (B5819W, EFUSE_A, EFUSE_L, FAN_CTRL, FAN_HDR, FAN_SW, FP_C1206
                    HOLE_M3, I2C_MUX, LDO, LED_G, NFET, SS34, TSENS, c, r)
 
 NAME = 'mega-kvm-power-main'
-OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', NAME)
+# legacy (0075): kept in attic/, not built by default
+OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'attic', NAME)
 
 S = Schematic(NAME, 'MEGA-KVM power board - main (eFuse outputs, fans)', paper='A1', rev='0.4')
 
@@ -284,5 +285,5 @@ five_volt.build(S, P, 12.7, 419.1)
 if __name__ == '__main__':
     os.makedirs(OUTDIR, exist_ok=True)
     S.write(OUTDIR)
-    write_project(OUTDIR, NAME)
+    write_project(OUTDIR, NAME, libdir='${KIPRJMOD}/../../lib')
     print('wrote', OUTDIR)

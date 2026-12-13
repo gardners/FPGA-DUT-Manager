@@ -90,7 +90,7 @@ def add_text(board, text, x, y, layer=pcbnew.F_SilkS, size=1.5, mirror=False, ro
 def build(which):
     cfg = placement.BOARDS[which]
     name = cfg['name']
-    pdir = os.path.join(HERE, '..', name)
+    pdir = os.path.join(HERE, '..', cfg.get('dir', name))
     parts = json.load(open(os.path.join(pdir, name + '.netlist.json')))
     board = pcbnew.BOARD()
     nlayers = cfg.get('layers', 2)

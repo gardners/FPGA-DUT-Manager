@@ -205,6 +205,7 @@ for i, cx in enumerate(COL5):
 BOARDS = {
     'main': {
         'name': 'mega-kvm-power-main',
+    'dir': 'attic/mega-kvm-power-main',  # legacy (0075)
         'origin': (100, 100),
         'size': (230, 138.5),
         'place': MAIN,
@@ -309,6 +310,7 @@ for n in (1, 2, 3):        # soft-start RC between the LTC4417 and the FETs
 
 BOARDS['inputs'] = {
     'name': 'mega-kvm-power-inputs',
+    'dir': 'attic/mega-kvm-power-inputs',  # legacy (0075)
     'origin': (100, 100),
     'size': (126, 64),
     'place': INP,

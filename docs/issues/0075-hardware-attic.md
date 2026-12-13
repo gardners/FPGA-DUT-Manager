@@ -21,3 +21,27 @@ Scope:
 ## 2026-12-14 progress
 
 * Logged; front-panel check handed to a sub-agent; attic move by the lead.
+
+## 2026-12-14 attic move done (lead)
+
+* `git mv` of `mega-kvm-power-main/`, `mega-kvm-power-inputs/`,
+  `mega-kvm-power-inputs-lm74700/` to `hardware/mega-kvm-power/attic/`, and
+  the round-16 board's outputs (`out/main-*`, `out/mega-kvm-power-main-*`)
+  to `attic/out/`. The attic sits inside the power folder because the
+  projects share its `lib/` (their lib tables now point at `../../lib`).
+* Generators: `gen_main.py`, `gen_inputs.py`, `gen_inputs_lm74700.py` write
+  to `attic/` (`kigen.write_project` gained a `libdir` argument);
+  `placement.BOARDS` has a `dir` for the legacy boards, used by
+  `pcb_build.py`; `build_all.sh` (`LEGACY=1`) and `check_board.sh` read and
+  write the legacy boards under `attic/` and skip the JLC export for them.
+* Case generator (`config.py`, and the committed `out/parameters.json`):
+  outline paths point at the attic. Check: a case build gives byte-identical
+  outputs (52 non-PNG files) before and after the move, except the path in
+  `parameters.json`.
+* Legacy board DRC with schematic parity: identical before and after
+  (17 lib_footprint_mismatch, 499 unconnected, as before), so the
+  libraries still resolve. The half-board, its fab package and the shield
+  are untouched.
+* What gets merged to main: everything stays on `feature/foundation` until
+  the next hardware-proven bitstream, as usual; the attic just keeps the
+  dead boards out of the way.

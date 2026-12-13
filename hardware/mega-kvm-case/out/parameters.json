@@ -444,7 +444,7 @@
  "NEST_GAP": 4.0,
  "PLY_T": 6.0,
  "POWER_IN": {
-  "pcb": "../mega-kvm-power/mega-kvm-power-inputs/mega-kvm-power-inputs.kicad_pcb",
+  "pcb": "../mega-kvm-power/attic/mega-kvm-power-inputs/mega-kvm-power-inputs.kicad_pcb",
   "w": 150.0,
   "h": 40.0,
   "width_override": null,
@@ -455,7 +455,7 @@
   "led_hole": 3.2
  },
  "POWER_MAIN": {
-  "pcb": "../mega-kvm-power/mega-kvm-power-main/mega-kvm-power-main.kicad_pcb",
+  "pcb": "../mega-kvm-power/attic/mega-kvm-power-main/mega-kvm-power-main.kicad_pcb",
   "w": 230.0,
   "d": 138.5,
   "standoff": 5.0,

@@ -118,12 +118,12 @@ CONN = {                # panel holes (w, h, corner r) -- the part passes throug
 GS105 = {'w': 94.0, 'd': 100.0, 'h': 27.0}  # Netgear GS105 datasheet: 94 x 100 x 27 mm (W x D x H)
 
 POWER_MAIN = {          # parsed from the KiCad board when present (hardware/mega-kvm-power)
-    'pcb': '../mega-kvm-power/mega-kvm-power-main/mega-kvm-power-main.kicad_pcb',
+    'pcb': '../mega-kvm-power/attic/mega-kvm-power-main/mega-kvm-power-main.kicad_pcb',
     'w': 230.0, 'd': 138.5, 'standoff': 5.0, 'tallest': 25.0,  # fallback size; tallest = PCB banana sockets (ASSUMED)
     'rear_clear': 10.0, # leads on the terminal edge
 }
 POWER_IN = {
-    'pcb': '../mega-kvm-power/mega-kvm-power-inputs/mega-kvm-power-inputs.kicad_pcb',
+    'pcb': '../mega-kvm-power/attic/mega-kvm-power-inputs/mega-kvm-power-inputs.kicad_pcb',
     'w': 150.0, 'h': 40.0,
     'width_override': None,   # e.g. 95.0 to test a narrower input board (connectors span ~87 mm)
     'behind_panel': 8.0,      # panel inner face -> board F side (banana sockets pass through both)

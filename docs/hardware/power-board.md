@@ -18,9 +18,9 @@ KiCad 10 projects: `hardware/mega-kvm-power/`
 | Path | What |
 |---|---|
 | `mega-kvm-power-half/` | **the power half-board** (round 17, 115 x 138.5 mm, two identical per KVM): see "Two half-boards (round 17)" |
-| `mega-kvm-power-main/` | **legacy (round 16)**, the one board (rebuilt with `LEGACY=1`; the case still reads it until it follows round 17): 3 inputs with LTC4417CGN priority selection, master-switch connector, 8 switched DUT outputs (channels 5-7 switchable to 5 V, issue 0055), a K325T 5 V outlet, four 12 V -> 5 V 5 A bucks (0055 round 16), the always-on group, 8 PWM fan headers with I2C fan control, temperature (horizontal, 230 x 138.5 mm, at the front of the KVM deck) |
-| `mega-kvm-power-inputs/` | **legacy** (round 12): the separate input board (v0.3, 126 x 64 mm). Kept in the tree, not built or developed |
-| `mega-kvm-power-inputs-lm74700/` | **legacy**: JLC-stocked fallback input board (schematic only): 3 x LM74700-Q1 ideal diodes + P-FET switches + LM339 priority logic. Its circuit still applies if the LTC4417 cannot be sourced, but it would have to be ported into the one board |
+| `attic/mega-kvm-power-main/` | **legacy, in the attic (0075, do not order) (round 16)**, the one board (rebuilt with `LEGACY=1`; the case still reads it until it follows round 17): 3 inputs with LTC4417CGN priority selection, master-switch connector, 8 switched DUT outputs (channels 5-7 switchable to 5 V, issue 0055), a K325T 5 V outlet, four 12 V -> 5 V 5 A bucks (0055 round 16), the always-on group, 8 PWM fan headers with I2C fan control, temperature (horizontal, 230 x 138.5 mm, at the front of the KVM deck) |
+| `attic/mega-kvm-power-inputs/` | **legacy, in the attic (0075, do not order)** (round 12): the separate input board (v0.3, 126 x 64 mm). Kept in the tree, not built or developed |
+| `attic/mega-kvm-power-inputs-lm74700/` | **legacy, in the attic (0075, do not order)**: JLC-stocked fallback input board (schematic only): 3 x LM74700-Q1 ideal diodes + P-FET switches + LM339 priority logic. Its circuit still applies if the LTC4417 cannot be sourced, but it would have to be ported into the one board |
 | `lib/` | project symbols (TPS259470, TPS25970, TPS56837, PMOS_TDSON8, NMOS_TDSON8, TVS_Uni, LTC4417 copy, BSP452) and footprints (TI RPW0010A and RPA0010A, Molex 8981, MSOP-10 with 0.28 mm pads) |
 | `tools/` | generators: **`gen_half.py` + `placement_half.py`** (the half-board, round 17), `gen_main.py` + `input_stage.py` (the schematic), `five_volt.py` (the four 5 V buck outputs, 0055 round 16; `six_volt.py` is gone), `placement.py` + `pcb_build.py` (board), `build_all.sh` (one board; `LEGACY=1` also rebuilds `gen_inputs.py` / `gen_inputs_lm74700.py`); helpers `check_board.sh main\|inputs` (one board + ERC/DRC), `fpdump.py` (placed courtyards/pads), `fpbbox.py` (library footprint extents) |
 | `out/` | schematic PDFs, ERC/DRC reports, BOM and CPL CSVs, 3D renders (top/bottom PNG) |
@@ -46,7 +46,7 @@ KiCad project `hardware/mega-kvm-power/mega-kvm-power-half/` (generator
 `tools/gen_half.py`, placement `tools/placement_half.py`, the 5 V chains
 from `tools/five_volt.py` with `half=True`, the input stage from
 `tools/input_stage.py`). `tools/build_all.sh` builds it; `LEGACY=1` also
-rebuilds the round-16 one board (`gen_main.py`, `mega-kvm-power-main/`),
+rebuilds the round-16 one board (`gen_main.py`, `attic/mega-kvm-power-main/`),
 which the case generator still reads until the case follows round 17.
 Results (2026-12-09, round 17h): **ERC 0, DRC 0** with schematic parity
 (unrouted: 499 unconnected pads, as in round 16), 309 footprints: 277 SMD parts on the JLC BOM/CPL (54 lines), 24 hand-fitted THT parts (`out/`).
