@@ -50,3 +50,27 @@ Scope:
   0050's 2026-12-14 note. `out/fab/INSTRUCTIONS.md` added (source
   `tools/fab_instructions.md`), `hardware/ORDERING.md` has the front panel
   as optional line item 2b. Switch C136679 is the stock risk (363 at JLC).
+
+## 2026-12-19 draft rotation-corrected CPL for the power half-board (lead)
+
+Owner (2026-12-14) saw "lots of things 90 degrees out" in JLC's placement
+preview for the power half-board. Cause: `tools/jlc_export.py` passes
+KiCad's rotations through (`ROT_OFFSET` empty), unlike the shield/kbdsub
+(`scripts/fab.py` ROT) and front panel (`tools/jlc_fab.py` ROTATION_FIX),
+which already correct.
+
+* `hardware/tools/jlc_rotfix.py`: applies the default correction table of
+  the kicad-jlcpcb-tools plugin (matthewlai/JLCKicadTools
+  `cpl_rotations_db.csv`, fetched 2026-12-19), added to KiCad's rotation mod
+  360 as the plugin does.
+* Draft output, beside the unchanged original:
+  `mega-kvm-power/out/fab/mega-kvm-power-half-jlc-cpl-rotfix.csv`.
+  Corrected: C1/C2 +180, U11 U13 U12 U50 +270, U30-U33 +180, U10 +180,
+  SOT-23 Q30-Q33 Q509-Q511 and U20 -90.
+  Not in the table (look at them in the preview): the VQFN-HR eFuses/bucks
+  U1-U4 U9 U61 U62 U65 U66 U71 U72, TDSON-8 Q501-Q508, MSOP U14 U15 U18 U19,
+  diodes/LEDs, L61/L62.
+* Not adopted into `jlc_export.py` (and `fab.sh` regenerates `out/fab/`
+  without it) until the owner has compared it in JLC's preview.
+* Seen on the way: the shield's table has SOT-23 +180, the plugin's table
+  -90; one of them is wrong for the shield's Q1-Q6. Check in the preview.
