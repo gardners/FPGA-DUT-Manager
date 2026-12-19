@@ -74,3 +74,14 @@ which already correct.
   without it) until the owner has compared it in JLC's preview.
 * Seen on the way: the shield's table has SOT-23 +180, the plugin's table
   -90; one of them is wrong for the shield's Q1-Q6. Check in the preview.
+
+## 2026-12-19 rotation check sheet (lead)
+
+* Correction: the -rotfix CPL changes **19** parts, not 25 as first
+  reported (2+1+1+4+7+1+1+1+1; a counting slip, no part was meant to get 0).
+* Tried to settle each remaining part against JLC's own drawings (EasyEDA
+  footprints by LCSC number): blocked (CloudFront 403 from here; a second
+  route refused by the session's permission classifier). Not pursued.
+* Instead `docs/hardware/jlc-rotation-check.md`: for every polarised or
+  pin-1 part on the power board (and shield Q1-Q6), where pin 1 / + /
+  cathode must sit in JLC's top view, from pcbnew, with the nearest part.
