@@ -25,7 +25,7 @@ One design. Order N identical boards: a KVM uses **two**. JLC's minimum is
 | Surface finish | HASL lead-free, or **ENIG** for flatter pads on the 2 x 2 mm QFN eFuses (worth it if the difference is small) |
 | **Outer copper weight** | **2 oz** |
 | **Inner copper weight** | **1 oz**: JLC defaults to 0.5 oz, change it |
-| Specify stackup | **JLC04161H-7628** (the default 4-layer 1.6 mm build) |
+| Specify stackup | **No requirement** (leave it unset): this board has no controlled impedance. JLC's published stackup tables (jlcpcb.com/impedance), JLC04161H-7628 included, are all drawn with 0.5 oz inner copper, so don't tie the order to a named build; the inner-copper option above is what should set it. After all settings, **check the inner copper still reads 1 oz** before paying. *Changed 2026-12-19 from "JLC04161H-7628"; confirm when you pay.* |
 | Via covering | Tented |
 | Min via hole size / diameter | leave JLC's default (0.3 mm / 0.4-0.45 mm): the board's smallest via is 0.30 mm hole / 0.82 mm pad |
 | Board outline tolerance | default |

@@ -711,3 +711,18 @@ Owner: "Your focus needs to be on the PCB for the KVM. ... I want to order PCBs 
 * BOM vs CPL: every designator in both, no duplicates, every line has an LCSC number, all top side (power 277, shield 188, kbdsub 11).
 * LCSC codes for the 20 riskiest parts map to the intended MPNs (stock not readable without the API; JLC's BOM upload shows it).
 * DigiKey cart: all 23 lines map to the intended part; S1011EC-02-ND -> 35-PRPC002SAAN-RC-ND and 455-1183-ND -> 455-VHR-2N-ND (DigiKey's new numbers); MPN column added.
+
+## 2026-12-19 power board stackup choice (lead, from the PM session's question)
+
+* jlcpcb.com/impedance (read 2026-12-19, no login): every 4-layer 1.6 mm
+  stackup table, "No requirement" and JLC04161H-7628 included, is drawn
+  with 0.0152 mm (0.5 oz) inner copper; the names don't encode copper
+  weight. The capabilities page: inner copper 0.5/1/2 oz, 0.5 oz by default.
+  How a named stackup interacts with the 1 oz inner option is not stated.
+* Power INSTRUCTIONS.md / README.md now say **Specify stackup: No
+  requirement** (the board has no controlled impedance), and to check the
+  inner copper still reads 1 oz before paying. Marked as changed, owner to
+  confirm when paying. Outer copper left at 2 oz in the docs: the owner
+  said not to change it yet (1 oz recommended 2026-12-14, no answer).
+* Shield unchanged: it wants 1 oz / 0.5 oz on JLC04161H-7628 for the HDMI
+  impedance, which matches JLC's tables.
